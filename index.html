@@ -44,12 +44,7 @@
         "@context": "https://schema.org",
         "@type": "WebSite",
         "name": "Algopush",
-        "url": "https://algopush.com/",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "https://algopush.com/search?q={search_term_string}",
-          "query-input": "required name=search_term_string"
-        }
+        "url": "https://algopush.com/"
       }
     </script>
   <script type="application/ld+json">
@@ -708,7 +703,7 @@
         </p>
         <div class="hero-cta">
           <a href="https://algopush.com/Leetcode/leetcode.html" class="btn-primary">Browse LeetCode Solutions</a>
-          <a href="#" class="btn-secondary">Read Latest Posts</a>
+          <a href="https://algopush.com/Blog/blog.html" class="btn-secondary">Read Latest Posts</a>
         </div>
       </div>
     </section>
@@ -937,41 +932,6 @@
 
       window.addEventListener("load", animateCards);
       window.addEventListener("scroll", animateCards);
-
-      // Developer slider functionality
-      const slides = document.querySelectorAll(".developer-slide");
-      const prevBtn = document.querySelector(".prev-btn");
-      const nextBtn = document.querySelector(".next-btn");
-      let currentSlide = 0;
-      let slideInterval;
-
-      function showSlide(index) {
-        slides.forEach((slide) => slide.classList.remove("active"));
-        slides[index].classList.add("active");
-      }
-
-      function nextSlide() {
-        currentSlide = (currentSlide + 1) % slides.length;
-        showSlide(currentSlide);
-        resetInterval();
-      }
-
-      function prevSlide() {
-        currentSlide = (currentSlide - 1 + slides.length) % slides.length;
-        showSlide(currentSlide);
-        resetInterval();
-      }
-
-      function resetInterval() {
-        clearInterval(slideInterval);
-        slideInterval = setInterval(nextSlide, 5000);
-      }
-
-      nextBtn.addEventListener("click", nextSlide);
-      prevBtn.addEventListener("click", prevSlide);
-
-      // Start auto-rotation
-      slideInterval = setInterval(nextSlide, 5000);
     });
   </script>
 </body>

@@ -10,7 +10,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <script src="https://www.google.com/recaptcha/api.js"></script>
 
   <meta name="keywords"
     content="LeetCode solutions, coding interview preparation, algorithm problems, data structures, time complexity, space complexity, problem solving">
@@ -34,7 +33,7 @@
   <meta name="robots" content="index, follow" />
 
   <!-- Canonical URL -->
-  <link rel="canonical" href="https://algopush.com/Leetcode/contacts.html">
+  <link rel="canonical" href="https://algopush.com/components/contacts.html">
 
   <!-- Favicon -->
   <link rel="icon" href="https://algopush.com/components/favicon.png" type="image/x-icon">
@@ -194,6 +193,14 @@
       }
     }
   </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
 </head>
 
 <body>
@@ -219,9 +226,8 @@
 
       <h2 style="text-align: center;">Send a Message</h2>
       <form id="contactForm" action="https://formsubmit.co/ermrpiyushkumar@gmail.com" method="POST">
-        <!-- reCAPTCHA Integration -->
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_recaptcha" value="6LcjxicrAAAAAIWavH5vtjAOQZOzOJzcNVQ4BQsl">
+        <!-- Hidden trap field: people never see it, so anything typed here marks spam -->
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 
         <!-- FormSubmit Settings -->
         <input type="hidden" name="_subject" value="Algopush Contact Mail">
@@ -244,8 +250,7 @@
           <textarea id="message" name="message" required></textarea>
         </div>
 
-        <button class="g-recaptcha" data-sitekey="6LcjxicrAAAAAJrF0gX1u9uz_VcFS6y1fSE5HIHq" data-callback="onSubmit"
-          data-action="https://algopush.com/components/submit" type="submit">
+        <button type="submit">
           Send Message
         </button>
       </form>
@@ -260,11 +265,6 @@
   <div id="footer-container"></div>
 
   <script>
-    // Form submission handler
-    function onSubmit(token) {
-      document.getElementById("contactForm").submit();
-    }
-
     // Load header and footer
     fetch('header.html')
       .then(response => response.text())

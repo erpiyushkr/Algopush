@@ -25,7 +25,7 @@
     <meta name="format-detection" content="telephone=no">
     <link rel="canonical" href="https://algopush.com/Blog/blog.html">
     <link rel="icon" type="image/png" href="https://algopush.com/components/favicon.png">
-    <link rel="apple-touch-icon" href="https://algopush.com/components/apple-touch-icon.png">
+    <link rel="apple-touch-icon" href="https://algopush.com/components/favicon.png">
 
     <!-- Open Graph / Facebook / LinkedIn -->
     <meta property="og:type" content="website">
@@ -33,14 +33,14 @@
     <meta property="og:title" content="Algopush Blog · Engineering insights & tech deep dives">
     <meta property="og:description"
         content="Explore technical deep dives, product updates, and engineering stories from the Algopush team.">
-    <meta property="og:image" content="https://algopush.com/components/og-image.jpg">
+    <meta property="og:image" content="https://algopush.com/components/logo.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Algopush Blog – insights from the team">
     <meta property="og:site_name" content="Algopush">
     <meta property="og:locale" content="en_US">
     <meta property="article:publisher" content="https://algopush.com">
-    <meta property="article:author" content="https://algopush.com/about">
+    <meta property="article:author" content="https://algopush.com/components/about.html">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
@@ -48,7 +48,7 @@
     <meta name="twitter:creator" content="@algopush">
     <meta name="twitter:title" content="Algopush Blog · Engineering insights & tech deep dives">
     <meta name="twitter:description" content="Technical deep dives, product news, and engineering stories.">
-    <meta name="twitter:image" content="https://algopush.com/components/og-image.jpg">
+    <meta name="twitter:image" content="https://algopush.com/components/logo.png">
     <meta name="twitter:image:alt" content="Algopush Blog cover">
 
     <!-- Dublin Core -->
@@ -66,8 +66,6 @@
     <!-- MS Application -->
     <meta name="application-name" content="Algopush Blog">
     <meta name="msapplication-TileColor" content="#102c41">
-    <meta name="msapplication-TileImage" content="https://algopush.com/components/ms-icon-144x144.png">
-    <meta name="msapplication-config" content="https://algopush.com/components/browserconfig.xml">
 
     <!-- preconnect -->
     <link rel="preconnect" href="https://algopush.com">
@@ -157,7 +155,7 @@
         }
 
         .breadcrumb-item+.breadcrumb-item::before {
-            content: "https://algopush.com/";
+            content: "/";
             margin-right: 0.4rem;
             color: #cbd5e1;
             font-weight: 300;
@@ -586,6 +584,14 @@
             outline-offset: 4px;
         }
     </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
 </head>
 
 <body>
@@ -708,7 +714,7 @@
                         allPosts = data.map(p => ({
                             title: p.title || 'Untitled',
                             description: p.description || '',
-                            image: p.image || 'https://algopush.com/Blog/images/default.jpg',
+                            image: p.image || 'https://algopush.com/components/logo.png',
                             url: p.url || '#',
                             category: p.category || 'general',
                             featured: p.featured || false,
@@ -828,14 +834,9 @@
                     card.href = post.url;  // full URL from JSON
                     card.className = 'post-card';
                     card.setAttribute('aria-labelledby', `title-${post.url.replace(/\W/g, '')}`);
-                    // add click handler for SPA loading (prevent default)
-                    card.addEventListener('click', function (e) {
-                        e.preventDefault();
-                        loadPostIntoContainer(post.url);
-                    });
                     card.innerHTML = `
             <div class="card-image">
-              <img src="https://algopush.com/Blog/${escapeHTML(post.image)}" alt="${escapeHTML(post.title)}" loading="lazy" decoding="async">
+              <img src="${escapeHTML(post.image)}" alt="${escapeHTML(post.title)}" loading="lazy" decoding="async">
             </div>
             <div class="card-content">
               <span class="card-category">${capitalize(post.category)}</span>
@@ -886,27 +887,6 @@
                 renderGrid(true);
             }
 
-            // SPA: load post content into container using the full URL
-            async function loadPostIntoContainer(url) {
-                try {
-                    const res = await fetch(url);
-                    if (!res.ok) throw new Error('Post not found');
-                    let html = await res.text();
-                    const parser = new DOMParser();
-                    const doc = parser.parseFromString(html, 'text/html');
-                    const article = doc.querySelector('main') || doc.querySelector('article') || doc.body;
-                    postContentDiv.innerHTML = article.innerHTML;
-                    // hide grid and load more, show container
-                    document.querySelector('.blog-grid').style.display = 'none';
-                    document.querySelector('.load-more-wrapper').style.display = 'none';
-                    contentContainer.style.display = 'block';
-                    window.scrollTo({ top: contentContainer.offsetTop - 20, behavior: 'smooth' });
-                } catch (e) {
-                    postContentDiv.innerHTML = '<p style="color:red;">Error loading post.</p>';
-                    contentContainer.style.display = 'block';
-                }
-            }
-
             // back to grid
             backBtn.addEventListener('click', function () {
                 document.querySelector('.blog-grid').style.display = 'grid';
@@ -948,7 +928,7 @@
                     "blogPost": allPosts.slice(0, 10).map(p => ({
                         "@type": "BlogPosting",
                         "headline": p.title,
-                        "url": `https://algopush.com${p.url}`,
+                        "url": p.url,
                         "description": p.description,
                     }))
                 };
