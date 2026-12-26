@@ -54,7 +54,7 @@
         "url": "https://algopush.com/"
       },
       "datePublished": "2025-08-09",
-      "dateModified": "2025-08-09",
+      "dateModified": "2026-12-26",
       "publisher": {
         "@type": "Organization",
         "name": "Algopush",
@@ -577,6 +577,14 @@
       }
     }
   </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
 </head>
 
 <body>
@@ -623,9 +631,9 @@
     <div class="visual-container">
       <div class="visual-item">
         <h4>Example 1</h4>
-        <p><strong>Input:</strong> num = 233</p>
+        <p><strong>Input:</strong> num = 23</p>
         <p><strong>Output:</strong> true</p>
-        <p><strong>Explanation:</strong> Prefixes: 2, 23, 233 (all prime). Suffixes: 3, 33, 233 (all prime).</p>
+        <p><strong>Explanation:</strong> Prefixes: 2, 23 (both prime). Suffixes: 3, 23 (both prime).</p>
       </div>
 
       <div class="visual-item">
@@ -667,7 +675,7 @@
       with actual integer values).
     </div>
 
-    <h2>Approach 1: Naive Prefix-Suffix Check (Your Approach)</h2>
+    <h2>Approach 1: Naive Prefix-Suffix Check</h2>
     <p>Check all prefixes and suffixes independently by converting substrings to integers and testing primality.</p>
 
     <h3>Algorithm Steps</h3>
@@ -1279,14 +1287,13 @@ Input: 1 → Output: false (not prime)</code></pre>
 
     <h3>2. Two Digit Numbers</h3>
     <pre><code>Input: 23 → Output: true (prefixes: 2,23; suffixes: 3,23 - all prime)
-Input: 29 → Output: true (prefixes: 2,29; suffixes: 9,29 - 9 not prime → false)
+Input: 29 → Output: false (suffix 9 not prime)
 Input: 19 → Output: false (prefix 1 not prime)</code></pre>
 
     <h3>3. Three Digit Numbers</h3>
-    <pre><code>Input: 233 → Output: true (all prefixes and suffixes prime)
-Input: 237 → Output: false (suffix 37 prime, but 7 prime, 237 not prime? Let's check)
-Actually: Prefixes: 2,23,237 (237 not prime → false)
-Suffixes: 3,37,237 (237 not prime → false)</code></pre>
+    <pre><code>Input: 313 → Output: true (prefixes: 3,31,313; suffixes: 3,13,313 - all prime)
+Input: 233 → Output: false (233 is prime, but suffix 33 = 3 × 11 is not)
+Input: 237 → Output: false (237 = 3 × 79 is not prime)</code></pre>
 
     <h3>4. Numbers with Repeated Digits</h3>
     <pre><code>Input: 373 → Output: true
@@ -1297,9 +1304,12 @@ Input: 777 → Output: false
 Prefixes: 7,77,777 (77 not prime, 777 not prime)</code></pre>
 
     <h3>5. Large Numbers</h3>
-    <pre><code>Input: 233993 → Output: true
-Prefixes: 2,23,233,2339,23399,233993 (all prime)
-Suffixes: 3,93,993,3993,33993,233993 (need to check each)</code></pre>
+    <pre><code>Input: 739397 → Output: true
+Prefixes: 7,73,739,7393,73939,739397 (all prime)
+Suffixes: 7,97,397,9397,39397,739397 (all prime)
+
+Input: 233993 → Output: false
+All prefixes are prime, but suffix 93 = 3 × 31 is not</code></pre>
 
     <div class="callout warning">
       <strong>Important:</strong> Always test with single-digit numbers, numbers containing digit 1, and numbers where
@@ -1313,18 +1323,18 @@ Suffixes: 3,93,993,3993,33993,233993 (need to check each)</code></pre>
       must be prime numbers.</p>
 
     <div class="grid-container">
-      <div class="grid-item prime">2</div>
-      <div class="grid-item prime">3</div>
+      <div class="grid-item prime">7</div>
       <div class="grid-item prime">3</div>
       <div class="grid-item prime">9</div>
-      <div class="grid-item prime">9</div>
       <div class="grid-item prime">3</div>
+      <div class="grid-item prime">9</div>
+      <div class="grid-item prime">7</div>
     </div>
 
-    <p>For the number 233993:</p>
+    <p>For the number 739397:</p>
     <ul>
-      <li><strong>Prefixes:</strong> 2, 23, 233, 2339, 23399, 233993</li>
-      <li><strong>Suffixes:</strong> 3, 93, 993, 3993, 33993, 233993</li>
+      <li><strong>Prefixes:</strong> 7, 73, 739, 7393, 73939, 739397</li>
+      <li><strong>Suffixes:</strong> 7, 97, 397, 9397, 39397, 739397</li>
       <li>All must be prime for the number to be a complete prime</li>
     </ul>
 
@@ -1406,8 +1416,8 @@ Suffixes: 3,93,993,3993,33993,233993 (need to check each)</code></pre>
 
       <details>
         <summary>9. Are there any known complete primes?</summary>
-        <p>Yes, some known complete primes include: 2, 3, 5, 7, 23, 37, 53, 73, 373, 233993, etc. The sequence is
-          finite and known as "truncatable primes" in mathematics.</p>
+        <p>Yes. There are only 15 of them: 2, 3, 5, 7, 23, 37, 53, 73, 313, 317, 373, 797, 3137, 3797 and 739397. They are also
+          known as two-sided primes.</p>
       </details>
 
       <details>

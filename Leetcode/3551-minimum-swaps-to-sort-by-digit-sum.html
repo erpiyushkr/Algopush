@@ -504,6 +504,14 @@
       }
     }
   </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
 </head>
 
 <body>
@@ -538,8 +546,7 @@
     </div>
 
     <h2>Problem Statement</h2>
-    <p>Given an array of distinct positive integers, sort them based on digit sums (ascending). For equal sums, maintain
-      original order of smaller numbers. Return minimum swaps needed.</p>
+    <p>Given an array of distinct positive integers, sort them based on digit sums (ascending). If two numbers have the same digit sum, the smaller number comes first. Return minimum swaps needed.</p>
 
     <h3>Example 1</h3>
     <pre><code>Input: [37,100] → Output: 1
@@ -618,7 +625,7 @@ Explanation: Already in correct order</code></pre>
         <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> i = <span class="code-token-number">0</span>; i &lt; n; ++i)
             sortedNums.<span class="code-token-function">emplace_back</span>(nums[i], i);
         
-        <span class="code-token-function">sort</span>(sortedNums.<span class="code-token-function">begin</span>(), sortedNums.<span class="code-token-function">end</span>(), [&](https://algopush.com/Leetcode/<span class="code-token-keyword">auto</span>& a, <span class="code-token-keyword">auto</span>& b) {
+        <span class="code-token-function">sort</span>(sortedNums.<span class="code-token-function">begin</span>(), sortedNums.<span class="code-token-function">end</span>(), [&](<span class="code-token-keyword">auto</span>& a, <span class="code-token-keyword">auto</span>& b) {
             <span class="code-token-keyword">int</span> sumA = <span class="code-token-function">digitSum</span>(a.first);
             <span class="code-token-keyword">int</span> sumB = <span class="code-token-function">digitSum</span>(b.first);
             <span class="code-token-keyword">return</span> sumA != sumB ? sumA &lt; sumB : a.first &lt; b.first;
@@ -793,7 +800,7 @@ Explanation: Already in correct order</code></pre>
       arr.<span class="code-token-function">emplace_back</span>(sum, nums[i]);
     }
 
-    <span class="code-token-function">sort</span>(arr.<span class="code-token-function">begin</span>(), arr.<span class="code-token-function">end</span>(), [](https://algopush.com/Leetcode/<span class="code-token-keyword">auto</span>& a, <span class="code-token-keyword">auto</span>& b) {
+    <span class="code-token-function">sort</span>(arr.<span class="code-token-function">begin</span>(), arr.<span class="code-token-function">end</span>(), [](<span class="code-token-keyword">auto</span>& a, <span class="code-token-keyword">auto</span>& b) {
       <span class="code-token-keyword">return</span> a.first == b.first ? a.second &lt; b.second : a.first &lt; b.first;
     });
 
@@ -923,7 +930,8 @@ Explanation: Already in correct order</code></pre>
     <pre><code>Input: [5] → Output: 0</code></pre>
 
     <h3>2. All Elements in Reverse Order</h3>
-    <pre><code>Input: [100, 37] → Output: 1</code></pre>
+    <pre><code>Input: [99, 18, 10] → Output: 1
+Digit sums are 18, 9 and 1, so swapping the first and last elements sorts the array</code></pre>
 
     <h3>3. Multiple Same Digit Sums</h3>
     <pre><code>Input: [19, 28, 37] → Output: 0 (sorted by value)</code></pre>

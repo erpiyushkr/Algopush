@@ -19,7 +19,7 @@
   <meta property="og:title" content="LeetCode 3536: Maximum Product of Two Digits">
   <meta property="og:description"
     content="Complete guide to solving the Maximum Product of Two Digits problem using digit extraction and sorting.">
-  <meta property="og:image" content="https://algopush.com/Leetcode/Images/3536.png">
+  <meta property="og:image" content="https://algopush.com/components/logo.png">
   <meta property="og:url" content="https://algopush.com/Leetcode/3536-maximum-product-of-two-digits.html">
   <meta property="og:type" content="article">
 
@@ -28,7 +28,7 @@
   <meta name="twitter:title" content="LeetCode 3536: Maximum Product of Two Digits">
   <meta name="twitter:description"
     content="Optimal solution using digit manipulation and sorting. Code examples in C++, Java, and Python.">
-  <meta name="twitter:image" content="https://algopush.com/Leetcode/Images/3536.png">
+  <meta name="twitter:image" content="https://algopush.com/components/logo.png">
 
   <!-- Structured Data for SEO -->
   <script type="application/ld+json">
@@ -37,14 +37,14 @@
       "@type": "TechArticle",
       "headline": "Maximum Product of Two Digits",
       "url": "https://algopush.com/Leetcode/3536-maximum-product-of-two-digits.html",
-      "image": "https://algopush.com/Leetcode/Images/3536.png",
+      "image": "https://algopush.com/components/logo.png",
       "author": {
         "@type": "Organization",
         "name": "Algopush",
         "url": "https://algopush.com"
       },
       "datePublished": "2025-05-04",
-      "dateModified": "2025-05-04",
+      "dateModified": "2026-12-26",
       "publisher": {
         "@type": "Organization",
         "name": "Algopush",
@@ -498,6 +498,14 @@
       }
     }
   </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
 </head>
 
 <body>
@@ -508,11 +516,6 @@
       <a href="https://algopush.com">Home</a> &gt;
       <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode</a> &gt;
       <span>3536. Maximum Product of Two Digits</span>
-    </div>
-
-    <div class="problem-visual">
-      <img src="https://algopush.com/Leetcode/Images/3536.png" alt="Maximum Product of Two Digits visualization"
-        loading="lazy">
     </div>
 
     <h1>3536: Maximum Product of Two Digits</h1>
@@ -606,7 +609,7 @@ Explanation: Possible product is 2 × 4 = 8</code></pre>
 
         <!-- C++ Code -->
         <div class="tab-content active" id="cpp-sort-tab">
-          <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">maxProduct</span> {
+          <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span> {
 <span class="code-token-keyword">public</span>:
     <span class="code-token-keyword">int</span> <span class="code-token-function">maxProduct</span>(<span class="code-token-keyword">int</span> n) {
         string s = <span class="code-token-function">to_string</span>(n);
@@ -623,12 +626,12 @@ Explanation: Possible product is 2 × 4 = 8</code></pre>
 
         <!-- Java Code -->
         <div class="tab-content" id="java-sort-tab">
-          <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">maxProduct</span> {
+          <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span> {
     <span class="code-token-keyword">public</span> <span class="code-token-keyword">int</span> <span class="code-token-function">maxProduct</span>(<span class="code-token-keyword">int</span> n) {
         String s = Integer.<span class="code-token-function">toString</span>(n);
         <span class="code-token-keyword">if</span>(s.<span class="code-token-function">length</span>() < 2) <span class="code-token-keyword">return</span> 0;
         <span class="code-token-keyword">int</span>[] digits = <span class="code-token-keyword">new</span> <span class="code-token-keyword">int</span>[s.<span class="code-token-function">length</span>()];
-        <span class="code-token-keyword">for</span>(<span class="code-token-keyword">int</span> i=0; i<s.<span class="code-token-function">length</span>(); i++){
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> i = 0; i &lt; s.length(); i++) {
             digits[i] = s.<span class="code-token-function">charAt</span>(i) - <span class="code-token-string">'0'</span>;
         }
         Arrays.<span class="code-token-function">sort</span>(digits);

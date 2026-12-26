@@ -499,6 +499,14 @@
       }
     }
   </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
 </head>
 
 <body>
@@ -598,7 +606,7 @@ Explanation: nums[1] = 10 → sum 1 (1+0)</code></pre>
         <div class="tab-content active" id="cpp-bf-tab">
           <pre><code>class Solution {
 public:
-    int smallestIndex(vector<int>& nums) {
+    int smallestIndex(vector&lt;int&gt;& nums) {
         for(int i = 0; i < nums.size(); ++i) {
             int sum = 0, n = nums[i];
             while(n > 0) {
@@ -683,7 +691,7 @@ public:
         <div class="tab-content active" id="cpp-str-tab">
           <pre><code>class Solution {
 public:
-    int smallestIndex(vector<int>& nums) {
+    int smallestIndex(vector&lt;int&gt;& nums) {
         for(int i = 0; i < nums.size(); ++i) {
             string s = to_string(nums[i]);
             int sum = 0;
@@ -761,9 +769,9 @@ public:
         <div class="tab-content active" id="cpp-pre-tab">
           <pre><code>class Solution {
 public:
-    int smallestIndex(vector<int>& nums) {
+    int smallestIndex(vector&lt;int&gt;& nums) {
         // Precompute digit sums for 0-1000
-        vector<int> digitSums(1001, 0);
+        vector&lt;int&gt; digitSums(1001, 0);
         for(int i = 0; i <= 1000; ++i) {
             int n = i, sum = 0;
             while(n > 0) {
@@ -868,7 +876,7 @@ public:
     <pre><code>Input: [0] → Output: 0 (sum 0 == index 0)</code></pre>
 
     <h3>2. Multiple Valid Indices</h3>
-    <pre><code>Input: [1,0,3] → Output: 1 (earliest match)</code></pre>
+    <pre><code>Input: [1,1,2] → Output: 1 (indices 1 and 2 both match, so return the smaller)</code></pre>
 
     <h3>3. Maximum Input</h3>
     <pre><code>Input: [999 for _ in range(100)] → Output: 27 (if index 27 exists)</code></pre>

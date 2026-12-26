@@ -54,7 +54,7 @@
         "url": "https://algopush.com"
       },
       "datePublished": "2025-05-03",
-      "dateModified": "2025-05-03",
+      "dateModified": "2026-12-26",
       "publisher": {
         "@type": "Organization",
         "name": "Algopush",
@@ -75,7 +75,7 @@
       "url": "https://algopush.com/Leetcode/3223-minimum-length-of-string-after-operations.html",
       "image": "https://algopush.com/Leetcode/Images/3223.png",
       "datePublished": "2025-05-03T00:00:00+00:00",
-      "dateModified": "2025-05-03T00:00:00+00:00",
+      "dateModified": "2026-12-26",
       "author": {
         "@type": "Organization",
         "name": "Algopush",
@@ -534,6 +534,14 @@
       }
     }
   </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
 </head>
 
 <body>
@@ -706,19 +714,14 @@ Explanation: No operations possible</code></pre>
 
     <hr />
 
-    <h2>Approach 2: Two Pointers</h2>
-    <p>Alternative solution using two pointers to simulate the operations.</p>
+    <h2>Approach 2: Bitmask Parity</h2>
+    <p>Only two facts matter for each character: whether it appears, and whether its count is odd. Two 26-bit masks store both, so no counting array is needed.</p>
 
     <h3>Algorithm Steps</h3>
     <ol>
-      <li>Initialize left and right pointers</li>
-      <li>While characters match at both ends:
-        <ul>
-          <li>Move pointers inward past matching characters</li>
-          <li>Track remaining length</li>
-        </ul>
-      </li>
-      <li>Return final length</li>
+      <li>For each character, set its bit in the <code>seen</code> mask and flip its bit in the <code>odd</code> mask</li>
+      <li>Every character that appears keeps 2 copies, or 1 if its count is odd</li>
+      <li>Return 2 × (bits set in <code>seen</code>) − (bits set in <code>odd</code>)</li>
     </ol>
 
     <h3>Complexity Analysis</h3>
@@ -739,7 +742,7 @@ Explanation: No operations possible</code></pre>
 
     <div class="code-container">
       <div class="code-header">
-        <span class="code-filename">Two Pointers Solution</span>
+        <span class="code-filename">Bitmask Parity Solution</span>
         <button class="code-copy">Copy Code</button>
       </div>
       <div class="code-tabs">
@@ -753,14 +756,14 @@ Explanation: No operations possible</code></pre>
         <div class="tab-content active" id="cpp-ptr-tab">
           <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span> {
 <span class="code-token-keyword">public</span>:
-    <span class="code-token-keyword">int</span> <span class="code-token-function">minimumLength</span>(string s) {
-        <span class="code-token-keyword">int</span> left = 0, right = s.<span class="code-token-function">size</span>() - 1;
-        <span class="code-token-keyword">while</span>(left < right && s[left] == s[right]) {
-            <span class="code-token-keyword">char</span> current = s[left];
-            <span class="code-token-keyword">while</span>(left <= right && s[left] == current) left++;
-            <span class="code-token-keyword">while</span>(left <= right && s[right] == current) right--;
+    <span class="code-token-keyword">int</span> minimumLength(<span class="code-token-keyword">string</span> s) {
+        <span class="code-token-keyword">int</span> seen = 0, odd = 0;
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">char</span> c : s) {
+            <span class="code-token-keyword">int</span> bit = 1 &lt;&lt; (c - 'a');
+            seen |= bit;  <span class="code-token-comment">// the character appears</span>
+            odd ^= bit;   <span class="code-token-comment">// flip the parity of its count</span>
         }
-        <span class="code-token-keyword">return</span> right - left + 1;
+        <span class="code-token-keyword">return</span> 2 * __builtin_popcount(seen) - __builtin_popcount(odd);
     }
 };</code></pre>
         </div>
@@ -768,14 +771,14 @@ Explanation: No operations possible</code></pre>
         <!-- Java Code -->
         <div class="tab-content" id="java-ptr-tab">
           <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span> {
-    <span class="code-token-keyword">public</span> <span class="code-token-keyword">int</span> <span class="code-token-function">minimumLength</span>(String s) {
-        <span class="code-token-keyword">int</span> left = 0, right = s.<span class="code-token-function">length</span>() - 1;
-        <span class="code-token-keyword">while</span>(left < right && s.<span class="code-token-function">charAt</span>(left) == s.<span class="code-token-function">charAt</span>(right)) {
-            <span class="code-token-keyword">char</span> current = s.<span class="code-token-function">charAt</span>(left);
-            <span class="code-token-keyword">while</span>(left <= right && s.<span class="code-token-function">charAt</span>(left) == current) left++;
-            <span class="code-token-keyword">while</span>(left <= right && s.<span class="code-token-function">charAt</span>(right) == current) right--;
+    <span class="code-token-keyword">public</span> <span class="code-token-keyword">int</span> minimumLength(String s) {
+        <span class="code-token-keyword">int</span> seen = 0, odd = 0;
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">char</span> c : s.toCharArray()) {
+            <span class="code-token-keyword">int</span> bit = 1 &lt;&lt; (c - 'a');
+            seen |= bit;  <span class="code-token-comment">// the character appears</span>
+            odd ^= bit;   <span class="code-token-comment">// flip the parity of its count</span>
         }
-        <span class="code-token-keyword">return</span> right - left + 1;
+        <span class="code-token-keyword">return</span> 2 * Integer.bitCount(seen) - Integer.bitCount(odd);
     }
 }</code></pre>
         </div>
@@ -783,20 +786,17 @@ Explanation: No operations possible</code></pre>
         <!-- Python Code -->
         <div class="tab-content" id="python-ptr-tab">
           <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span>:
-    <span class="code-token-keyword">def</span> <span class="code-token-function">minimumLength</span>(self, s: str) -> int:
-        left, right = 0, len(s) - 1
-        <span class="code-token-keyword">while</span> left < right <span class="code-token-keyword">and</span> s[left] == s[right]:
-            current = s[left]
-            <span class="code-token-keyword">while</span> left <= right <span class="code-token-keyword">and</span> s[left] == current:
-                left += 1
-            <span class="code-token-keyword">while</span> left <= right <span class="code-token-keyword">and</span> s[right] == current:
-                right -= 1
-        <span class="code-token-keyword">return</span> right - left + 1</code></pre>
+    <span class="code-token-keyword">def</span> minimumLength(self, s: str) -&gt; int:
+        seen = odd = 0
+        <span class="code-token-keyword">for</span> c <span class="code-token-keyword">in</span> s:
+            bit = 1 &lt;&lt; (ord(c) - ord('a'))
+            seen |= bit  <span class="code-token-comment"># the character appears</span>
+            odd ^= bit   <span class="code-token-comment"># flip the parity of its count</span>
+        <span class="code-token-keyword">return</span> 2 * bin(seen).count('1') - bin(odd).count('1')</code></pre>
         </div>
       </div>
       <div class="callout note">
-        <strong>Implementation Note:</strong> The two pointers approach simulates the actual operations by collapsing
-        matching prefixes and suffixes. This works well for strings with matching ends.
+        <strong>Implementation Note:</strong> This is the same parity rule as Approach 1. It stores two integers instead of an array of 26 counts.
       </div>
     </div>
 
@@ -824,19 +824,18 @@ Explanation: No operations possible</code></pre>
           <td>Doesn't simulate actual operations</td>
         </tr>
         <tr>
-          <td>Two Pointers</td>
+          <td>Bitmask Parity</td>
           <td>O(n)</td>
           <td>O(1)</td>
-          <td>Strings with matching ends</td>
-          <td>Simulates actual process</td>
-          <td>Slightly more complex logic</td>
+          <td>Lowercase letters only</td>
+          <td>Two integers of extra memory</td>
+          <td>Needs a map for larger alphabets</td>
         </tr>
       </tbody>
     </table>
 
     <div class="callout note">
-      <strong>Interview Tip:</strong> The frequency analysis approach is often sufficient for interviews, but be
-      prepared to discuss alternative solutions like the two pointers approach.
+      <strong>Interview Tip:</strong> The frequency analysis approach is often sufficient for interviews, but be prepared to explain why only the parity of each count matters.
     </div>
 
     <hr />
@@ -853,8 +852,8 @@ Explanation: No operations possible</code></pre>
 <b>Explanation:</b> No matching characters to perform operations</code></pre>
 
     <h3>3. Alternating Characters</h3>
-    <pre><code><b>Input:</b> "ababab" → <b>Output:</b> 6
-<b>Explanation:</b> No operations possible due to alternation</code></pre>
+    <pre><code><b>Input:</b> "ababab" → <b>Output:</b> 2
+<b>Explanation:</b> Both letters appear 3 times, an odd count, so one copy of each remains</code></pre>
 
     <div class="callout warning">
       <strong>Important:</strong> Always test your solution with these edge cases to ensure correctness. The examples
@@ -888,11 +887,8 @@ Explanation: No operations possible</code></pre>
       </details>
 
       <details>
-        <summary>2. When does the two pointers approach fail?</summary>
-        <p>
-          It may fail for cases where operations could be performed in the middle of the string but not at the ends.
-          However, the problem constraints ensure it works.
-        </p>
+        <summary>2. Can this be solved with two pointers?</summary>
+        <p>No. Trimming equal characters from both ends gives wrong answers. For "abcdadbcad" it returns 10, but the correct answer is 6, because operations can also happen in the middle of the string.</p>
       </details>
 
       <details>

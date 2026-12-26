@@ -47,7 +47,7 @@
         "url": "https://algopush.com"
       },
       "datePublished": "2025-05-15",
-      "dateModified": "2025-05-15",
+      "dateModified": "2026-12-26",
       "publisher": {
         "@type": "Organization",
         "name": "Algopush",
@@ -501,6 +501,14 @@
       }
     }
   </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
 </head>
 
 <body>
@@ -605,7 +613,7 @@ Explanation: Already has 2 distinct characters</code></pre>
         <div class="tab-content active" id="cpp-greedy-tab">
           <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span> {
 <span class="code-token-keyword">public</span>:
-    <span class="code-token-keyword">int</span> <span class="code-token-function">minDeletions</span>(string s, <span class="code-token-keyword">int</span> k) {
+    <span class="code-token-keyword">int</span> <span class="code-token-function">minDeletion</span>(string s, <span class="code-token-keyword">int</span> k) {
         unordered_map&lt;<span class="code-token-keyword">char</span>, <span class="code-token-keyword">int</span>&gt; freq;
         <span class="code-token-keyword">for</span>(<span class="code-token-keyword">char</span> c : s) freq[c]++;
         
@@ -626,7 +634,7 @@ Explanation: Already has 2 distinct characters</code></pre>
         <!-- Java Code -->
         <div class="tab-content" id="java-greedy-tab">
           <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span> {
-    <span class="code-token-keyword">public</span> <span class="code-token-keyword">int</span> <span class="code-token-function">minDeletions</span>(String s, <span class="code-token-keyword">int</span> k) {
+    <span class="code-token-keyword">public</span> <span class="code-token-keyword">int</span> <span class="code-token-function">minDeletion</span>(String s, <span class="code-token-keyword">int</span> k) {
         Map&lt;Character, Integer&gt; freq = <span class="code-token-keyword">new</span> HashMap<>();
         <span class="code-token-keyword">for</span>(<span class="code-token-keyword">char</span> c : s.toCharArray()) {
             freq.put(c, freq.getOrDefault(c, 0) + 1);
@@ -649,7 +657,7 @@ Explanation: Already has 2 distinct characters</code></pre>
           <pre><code><span class="code-token-keyword">from</span> collections <span class="code-token-keyword">import</span> Counter
 
 <span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span>:
-    <span class="code-token-keyword">def</span> <span class="code-token-function">minDeletions</span>(self, s: str, k: int) -> int:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">minDeletion</span>(self, s: str, k: int) -> int:
         freq = Counter(s)
         counts = sorted(freq.values(), reverse=True)
         <span class="code-token-keyword">return</span> sum(counts[k:]) <span class="code-token-keyword">if</span> len(counts) > k <span class="code-token-keyword">else</span> 0</code></pre>
@@ -706,7 +714,7 @@ Explanation: Already has 2 distinct characters</code></pre>
         <div class="tab-content active" id="cpp-brute-tab">
           <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span> {
 <span class="code-token-keyword">public</span>:
-    <span class="code-token-keyword">int</span> <span class="code-token-function">minDeletions</span>(string s, <span class="code-token-keyword">int</span> k) {
+    <span class="code-token-keyword">int</span> <span class="code-token-function">minDeletion</span>(string s, <span class="code-token-keyword">int</span> k) {
         unordered_map&lt;<span class="code-token-keyword">char</span>, <span class="code-token-keyword">int</span>&gt; freq;
         <span class="code-token-keyword">for</span>(<span class="code-token-keyword">char</span> c : s) freq[c]++;
         
@@ -734,7 +742,7 @@ Explanation: Already has 2 distinct characters</code></pre>
         <!-- Java Code -->
         <div class="tab-content" id="java-brute-tab">
           <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span> {
-    <span class="code-token-keyword">public</span> <span class="code-token-keyword">int</span> <span class="code-token-function">minDeletions</span>(String s, <span class="code-token-keyword">int</span> k) {
+    <span class="code-token-keyword">public</span> <span class="code-token-keyword">int</span> <span class="code-token-function">minDeletion</span>(String s, <span class="code-token-keyword">int</span> k) {
         Map&lt;Character, Integer&gt; freq = <span class="code-token-keyword">new</span> HashMap<>();
         <span class="code-token-keyword">for</span>(<span class="code-token-keyword">char</span> c : s.toCharArray()) {
             freq.put(c, freq.getOrDefault(c, 0) + 1);
@@ -767,7 +775,7 @@ Explanation: Already has 2 distinct characters</code></pre>
 <span class="code-token-keyword">from</span> collections <span class="code-token-keyword">import</span> Counter
 
 <span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span>:
-    <span class="code-token-keyword">def</span> <span class="code-token-function">minDeletions</span>(self, s: str, k: int) -> int:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">minDeletion</span>(self, s: str, k: int) -> int:
         freq = Counter(s)
         distinct = list(freq.keys())
         min_del = float('inf')

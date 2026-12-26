@@ -505,6 +505,14 @@
             }
         }
     </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
 </head>
 
 <body>
@@ -603,7 +611,7 @@ Explanation:
                 <div class="tab-content active" id="cpp-list-tab">
                     <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span> {
 <span class="code-token-keyword">public</span>:
-    <span class="code-token-keyword">int</span> <span class="code-token-function">maximumDifference</span>(string s) {
+    <span class="code-token-keyword">int</span> <span class="code-token-function">maxDifference</span>(string s) {
         unordered_map&lt;<span class="code-token-keyword">char</span>, <span class="code-token-keyword">int</span>&gt; freq;
         <span class="code-token-keyword">for</span> (<span class="code-token-keyword">char</span> c : s) {
             freq[c]++;
@@ -629,7 +637,7 @@ Explanation:
                 <!-- Java Code -->
                 <div class="tab-content" id="java-list-tab">
                     <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span> {
-    <span class="code-token-keyword">public</span> <span class="code-token-keyword">int</span> <span class="code-token-function">maximumDifference</span>(String s) {
+    <span class="code-token-keyword">public</span> <span class="code-token-keyword">int</span> <span class="code-token-function">maxDifference</span>(String s) {
         <span class="code-token-keyword">int</span>[] freq = <span class="code-token-keyword">new</span> <span class="code-token-keyword">int</span>[26];
         <span class="code-token-keyword">for</span> (<span class="code-token-keyword">char</span> c : s.toCharArray()) {
             freq[c - 'a']++;
@@ -658,7 +666,7 @@ Explanation:
                 <!-- Python Code -->
                 <div class="tab-content" id="python-list-tab">
                     <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span>:
-    <span class="code-token-keyword">def</span> <span class="code-token-function">maximumDifference</span>(self, s: str) -> <span class="code-token-keyword">int</span>:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">maxDifference</span>(self, s: str) -> <span class="code-token-keyword">int</span>:
         freq = {}
         <span class="code-token-keyword">for</span> c <span class="code-token-keyword">in</span> s:
             freq[c] = freq.get(c, 0) + 1
@@ -702,7 +710,7 @@ Explanation:
                 <div class="tab-content active" id="cpp-optimized-tab">
                     <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span> {
 <span class="code-token-keyword">public</span>:
-    <span class="code-token-keyword">int</span> <span class="code-token-function">maximumDifference</span>(string s) {
+    <span class="code-token-keyword">int</span> <span class="code-token-function">maxDifference</span>(string s) {
         <span class="code-token-keyword">int</span> freq[26] = {0};
         <span class="code-token-keyword">for</span> (<span class="code-token-keyword">char</span> c : s) {
             freq[c - 'a']++;
@@ -728,7 +736,7 @@ Explanation:
                 <!-- Java Code -->
                 <div class="tab-content" id="java-optimized-tab">
                     <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span> {
-    <span class="code-token-keyword">public</span> <span class="code-token-keyword">int</span> <span class="code-token-function">maximumDifference</span>(String s) {
+    <span class="code-token-keyword">public</span> <span class="code-token-keyword">int</span> <span class="code-token-function">maxDifference</span>(String s) {
         <span class="code-token-keyword">int</span>[] freq = <span class="code-token-keyword">new</span> <span class="code-token-keyword">int</span>[26];
         <span class="code-token-keyword">for</span> (<span class="code-token-keyword">char</span> c : s.toCharArray()) {
             freq[c - 'a']++;
@@ -754,7 +762,7 @@ Explanation:
                 <!-- Python Code -->
                 <div class="tab-content" id="python-optimized-tab">
                     <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span>:
-    <span class="code-token-keyword">def</span> <span class="code-token-function">maximumDifference</span>(self, s: str) -> <span class="code-token-keyword">int</span>:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">maxDifference</span>(self, s: str) -> <span class="code-token-keyword">int</span>:
         freq = [0] * 26
         <span class="code-token-keyword">for</span> c <span class="code-token-keyword">in</span> s:
             freq[ord(c) - ord('a')] += 1
@@ -794,7 +802,7 @@ Explanation:
             <pre><code><span class="code-token-keyword">from</span> collections <span class="code-token-keyword">import</span> Counter
 
 <span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span>:
-    <span class="code-token-keyword">def</span> <span class="code-token-function">maximumDifference</span>(self, s: str) -> <span class="code-token-keyword">int</span>:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">maxDifference</span>(self, s: str) -> <span class="code-token-keyword">int</span>:
         freq = Counter(s)
         odd = [count <span class="code-token-keyword">for</span> count <span class="code-token-keyword">in</span> freq.values() <span class="code-token-keyword">if</span> count % 2 == 1]
         even = [count <span class="code-token-keyword">for</span> count <span class="code-token-keyword">in</span> freq.values() <span class="code-token-keyword">if</span> count % 2 == 0]
@@ -847,17 +855,16 @@ Explanation:
 
         <h2>Edge Cases</h2>
         <h3>1. Minimum String Length (n=3)</h3>
-        <pre><code>Input: "abc" → Output: 1-0? 
-But: a:1(odd), b:1(odd), c:1(odd) → no even! 
-Constraint: "at least one character with an odd frequency and one with an even frequency"</code></pre>
+        <pre><code>Input: "aab" → Output: -1
+a:2 (even), b:1 (odd) → 1 - 2 = -1</code></pre>
 
         <h3>2. All Characters Same</h3>
-        <pre><code>Input: "aaaa" → Output: 0? 
-Freq: a:4(even) → but no odd! → constraint guarantees both exist</code></pre>
+        <pre><code>Input: "aaaa" → not a valid input
+a:4 (even) and no odd frequency, which the constraints rule out</code></pre>
 
         <h3>3. Mixed Frequencies</h3>
-        <pre><code>Input: "aabbc" → 
-a:2(even), b:2(even), c:1(odd) → maxOdd=1, minEven=2 → 1-2=-1</code></pre>
+        <pre><code>Input: "aabbc" → Output: -1
+a:2 (even), b:2 (even), c:1 (odd) → maxOdd=1, minEven=2 → 1-2=-1</code></pre>
 
         <div class="callout warning">
             <strong>Important:</strong> Problem constraints guarantee at least one odd and one even frequency

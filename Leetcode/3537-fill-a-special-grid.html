@@ -45,7 +45,7 @@
         "url": "https://algopush.com"
       },
       "datePublished": "2025-05-05",
-      "dateModified": "2025-05-05",
+      "dateModified": "2026-12-26",
       "publisher": {
         "@type": "Organization",
         "name": "Algopush",
@@ -499,6 +499,14 @@
       }
     }
   </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
 </head>
 
 <body>
@@ -747,7 +755,7 @@ Explanation: Each quadrant maintains required ordering recursively</code></pre>
                     <span class="code-token-keyword">int</span> mask = 1 << k;
                     <span class="code-token-keyword">int</span> x = (i & mask) ? 1 : 0;
                     <span class="code-token-keyword">int</span> y = (j & mask) ? 1 : 0;
-                    val = (val << 2) | ((3 - 2*x - y) & 3);
+                    val = (val << 2) | (y ? x : 3 - x);
                 }
                 grid[i][j] = val;
             }
@@ -771,7 +779,7 @@ Explanation: Each quadrant maintains required ordering recursively</code></pre>
                     <span class="code-token-keyword">int</span> mask = 1 << k;
                     <span class="code-token-keyword">int</span> x = (i & mask) != 0 ? 1 : 0;
                     <span class="code-token-keyword">int</span> y = (j & mask) != 0 ? 1 : 0;
-                    val = (val << 2) | ((3 - 2*x - y) & 3);
+                    val = (val << 2) | (y == 1 ? x : 3 - x);
                 }
                 grid[i][j] = val;
             }
@@ -795,7 +803,7 @@ Explanation: Each quadrant maintains required ordering recursively</code></pre>
                     mask = 1 << k
                     x = (i & mask) != 0
                     y = (j & mask) != 0
-                    val = (val << 2) | ((3 - 2*x - y) & 3)
+                    val = (val << 2) | (x <span class="code-token-keyword">if</span> y <span class="code-token-keyword">else</span> 3 - x)
                 grid[i][j] = val
         <span class="code-token-keyword">return</span> grid</code></pre>
         </div>
@@ -841,8 +849,7 @@ Explanation: Each quadrant maintains required ordering recursively</code></pre>
 
       <details>
         <summary>2. How does the mathematical solution work?</summary>
-        <p>It encodes quadrant positions at each level using bit patterns, calculating the value through bitwise
-          operations that mirror the recursive structure.</p>
+        <p>At each level, one bit of the row (x) and one bit of the column (y) identify the quadrant. In the right half (y = 1) the quadrant order is x, giving 0 on top and 1 below. In the left half (y = 0) it is 3 - x, giving 3 on top and 2 below. Each level adds two bits to the value.</p>
       </details>
 
       <details>
@@ -853,8 +860,7 @@ Explanation: Each quadrant maintains required ordering recursively</code></pre>
 
       <details>
         <summary>4. How to handle very large N?</summary>
-        <p>Both approaches work up to N=15 (32768x32768 grid) within memory limits. For N>15, consider iterative
-          approaches with memory optimization.</p>
+        <p>The constraints limit N to 10, which is a 1024 × 1024 grid. Both approaches write each cell once, so they handle that easily.</p>
       </details>
 
       <details>

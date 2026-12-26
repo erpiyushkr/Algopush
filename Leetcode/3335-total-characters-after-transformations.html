@@ -45,7 +45,7 @@
         "url": "https://algopush.com"
       },
       "datePublished": "2025-05-15",
-      "dateModified": "2025-05-15",
+      "dateModified": "2026-12-26",
       "publisher": {
         "@type": "Organization",
         "name": "Algopush",
@@ -500,6 +500,14 @@
     }
   </style>
 
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
 </head>
 
 <body>
@@ -662,27 +670,23 @@ Explanation: After 1 transform: "babcl"</code></pre>
         <!-- Python Code -->
         <div class="tab-content" id="python-arr-tab">
           <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span>:
-    <span class="code-token-keyword">def</span> <span class="code-token-function">lengthAfterTransformations</span>(self, s: str, t: int) -> int:
-        MOD = <span class="code-token-number">10</span>**<span class="code-token-number">9</span> + <span class="code-token-number">7</span>
-        freq = [<span class="code-token-number">0</span>] * <span class="code-token-number">26</span>
+    <span class="code-token-keyword">def</span> lengthAfterTransformations(self, s: str, t: int) -&gt; int:
+        MOD = 10**9 + 7
+        freq = [0] * 26
         <span class="code-token-keyword">for</span> c <span class="code-token-keyword">in</span> s:
-            freq[ord(c)-<span class="code-token-number">97</span>] += <span class="code-token-number">1</span>
+            freq[ord(c) - 97] += 1
         
-        <span class="code-token-keyword">for</span> _ <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(t):
-            new_freq = [<span class="code-token-number">0</span>] * <span class="code-token-number">26</span>
-            <span class="code-token-keyword">for</span> i <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(<span class="code-token-number">26</span>):
-                <span class="code-token-keyword">if</span> <span class="code-token-keyword">not</span> freq[i]: <span class="code-token-keyword">continue</span>
-                <span class="code-token-keyword">if</span> i == <span class="code-token-number">25</span>:  <span class="code-token-comment"># 'z'</span>
-                    new_freq[<span class="code-token-number">0</span>] += freq[i]
-                    new_freq[<span class="code-token-number">1</span>] += freq[i]
-                <span class="code-token-keyword">else</span>:
-                    new_freq[i+<span class="code-token-number">1</span>] += freq[i]
-                new_freq[i+<span class="code-token-number">1</span>] %= MOD
-                new_freq[<span class="code-token-number">0</span>] %= MOD
-                new_freq[<span class="code-token-number">1</span>] %= MOD
+        <span class="code-token-keyword">for</span> _ <span class="code-token-keyword">in</span> range(t):
+            new_freq = [0] * 26
+            <span class="code-token-comment"># 'a' to 'y' move to the next letter</span>
+            <span class="code-token-keyword">for</span> i <span class="code-token-keyword">in</span> range(25):
+                new_freq[i + 1] = freq[i]
+            <span class="code-token-comment"># 'z' becomes "ab"</span>
+            new_freq[0] = freq[25]
+            new_freq[1] = (new_freq[1] + freq[25]) % MOD
             freq = new_freq
         
-        <span class="code-token-keyword">return</span> <span class="code-token-function">sum</span>(freq) % MOD</code></pre>
+        <span class="code-token-keyword">return</span> sum(freq) % MOD</code></pre>
         </div>
       </div>
       <div class="callout tip">
@@ -720,8 +724,7 @@ Explanation: After 1 transform: "babcl"</code></pre>
     </table>
 
     <div class="callout warning">
-      <strong>Important:</strong> The frequency array approach handles 1e5 transformations in ~0.26 seconds,
-      while hash map approach would take ~2.6 seconds for same input.
+      <strong>Important:</strong> Both approaches do about 26 × t steps, or 2.6 million for t = 1e5. The array has a smaller constant factor because it avoids hashing.
     </div>
 
     <hr>
@@ -734,7 +737,7 @@ Explanation: After 1 transform: "babcl"</code></pre>
     <pre><code>Input: s = "a", t = 5 → Output: 1 ("f")</code></pre>
 
     <h3>3. Maximum t</h3>
-    <pre><code>Input: s = "a", t = 1e5 → Output: 1 (after 1e5 shifts)</code></pre>
+    <pre><code>Input: s = "a", t = 1e5 → Output: 413966020 (the length grows each time a 'z' splits, so it is taken modulo 10⁹+7)</code></pre>
 
     <div class="callout danger">
       <strong>Pitfall:</strong> Forgetting modulo operations during transformations can lead to

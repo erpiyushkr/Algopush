@@ -45,7 +45,7 @@
         "url": "https://algopush.com"
       },
       "datePublished": "2025-07-26",
-      "dateModified": "2025-07-26",
+      "dateModified": "2026-12-26",
       "publisher": {
         "@type": "Organization",
         "name": "Algopush",
@@ -579,6 +579,14 @@
       }
     }
   </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
 </head>
 
 <body>
@@ -838,33 +846,21 @@
 
     <hr />
 
-    <h2>Approach 2: Brute Force (For Comparison)</h2>
-    <p>While not optimal, this approach helps understand the problem by checking all possible contiguous subarrays in
-      the original array:</p>
+    <h2>Approach 2: Sort and Skip Duplicates</h2>
+    <p>Sorting puts equal values next to each other and the best values first, so no hash set is needed:</p>
 
     <h3>Algorithm Steps</h3>
     <ol>
-      <li>Initialize <code>max_sum</code> to smallest integer</li>
-      <li>For each starting index <code>i</code>:
-        <ul>
-          <li>Create a set to track seen numbers</li>
-          <li>Initialize current sum to 0</li>
-          <li>For each ending index <code>j</code> from <code>i</code> to end:
-            <ul>
-              <li>If number at <code>j</code> is already in set, break (not unique)</li>
-              <li>Add number to set and update current sum</li>
-              <li>Update <code>max_sum</code> if current sum is larger</li>
-            </ul>
-          </li>
-        </ul>
-      </li>
-      <li>Return <code>max_sum</code></li>
+      <li>Sort the array in descending order</li>
+      <li>Start with the largest element, because at least one element must be kept</li>
+      <li>Add each following element while it is positive, skipping any value equal to the one before it</li>
+      <li>Return the sum</li>
     </ol>
 
-    <h3>Why This Is Limited</h3>
-    <p>This approach only considers contiguous segments in the <strong>original array</strong>. It doesn't account for
-      non-contiguous segments that can be made contiguous after deletion. For example, in [10, -1, 20], it would find
-      [10,-1,20] (sum 29) but miss [10,20] (sum 30).</p>
+    <h3>Why Not Check Subarrays of the Original Array?</h3>
+    <p>Scanning only the contiguous subarrays of the original array gives wrong answers, because deletions can join
+      elements that were apart. For [10, -1, 20], the best original subarray is [10,-1,20] with sum 29, while deleting
+      -1 gives [10,20] with sum 30.</p>
 
     <h3>Complexity Analysis</h3>
     <table>
@@ -876,16 +872,16 @@
       </thead>
       <tbody>
         <tr>
-          <td>O(n²)</td>
-          <td>O(n)</td>
+          <td>O(n log n)</td>
+          <td>O(1)</td>
         </tr>
       </tbody>
     </table>
-    <p>Where <code>n</code> is the length of the array. For each starting index, we scan the rest of the array.</p>
+    <p>Where <code>n</code> is the length of the array. Sorting dominates. The extra space ignores what the built-in sort uses.</p>
 
     <div class="code-container">
       <div class="code-header">
-        <span class="code-filename">Brute Force Solution</span>
+        <span class="code-filename">Sorting Solution</span>
         <button class="code-copy">Copy Code</button>
       </div>
       <div class="code-tabs">
@@ -899,31 +895,17 @@
         <div class="tab-content active" id="cpp-brute-tab">
           <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span> {
 <span class="code-token-keyword">public</span>:
-    <span class="code-token-keyword">int</span> <span class="code-token-function">maxSum</span>(vector<<span class="code-token-keyword">int</span>>& nums) {
-        <span class="code-token-keyword">int</span> max_sum = INT_MIN;
-        <span class="code-token-keyword">int</span> n = nums.size();
+    <span class="code-token-keyword">int</span> maxSum(vector&lt;<span class="code-token-keyword">int</span>&gt;&amp; nums) {
+        sort(nums.rbegin(), nums.rend());
+        <span class="code-token-keyword">int</span> total = nums[0];  <span class="code-token-comment">// keep at least the largest element</span>
         
-        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> i = 0; i < n; i++) {
-            unordered_set<<span class="code-token-keyword">int</span>> seen;
-            <span class="code-token-keyword">int</span> current_sum = 0;
-            
-            <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> j = i; j < n; j++) {
-                <span class="code-token-comment">// Break if duplicate found</span>
-                <span class="code-token-keyword">if</span> (seen.find(nums[j]) != seen.end()) {
-                    <span class="code-token-keyword">break</span>;
-                }
-                
-                seen.insert(nums[j]);
-                current_sum += nums[j];
-                
-                <span class="code-token-comment">// Update max_sum if current_sum is greater</span>
-                <span class="code-token-keyword">if</span> (current_sum > max_sum) {
-                    max_sum = current_sum;
-                }
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> i = 1; i &lt; nums.size() &amp;&amp; nums[i] &gt; 0; i++) {
+            <span class="code-token-keyword">if</span> (nums[i] != nums[i - 1]) {
+                total += nums[i];
             }
         }
         
-        <span class="code-token-keyword">return</span> max_sum;
+        <span class="code-token-keyword">return</span> total;
     }
 };</code></pre>
         </div>
@@ -933,31 +915,18 @@
           <pre><code><span class="code-token-keyword">import</span> java.util.*;
 
 <span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span> {
-    <span class="code-token-keyword">public</span> <span class="code-token-keyword">int</span> <span class="code-token-function">maxSum</span>(<span class="code-token-keyword">int</span>[] nums) {
-        <span class="code-token-keyword">int</span> maxSum = Integer.MIN_VALUE;
+    <span class="code-token-keyword">public</span> <span class="code-token-keyword">int</span> maxSum(<span class="code-token-keyword">int</span>[] nums) {
+        Arrays.sort(nums);
         <span class="code-token-keyword">int</span> n = nums.length;
+        <span class="code-token-keyword">int</span> total = nums[n - 1];  <span class="code-token-comment">// keep at least the largest element</span>
         
-        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> i = 0; i < n; i++) {
-            Set<<span class="code-token-keyword">Integer</span>> seen = <span class="code-token-keyword">new</span> HashSet<>();
-            <span class="code-token-keyword">int</span> currentSum = 0;
-            
-            <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> j = i; j < n; j++) {
-                <span class="code-token-comment">// Break if duplicate found</span>
-                <span class="code-token-keyword">if</span> (seen.contains(nums[j])) {
-                    <span class="code-token-keyword">break</span>;
-                }
-                
-                seen.add(nums[j]);
-                currentSum += nums[j];
-                
-                <span class="code-token-comment">// Update maxSum if currentSum is greater</span>
-                <span class="code-token-keyword">if</span> (currentSum > maxSum) {
-                    maxSum = currentSum;
-                }
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> i = n - 2; i &gt;= 0 &amp;&amp; nums[i] &gt; 0; i--) {
+            <span class="code-token-keyword">if</span> (nums[i] != nums[i + 1]) {
+                total += nums[i];
             }
         }
         
-        <span class="code-token-keyword">return</span> maxSum;
+        <span class="code-token-keyword">return</span> total;
     }
 }</code></pre>
         </div>
@@ -965,32 +934,21 @@
         <!-- Python Code -->
         <div class="tab-content" id="python-brute-tab">
           <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span>:
-    <span class="code-token-keyword">def</span> <span class="code-token-function">maxSum</span>(self, nums: List[<span class="code-token-keyword">int</span>]) -> <span class="code-token-keyword">int</span>:
-        max_sum = float('-inf')
-        n = len(nums)
+    <span class="code-token-keyword">def</span> maxSum(self, nums: List[int]) -&gt; int:
+        nums.sort(reverse=<span class="code-token-keyword">True</span>)
+        total = nums[0]  <span class="code-token-comment"># keep at least the largest element</span>
         
-        <span class="code-token-keyword">for</span> i <span class="code-token-keyword">in</span> range(n):
-            seen = set()
-            current_sum = 0
-            
-            <span class="code-token-keyword">for</span> j <span class="code-token-keyword">in</span> range(i, n):
-                <span class="code-token-comment"># Break if duplicate found</span>
-                <span class="code-token-keyword">if</span> nums[j] <span class="code-token-keyword">in</span> seen:
-                    <span class="code-token-keyword">break</span>
-                    
-                seen.add(nums[j])
-                current_sum += nums[j]
-                
-                <span class="code-token-comment"># Update max_sum if current_sum is greater</span>
-                <span class="code-token-keyword">if</span> current_sum > max_sum:
-                    max_sum = current_sum
-                    
-        <span class="code-token-keyword">return</span> max_sum</code></pre>
+        <span class="code-token-keyword">for</span> i <span class="code-token-keyword">in</span> range(1, len(nums)):
+            <span class="code-token-keyword">if</span> nums[i] &lt;= 0:
+                break
+            <span class="code-token-keyword">if</span> nums[i] != nums[i - 1]:
+                total += nums[i]
+        
+        <span class="code-token-keyword">return</span> total</code></pre>
         </div>
       </div>
       <div class="callout note">
-        <strong>Educational Value:</strong> This approach helps understand the problem constraints but is not optimal.
-        The distinct positives method is preferred for efficiency.
+        <strong>Educational Value:</strong> This version trades a little speed for not needing a hash set. The distinct positives method is still the faster choice.
       </div>
     </div>
 
@@ -1064,9 +1022,8 @@ Explanation: No positives, maximum element is 0</code></pre>
       </details>
 
       <details>
-        <summary>6. Why doesn't the brute force approach work for non-contiguous segments?</summary>
-        <p>The brute force only checks contiguous segments in the original array. After deletion, we can form contiguous
-          segments from non-adjacent elements, which requires a different approach.</p>
+        <summary>6. Why not just check every subarray of the original array?</summary>
+        <p>It only sees elements that are already next to each other. After deletion, elements that were far apart can become neighbours, so the best sum may not exist as a subarray of the original array.</p>
       </details>
 
       <details>
@@ -1097,7 +1054,7 @@ Explanation: No positives, maximum element is 0</code></pre>
     <div class="callout">
       <strong>Final Insight:</strong> This problem demonstrates the power of logical deduction in algorithm design. By
       analyzing what elements benefit the sum and leveraging the flexibility of deletion, we arrive at an elegant O(n)
-      solution that outperforms brute force methods.
+      solution with very little code.
     </div>
   </main>
 

@@ -50,7 +50,7 @@
         },
         "image": "https://algopush.com/Leetcode/Images/1829.png",
         "datePublished": "2025-04-29",
-        "dateModified": "2025-04-29",
+        "dateModified": "2026-12-26",
         "publisher": {
           "@type": "Organization",
           "name": "Algopush",
@@ -66,7 +66,7 @@
         "speakable": {
           "@type": "SpeakableSpecification",
           "xPath": [
-            "https://algopush.com/html/head/title"
+            "/html/head/title"
           ],
           "cssSelector": ["h1", "main p:first-of-type"]
         }
@@ -517,6 +517,14 @@
       }
     }
   </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
 </head>
 
 <body>
@@ -608,7 +616,7 @@ Query 4: nums = [0], k = 3 → 0 XOR 3 = 3</code></pre>
         <h2>Approach 1: Brute Force (TLE)</h2>
         <p>
           The brute force approach checks every possible value of k for each query and calculates the XOR of all
-          elements in the current array. While straightforward, this approach results in O(n² * 2<sup>maximumBit</sup>)
+          elements in the current array. While straightforward, this approach results in O(n² + n × 2<sup>maximumBit</sup>)
           time complexity, which is too slow for large inputs.
         </p>
 
@@ -633,7 +641,7 @@ Query 4: nums = [0], k = 3 → 0 XOR 3 = 3</code></pre>
           </thead>
           <tbody>
             <tr>
-              <td>O(n² * 2<sup>maximumBit</sup>)</td>
+              <td>O(n² + n × 2<sup>maximumBit</sup>)</td>
               <td>O(n)</td>
             </tr>
           </tbody>
@@ -641,7 +649,7 @@ Query 4: nums = [0], k = 3 → 0 XOR 3 = 3</code></pre>
 
         <p>
           <strong>Why it fails:</strong> For n = 10<sup>5</sup> and maximumBit = 20, the number of operations would be
-          around 10<sup>5</sup> * 10<sup>5</sup> * 2<sup>20</sup> ≈ 10<sup>15</sup>, which is way beyond what's
+          10<sup>5</sup> × (10<sup>5</sup> + 2<sup>20</sup>) ≈ 10<sup>11</sup>, which is way beyond what's
           acceptable.
         </p>
 
@@ -681,7 +689,7 @@ public:
                     bestK = k;
                 }
             }
-            ans[i] = bestK;
+            ans[n - 1 - i] = bestK;
         }
         
         return ans;
@@ -767,12 +775,12 @@ class Solution:
             <h3>Algorithm Steps</h3>
             <ol>
               <li><strong>Compute</strong> the maximum possible value: (1 << maximumBit) - 1</li>
-              <li><strong>Initialize</strong> cumulative XOR to 0 and result array</li>
-              <li><strong>Iterate</strong> through the array in reverse order:
+              <li><strong>Initialize</strong> the cumulative XOR to the XOR of the whole array, and create the result array</li>
+              <li><strong>Iterate</strong> over the queries, starting with the whole array:
                 <ul>
-                  <li>Update cumulative XOR with current element</li>
+                  <li>Read the cumulative XOR of the elements that remain</li>
                   <li>Calculate optimal k as (max_value XOR cumulative_xor)</li>
-                  <li>Store k in result array</li>
+                  <li>XOR the last remaining element out of the cumulative XOR</li>
                 </ul>
               </li>
               <li><strong>Return</strong> the result array</li>
@@ -840,36 +848,47 @@ public:
 class Solution {
     public int[] getMaximumXor(int[] nums, int maximumBit) {
         int n = nums.length;
-        int max_val = (1 << maximumBit) - 1;
+        int maxVal = (1 &lt;&lt; maximumBit) - 1;
         int[] ans = new int[n];
-        int cumulative_xor = 0;
         
-        for (int i = 0; i < n; i++) {
-            cumulative_xor ^= nums[n - 1 - i];
-            ans[i] = max_val ^ cumulative_xor;
+        // The first query uses the whole array
+        int cumulativeXor = 0;
+        for (int num : nums) {
+            cumulativeXor ^= num;
+        }
+        
+        for (int i = 0; i &lt; n; i++) {
+            ans[i] = maxVal ^ cumulativeXor;
+            // Remove the last element for the next query
+            cumulativeXor ^= nums[n - 1 - i];
         }
         
         return ans;
     }
 }
-                </code></pre>
+</code></pre>
               </div>
 
               <div id="python-optimal" class="tab-content">
                 <pre><code>
 class Solution:
-    def getMaximumXor(self, nums: List[int], maximumBit: int) -> List[int]:
+    def getMaximumXor(self, nums: List[int], maximumBit: int) -&gt; List[int]:
         n = len(nums)
-        max_val = (1 << maximumBit) - 1
+        max_val = (1 &lt;&lt; maximumBit) - 1
         ans = [0] * n
+        
+        # The first query uses the whole array
         cumulative_xor = 0
+        for num in nums:
+            cumulative_xor ^= num
         
         for i in range(n):
-            cumulative_xor ^= nums[n - 1 - i]
             ans[i] = max_val ^ cumulative_xor
-            
+            # Remove the last element for the next query
+            cumulative_xor ^= nums[n - 1 - i]
+        
         return ans
-                </code></pre>
+</code></pre>
               </div>
             </div>
 
@@ -998,9 +1017,9 @@ Explanation: max_val = 7 (2^3-1), k = 7 XOR 5 = 2</code></pre>
 Explanation: XOR is always 0, so k is always 3 (2^2-1)</code></pre>
 
             <h3>3. Maximum Bit Value</h3>
-            <pre><code><b>Input:</b> nums = [1, 2, 3], maximumBit = 1
-<b>Output:</b> [0, 1, 1]
-Explanation: max_val = 1 (2^1-1), so k can only be 0 or 1</code></pre>
+            <pre><code><b>Input:</b> nums = [1, 2, 3], maximumBit = 2
+<b>Output:</b> [3, 0, 2]
+<b>Explanation:</b> max_val = 3 (2^2-1), and the cumulative XORs are 0, 3 and 1</code></pre>
 
             <h3>4. Large Input Size</h3>
             <pre><code><b>Input:</b> nums = [1, 2, 3, ..., 100000], maximumBit = 20
@@ -1029,7 +1048,7 @@ Must handle efficiently with O(n) solution</code></pre>
               <tbody>
                 <tr>
                   <td>Brute Force</td>
-                  <td>O(n² * 2<sup>maximumBit</sup>)</td>
+                  <td>O(n² + n × 2<sup>maximumBit</sup>)</td>
                   <td>O(n)</td>
                   <td>Small inputs only</td>
                   <td>Simple to understand</td>

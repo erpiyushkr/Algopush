@@ -45,7 +45,7 @@
         "url": "https://algopush.com"
       },
       "datePublished": "2025-07-31",
-      "dateModified": "2025-07-31",
+      "dateModified": "2026-12-26",
       "publisher": {
         "@type": "Organization",
         "name": "Algopush",
@@ -575,6 +575,14 @@
       }
     }
   </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
 </head>
 
 <body>
@@ -666,9 +674,7 @@
       without breaking contiguity.</p>
 
     <div class="callout warning">
-      <strong>Important:</strong> While we can delete elements, the problem requires selecting a contiguous subarray
-      from the <strong>remaining elements in their original order</strong>. We cannot reorder elements, only delete
-      some.
+      <strong>Important:</strong> Elements cannot be deleted or reordered. The subarray must be contiguous in the original array.
     </div>
 
     <hr />
@@ -884,7 +890,7 @@
             } <span class="code-token-keyword">else</span> <span class="code-token-keyword">if</span> (num == max_val) {
                 curr_len++;
                 max_len = Math.max(max_len, curr_len);
-            } <span class="code极客token-keyword">else</span> {
+            } <span class="code-token-keyword">else</span> {
                 curr_len = 0;
             }
         }
@@ -897,7 +903,7 @@
         <!-- Python Code -->
         <div class="tab-content" id="python-single-tab">
           <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span>:
-    <span class="code-token-keyword">极客</span> <span class="code-token-function">longestSubarray</span>(self, nums: List[<span class="code-token-keyword">int</span>]) -> <span class="code-token-keyword">int</span>:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">longestSubarray</span>(self, nums: List[<span class="code-token-keyword">int</span>]) -> <span class="code-token-keyword">int</span>:
         max_val = float('-inf')
         curr_len = 0
         max_len = 0
@@ -938,21 +944,18 @@
       </details>
 
       <details>
-        <summary>2. Why can we delete elements arbitrarily?</summary>
-        <p>The problem allows deleting any number of elements (as long as the array doesn't become empty). This means we
-          can remove all non-maximum elements, making all maximum elements contiguous.</p>
+        <summary>2. Can we delete elements between two maximums?</summary>
+        <p>No. The subarray has to be taken from the array as given. A smaller element between two maximums always breaks the run.</p>
       </details>
 
       <details>
         <summary>3. What if there are multiple maximum values?</summary>
-        <p>All occurrences of the maximum value contribute to the solution. After deleting non-max elements, we can form
-          a contiguous block of all maximum values.</p>
+        <p>Only occurrences next to each other form one subarray. The answer is the length of the longest such run, not the total number of maximums.</p>
       </details>
 
       <details>
-        <summary>4. Why not use the longest contiguous segment in the original array?</summary>
-        <p>Because deletion allows us to connect non-adjacent maximum values. The problem doesn't require the subarray
-          to be contiguous in the original array, only in the modified array after deletion.</p>
+        <summary>4. Why is the longest run of the maximum the answer?</summary>
+        <p>Because the AND of a subarray equals the maximum only when every element equals the maximum. Any smaller element makes the AND smaller.</p>
       </details>
 
       <details>
@@ -963,13 +966,12 @@
 
       <details>
         <summary>6. What's the time complexity of the optimal solution?</summary>
-        <p>O(n) since we traverse the array twice: once to find the maximum and once to count its frequency.</p>
+        <p>O(n) since we traverse the array twice: once to find the maximum and once to find its longest run.</p>
       </details>
 
       <details>
         <summary>7. Can we solve this in a single pass?</summary>
-        <p>Yes, we can find the maximum and count its frequency in a single pass, but it requires careful implementation
-          to handle the maximum value updates correctly.</p>
+        <p>Yes, the second approach does this. When a new maximum appears, both the current and the best run length restart at 1.</p>
       </details>
 
       <details>
@@ -984,14 +986,13 @@
 
       <details>
         <summary>10. Why is this problem marked as medium difficulty?</summary>
-        <p>The key insight (that deletion allows connecting non-adjacent max values) is non-trivial. Many initially
-          think about contiguous segments in the original array.</p>
+        <p>The code is short, but you first have to see that the maximum AND is simply the maximum element.</p>
       </details>
     </div>
 
     <div class="callout">
       <strong>Final Insight:</strong> This problem teaches an important lesson in bitwise operations and array
-      manipulation. By recognizing that deletion allows maximum flexibility, we arrive at an elegant O(n) solution
+      manipulation. By recognizing that the maximum AND equals the maximum element, we arrive at an elegant O(n) solution
       that's both efficient and intuitive.
     </div>
   </main>

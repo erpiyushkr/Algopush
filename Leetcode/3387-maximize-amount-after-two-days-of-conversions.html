@@ -55,7 +55,7 @@
         "url": "https://algopush.com"
       },
       "datePublished": "2025-05-03",
-      "dateModified": "2025-05-03",
+      "dateModified": "2026-12-26",
       "publisher": {
         "@type": "Organization",
         "name": "Algopush",
@@ -509,6 +509,14 @@
       }
     }
   </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
 </head>
 
 <body>
@@ -731,7 +739,7 @@ Output: 1.50000</code></pre>
           <pre><code><span class="code-token-keyword">import</span> java.util.*;
 
 <span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span> {
-    <span class="code-token-keyword">public</span> <span class="code-token-keyword">double</span> <span class="code-token-function">maxAmount</span>(String initialCurrency, String[][] pairs1, <span class="code-token-keyword">double</span>[] rates1, String[][] pairs2, <span class="code-token-keyword">double</span>[] rates2) {
+    <span class="code-token-keyword">public</span> <span class="code-token-keyword">double</span> <span class="code-token-function">maxAmount</span>(String initialCurrency, List&lt;List&lt;String&gt;&gt; pairs1, <span class="code-token-keyword">double</span>[] rates1, List&lt;List&lt;String&gt;&gt; pairs2, <span class="code-token-keyword">double</span>[] rates2) {
         Map&lt;String, Map&lt;String, Double&gt;&gt; graph1 = <span class="code-token-function">buildGraph</span>(pairs1, rates1);
         Map&lt;String, Map&lt;String, Double&gt;&gt; graph2 = <span class="code-token-function">buildGraph</span>(pairs2, rates2);
         
@@ -740,7 +748,7 @@ Output: 1.50000</code></pre>
         
         Map&lt;String, Double&gt; day1Amounts = <span class="code-token-keyword">new</span> HashMap&lt;&gt;();
         <span class="code-token-keyword">for</span> (String currency : day1Rates.<span class="code-token-function">keySet</span>()) {
-            <span class="code-token-keyword">if</span> (day1Rates.<span class="code-token-function">get</span>(initialCurrency).<span class="code-token-function">containsKey</span>(currency)) {
+            <span class="code-token-keyword">if</span> (day1Rates.containsKey(initialCurrency) &amp;&amp; day1Rates.<span class="code-token-function">get</span>(initialCurrency).<span class="code-token-function">containsKey</span>(currency)) {
                 day1Amounts.<span class="code-token-function">put</span>(currency, day1Rates.<span class="code-token-function">get</span>(initialCurrency).<span class="code-token-function">get</span>(currency));
             }
         }
@@ -751,18 +759,18 @@ Output: 1.50000</code></pre>
             String currency = entry.<span class="code-token-function">getKey</span>();
             <span class="code-token-keyword">double</span> amount = entry.<span class="code-token-function">getValue</span>();
             <span class="code-token-keyword">if</span> (day2Rates.<span class="code-token-function">containsKey</span>(currency)) {
-                maxAmount = Math.<span class="code-token-function">max</span>(maxAmount, amount * day2Rates.<span class="code-token-function">get</span>(currency).<span class="code-token-function">get</span>(initialCurrency));
+                maxAmount = Math.<span class="code-token-function">max</span>(maxAmount, amount * day2Rates.<span class="code-token-function">get</span>(currency).getOrDefault(initialCurrency, 0.0));
             }
         }
         
         <span class="code-token-keyword">return</span> maxAmount;
     }
     
-    <span class="code-token-keyword">private</span> Map&lt;String, Map&lt;String, Double&gt;&gt; <span class="code-token-function">buildGraph</span>(String[][] pairs, <span class="code-token-keyword">double</span>[] rates) {
+    <span class="code-token-keyword">private</span> Map&lt;String, Map&lt;String, Double&gt;&gt; <span class="code-token-function">buildGraph</span>(List&lt;List&lt;String&gt;&gt; pairs, <span class="code-token-keyword">double</span>[] rates) {
         Map&lt;String, Map&lt;String, Double&gt;&gt; graph = <span class="code-token-keyword">new</span> HashMap&lt;&gt;();
-        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> i = 0; i &lt; pairs.length; i++) {
-            String from = pairs[i][0];
-            String to = pairs[i][1];
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> i = 0; i &lt; pairs.size(); i++) {
+            String from = pairs.get(i).get(0);
+            String to = pairs.get(i).get(1);
             <span class="code-token-keyword">double</span> rate = rates[i];
             
             graph.<span class="code-token-function">putIfAbsent</span>(from, <span class="code-token-keyword">new</span> HashMap&lt;&gt;());
@@ -860,7 +868,7 @@ Output: 1.50000</code></pre>
         max_amount = 1.0
         <span class="code-token-keyword">for</span> currency, amount <span class="code-token-keyword">in</span> day1_amounts.items():
             <span class="code-token-keyword">if</span> currency <span class="code-token-keyword">in</span> day2_rates:
-                max_amount = max(max_amount, amount * day2_rates[currency][initialCurrency])
+                max_amount = max(max_amount, amount * day2_rates[currency].get(initialCurrency, 0.0))
         
         <span class="code-token-keyword">return</span> max_amount</code></pre>
         </div>
@@ -929,11 +937,11 @@ pairs2 = [["JPY", "AUD"]], rates2 = [1.5]
 <b>Explanation:</b> No conversions possible, amount remains the same.</code></pre>
 
     <h3>3. Circular Conversions</h3>
-    <pre><code><b>Input:</b> initialCurrency = "USD", pairs1 = [["USD", "EUR"], ["EUR", "GBP"], ["GBP", "USD"]], 
-rates1 = [2.0, 3.0, 4.0], pairs2 = [["USD", "EUR"], ["EUR", "GBP"], ["GBP", "USD"]], 
-rates2 = [0.5, 0.333, 0.25]
-<b>Output:</b> 1.0
-<b>Explanation:</b> Circular conversions result in the original amount.</code></pre>
+    <pre><code>Input: initialCurrency = "USD", pairs1 = [["USD", "EUR"], ["EUR", "GBP"], ["GBP", "USD"]], 
+rates1 = [2.0, 0.5, 1.0], pairs2 = [["USD", "EUR"], ["EUR", "GBP"], ["GBP", "USD"]], 
+rates2 = [2.0, 0.5, 1.0]
+Output: 1.0
+Explanation: The rates are consistent and identical on both days, so every round trip returns the original amount.</code></pre>
 
     <div class="callout warning">
       <strong>Important:</strong> Always test your solution with these edge cases to ensure correctness. The examples

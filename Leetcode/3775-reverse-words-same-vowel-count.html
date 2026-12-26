@@ -54,7 +54,7 @@
         "url": "https://algopush.com/"
       },
       "datePublished": "2025-12-15",
-      "dateModified": "2025-12-15",
+      "dateModified": "2026-12-26",
       "publisher": {
         "@type": "Organization",
         "name": "Algopush",
@@ -592,6 +592,14 @@
             }
         }
     </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
 </head>
 
 <body>
@@ -685,6 +693,7 @@
                     <div class="grid-item space">(space)</div>
                     <div class="grid-item">m</div>
                     <div class="grid-item vowel">i</div>
+                    <div class="grid-item">c</div>
                     <div class="grid-item vowel">e</div>
                 </div>
                 <p>First word vowels: <strong>1</strong> (just 'a')</p>
@@ -792,9 +801,9 @@
         <span class="code-token-keyword">return</span> count;
     }
     
-    string <span class="code-token-function">reverseWordsWithSameVowelCount</span>(string s) {
+    string <span class="code-token-function">reverseWords</span>(string s) {
         <span class="code-token-comment">// Split the string by spaces</span>
-        vector<string> words;
+        vector&lt;string&gt; words;
         stringstream ss(s);
         string word;
         
@@ -842,7 +851,7 @@
         <span class="code-token-keyword">return</span> count;
     }
     
-    <span class="code-token-keyword">public</span> String <span class="code-token-function">reverseWordsWithSameVowelCount</span>(String s) {
+    <span class="code-token-keyword">public</span> String <span class="code-token-function">reverseWords</span>(String s) {
         <span class="code-token-comment">// Split the string by spaces</span>
         String[] words = s.<span class="code-token-function">split</span>(<span class="code-token-string">" "</span>);
         
@@ -875,7 +884,7 @@
                 count += <span class="code-token-number">1</span>
         <span class="code-token-keyword">return</span> count
     
-    <span class="code-token-keyword">def</span> <span class="code-token-function">reverseWordsWithSameVowelCount</span>(self, s: <span class="code-token-keyword">str</span>) -> <span class="code-token-keyword">str</span>:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">reverseWords</span>(self, s: <span class="code-token-keyword">str</span>) -> <span class="code-token-keyword">str</span>:
         <span class="code-token-comment"># Split the string by spaces</span>
         words = s.<span class="code-token-function">split</span>()
         
@@ -985,7 +994,7 @@
         }
     }
     
-    string <span class="code-token-function">reverseWordsWithSameVowelCount</span>(string s) {
+    string <span class="code-token-function">reverseWords</span>(string s) {
         <span class="code-token-keyword">int</span> n = s.<span class="code-token-function">length</span>();
         
         <span class="code-token-comment">// Find end of first word</span>
@@ -1052,7 +1061,7 @@
         }
     }
     
-    <span class="code-token-keyword">public</span> String <span class="code-token-function">reverseWordsWithSameVowelCount</span>(String s) {
+    <span class="code-token-keyword">public</span> String <span class="code-token-function">reverseWords</span>(String s) {
         <span class="code-token-comment">// Convert to char array for in-place modification</span>
         <span class="code-token-keyword">char</span>[] chars = s.<span class="code-token-function">toCharArray</span>();
         <span class="code-token-keyword">int</span> n = chars.length;
@@ -1096,7 +1105,7 @@
                 <div class="tab-content" id="python-twoptr-tab">
                     <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span>:
     
-    <span class="code-token-keyword">def</span> <span class="code-token-function">reverseWordsWithSameVowelCount</span>(self, s: <span class="code-token-keyword">str</span>) -> <span class="code-token-keyword">str</span>:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">reverseWords</span>(self, s: <span class="code-token-keyword">str</span>) -> <span class="code-token-keyword">str</span>:
         <span class="code-token-comment"># Python strings are immutable, so we need to build result</span>
         result = []
         n = len(s)
@@ -1227,7 +1236,7 @@
         <span class="code-token-keyword">return</span> reversed;
     }
     
-    string <span class="code-token-function">reverseWordsWithSameVowelCount</span>(string s) {
+    string <span class="code-token-function">reverseWords</span>(string s) {
         string result;
         string currentWord;
         <span class="code-token-keyword">int</span> wordIndex = <span class="code-token-number">0</span>;
@@ -1273,7 +1282,7 @@
                 <div class="tab-content" id="java-stream-tab">
                     <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span> {
     
-    <span class="code-token-keyword">public</span> String <span class="code-token-function">reverseWordsWithSameVowelCount</span>(String s) {
+    <span class="code-token-keyword">public</span> String <span class="code-token-function">reverseWords</span>(String s) {
         StringBuilder result = <span class="code-token-keyword">new</span> StringBuilder();
         StringBuilder currentWord = <span class="code-token-keyword">new</span> StringBuilder();
         <span class="code-token-keyword">int</span> wordIndex = <span class="code-token-number">0</span>;
@@ -1333,7 +1342,7 @@
                 <div class="tab-content" id="python-stream-tab">
                     <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span>:
     
-    <span class="code-token-keyword">def</span> <span class="code-token-function">reverseWordsWithSameVowelCount</span>(self, s: <span class="code-token-keyword">str</span>) -> <span class="code-token-keyword">str</span>:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">reverseWords</span>(self, s: <span class="code-token-keyword">str</span>) -> <span class="code-token-keyword">str</span>:
         result = []
         current_word = []
         word_index = <span class="code-token-number">0</span>
@@ -1430,24 +1439,20 @@
 No other words to compare or reverse</code></pre>
 
         <h3>2. No Vowels in First Word</h3>
-        <pre><code>Input: "xyz abc def" → Output: "xyz cba fed"
+        <pre><code>Input: "xyz abc shh" → Output: "xyz abc hhs"
 First word "xyz" has 0 vowels
-"abc" has 1 vowel → NOT reversed
-"def" has 1 vowel → NOT reversed
-Wait, correction: Only words with 0 vowels should be reversed
-So output: "xyz cba fed" (both "cba" and "fed" have 1 vowel, not 0)</code></pre>
+"abc" has 1 vowel → unchanged
+"shh" has 0 vowels → reversed to "hhs"</code></pre>
 
         <h3>3. All Words Same Vowel Count</h3>
         <pre><code>Input: "cat bat rat" → Output: "cat tab tar"
 All words have 1 vowel, so all except first are reversed</code></pre>
 
         <h3>4. Words with Multiple Same Vowels</h3>
-        <pre><code>Input: "aeiou book test" → Output: "aeiou koob test"
+        <pre><code>Input: "aeiou book test" → Output: "aeiou book test"
 First word "aeiou" has 5 vowels
-"book" has 2 vowels → NOT reversed
-"test" has 1 vowel → NOT reversed
-Actually, "book" has 2 vowels (o, o), so not reversed
-"test" has 1 vowel (e), so not reversed</code></pre>
+"book" has 2 vowels → unchanged
+"test" has 1 vowel → unchanged</code></pre>
 
         <h3>5. Palindrome Words</h3>
         <pre><code>Input: "racecar madam radar" → Output: "racecar madam radar"
@@ -1457,8 +1462,9 @@ First word "racecar" has 3 vowels (a, e, a)
 Even if reversed, palindromes look the same</code></pre>
 
         <h3>6. Very Long String</h3>
-        <pre><code>Input: "a" repeated 50000 times + " b" repeated 50000 times
-Output: "aaa... bbb..." (second word reversed if vowel count matches)
+        <pre><code>Input: "a" repeated 49,999 times + " " + "b" repeated 50,000 times
+Output: the same string
+The first word has 49,999 vowels and the second has 0, so nothing is reversed
 Tests performance with 10⁵ characters</code></pre>
 
         <div class="callout warning">

@@ -315,6 +315,14 @@
       margin-top: auto;
     }
   </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
 </head>
 
 <body>
@@ -948,7 +956,7 @@
         </div>
       </a>
 
-      <!-- Problem 3542 
+      <!-- Problem 3542 -->
       <a href="https://algopush.com/Leetcode/3542-minimum-operations-to-convert-all-elements-to-zero.html" class="leetcode-card" data-number="3542"
         data-difficulty="medium" data-title="Minimum Operations to Convert All Elements to Zero">
         <div class="card-content">
@@ -958,10 +966,10 @@
           </div>
           <h2 class="problem-title">Minimum Operations to Convert All Elements to Zero</h2>
           <p class="problem-description">
-            Minimum operations to zero arrays using greedy strategies.
+            Count the fewest operations with a monotonic stack in one pass.
           </p>
         </div>
-      </a>  -->
+      </a>
 
       <!-- Problem 3537 -->
       <a href="https://algopush.com/Leetcode/3537-fill-a-special-grid.html" class="leetcode-card" data-number="3537" data-difficulty="medium"
@@ -1060,7 +1068,7 @@
       </a>
 
       <!-- Problem 3619 -->
-      <a href="https://algopush.com/Leetcode/3618-split-array-by-prime-indices.html" class="leetcode-card" data-number="3619" data-difficulty="medium"
+      <a href="https://algopush.com/Leetcode/3619-count-islands-with-total-value-divisible-by-k.html" class="leetcode-card" data-number="3619" data-difficulty="medium"
         data-title="Count Islands With Total Value Divisible by K">
         <div class="card-content">
           <div class="problem-header">
@@ -1148,7 +1156,7 @@
           </div>
           <h2 class="problem-title">Minimum Deletion Cost to Make All Characters Equal</h2>
           <p class="problem-description">
-            Learn multiple approaches: frequency array, greedy algorithm, sliding window technique.
+            Learn multiple approaches: frequency array, trying every letter, dynamic programming.
           </p>
         </div>
       </a>
@@ -1229,62 +1237,61 @@
         "@type": "ItemList",
         "name": "LeetCode Solutions",
         "url": "https://algopush.com/Leetcode/leetcode.html",
-        "numberOfItems": 6,
+        "numberOfItems": 53,
         "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "item": {
-              "@type": "Article",
-              "name": "Count Subarrays of Length Three With Condition",
-              "url": "https://algopush.com/Leetcode/3392-count-subarrays-of-length-three-with-condition.html"
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "item": {
-              "@type": "Article",
-              "name": "Count Subarrays Where Max Element Appears at Least K Times",
-              "url": "https://algopush.com/Leetcode/2962-count-subarrays-where-max-element-appears-at-least-k-times.html"
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "item": {
-              "@type": "Article",
-              "name": "Count Subarrays With Score Less Than K",
-              "url": "https://algopush.com/Leetcode/2302-count-subarrays-with-score-less-than-k.html"
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 4,
-            "item": {
-              "@type": "Article",
-              "name": "Find Numbers with Even Number of Digits",
-              "url": "https://algopush.com/Leetcode/1295-find-numbers-with-even-number-of-digits.html"
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 5,
-            "item": {
-              "@type": "Article",
-              "name": "Maximum XOR for Each Query",
-              "url": "https://algopush.com/Leetcode/1829-maximum-xor-for-each-query.html"
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 6,
-            "item": {
-              "@type": "Article",
-              "name": "Count Complete Subarrays in an Array",
-              "url": "https://algopush.com/Leetcode/2799-count-complete-subarrays-in-an-array.html"
-            }
-          }
+          {"@type": "ListItem", "position": 1, "name": "Two Sum", "url": "https://algopush.com/Leetcode/1-two-sum.html"},
+          {"@type": "ListItem", "position": 2, "name": "Convert Binary Number in a Linked List to Integer", "url": "https://algopush.com/Leetcode/1290-convert-binary-number-in-linked-list-to-integer.html"},
+          {"@type": "ListItem", "position": 3, "name": "Find Numbers with Even Number of Digits", "url": "https://algopush.com/Leetcode/1295-find-numbers-with-even-number-of-digits.html"},
+          {"@type": "ListItem", "position": 4, "name": "Build Array from Permutation", "url": "https://algopush.com/Leetcode/1920-build-array-from-permutation.html"},
+          {"@type": "ListItem", "position": 5, "name": "Delete Characters to Make Fancy String", "url": "https://algopush.com/Leetcode/1957-delete-characters-to-make-fancy-string.html"},
+          {"@type": "ListItem", "position": 6, "name": "Finding 3-Digit Even Numbers", "url": "https://algopush.com/Leetcode/2094-finding-3-digit-even-numbers.html"},
+          {"@type": "ListItem", "position": 7, "name": "Divide a String Into Groups of Size k", "url": "https://algopush.com/Leetcode/2138-divide-a-string-into-groups-of-size-k.html"},
+          {"@type": "ListItem", "position": 8, "name": "Type of Triangle", "url": "https://algopush.com/Leetcode/3024-type-of-triangle.html"},
+          {"@type": "ListItem", "position": 9, "name": "Valid Word", "url": "https://algopush.com/Leetcode/3136-valid-word.html"},
+          {"@type": "ListItem", "position": 10, "name": "Count Subarrays of Length Three", "url": "https://algopush.com/Leetcode/3392-count-subarrays-of-length-three-with-condition.html"},
+          {"@type": "ListItem", "position": 11, "name": "Count Partitions with Even Sum Difference", "url": "https://algopush.com/Leetcode/3432-count-partitions-with-even-sum-difference.html"},
+          {"@type": "ListItem", "position": 12, "name": "Count Partitions with Even Sum Difference", "url": "https://algopush.com/Leetcode/3442-maximum-difference-even-odd-frequency.html"},
+          {"@type": "ListItem", "position": 13, "name": "Maximum Unique Subarray Sum After Deletion", "url": "https://algopush.com/Leetcode/3487-maximum-unique-subarray-sum-after-deletion.html"},
+          {"@type": "ListItem", "position": 14, "name": "Maximum Product of Two Digits", "url": "https://algopush.com/Leetcode/3536-maximum-product-of-two-digits.html"},
+          {"@type": "ListItem", "position": 15, "name": "Find Most Frequent Vowel and Consonant", "url": "https://algopush.com/Leetcode/3541-find-most-frequent-vowel-and-consonant.html"},
+          {"@type": "ListItem", "position": 16, "name": "Minimum Deletions for At Most K Distinct Characters", "url": "https://algopush.com/Leetcode/3545-minimum-deletions-for-at-most-k-distinct-characters.html"},
+          {"@type": "ListItem", "position": 17, "name": "Smallest Index With Digit Sum Equal to Index", "url": "https://algopush.com/Leetcode/3550-smallest-index-with-digit-sum-equal-to-index.html"},
+          {"@type": "ListItem", "position": 18, "name": "Check if Any Element Has Prime Frequency", "url": "https://algopush.com/Leetcode/3591-check-if-any-element-has-prime-frequency.html"},
+          {"@type": "ListItem", "position": 19, "name": "Check Divisibility by Digit Sum and Product", "url": "https://algopush.com/Leetcode/3622-check-divisibility-by-digit-sum-and-product.html"},
+          {"@type": "ListItem", "position": 20, "name": "Trionic Array I", "url": "https://algopush.com/Leetcode/3637-trionic-array.html"},
+          {"@type": "ListItem", "position": 21, "name": "Find Missing Elements", "url": "https://algopush.com/Leetcode/3731-find-missing-elements.html"},
+          {"@type": "ListItem", "position": 22, "name": "Absolute Difference Between Maximum and Minimum K Elements", "url": "https://algopush.com/Leetcode/3774-absolute-difference-k-elements.html"},
+          {"@type": "ListItem", "position": 23, "name": "Absolute Difference Between Maximum and Minimum K Elements", "url": "https://algopush.com/Leetcode/3783-mirror-distance-integer.html"},
+          {"@type": "ListItem", "position": 24, "name": "Set Matrix Zeroes", "url": "https://algopush.com/Leetcode/73-set-matrix-zeroes.html"},
+          {"@type": "ListItem", "position": 25, "name": "Push Dominoes", "url": "https://algopush.com/Leetcode/838-push-dominoes.html"},
+          {"@type": "ListItem", "position": 26, "name": "Reordered Power of 2", "url": "https://algopush.com/Leetcode/869-reordered-power-of-2.html"},
+          {"@type": "ListItem", "position": 27, "name": "Bitwise ORs of Subarrays", "url": "https://algopush.com/Leetcode/898-bitwise-ors-of-subarrays.html"},
+          {"@type": "ListItem", "position": 28, "name": "Push Dominoes", "url": "https://algopush.com/Leetcode/1432-max-difference-you-can-get-from-changing-an-integer.html"},
+          {"@type": "ListItem", "position": 29, "name": "Maximum Erasure Value", "url": "https://algopush.com/Leetcode/1695-maximum-erasure-value.html"},
+          {"@type": "ListItem", "position": 30, "name": "Maximum XOR for Each Query", "url": "https://algopush.com/Leetcode/1829-maximum-xor-for-each-query.html"},
+          {"@type": "ListItem", "position": 31, "name": "Number of Smooth Descent Periods of a Stock", "url": "https://algopush.com/Leetcode/2110-smooth-descent-periods.html"},
+          {"@type": "ListItem", "position": 32, "name": "Number of Zero-Filled Subarrays", "url": "https://algopush.com/Leetcode/2348-number-of-zero-filled-subarrays.html"},
+          {"@type": "ListItem", "position": 33, "name": "Longest Subarray With Maximum Bitwise AND", "url": "https://algopush.com/Leetcode/2419-longest-subarray-with-maximum-bitwise-and.html"},
+          {"@type": "ListItem", "position": 34, "name": "Count Complete Subarrays in an Array", "url": "https://algopush.com/Leetcode/2799-count-complete-subarrays-in-an-array.html"},
+          {"@type": "ListItem", "position": 35, "name": "Minimum Equal Sum of Two Arrays After Replacing Zeros", "url": "https://algopush.com/Leetcode/2918-minimum-equal-sum-of-two-arrays-after-replacing-zeros.html"},
+          {"@type": "ListItem", "position": 36, "name": "Count Subarrays Where Max Element Appears at Least K Times", "url": "https://algopush.com/Leetcode/2962-count-subarrays-where-max-element-appears-at-least-k-times.html"},
+          {"@type": "ListItem", "position": 37, "name": "Minimum Length of String After Operations", "url": "https://algopush.com/Leetcode/3223-minimum-length-of-string-after-operations.html"},
+          {"@type": "ListItem", "position": 38, "name": "Maximize Amount After Two Days of Conversions", "url": "https://algopush.com/Leetcode/3387-maximize-amount-after-two-days-of-conversions.html"},
+          {"@type": "ListItem", "position": 39, "name": "Total Characters in String After Transformations I", "url": "https://algopush.com/Leetcode/3335-total-characters-after-transformations.html"},
+          {"@type": "ListItem", "position": 40, "name": "Minimum Operations to Convert All Elements to Zero", "url": "https://algopush.com/Leetcode/3542-minimum-operations-to-convert-all-elements-to-zero.html"},
+          {"@type": "ListItem", "position": 41, "name": "Fill a Special Grid", "url": "https://algopush.com/Leetcode/3537-fill-a-special-grid.html"},
+          {"@type": "ListItem", "position": 42, "name": "Equal Sum Grid Partition I", "url": "https://algopush.com/Leetcode/3546-equal-sum-grid-partition-i.html"},
+          {"@type": "ListItem", "position": 43, "name": "Minimum Swaps to Sort by Digit Sum", "url": "https://algopush.com/Leetcode/3551-minimum-swaps-to-sort-by-digit-sum.html"},
+          {"@type": "ListItem", "position": 44, "name": "Partition Array into Two Equal Product Subsets", "url": "https://algopush.com/Leetcode/3566-partition-array-into-two-equal-product-subsets.html"},
+          {"@type": "ListItem", "position": 45, "name": "Minimum Adjacent Swaps to Alternate Parity", "url": "https://algopush.com/Leetcode/3587-minimum-adjacent-swaps-to-alternate-parity.html"},
+          {"@type": "ListItem", "position": 46, "name": "Split Array by Prime Indices", "url": "https://algopush.com/Leetcode/3618-split-array-by-prime-indices.html"},
+          {"@type": "ListItem", "position": 47, "name": "Count Islands With Total Value Divisible by K", "url": "https://algopush.com/Leetcode/3619-count-islands-with-total-value-divisible-by-k.html"},
+          {"@type": "ListItem", "position": 48, "name": "Count Islands With Total Value Divisible by K", "url": "https://algopush.com/Leetcode/3638-maximum-balanced-shipments.html"},
+          {"@type": "ListItem", "position": 49, "name": "Maximum Product of Three Elements After One Replacement", "url": "https://algopush.com/Leetcode/3732-maximum-product-of-three-elements-after-one-replacement.html"},
+          {"@type": "ListItem", "position": 50, "name": "Complete Prime Number", "url": "https://algopush.com/Leetcode/3765-complete-prime-number.html"},
+          {"@type": "ListItem", "position": 51, "name": "Reverse Words With Same Vowel Count", "url": "https://algopush.com/Leetcode/3775-reverse-words-same-vowel-count.html"},
+          {"@type": "ListItem", "position": 52, "name": "Minimum Deletion Cost to Make All Characters Equal", "url": "https://algopush.com/Leetcode/3784-minimum-deletion-cost-equal-characters.html"},
+          {"@type": "ListItem", "position": 53, "name": "Count Subarrays With Score Less Than K", "url": "https://algopush.com/Leetcode/2302-count-subarrays-with-score-less-than-k.html"}
         ]
       });
       document.head.appendChild(script);

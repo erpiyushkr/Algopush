@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>3542 | Minimum Operations to Convert All Elements to Zero</title>
   <meta name="description"
-    content="LeetCode 3542: Minimum operations to zero arrays using greedy strategies. Detailed analysis with complexity comparison and multiple implementations.">
+    content="LeetCode 3542: Minimum operations to zero arrays using a monotonic stack. Detailed analysis with complexity comparison and multiple implementations.">
   <meta name="keywords"
     content="LeetCode 3542, Minimum Operations to Zero, Array Manipulation, Greedy Algorithms, Subarray Operations, Competitive Programming, leetcode, leetcode problem of the day, leetcode contest question, leetcode easy question, leetcode medium question,leetcode daily question">
   <meta name="author" content="Algopush" />
@@ -20,7 +20,7 @@
   <!-- Open Graph / Social Media Meta Tags -->
   <meta property="og:title" content="LeetCode 3542: Minimum Operations to Convert All Elements to Zero">
   <meta property="og:description"
-    content="Master efficient greedy approaches to minimize operations for array zero conversion. Complete guide with mathematical proofs and code implementations.">
+    content="Convert every array element to zero with the fewest operations. O(n) monotonic stack solution with code and explanation.">
   <meta property="og:image" content="https://algopush.com/Leetcode/Images/3542.png">
   <meta property="og:url"
     content="https://algopush.com/Leetcode/3542-minimum-operations-to-convert-all-elements-to-zero.html">
@@ -30,7 +30,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="LeetCode 3542: Minimum Operations to Convert All Elements to Zero">
   <meta name="twitter:description"
-    content="Optimal greedy solution for converting arrays to zero with minimal operations. Code examples in Python, Java, and C++.">
+    content="Optimal monotonic stack solution for converting arrays to zero with minimal operations. Code examples in Python, Java, and C++.">
   <meta name="twitter:image" content="https://algopush.com/Leetcode/Images/3542.png">
 
   <!-- Structured Data for SEO -->
@@ -47,7 +47,7 @@
         "url": "https://algopush.com"
       },
       "datePublished": "2025-05-11",
-      "dateModified": "2025-05-11",
+      "dateModified": "2026-12-26",
       "publisher": {
         "@type": "Organization",
         "name": "Algopush",
@@ -501,6 +501,14 @@
       }
     }
   </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
 </head>
 
 <body>
@@ -526,7 +534,7 @@
       </div>
       <div class="meta-item">
         <span class="label">Topics:</span>
-        <span class="value">Arrays, Greedy Algorithms, Counting</span>
+        <span class="value">Arrays, Monotonic Stack, Greedy</span>
       </div>
       <div class="meta-item">
         <span class="label">Companies:</span>
@@ -535,8 +543,7 @@
     </div>
 
     <div class="callout tip">
-      <strong>Key Insight:</strong> The optimal strategy requires processing elements in sorted order and counting
-      contiguous value groups.
+      <strong>Key Insight:</strong> Two equal values can share one operation only if nothing smaller lies between them. A monotonic stack tracks exactly that in one pass.
     </div>
 
     <h2>Problem Statement</h2>
@@ -563,19 +570,19 @@ Explanation: Requires three targeted operations</code></pre>
 
     <hr />
 
-    <h2>Approach 1: Greedy Group Counting (Optimal)</h2>
-    <p>Process elements in sorted order, counting contiguous groups for each value.</p>
+    <h2>Approach 1: Monotonic Stack (Optimal)</h2>
+    <p>Keep a stack of values that are still "open", in strictly increasing order. Each time we push a non-zero value, it needs one new operation.</p>
 
     <h3>Algorithm Steps</h3>
     <ol>
-      <li>Sort unique values in ascending order</li>
-      <li>For each value v:
-        <ul>
-          <li>Count contiguous groups of v separated by higher values/zeros</li>
-          <li>Add group count to total operations</li>
-        </ul>
-      </li>
+      <li>For each number, pop every larger value from the stack. A smaller number has appeared, so those values cannot be extended any further</li>
+      <li>If the number is 0, nothing needs to be done</li>
+      <li>If the number equals the top of the stack, the operation already counted for that value covers it too</li>
+      <li>Otherwise push the number and add one operation</li>
     </ol>
+
+    <h3>Why This Works</h3>
+    <p>An operation clears every copy of the minimum in the chosen subarray. Equal values with nothing smaller between them can therefore be cleared together, while a smaller value between them forces separate operations. In [3,1,2,1] both 1s share one operation, and 3 and 2 need one each, so the answer is 3.</p>
 
     <h3>Complexity Analysis</h3>
     <table>
@@ -587,7 +594,7 @@ Explanation: Requires three targeted operations</code></pre>
       </thead>
       <tbody>
         <tr>
-          <td>O(n log n)</td>
+          <td>O(n)</td>
           <td>O(n)</td>
         </tr>
       </tbody>
@@ -609,29 +616,24 @@ Explanation: Requires three targeted operations</code></pre>
         <div class="tab-content active" id="cpp-sol-tab">
           <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span> {
 <span class="code-token-keyword">public</span>:
-    <span class="code-token-keyword">int</span> <span class="code-token-function">minOperations</span>(vector&lt;<span class="code-token-keyword">int</span>&gt;& nums) {
-        set&lt;<span class="code-token-keyword">int</span>&gt; unique(nums.<span class="code-token-function">begin</span>(), nums.<span class="code-token-function">end</span>());
-        vector&lt;<span class="code-token-keyword">int</span>&gt; sorted(unique.<span class="code-token-function">begin</span>(), unique.<span class="code-token-function">end</span>());
-        <span class="code-token-keyword">int</span> total = 0;
+    <span class="code-token-keyword">int</span> minOperations(vector&lt;<span class="code-token-keyword">int</span>&gt;&amp; nums) {
+        vector&lt;<span class="code-token-keyword">int</span>&gt; open;  <span class="code-token-comment">// strictly increasing values</span>
+        <span class="code-token-keyword">int</span> operations = 0;
         
-        <span class="code-token-keyword">for</span>(<span class="code-token-keyword">int</span> v : sorted) {
-            <span class="code-token-keyword">if</span>(v == 0) <span class="code-token-keyword">continue</span>;
-            <span class="code-token-keyword">int</span> count = 0;
-            <span class="code-token-keyword">bool</span> inGroup = false;
-            <span class="code-token-keyword">for</span>(<span class="code-token-keyword">int</span> num : nums) {
-                <span class="code-token-keyword">if</span>(num >= v) {
-                    <span class="code-token-keyword">if</span>(num == v && !inGroup) {
-                        count++;
-                        inGroup = true;
-                    }
-                    <span class="code-token-keyword">if</span>(num != v) inGroup = false;
-                } <span class="code-token-keyword">else</span> {
-                    inGroup = false;
-                }
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> num : nums) {
+            <span class="code-token-comment">// A smaller number ends every larger open value</span>
+            <span class="code-token-keyword">while</span> (!open.empty() &amp;&amp; open.back() &gt; num) {
+                open.pop_back();
             }
-            total += count;
+            <span class="code-token-keyword">if</span> (num == 0) continue;
+            <span class="code-token-comment">// An equal value on top is covered by the same operation</span>
+            <span class="code-token-keyword">if</span> (open.empty() || open.back() &lt; num) {
+                open.push_back(num);
+                operations++;
+            }
         }
-        <span class="code-token-keyword">return</span> total;
+        
+        <span class="code-token-keyword">return</span> operations;
     }
 };</code></pre>
         </div>
@@ -639,31 +641,24 @@ Explanation: Requires three targeted operations</code></pre>
         <!-- Java Code -->
         <div class="tab-content" id="java-sol-tab">
           <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span> {
-    <span class="code-token-keyword">public</span> <span class="code-token-keyword">int</span> <span class="code-token-function">minOperations</span>(<span class="code-token-keyword">int</span>[] nums) {
-        Set&lt;Integer&gt; unique = <span class="code-token-keyword">new</span> HashSet&lt;&gt;();
-        <span class="code-token-keyword">for</span>(<span class="code-token-keyword">int</span> num : nums) unique.<span class="code-token-function">add</span>(num);
-        List&lt;Integer&gt; sorted = <span class="code-token-keyword">new</span> ArrayList&lt;&gt;(unique);
-        Collections.<span class="code-token-function">sort</span>(sorted);
-        <span class="code-token-keyword">int</span> total = 0;
+    <span class="code-token-keyword">public</span> <span class="code-token-keyword">int</span> minOperations(<span class="code-token-keyword">int</span>[] nums) {
+        Deque&lt;Integer&gt; open = <span class="code-token-keyword">new</span> ArrayDeque&lt;&gt;();  <span class="code-token-comment">// strictly increasing values</span>
+        <span class="code-token-keyword">int</span> operations = 0;
         
-        <span class="code-token-keyword">for</span>(<span class="code-token-keyword">int</span> v : sorted) {
-            <span class="code-token-keyword">if</span>(v == 0) <span class="code-token-keyword">continue</span>;
-            <span class="code-token-keyword">int</span> count = 0;
-            <span class="code-token-keyword">boolean</span> inGroup = false;
-            <span class="code-token-keyword">for</span>(<span class="code-token-keyword">int</span> num : nums) {
-                <span class="code-token-keyword">if</span>(num >= v) {
-                    <span class="code-token-keyword">if</span>(num == v && !inGroup) {
-                        count++;
-                        inGroup = true;
-                    }
-                    <span class="code-token-keyword">if</span>(num != v) inGroup = false;
-                } <span class="code-token-keyword">else</span> {
-                    inGroup = false;
-                }
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> num : nums) {
+            <span class="code-token-comment">// A smaller number ends every larger open value</span>
+            <span class="code-token-keyword">while</span> (!open.isEmpty() &amp;&amp; open.peek() &gt; num) {
+                open.pop();
             }
-            total += count;
+            <span class="code-token-keyword">if</span> (num == 0) continue;
+            <span class="code-token-comment">// An equal value on top is covered by the same operation</span>
+            <span class="code-token-keyword">if</span> (open.isEmpty() || open.peek() &lt; num) {
+                open.push(num);
+                operations++;
+            }
         }
-        <span class="code-token-keyword">return</span> total;
+        
+        <span class="code-token-keyword">return</span> operations;
     }
 }</code></pre>
         </div>
@@ -671,30 +666,26 @@ Explanation: Requires three targeted operations</code></pre>
         <!-- Python Code -->
         <div class="tab-content" id="python-sol-tab">
           <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span>:
-    <span class="code-token-keyword">def</span> <span class="code-token-function">minOperations</span>(self, nums: List[int]) -> int:
-        unique = sorted(set(nums))
-        total = 0
-        <span class="code-token-keyword">for</span> v <span class="code-token-keyword">in</span> unique:
-            <span class="code-token-keyword">if</span> v == 0:
-                <span class="code-token-keyword">continue</span>
-            count = 0
-            in_group = False
-            <span class="code-token-keyword">for</span> num <span class="code-token-keyword">in</span> nums:
-                <span class="code-token-keyword">if</span> num >= v:
-                    <span class="code-token-keyword">if</span> num == v <span class="code-token-keyword">and</span> <span class="code-token-keyword">not</span> in_group:
-                        count += 1
-                        in_group = True
-                    <span class="code-token-keyword">if</span> num != v:
-                        in_group = False
-                <span class="code-token-keyword">else</span>:
-                    in_group = False
-            total += count
-        <span class="code-token-keyword">return</span> total</code></pre>
+    <span class="code-token-keyword">def</span> minOperations(self, nums: List[int]) -&gt; int:
+        open_values = []  <span class="code-token-comment"># strictly increasing values</span>
+        operations = 0
+        
+        <span class="code-token-keyword">for</span> num <span class="code-token-keyword">in</span> nums:
+            <span class="code-token-comment"># A smaller number ends every larger open value</span>
+            <span class="code-token-keyword">while</span> open_values <span class="code-token-keyword">and</span> open_values[-1] &gt; num:
+                open_values.pop()
+            <span class="code-token-keyword">if</span> num == 0:
+                continue
+            <span class="code-token-comment"># An equal value on top is covered by the same operation</span>
+            <span class="code-token-keyword">if</span> <span class="code-token-keyword">not</span> open_values <span class="code-token-keyword">or</span> open_values[-1] &lt; num:
+                open_values.append(num)
+                operations += 1
+        
+        <span class="code-token-keyword">return</span> operations</code></pre>
         </div>
       </div>
       <div class="callout note">
-        <strong>Implementation Insight:</strong> This solution efficiently counts value groups without modifying the
-        original array, achieving O(n log n) time through sorting and linear scans.
+        <strong>Implementation Insight:</strong> Each number is pushed and popped at most once, so the nested while loop still gives O(n) time overall.
       </div>
     </div>
 
@@ -712,23 +703,22 @@ Explanation: Requires three targeted operations</code></pre>
       </thead>
       <tbody>
         <tr>
-          <td>Greedy Group Counting</td>
-          <td>O(n log n)</td>
+          <td>Monotonic Stack</td>
+          <td>O(n)</td>
           <td>O(n)</td>
           <td>General case, optimal solution</td>
         </tr>
         <tr>
-          <td>Frequency Map</td>
-          <td>O(n²)</td>
+          <td>Recursive split at the minimum</td>
+          <td>O(n²) worst case</td>
           <td>O(n)</td>
-          <td>Theoretical alternative</td>
+          <td>Easy to reason about, but slow on sorted input</td>
         </tr>
       </tbody>
     </table>
 
     <div class="callout warning">
-      <strong>Important:</strong> The optimal approach leverages sorting and linear scanning to achieve efficiency,
-      crucial for handling large input sizes up to 10⁵ elements.
+      <strong>Important:</strong> The linear scan handles the maximum input size of 10⁵ elements comfortably.
     </div>
 
     <hr />
@@ -741,7 +731,8 @@ Explanation: Requires three targeted operations</code></pre>
     <pre><code>Input: [1,2,3,4] → Output: 4</code></pre>
 
     <h3>3. Alternating Values</h3>
-    <pre><code>Input: [2,1,2,1] → Output: 2</code></pre>
+    <pre><code>Input: [2,1,2,1] → Output: 3
+Both 1s share one operation, but the 1 between the 2s forces two more</code></pre>
 
     <div class="callout danger">
       <strong>Pitfall Alert:</strong> Always handle zero values explicitly to avoid unnecessary operations.
@@ -753,35 +744,33 @@ Explanation: Requires three targeted operations</code></pre>
 
     <div class="faq-section">
       <details>
-        <summary>1. Why process values in sorted order?</summary>
-        <p>Smaller values can be eliminated first, creating segments that reduce operations needed for larger values.
-        </p>
+        <summary>1. Why keep the stack increasing?</summary>
+        <p>Everything still on the stack is smaller than or equal to the current number, and nothing smaller has appeared since it was pushed. That is exactly the condition for sharing an operation.</p>
       </details>
 
       <details>
-        <summary>2. How does group counting work?</summary>
-        <p>Contiguous blocks of the same value separated by higher values/zeros each require one operation.</p>
+        <summary>2. Why does each push count as one operation?</summary>
+        <p>A value is pushed once for each group of equal numbers that has no smaller number inside it. Each group needs exactly one operation, so the number of pushes is the answer.</p>
       </details>
 
       <details>
-        <summary>3. Why O(n log n) complexity?</summary>
-        <p>Due to sorting unique values. Linear scans afterward maintain efficiency.</p>
+        <summary>3. Why is the complexity O(n)?</summary>
+        <p>Each element is pushed at most once and popped at most once, so the total work is proportional to n.</p>
       </details>
 
       <details>
         <summary>4. Can we optimize further?</summary>
-        <p>This is already optimal for constraints. Further optimization would require different mathematical modeling.
-        </p>
+        <p>No algorithm can beat O(n), because every element has to be read. The stack can be stored in the input array to save memory.</p>
       </details>
 
       <details>
         <summary>5. How handle duplicate values?</summary>
-        <p>Duplicates in the same contiguous group are handled in a single operation.</p>
+        <p>If the value on top of the stack equals the current number, no new operation is counted, because one operation clears both.</p>
       </details>
 
       <details>
-        <summary>6. Why use set for unique values?</summary>
-        <p>Ensures we process each value exactly once, avoiding redundant calculations.</p>
+        <summary>6. Why pop larger values?</summary>
+        <p>A larger value can never be extended past a smaller number, because any subarray covering both would have the smaller number as its minimum.</p>
       </details>
 
       <details>
@@ -791,12 +780,12 @@ Explanation: Requires three targeted operations</code></pre>
 
       <details>
         <summary>8. How verify correctness?</summary>
-        <p>Check that each operation reduces the maximum value until all elements are zero.</p>
+        <p>Compare the result with a simple recursion on small random arrays: clear the minimum, split at its positions, and add up the parts.</p>
       </details>
 
       <details>
-        <summary>9. Why track 'inGroup' state?</summary>
-        <p>Prevents overcounting by tracking contiguous value sequences efficiently.</p>
+        <summary>9. Why pop before checking for zero?</summary>
+        <p>Zeros need no operation, but they still separate the values on either side. Popping before skipping the zero handles that.</p>
       </details>
 
       <details>
@@ -806,8 +795,7 @@ Explanation: Requires three targeted operations</code></pre>
     </div>
 
     <div class="callout">
-      <strong>Final Insight:</strong> This problem demonstrates how careful value processing order and group counting
-      can lead to efficient solutions for seemingly complex array transformation challenges.
+      <strong>Final Insight:</strong> When equal values interact only if nothing smaller lies between them, a monotonic stack is usually the right tool.
     </div>
   </main>
 

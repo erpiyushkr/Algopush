@@ -40,7 +40,7 @@
             "url": "https://algopush.com"
         },
         "datePublished": "2025-08-19",
-        "dateModified": "2025-08-19",
+        "dateModified": "2026-12-26",
         "publisher": {
             "@type": "Organization",
             "name": "Algopush",
@@ -53,7 +53,7 @@
             "@type": "Person",
             "name": "Piyush Kumar",
             "jobTitle": "Founder",
-            "url": "https://algopush.com/about"
+            "url": "https://algopush.com/components/about.html"
         },
         "foundingDate": "2025",
         "description": "Algopush provides comprehensive algorithm solutions and explanations for coding interview preparation."
@@ -555,6 +555,14 @@
       }
     }
     </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
 </head>
 <body>
     <div id="header"></div>
@@ -989,53 +997,22 @@ Explanation: 5 single zeros, 4 pairs, 3 triplets, 2 quadruplets, 1 quintuplet
         <pre><code>Input: [1,2,3,4,5] → Output: 0</code></pre>
 
         <h3>3. Mixed Zeros and Non-Zeros</h3>
-        <pre><code>Input: [0,1,0,0,2,0,0,0] → Output: 9
-Explanation: Segments: [0] (1), [0,0] (3), [0,0,0] (6) → 1+3+6 = 10
-But careful: Actually [0], [0], [0,0], [0], [0,0], [0,0,0] → 1+1+3+1+3+6 = 15? Wait let's recalc:
-The zeros are at indices: 0, 2, 3, 5, 6, 7
-Subarrays: 
-[0] (1)
-[2], [2,3] (1+2=3)
-[5], [5,6], [5,6,7] (1+2+3=6)
-[6], [6,7] (1+2=3)
-[7] (1)
-Total: 1+3+6+3+1 = 14? 
-
-Actually the correct calculation:
-For position 0: 1 subarray
-For position 2: 1 subarray ([2])
-For position 3: 2 subarrays ([3], [2,3])
-For position 5: 1 subarray ([5])
-For position 6: 2 subarrays ([6], [5,6])
-For position 7: 3 subarrays ([7], [6,7], [5,6,7])
-Total: 1+1+2+1+2+3 = 10
-
-The example output is 9, so let me double-check the problem statement.
-Actually, the problem says:
-Input: [0,0,0,2,0,0] → Output: 9
-So for [0,1,0,0,2,0,0,0]:
-Zeros at indices: 0, 2, 3, 5, 6, 7
-We have segments: 
-- Segment 1: index 0 → 1 subarray
-- Segment 2: indices 2-3 → length 2 → 3 subarrays
-- Segment 3: indices 5-7 → length 3 → 6 subarrays
-Total: 1 + 3 + 6 = 10
-
-But the example says output should be 9 for [0,0,0,2,0,0] which has:
-- Segment 1: indices 0-2 → length 3 → 6 subarrays
-- Segment 2: indices 4-5 → length 2 → 3 subarrays
-Total: 6 + 3 = 9
-
-So for [0,1,0,0,2,0,0,0] we have 1 + 3 + 6 = 10</code></pre>
+        <pre><code>Input: [0,1,0,0,2,0,0,0] → Output: 10
+Segments of zeros:
+- index 0: length 1 → 1 subarray
+- indices 2-3: length 2 → 3 subarrays
+- indices 5-7: length 3 → 6 subarrays
+Total: 1 + 3 + 6 = 10</code></pre>
 
         <h3>4. Single Zero</h3>
         <pre><code>Input: [0] → Output: 1</code></pre>
 
         <h3>5. Zeros at Beginning and End</h3>
-        <pre><code>Input: [0,0,1,2,0,3,0,0] → Output: 6
-Explanation: Segments: [0,0] (3), [0] (1), [0,0] (3) → 3+1+3 = 7? 
-Wait, let's calculate properly:
-Indices: 0-1 (length 2 → 3), index 4 (length 1 → 1), indices 6-7 (length 2 → 3)
+        <pre><code>Input: [0,0,1,2,0,3,0,0] → Output: 7
+Segments of zeros:
+- indices 0-1: length 2 → 3 subarrays
+- index 4: length 1 → 1 subarray
+- indices 6-7: length 2 → 3 subarrays
 Total: 3 + 1 + 3 = 7</code></pre>
 
         <div class="callout warning">

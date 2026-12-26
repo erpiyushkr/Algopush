@@ -54,7 +54,7 @@
         "url": "https://algopush.com/"
       },
       "datePublished": "2025-12-15",
-      "dateModified": "2025-12-15",
+      "dateModified": "2026-12-26",
       "publisher": {
         "@type": "Organization",
         "name": "Algopush",
@@ -577,6 +577,14 @@
             }
         }
     </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
 </head>
 
 <body>
@@ -603,7 +611,7 @@
             </div>
             <div class="meta-item">
                 <span class="label">Topics:</span>
-                <span class="value">Array, Math, Dynamic Programming[citation:2]</span>
+                <span class="value">Array, Math, Dynamic Programming</span>
             </div>
             <div class="meta-item">
                 <span class="label">Companies:</span>
@@ -617,9 +625,9 @@
 
         <div class="callout tip">
             <strong>Pro Tip:</strong> This problem is essentially about finding maximal runs of consecutive -1
-            differences and summing the number of subarrays contributed by each run[citation:7]. While dynamic
+            differences and summing the number of subarrays contributed by each run. While dynamic
             programming is possible, the most intuitive and optimal solution uses a sliding window or two pointers
-            approach[citation:2].
+            approach.
         </div>
 
         <h2>Problem Statement</h2>
@@ -628,7 +636,7 @@
         </p>
         <p>A <strong>smooth descent period</strong> of a stock consists of one or more contiguous days such that the
             price on each day is lower than the price on the preceding day by exactly 1. The first day of the period is
-            exempted from this rule[citation:5].</p>
+            exempted from this rule.</p>
         <p>Return the number of smooth descent periods.</p>
 
         <div class="visual-container">
@@ -638,7 +646,7 @@
                 <p><strong>Output:</strong> 7</p>
                 <p><strong>Explanation:</strong> There are 7 smooth descent periods:<br>
                     [3], [2], [1], [4], [3,2], [2,1], and [3,2,1]<br>
-                    Note that a period with one day is a smooth descent period by the definition[citation:5].</p>
+                    Note that a period with one day is a smooth descent period by the definition.</p>
             </div>
 
             <div class="visual-item">
@@ -646,14 +654,14 @@
                 <p><strong>Input:</strong> prices = [8,6,7,7]</p>
                 <p><strong>Output:</strong> 4</p>
                 <p><strong>Explanation:</strong> There are 4 smooth descent periods: [8], [6], [7], and [7]<br>
-                    Note that [8,6] is not a smooth descent period as 8 - 6 ≠ 1[citation:5].</p>
+                    Note that [8,6] is not a smooth descent period as 8 - 6 ≠ 1.</p>
             </div>
 
             <div class="visual-item">
                 <h4>Example 3</h4>
                 <p><strong>Input:</strong> prices = [1]</p>
                 <p><strong>Output:</strong> 1</p>
-                <p><strong>Explanation:</strong> There is 1 smooth descent period: [1][citation:5]</p>
+                <p><strong>Explanation:</strong> There is 1 smooth descent period: [1]</p>
             </div>
         </div>
 
@@ -682,12 +690,12 @@
 
         <div class="callout warning">
             <strong>Important:</strong> While the problem can be solved with dynamic programming, many find the sliding
-            window approach more intuitive for this problem[citation:2]. The dynamic programming tag might be misleading
+            window approach more intuitive for this problem. The dynamic programming tag might be misleading
             as the optimal solution doesn't require storing a full DP array.
         </div>
 
         <h2>Approach 1: Sliding Window / Counter (Optimal)</h2>
-        <p>This is the most efficient approach with O(n) time and O(1) space[citation:1]. We maintain a counter that
+        <p>This is the most efficient approach with O(n) time and O(1) space. We maintain a counter that
             tracks the length of the current smooth descent segment.</p>
 
         <h3>Algorithm Steps</h3>
@@ -726,7 +734,7 @@
             </tbody>
         </table>
         <p>Where n is the number of days (length of prices array). Single pass through the array with constant extra
-            space[citation:1].</p>
+            space.</p>
 
         <div class="code-container">
             <div class="code-header">
@@ -799,7 +807,7 @@
                 <strong>Why This Works:</strong> At each day <code>i</code>, <code>dp</code> counts how many smooth
                 descent periods end at day <code>i</code>. When we have a smooth descent, all periods ending at day
                 <code>i-1</code> can be extended to include day <code>i</code>, plus the single-day period at
-                <code>i</code>. This elegant approach avoids storing the entire DP array[citation:1].
+                <code>i</code>. This elegant approach avoids storing the entire DP array.
             </div>
         </div>
 
@@ -807,7 +815,7 @@
 
         <h2>Approach 2: Mathematical Formula for Contiguous Segments</h2>
         <p>Find all maximal smooth descent segments and use the formula for the sum of 1 + 2 + ... + L = L(L+1)/2 for
-            each segment[citation:5].</p>
+            each segment.</p>
 
         <h3>Algorithm Steps</h3>
         <ol>
@@ -846,7 +854,7 @@
                 </tr>
             </tbody>
         </table>
-        <p>Single pass through the array with constant extra space[citation:5].</p>
+        <p>Single pass through the array with constant extra space.</p>
 
         <div class="code-container">
             <div class="code-header">
@@ -881,7 +889,8 @@
                     <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span> {
     <span class="code-token-keyword">public</span> <span class="code-token-keyword">long</span> <span class="code-token-function">getDescentPeriods</span>(<span class="code-token-keyword">int</span>[] prices) {
         <span class="code-token-keyword">int</span> n = prices.length;
-        <span class="code-token-keyword">long</span> ans = <span class="code-token-number">0</span>, i = <span class="code-token-number">0</span>;
+        <span class="code-token-keyword">long</span> ans = 0;
+        <span class="code-token-keyword">int</span> i = 0;
         <span class="code-token-keyword">while</span> (i < n) {
             <span class="code-token-keyword">long</span> l = <span class="code-token-number">1</span>;
             i++;
@@ -915,14 +924,14 @@
             <div class="callout note">
                 <strong>Formula Insight:</strong> For a contiguous smooth descent segment of length L, the number of
                 subarrays is 1 + 2 + 3 + ... + L = L(L+1)/2. This approach explicitly finds each segment and applies
-                this formula[citation:5].
+                this formula.
             </div>
         </div>
 
         <hr />
 
         <h2>Approach 3: Dynamic Programming (Full DP Array)</h2>
-        <p>Traditional dynamic programming approach storing DP values for each day[citation:5].</p>
+        <p>Traditional dynamic programming approach storing DP values for each day.</p>
 
         <h3>Algorithm Steps</h3>
         <ol>
@@ -960,7 +969,7 @@
                 </tr>
             </tbody>
         </table>
-        <p>Single pass through the array but requires O(n) space for the DP array[citation:5].</p>
+        <p>Single pass through the array but requires O(n) space for the DP array.</p>
 
         <div class="code-container">
             <div class="code-header">
@@ -1026,7 +1035,7 @@
             <div class="callout note">
                 <strong>DP Insight:</strong> This approach makes the recurrence relation explicit:
                 <code>dp[i] = 1 + (dp[i-1] if smooth descent continues else 0)</code>. While correct, it uses O(n) space
-                where O(1) space is possible[citation:5].
+                where O(1) space is possible.
             </div>
         </div>
 
@@ -1135,7 +1144,7 @@
 
         <div class="callout warning">
             <strong>Tag Controversy:</strong> Some argue that the "Dynamic Programming" tag for this problem is
-            misleading, as the optimal solution is more naturally a sliding window/two pointers approach[citation:2].
+            misleading, as the optimal solution is more naturally a sliding window/two pointers approach.
             While DP is possible, it's not the most intuitive solution for this problem.
         </div>
 
@@ -1159,12 +1168,10 @@ Each day is its own period, no multi-day periods
 [1],[3],[5],[7],[9]</code></pre>
 
         <h3>4. Mixed Pattern</h3>
-        <pre><code>Input: [8,7,6,8,7,6,5] → Output: 13
+        <pre><code>Input: [8,7,6,8,7,6,5] → Output: 16
 Segments: [8,7,6] (length 3 → 6 periods), [8,7,6,5] (length 4 → 10 periods)
-But careful: Actually two separate segments: [8,7,6] and [8,7,6,5] starting at index 3
-Total: 6 + (10-3) = 13? Let's compute properly:
-Using sliding window: 1+2+3+1+2+3+4 = 16? Wait, recalculate:
-Actually trace it: 1,2,3,1,2,3,4 → sum = 16</code></pre>
+Total: 6 + 10 = 16
+Counter values: 1,2,3,1,2,3,4 → sum = 16</code></pre>
 
         <h3>5. Large Arrays</h3>
         <pre><code>Input: [100000,99999,99998,...,1] (length 100000)
@@ -1186,14 +1193,14 @@ Must use 64-bit integers (long long in C++, long in Java)</code></pre>
                 <summary>1. Why does every single day count as a smooth descent period?</summary>
                 <p>The problem definition states: "A smooth descent period consists of one or more contiguous days...
                     The first day of the period is exempted from this rule." This means a single day has no preceding
-                    day to compare with, so it automatically qualifies[citation:5].</p>
+                    day to compare with, so it automatically qualifies.</p>
             </details>
 
             <details>
                 <summary>2. What's the difference between the sliding window and DP approaches?</summary>
                 <p>The sliding window approach (Approach 1) uses O(1) space by keeping only a counter. The DP approach
                     (Approach 3) uses O(n) space storing values for each day. Both have O(n) time, but sliding window is
-                    more space-efficient[citation:1][citation:5].</p>
+                    more space-efficient.</p>
             </details>
 
             <details>
@@ -1204,7 +1211,7 @@ Must use 64-bit integers (long long in C++, long in Java)</code></pre>
                     <br>• L-1 two-day periods
                     <br>• ...
                     <br>• 1 L-day period
-                    <br>Sum = 1 + 2 + 3 + ... + L = L(L+1)/2[citation:5]
+                    <br>Sum = 1 + 2 + 3 + ... + L = L(L+1)/2
                 </p>
             </details>
 

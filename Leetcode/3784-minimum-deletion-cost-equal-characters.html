@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>3784: Minimum Deletion Cost to Make All Characters Equal</title>
     <meta name="description"
-        content="LeetCode 3784 - Minimum Deletion Cost to Make All Characters Equal. Learn multiple approaches: frequency array, greedy algorithm, sliding window technique. Code in C++, Java, Python.">
+        content="LeetCode 3784 - Minimum Deletion Cost to Make All Characters Equal. Learn multiple approaches: frequency array, trying every letter, dynamic programming. Code in C++, Java, Python.">
     <meta name="keywords"
         content="LeetCode 3784, Minimum Deletion Cost to Make All Characters Equal, string manipulation, deletion cost, greedy algorithm, frequency array, algorithm solution, Algopush, coding interview preparation, dynamic programming, leetcode medium, leetcode daily challenge, leetcode practice, coding interview questions">
     <meta name="author" content="Piyush Kumar, Algopush">
@@ -28,7 +28,7 @@
     <!-- Open Graph / Social Media Meta Tags -->
     <meta property="og:title" content="LeetCode 3784: Minimum Deletion Cost to Make All Characters Equal">
     <meta property="og:description"
-        content="Master the Minimum Deletion Cost problem with frequency array and greedy approaches. Code in C++, Java, Python with detailed explanations.">
+        content="Master the Minimum Deletion Cost problem with frequency array and dynamic programming approaches. Code in C++, Java, Python with detailed explanations.">
     <meta property="og:image" content="https://algopush.com/Leetcode/Images/3784.png">
     <meta property="og:url" content="https://algopush.com/Leetcode/3784-minimum-deletion-cost-equal-characters.html">
     <meta property="og:type" content="article">
@@ -54,7 +54,7 @@
         "url": "https://algopush.com/"
       },
       "datePublished": "2025-12-25",
-      "dateModified": "2025-12-25",
+      "dateModified": "2026-12-26",
       "publisher": {
         "@type": "Organization",
         "name": "Algopush",
@@ -579,6 +579,14 @@
             }
         }
     </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
 </head>
 
 <body>
@@ -620,8 +628,7 @@
         <div class="callout tip">
             <strong>Pro Tip:</strong> This problem can be solved optimally with O(n) time and O(1) space using a
             frequency array approach. The key insight is that to minimize deletion cost, we should keep the character
-            with the highest total deletion cost and delete all others. Alternatively, we can use a greedy approach by
-            keeping the most expensive character in each group of consecutive characters.
+            with the highest total deletion cost and delete all others. Keeping the most expensive character of each consecutive group does not work, because the final string may contain only one distinct letter.
         </div>
 
         <h2>Problem Statement</h2>
@@ -686,8 +693,7 @@
             <li>Equivalently, we can think: <strong>minimum deletion cost = total cost - max(cost_sum for each
                     character)</strong></li>
         </ol>
-        <p>Alternative approach: For each group of consecutive identical characters, keep only the most expensive one in
-            that group and delete the rest.</p>
+        <p>Alternative approach: try each of the 26 letters as the one to keep, and add up the cost of deleting everything else.</p>
 
         <div class="callout warning">
             <strong>Important:</strong> The problem requires the resulting string to be non-empty. This means we must
@@ -695,7 +701,7 @@
             cases with different characters, we choose one character type to keep entirely.
         </div>
 
-        <h2>Approach 1: Frequency Array (Your Approach - Optimal)</h2>
+        <h2>Approach 1: Frequency Array (Optimal)</h2>
         <p>Calculate the total cost of deleting all characters, then for each character (a-z), calculate the total cost
             of keeping that character. The minimum deletion cost is total cost minus the maximum keep cost.</p>
 
@@ -738,7 +744,7 @@
 
         <div class="code-container">
             <div class="code-header">
-                <span class="code-filename">Frequency Array Approach (Your Solution)</span>
+                <span class="code-filename">Frequency Array Approach</span>
                 <button class="code-copy">Copy Code</button>
             </div>
             <div class="code-tabs">
@@ -818,30 +824,25 @@
 
         <hr />
 
-        <h2>Approach 2: Greedy by Character Groups</h2>
-        <p>Process the string in groups of consecutive identical characters. For each group, keep only the character
-            with the maximum cost and delete the rest.</p>
+        <h2>Approach 2: Try Every Letter</h2>
+        <p>Apply the definition directly. Pick a letter to keep, add the cost of deleting every other character, and take the
+            smallest total over all 26 letters.</p>
 
         <h3>Algorithm Steps</h3>
         <ol>
-            <li>Initialize <code>total_cost = 0</code> and <code>i = 0</code></li>
-            <li>While <code>i < n</code>:
+            <li>For each letter from 'a' to 'z':
                 <ul>
-                    <li>Start new group with character <code>s[i]</code></li>
-                    <li>Track <code>group_max = cost[i]</code> and <code>group_sum = cost[i]</code></li>
-                    <li>Move <code>i</code> to next character while same character</li>
-                    <li>For each same character, update <code>group_max</code> and <code>group_sum</code></li>
-                    <li>Add <code>group_sum - group_max</code> to <code>total_cost</code> (delete all but max)</li>
+                    <li>Add <code>cost[i]</code> for every position where <code>s[i]</code> is a different letter</li>
+                    <li>Update the best answer with this total</li>
                 </ul>
             </li>
-            <li>Return <code>total_cost</code></li>
+            <li>Return the best answer</li>
         </ol>
 
         <h3>How It Works</h3>
-        <p>This approach works because in the final string, all characters must be equal. If we have consecutive
-            identical characters, we need to keep only one of them (the most expensive) to minimize cost. For different
-            characters in different groups, we'll eventually need to delete entire groups except for one character type.
-        </p>
+        <p>The final string uses a single letter, so one of the 26 choices is optimal. A letter that does not appear in
+            <code>s</code> would mean deleting everything. That always costs more than keeping a letter that does appear, so it
+            never wins and the result is never empty.</p>
 
         <h3>Complexity Analysis</h3>
         <table>
@@ -853,16 +854,16 @@
             </thead>
             <tbody>
                 <tr>
-                    <td>O(n)</td>
+                    <td>O(26 × n)</td>
                     <td>O(1)</td>
                 </tr>
             </tbody>
         </table>
-        <p>Single pass through the string with constant extra variables.</p>
+        <p>One pass per letter with constant extra variables.</p>
 
         <div class="code-container">
             <div class="code-header">
-                <span class="code-filename">Greedy Group Approach</span>
+                <span class="code-filename">Try Every Letter Approach</span>
                 <button class="code-copy">Copy Code</button>
             </div>
             <div class="code-tabs">
@@ -875,92 +876,60 @@
                 <div class="tab-content active" id="cpp-greedy-tab">
                     <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span> {
 <span class="code-token-keyword">public</span>:
-    <span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span> <span class="code-token-function">minCost</span>(string s, vector<<span class="code-token-keyword">int</span>>& cost) {
-        <span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span> total = <span class="code-token-number">0</span>;
-        <span class="code-token-keyword">int</span> n = s.<span class="code-token-function">length</span>();
-        <span class="code-token-keyword">int</span> i = <span class="code-token-number">0</span>;
+    <span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span> minCost(<span class="code-token-keyword">string</span> s, vector&lt;<span class="code-token-keyword">int</span>&gt;&amp; cost) {
+        <span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span> best = LLONG_MAX;
         
-        <span class="code-token-keyword">while</span> (i < n) {
-            <span class="code-token-keyword">char</span> current_char = s[i];
-            <span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span> group_sum = <span class="code-token-number">0</span>;
-            <span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span> group_max = <span class="code-token-number">0</span>;
-            
-            <span class="code-token-comment">// Process all consecutive same characters</span>
-            <span class="code-token-keyword">while</span> (i < n && s[i] == current_char) {
-                group_sum += cost[i];
-                <span class="code-token-keyword">if</span> (cost[i] > group_max) {
-                    group_max = cost[i];
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">char</span> keep = 'a'; keep &lt;= 'z'; keep++) {
+            <span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span> total = 0;
+            <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> i = 0; i &lt; s.length(); i++) {
+                <span class="code-token-keyword">if</span> (s[i] != keep) {
+                    total += cost[i];  <span class="code-token-comment">// delete every other letter</span>
                 }
-                i++;
             }
-            
-            <span class="code-token-comment">// Add cost of deleting all but the most expensive in this group</span>
-            total += (group_sum - group_max);
+            best = min(best, total);
         }
         
-        <span class="code-token-keyword">return</span> total;
+        <span class="code-token-keyword">return</span> best;
     }
 };</code></pre>
                 </div>
 
                 <div class="tab-content" id="java-greedy-tab">
                     <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span> {
-    <span class="code-token-keyword">public</span> <span class="code-token-keyword">long</span> <span class="code-token-function">minCost</span>(String s, <span class="code-token-keyword">int</span>[] cost) {
-        <span class="code-token-keyword">long</span> total = <span class="code-token-number">0</span>;
-        <span class="code-token-keyword">int</span> n = s.<span class="code-token-function">length</span>();
-        <span class="code-token-keyword">int</span> i = <span class="code-token-number">0</span>;
+    <span class="code-token-keyword">public</span> <span class="code-token-keyword">long</span> minCost(String s, <span class="code-token-keyword">int</span>[] cost) {
+        <span class="code-token-keyword">long</span> best = Long.MAX_VALUE;
         
-        <span class="code-token-keyword">while</span> (i < n) {
-            <span class="code-token-keyword">char</span> currentChar = s.<span class="code-token-function">charAt</span>(i);
-            <span class="code-token-keyword">long</span> groupSum = <span class="code-token-number">0</span>;
-            <span class="code-token-keyword">long</span> groupMax = <span class="code-token-number">0</span>;
-            
-            <span class="code-token-comment">// Process all consecutive same characters</span>
-            <span class="code-token-keyword">while</span> (i < n && s.<span class="code-token-function">charAt</span>(i) == currentChar) {
-                groupSum += cost[i];
-                <span class="code-token-keyword">if</span> (cost[i] > groupMax) {
-                    groupMax = cost[i];
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">char</span> keep = 'a'; keep &lt;= 'z'; keep++) {
+            <span class="code-token-keyword">long</span> total = 0;
+            <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> i = 0; i &lt; s.length(); i++) {
+                <span class="code-token-keyword">if</span> (s.charAt(i) != keep) {
+                    total += cost[i];  <span class="code-token-comment">// delete every other letter</span>
                 }
-                i++;
             }
-            
-            <span class="code-token-comment">// Add cost of deleting all but the most expensive in this group</span>
-            total += (groupSum - groupMax);
+            best = Math.min(best, total);
         }
         
-        <span class="code-token-keyword">return</span> total;
+        <span class="code-token-keyword">return</span> best;
     }
 }</code></pre>
                 </div>
 
                 <div class="tab-content" id="python-greedy-tab">
                     <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span>:
-    <span class="code-token-keyword">def</span> <span class="code-token-function">minCost</span>(self, s: <span class="code-token-keyword">str</span>, cost: list[<span class="code-token-keyword">int</span>]) -> <span class="code-token-keyword">int</span>:
-        total = <span class="code-token-number">0</span>
-        n = len(s)
-        i = <span class="code-token-number">0</span>
+    <span class="code-token-keyword">def</span> minCost(self, s: str, cost: list[int]) -&gt; int:
+        best = float('inf')
         
-        <span class="code-token-keyword">while</span> i < n:
-            current_char = s[i]
-            group_sum = <span class="code-token-number">0</span>
-            group_max = <span class="code-token-number">0</span>
-            
-            <span class="code-token-comment"># Process all consecutive same characters</span>
-            <span class="code-token-keyword">while</span> i < n <span class="code-token-keyword">and</span> s[i] == current_char:
-                group_sum += cost[i]
-                group_max = max(group_max, cost[i])
-                i += <span class="code-token-number">1</span>
-            
-            <span class="code-token-comment"># Add cost of deleting all but the most expensive in this group</span>
-            total += (group_sum - group_max)
+        <span class="code-token-keyword">for</span> keep <span class="code-token-keyword">in</span> set(s):
+            <span class="code-token-comment"># Delete every other letter</span>
+            total = sum(c <span class="code-token-keyword">for</span> ch, c <span class="code-token-keyword">in</span> zip(s, cost) <span class="code-token-keyword">if</span> ch != keep)
+            best = min(best, total)
         
-        <span class="code-token-keyword">return</span> total</code></pre>
+        <span class="code-token-keyword">return</span> best</code></pre>
                 </div>
             </div>
             <div class="callout note">
-                <strong>Greedy Insight:</strong> This approach works because in the optimal solution, for each group of
-                consecutive identical characters, we keep only the most expensive one. This is actually equivalent to
-                Approach 1 but provides a different perspective on the problem.
+                <strong>Common Mistake:</strong> Keeping the most expensive character in each consecutive group looks similar, but it solves a
+                different problem. For "aaabbb" it would leave "ab", which does not consist of equal characters.
             </div>
         </div>
 
@@ -1067,7 +1036,7 @@
         
         <span class="code-token-comment">// dp[ch] = minimum cost to make all characters equal to character 'a' + ch</span>
         <span class="code-token-keyword">long</span>[] dp = <span class="code-token-keyword">new</span> <span class="code-token-keyword">long</span>[<span class="code-token-number">26</span>];
-        Arrays.<span class="code-token-function">fill</span>(dp, Long.MAX_VALUE);
+        <span class="code-token-comment">// Before any character is read, every target costs 0 (Java arrays start at 0)</span>
         
         <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> i = <span class="code-token-number">0</span>; i < n; i++) {
             <span class="code-token-keyword">int</span> currentChar = s.<span class="code-token-function">charAt</span>(i) - <span class="code-token-string">'a'</span>;
@@ -1106,7 +1075,7 @@
         n = len(s)
         
         <span class="code-token-comment"># dp[ch] = minimum cost to make all characters equal to character ch</span>
-        dp = [float(<span class="code-token-string">'inf'</span>)] * <span class="code-token-number">26</span>
+        dp = [0] * 26
         
         <span class="code-token-keyword">for</span> i <span class="code-token-keyword">in</span> range(n):
             current_char = ord(s[i]) - ord(<span class="code-token-string">'a'</span>)
@@ -1282,11 +1251,11 @@
                     <td>Optimal solution, simple implementation</td>
                 </tr>
                 <tr>
-                    <td><strong>Greedy by Groups</strong></td>
-                    <td>O(n)</td>
+                    <td><strong>Try Every Letter</strong></td>
+                    <td>O(26 × n)</td>
                     <td>O(1)</td>
-                    <td>For each consecutive group, keep only the most expensive</td>
-                    <td>When thinking about consecutive characters</td>
+                    <td>Compute the deletion cost for each letter we could keep</td>
+                    <td>First solution, and checking faster ones</td>
                 </tr>
                 <tr>
                     <td><strong>Dynamic Programming</strong></td>
@@ -1301,8 +1270,7 @@
         <div class="callout tip">
             <strong>Recommendation:</strong> For interviews and practical use, the Frequency Array approach (Approach 1)
             is optimal in both time and space complexity. It's intuitive: to minimize deletion cost, keep the character
-            that would be most expensive to delete. The Greedy approach provides an alternative perspective that's also
-            efficient.
+            that would be most expensive to delete. Trying every letter is a good first answer, and it is still linear.
         </div>
 
         <hr />
@@ -1341,23 +1309,15 @@ Result = 2×10^9 - 10^9 = 10^9
 Must use 64-bit integers to avoid overflow</code></pre>
 
         <h3>6. Consecutive Identical Characters</h3>
-        <pre><code>Input: s = "aaabbb", cost = [1,2,3,4,5,6] → Output: 10
-Greedy approach: 
-  Group 'aaa': keep max=3, delete 1+2 = 3
-  Group 'bbb': keep max=6, delete 4+5 = 9
-  Total = 3 + 9 = 12? Wait, this is wrong
-  
-Frequency approach:
-  Total = 1+2+3+4+5+6 = 21
-  'a' = 1+2+3 = 6
-  'b' = 4+5+6 = 15
-  Result = 21 - 15 = 6 (keep 'b', delete all 'a's)</code></pre>
+        <pre><code>Input: s = "aaabbb", cost = [1,2,3,4,5,6] → Output: 6
+Total = 1+2+3+4+5+6 = 21
+'a' = 1+2+3 = 6
+'b' = 4+5+6 = 15
+Result = 21 - 15 = 6 (keep 'b', delete all 'a's)</code></pre>
 
         <div class="callout warning">
-            <strong>Important:</strong> The Greedy by Groups approach (Approach 2) and the Frequency Array approach
-            (Approach 1) can give different results! The Greedy approach minimizes cost within each group, but doesn't
-            consider that we might want to delete entire groups. The Frequency Array approach gives the correct global
-            optimum.
+            <strong>Important:</strong> Do not treat each consecutive group separately. Keeping one character per group
+            would leave several different letters. The choice of letter has to be made once for the whole string.
         </div>
 
         <hr />
@@ -1399,10 +1359,8 @@ Frequency approach:
             </details>
 
             <details>
-                <summary>6. What's wrong with the Greedy by Groups approach?</summary>
-                <p>The Greedy approach minimizes cost within each group but doesn't consider that we might want to
-                    delete entire groups. It assumes we'll keep at least one character from each group, but the optimal
-                    solution might delete all characters of certain types entirely.</p>
+                <summary>6. Can we solve this by handling each consecutive group separately?</summary>
+                <p>No. That keeps at least one character from every group, so the result can still contain different letters. For "aaabbb" it would leave "ab". The optimal solution deletes every character except the chosen letter.</p>
             </details>
 
             <details>
@@ -1419,9 +1377,7 @@ Frequency approach:
 
             <details>
                 <summary>9. Is there a brute force approach?</summary>
-                <p>Yes, try keeping each character type (26 possibilities), calculate deletion cost for each, take
-                    minimum. This is O(26 × n) which is essentially O(n) and similar to our frequency array approach.
-                </p>
+                <p>Yes, Approach 2 is the direct one: O(26 × n) time, which is still linear. The frequency array gets the same answer in one pass.</p>
             </details>
 
             <details>

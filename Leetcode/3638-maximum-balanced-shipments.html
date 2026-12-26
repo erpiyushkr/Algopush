@@ -40,7 +40,7 @@
             "url": "https://algopush.com"
         },
         "datePublished": "2025-08-03",
-        "dateModified": "2025-08-03",
+        "dateModified": "2026-12-26",
         "publisher": {
             "@type": "Organization",
             "name": "Algopush",
@@ -570,6 +570,14 @@
       }
     }
     </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
 </head>
 <body>
     <div id="header"></div>
@@ -639,15 +647,10 @@
             <div class="visual-item">
                 <h4>Example 3</h4>
                 <p><strong>Input:</strong> weight = [10,1,2,3,4,5]</p>
-                <p><strong>Output:</strong> 3</p>
+                <p><strong>Output:</strong> 1</p>
                 <p><strong>Explanation:</strong> 
-                    Shipment 1: [10,1] → 1<10<br>
-                    Shipment 2: [2,3] → 3>2 (invalid)<br>
-                    Shipment 3: [4,5] → 5>4 (invalid)<br>
-                    Better: [10,1], [2,3,4] (4<3? invalid)<br>
-                    Optimal: [10,1] (count=1), [2,3] (invalid), [4,5] (invalid)<br>
-                    Correct solution: [10,1] (1<10), [2,3] (3>2 invalid), [4,5] (5>4 invalid) → 1<br>
-                    Actually: The example output 3 is incorrect. The correct output for this input is 1.
+                    [10,1] is balanced because 1 &lt; 10.<br>
+                    The remaining parcels [2,3,4,5] are increasing, so no shipment inside them can end below its maximum.
                 </p>
             </div>
         </div>
@@ -666,16 +669,16 @@
         <ol>
             <li>Short shipments are better - a shipment of size 2 is easiest to balance</li>
             <li>We can always form a balanced shipment with two parcels if the second is smaller than the first</li>
-            <li>For larger shipments, the last element must be smaller than the current maximum</li>
-            <li>Greedy approach works: take the smallest possible shipments starting from left</li>
+            <li>A shipment first becomes balanced at the first parcel that is lighter than the maximum so far</li>
+            <li>Greedy approach works: scan from the left and close a shipment as soon as it becomes balanced</li>
         </ol>
         
         <div class="callout warning">
             <strong>Important:</strong> The constraint (last element < max element) means single-element shipments are never valid since max = last.
         </div>
         
-        <h2>Brute Force Approach (TLE for Large Inputs)</h2>
-        <p>Try all possible shipment combinations using recursion:</p>
+        <h2>Memoized Search (Slow for Large Inputs)</h2>
+        <p>Try every possible shipment from every start, and cache the best count for each start:</p>
         
         <h3>Algorithm Steps</h3>
         <ol>
@@ -695,7 +698,7 @@
             </thead>
             <tbody>
                 <tr>
-                    <td>O(n×2<sup>n</sup>)</td>
+                    <td>O(n<sup>2</sup>)</td>
                     <td>O(n)</td>
                 </tr>
             </tbody>
@@ -720,7 +723,7 @@
         <span class="code-token-keyword">int</span> n = weights.size();
         vector<<span class="code-token-keyword">int</span>> dp(n, -1);
         
-        function<<span class="code-token-keyword">int</span>(<span class="code-token-keyword">int</span>)> dfs = [&](https://algopush.com/Leetcode/<span class="code-token-keyword">int</span> start) {
+        function<<span class="code-token-keyword">int</span>(<span class="code-token-keyword">int</span>)> dfs = [&](<span class="code-token-keyword">int</span> start) {
             <span class="code-token-keyword">if</span> (start >= n) <span class="code-token-keyword">return</span> 0;
             <span class="code-token-keyword">if</span> (dp[start] != -1) <span class="code-token-keyword">return</span> dp[start];
             
@@ -815,31 +818,29 @@
                 </div>
             </div>
             <div class="callout danger">
-                <strong>Warning:</strong> This solution will time out for large inputs (n > 1000) due to exponential time complexity.
+                <strong>Warning:</strong> This solution is quadratic, so it is too slow when n is around 10^5. The recursion can also be n levels deep.
             </div>
         </div>
         
         <hr />
         
         <h2>Greedy Approach (Optimal O(n) Solution)</h2>
-        <p>This approach leverages the observation that smaller shipments give more balanced shipments:</p>
+        <p>Close a shipment the moment it becomes balanced. That leaves as many parcels as possible for later shipments:</p>
         
         <h3>Algorithm Steps</h3>
         <ol>
-            <li>Traverse parcels from left to right</li>
-            <li>Track current shipment's maximum weight</li>
-            <li>For each parcel:
+            <li>Traverse parcels from left to right, tracking the maximum weight of the current shipment</li>
+            <li>If the current parcel is lighter than that maximum, the shipment ending here is balanced:
                 <ul>
-                    <li>If adding to current shipment maintains balance (current weight < current max), continue</li>
-                    <li>Otherwise, finalize current shipment and start a new one</li>
+                    <li>Count it</li>
+                    <li>Reset the maximum so the next parcel starts a new shipment</li>
                 </ul>
             </li>
-            <li>Specifically: Start new shipment when current weight >= current shipment max</li>
-            <li>Count shipments where last element < max</li>
+            <li>Otherwise, update the maximum and continue</li>
         </ol>
-        
+
         <h3>Why This Works</h3>
-        <p>By always starting a new shipment when we encounter a weight >= current max, we ensure we maximize the number of valid shipments.</p>
+        <p>Take any optimal answer and look at its first shipment. The greedy shipment ends at the earliest index where a balanced shipment can end, so it never ends later. Swapping it in keeps the count the same and leaves the rest untouched. Repeating the argument shows greedy is optimal.</p>
         
         <h3>Complexity Analysis</h3>
         <table>
@@ -872,34 +873,18 @@
                 <div class="tab-content active" id="cpp-greedy-tab">
                     <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span> {
 <span class="code-token-keyword">public</span>:
-    <span class="code-token-keyword">int</span> <span class="code-token-function">maxBalancedShipments</span>(vector<<span class="code-token-keyword">int</span>>& weights) {
-        <span class="code-token-keyword">int</span> n = weights.size();
+    <span class="code-token-keyword">int</span> maxBalancedShipments(vector&lt;<span class="code-token-keyword">int</span>&gt;&amp; weights) {
         <span class="code-token-keyword">int</span> count = 0;
-        <span class="code-token-keyword">int</span> i = 0;
+        <span class="code-token-keyword">int</span> currentMax = 0;  <span class="code-token-comment">// 0 means no open shipment (weights are positive)</span>
         
-        <span class="code-token-keyword">while</span> (i < n) {
-            <span class="code-token-keyword">int</span> j = i;  <span class="code-token-comment">// Start of shipment</span>
-            <span class="code-token-keyword">int</span> currentMax = weights[i];
-            
-            <span class="code-token-comment">// Extend shipment as far as possible</span>
-            <span class="code-token-keyword">while</span> (i < n) {
-                <span class="code-token-comment">// Update current maximum in shipment</span>
-                currentMax = max(currentMax, weights[i]);
-                
-                <span class="code-token-comment">// If next parcel exists and is less than currentMax, can extend</span>
-                <span class="code-token-keyword">if</span> (i + 1 < n && weights[i + 1] < currentMax) {
-                    i++;
-                } <span class="code-token-keyword">else</span> {
-                    <span class="code-token-keyword">break</span>;
-                }
-            }
-            
-            <span class="code-token-comment">// Check if we have a valid shipment (at least 2 parcels and last < max)</span>
-            <span class="code-token-keyword">if</span> (i > j && weights[i] < currentMax) {
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> weight : weights) {
+            <span class="code-token-keyword">if</span> (weight &lt; currentMax) {
+                <span class="code-token-comment">// Lighter than the maximum: close a balanced shipment here</span>
                 count++;
+                currentMax = 0;
+            } <span class="code-token-keyword">else</span> {
+                currentMax = weight;
             }
-            
-            i++;  <span class="code-token-comment">// Move to next parcel</span>
         }
         
         <span class="code-token-keyword">return</span> count;
@@ -909,33 +894,18 @@
                 
                 <div class="tab-content" id="java-greedy-tab">
                     <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span> {
-    <span class="code-token-keyword">public</span> <span class="code-token-keyword">int</span> <span class="code-token-function">maxBalancedShipments</span>(<span class="code-token-keyword">int</span>[] weights) {
-        <span class="code-token-keyword">int</span> n = weights.length;
+    <span class="code-token-keyword">public</span> <span class="code-token-keyword">int</span> maxBalancedShipments(<span class="code-token-keyword">int</span>[] weights) {
         <span class="code-token-keyword">int</span> count = 0;
-        <span class="code-token-keyword">int</span> i = 0;
+        <span class="code-token-keyword">int</span> currentMax = 0;  <span class="code-token-comment">// 0 means no open shipment (weights are positive)</span>
         
-        <span class="code-token-keyword">while</span> (i < n) {
-            <span class="code-token-keyword">int</span> start = i;
-            <span class="code-token-keyword">int</span> currentMax = weights[i];
-            
-            <span class="code-token-comment">// Extend shipment while maintaining balance condition</span>
-            <span class="code-token-keyword">while</span> (i < n) {
-                currentMax = Math.max(currentMax, weights[i]);
-                
-                <span class="code-token-comment">// Check if we can include next parcel</span>
-                <span class="code-token-keyword">if</span> (i + 1 < n && weights[i + 1] < currentMax) {
-                    i++;
-                } <span class="code-token-keyword">else</span> {
-                    <span class="code-token-keyword">break</span>;
-                }
-            }
-            
-            <span class="code-token-comment">// Validate shipment (must have at least 2 parcels and last < max)</span>
-            <span class="code-token-keyword">if</span> (i > start && weights[i] < currentMax) {
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> weight : weights) {
+            <span class="code-token-keyword">if</span> (weight &lt; currentMax) {
+                <span class="code-token-comment">// Lighter than the maximum: close a balanced shipment here</span>
                 count++;
+                currentMax = 0;
+            } <span class="code-token-keyword">else</span> {
+                currentMax = weight;
             }
-            
-            i++;
         }
         
         <span class="code-token-keyword">return</span> count;
@@ -945,30 +915,17 @@
                 
                 <div class="tab-content" id="python-greedy-tab">
                     <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span>:
-    <span class="code-token-keyword">def</span> <span class="code-token-function">maxBalancedShipments</span>(self, weights: List[<span class="code-token-keyword">int</span>]) -> <span class="code-token-keyword">int</span>:
-        n = len(weights)
+    <span class="code-token-keyword">def</span> maxBalancedShipments(self, weights: List[int]) -&gt; int:
         count = 0
-        i = 0
+        current_max = 0  <span class="code-token-comment"># 0 means no open shipment (weights are positive)</span>
         
-        <span class="code-token-keyword">while</span> i < n:
-            start = i
-            current_max = weights[i]
-            
-            <span class="code-token-comment"># Extend shipment as far as possible</span>
-            <span class="code-token-keyword">while</span> i < n:
-                current_max = max(current_max, weights[i])
-                
-                <span class="code-token-comment"># Check if we can include next parcel</span>
-                <span class="code-token-keyword">if</span> i + 1 < n <span class="code-token-keyword">and</span> weights[i + 1] < current_max:
-                    i += 1
-                <span class="code-token-keyword">else</span>:
-                    <span class="code-token-keyword">break</span>
-            
-            <span class="code-token-comment"># Check if shipment is valid (size > 1 and last < max)</span>
-            <span class="code-token-keyword">if</span> i > start <span class="code-token-keyword">and</span> weights[i] < current_max:
+        <span class="code-token-keyword">for</span> weight <span class="code-token-keyword">in</span> weights:
+            <span class="code-token-keyword">if</span> weight &lt; current_max:
+                <span class="code-token-comment"># Lighter than the maximum: close a balanced shipment here</span>
                 count += 1
-            
-            i += 1  <span class="code-token-comment"># Move to next parcel</span>
+                current_max = 0
+            <span class="code-token-keyword">else</span>:
+                current_max = weight
         
         <span class="code-token-keyword">return</span> count</code></pre>
                 </div>
@@ -1174,46 +1131,44 @@ Explanation: Last element never less than max</code></pre>
         <hr />
         
         <h2>Detailed Explanation of Greedy Approach</h2>
-        <p>The greedy approach works because:</p>
+        <p>Tracing weight = [2,5,1,4,3]:</p>
         
         <div class="visual-container">
             <div class="visual-item">
                 <h4>Step 1</h4>
-                <p>Start at index 0 (weight=2)<br>
-                currentMax = 2</p>
+                <p>weight=2, currentMax=0<br>
+                Open a shipment: currentMax = 2</p>
             </div>
             <div class="visual-item">
                 <h4>Step 2</h4>
-                <p>Move to index 1 (weight=5)<br>
-                currentMax = max(2,5)=5</p>
+                <p>weight=5, currentMax=2<br>
+                Not lighter: currentMax = 5</p>
             </div>
             <div class="visual-item">
                 <h4>Step 3</h4>
-                <p>Check next: weight[2]=1 < 5 → valid<br>
-                Extend shipment: [2,5,1]</p>
+                <p>weight=1 &lt; 5 → balanced<br>
+                Close [2,5,1], count = 1, reset</p>
             </div>
             <div class="visual-item">
                 <h4>Step 4</h4>
-                <p>Check next: weight[3]=4 < 5? 4<5 → valid<br>
-                Extend: [2,5,1,4]</p>
+                <p>weight=4, currentMax=0<br>
+                Open a new shipment: currentMax = 4</p>
             </div>
             <div class="visual-item">
                 <h4>Step 5</h4>
-                <p>Check next: weight[4]=3 < 5? 3<5 → valid<br>
-                Shipment: [2,5,1,4,3] → but last=3 < 5? YES</p>
+                <p>weight=3 &lt; 4 → balanced<br>
+                Close [4,3], count = 2, reset</p>
             </div>
             <div class="visual-item">
-                <h4>Optimization</h4>
-                <p>Better to split early: [2,5,1] → count=1<br>
-                Then [4,3] → count=2<br>
-                Greedy approach prioritizes early splits</p>
+                <h4>Result</h4>
+                <p>Two balanced shipments: [2,5,1] and [4,3]</p>
             </div>
         </div>
         
         <ol>
             <li><strong>Local Optimality:</strong> Forming a shipment as soon as possible allows remaining parcels to form more shipments</li>
             <li><strong>Invariant Maintenance:</strong> By resetting currentMax at each shipment start, we ensure condition validity</li>
-            <li><strong>Termination Condition:</strong> We stop a shipment when next parcel would violate the balance condition</li>
+            <li><strong>Termination Condition:</strong> We close a shipment at the first parcel that is lighter than its maximum</li>
         </ol>
         
         <div class="callout tip">
@@ -1242,7 +1197,7 @@ Explanation: Last element never less than max</code></pre>
             
             <details>
                 <summary>4. How does the greedy approach maximize shipment count?</summary>
-                <p>By finalizing a shipment as soon as we can't extend it further, we free up parcels for additional shipments. Shorter shipments generally yield higher counts than longer ones.</p>
+                <p>By closing a shipment as soon as it is balanced, we leave the most parcels for later shipments. Extending a balanced shipment never helps, because it still counts only once.</p>
             </details>
             
             <details>

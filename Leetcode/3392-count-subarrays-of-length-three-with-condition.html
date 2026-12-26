@@ -51,7 +51,7 @@
         },
         "image": "https://algopush.com/components/MainImage1.png",
         "datePublished": "2025-05-03",
-        "dateModified": "2025-05-03",
+        "dateModified": "2026-12-26",
         "publisher": {
           "@type": "Organization",
           "name": "Algopush",
@@ -67,7 +67,7 @@
         "speakable": {
           "@type": "SpeakableSpecification",
           "xPath": [
-            "https://algopush.com/html/head/title"
+            "/html/head/title"
           ],
           "cssSelector": ["h1", "main p:first-of-type"]
         }
@@ -463,6 +463,14 @@
       }
     }
   </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
 </head>
 
 <body>
@@ -529,18 +537,11 @@
     </div>
 
     <p>
-      <strong>Important Note:</strong> Since we're dealing with integer
-      division, we need to consider that <code>nums[i+1] / 2</code> will
-      truncate any fractional part. This means the condition can only be
-      satisfied when either:
+      <strong>Important Note:</strong> "Exactly half" means no rounding.
+      If the middle element is odd, its half is not an integer, so the condition can never
+      hold. Multiplying both sides by 2 gives <code>2 * (nums[i] + nums[i+2]) == nums[i+1]</code>,
+      which avoids integer division completely.
     </p>
-    <ul>
-      <li><code>nums[i+1]</code> is even, or</li>
-      <li>
-        The sum <code>nums[i] + nums[i+2]</code> exactly matches the truncated
-        value
-      </li>
-    </ul>
 
     <h2>Problem Link</h2>
     <p>
@@ -567,8 +568,8 @@ No other subarrays of length 3 satisfy this condition.
 <b>Explanation:</b>
 The only subarray [1,1,1] doesn't satisfy the condition because:
 1 + 1 = 2
-1 / 2 = 0 (integer division)
-2 ≠ 0, so this subarray is not valid.
+1 / 2 = 0.5
+2 ≠ 0.5, so this subarray is not valid.
         </code></pre>
 
     <div class="callout note">
@@ -650,13 +651,13 @@ The only subarray [1,1,1] doesn't satisfy the condition because:
         <pre><code>
 class Solution {
 public:
-    int countValidSubarrays(vector&lt;int&gt;& nums) {
+    int countSubarrays(vector&lt;int&gt;& nums) {
         int count = 0;
         int n = nums.size();
         
         for (int i = 0; i <= n - 3; i++) {
             // Check if first + third equals half of middle
-            if (nums[i] + nums[i+2] == nums[i+1] / 2) {
+            if (2 * (nums[i] + nums[i+2]) == nums[i+1]) {
                 count++;
             }
         }
@@ -670,7 +671,7 @@ public:
       <div id="java-brute" class="tab-content">
         <pre><code>
 class Solution {
-    public int countValidSubarrays(int[] nums) {
+    public int countSubarrays(int[] nums) {
         int count = 0;
         int n = nums.length;
         
@@ -690,7 +691,7 @@ class Solution {
       <div id="python-brute" class="tab-content">
         <pre><code>
 class Solution:
-    def countValidSubarrays(self, nums: List[int]) -> int:
+    def countSubarrays(self, nums: List[int]) -> int:
         count = 0
         n = len(nums)
         
@@ -705,10 +706,7 @@ class Solution:
     </div>
 
     <div class="callout note">
-      <strong>Implementation Note:</strong> In the Java and Python
-      implementations, we've rewritten the condition using multiplication
-      (<code>2*(a + c) == b</code>) instead of division to avoid potential
-      issues with integer division truncation. This makes the code more
+      <strong>Implementation Note:</strong> All three versions compare <code>2 * (a + c)</code> with the middle element instead of dividing. With integer division, [1,5,1] would be counted by mistake, because 5 / 2 truncates to 2. This makes the code more
       precise and easier to understand.
     </div>
 
@@ -784,7 +782,7 @@ class Solution:
         <pre><code>
 class Solution {
 public:
-    int countValidSubarrays(vector&lt;int&gt;& nums) {
+    int countSubarrays(vector&lt;int&gt;& nums) {
         int count = 0;
         int n = nums.size();
         
@@ -792,7 +790,7 @@ public:
         for (int end = 2; end < n; end++) {
             int start = end - 2;
             // Check the condition for the current window
-            if (nums[start] + nums[end] == nums[start+1] / 2) {
+            if (2 * (nums[start] + nums[end]) == nums[start+1]) {
                 count++;
             }
         }
@@ -806,7 +804,7 @@ public:
       <div id="java-sliding" class="tab-content">
         <pre><code>
 class Solution {
-    public int countValidSubarrays(int[] nums) {
+    public int countSubarrays(int[] nums) {
         int count = 0;
         int n = nums.length;
         
@@ -828,7 +826,7 @@ class Solution {
       <div id="python-sliding" class="tab-content">
         <pre><code>
 class Solution:
-    def countValidSubarrays(self, nums: List[int]) -> int:
+    def countSubarrays(self, nums: List[int]) -> int:
         count = 0
         n = len(nums)
         
@@ -862,70 +860,46 @@ class Solution:
 
     <h3>1. Minimum Length Array</h3>
     <p>When the array has exactly 3 elements:</p>
-    <pre><code><b>Input:</b> [4, 8, 4]
-<b>Output:</b> 1 (4 + 4 == 8 / 2 → 8 == 4? No, wait 8/2 is 4, so 4+4=8, 8/2=4 → 8==4? No)
-Wait, this example is incorrect. Let's try:
+    <pre><code><b>Input:</b> [1, 4, 1]
+<b>Output:</b> 1
+2 * (1 + 1) = 4, which equals the middle element
 
-<b>Input:</b> [3, 6, 3]
-<b>Output:</b> 1 (3 + 3 == 6 / 2 → 6 == 3? No)
-Actually, 6/2=3, and 3+3=6, so 6==3 is false. Hmm.
+<b>Input:</b> [4, 8, 4]
+<b>Output:</b> 0
+2 * (4 + 4) = 16, but the middle element is 8
 
-<b>Correct Example:</b>
-<b>Input:</b> [2, 4, 2]
-<b>Output:</b> 1 (2 + 2 == 4 / 2 → 4 == 2? No)
-I think all length-3 arrays where first+third equals half of middle:
-a + c = b/2
-2a + 2c = b
-So [1,4,1]: 2+2=4 ✔
-[2,8,2]: 4+4=8 ✔
-[0,0,0]: 0+0=0 ✔</code></pre>
+<b>Input:</b> [1, 5, 1]
+<b>Output:</b> 0
+2 * (1 + 1) = 4, but the middle element is 5</code></pre>
 
     <h3>2. Arrays with Negative Numbers</h3>
-    <pre><code><b>Input:</b> [4, -8, 0]
-<b>Output:</b> 0
-4 + 0 = 4
--8 / 2 = -4
-4 == -4? False
-
-<b>Input:</b> [-3, -6, -3]
+    <pre><code><b>Input:</b> [-1, -4, -1]
 <b>Output:</b> 1
--3 + -3 = -6
--6 / 2 = -3
--6 == -3? False (No)
-Wait, according to our condition:
-a + c == b / 2
--3 + -3 = -6
--6 / 2 = -3
--6 == -3? False
-So output should be 0</code></pre>
+2 * (-1 + -1) = -4, which equals the middle element
+
+<b>Input:</b> [4, -8, 0]
+<b>Output:</b> 0
+2 * (4 + 0) = 8, but the middle element is -8</code></pre>
 
     <h3>3. Arrays with Zero Values</h3>
     <pre><code><b>Input:</b> [0, 0, 0]
 <b>Output:</b> 1
-0 + 0 = 0
-0 / 2 = 0
-0 == 0? True
+2 * (0 + 0) = 0, which equals the middle element
 
 <b>Input:</b> [1, 0, -1]
 <b>Output:</b> 1
-1 + -1 = 0
-0 / 2 = 0
-0 == 0? True</code></pre>
+2 * (1 + -1) = 0, which equals the middle element</code></pre>
 
     <h3>4. Large Numbers</h3>
     <p>
-      Ensure your solution handles large numbers without integer overflow:
+      The constraints limit every value to between -100 and 100, so the sum always fits
+      in a 32-bit integer. If you reuse this code with values near the 32-bit limit, compute
+      the sum in a 64-bit type.
     </p>
-    <pre><code><b>Input:</b> [2147483647, -2147483648, 2147483647]
-<b>Output:</b> 0
-2147483647 + 2147483647 = (would overflow in 32-bit int)
--2147483648 / 2 = -1073741824
-But with proper handling, the condition would be false</code></pre>
 
     <div class="callout warning">
       <strong>Important:</strong> Always test your solution with these edge
-      cases to ensure correctness. The examples above demonstrate how subtle
-      integer division and arithmetic can affect your results.
+      cases to ensure correctness. The examples above show why comparing with multiplication is safer than dividing.
     </div>
 
     <hr />
@@ -1004,11 +978,9 @@ But with proper handling, the condition would be false</code></pre>
           3. How does integer division affect the solution's correctness?
         </summary>
         <p>
-          Integer division truncates toward zero, which means odd numbers
-          divided by 2 will lose their fractional part. This affects our
-          condition because <code>nums[i+1] / 2</code> might not equal the
-          mathematical division result. That's why in some implementations we
-          multiply both sides by 2 to avoid division.
+          Integer division drops the fractional part, so <code>a + c == b / 2</code> wrongly accepts
+          some odd middle elements. For [1,5,1], 5 / 2 becomes 2 and the check passes, although
+          half of 5 is 2.5. Using <code>2 * (a + c) == b</code> avoids this.
         </p>
       </details>
 

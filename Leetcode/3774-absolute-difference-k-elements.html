@@ -54,7 +54,7 @@
         "url": "https://algopush.com/"
       },
       "datePublished": "2025-12-15",
-      "dateModified": "2025-12-15",
+      "dateModified": "2026-12-26",
       "publisher": {
         "@type": "Organization",
         "name": "Algopush",
@@ -583,6 +583,14 @@
             }
         }
     </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
 </head>
 
 <body>
@@ -744,7 +752,7 @@
 
         <div class="code-container">
             <div class="code-header">
-                <span class="code-filename">Sorting Approach (Your Solution)</span>
+                <span class="code-filename">Sorting Approach</span>
                 <button class="code-copy">Copy Code</button>
             </div>
             <div class="code-tabs">
@@ -1421,20 +1429,19 @@ Difference = |4-4| = 0</code></pre>
 
         <h3>4. Array with Negative Numbers</h3>
         <p>Note: Problem constraints say nums[i] ≥ 1, but if negatives were allowed:</p>
-        <pre><code>Input: nums = [-5, -2, 0, 3, 7], k = 2 → Output: 12
+        <pre><code>Input: nums = [-5, -2, 0, 3, 7], k = 2 → Output: 17
 Smallest: -5 + -2 = -7
 Largest: 3 + 7 = 10
 Difference = |10 - (-7)| = 17</code></pre>
 
         <h3>5. k Larger Than Distinct Values</h3>
-        <pre><code>Input: nums = [1,1,2,3,3], k = 4 → Output: 5
+        <pre><code>Input: nums = [1,1,2,3,3], k = 4 → Output: 2
 Smallest 4: 1+1+2+3 = 7
 Largest 4: 1+2+3+3 = 9
 Difference = |9-7| = 2</code></pre>
 
         <div class="callout warning">
-            <strong>Important:</strong> When k = n/2 and n is even, the middle elements might be counted in both
-            smallest and largest if there are duplicates. The problem allows this as it's about values, not indices.
+            <strong>Important:</strong> When k is greater than n/2, the k smallest and the k largest overlap, so some elements count in both sums. The problem allows this.
         </div>
 
         <hr />

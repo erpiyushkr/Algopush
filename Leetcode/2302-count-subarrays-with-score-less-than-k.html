@@ -50,7 +50,7 @@
         },
         "image": "https://algopush.com/Leetcode/Images/2302.png",
         "datePublished": "2025-04-28",
-        "dateModified": "2025-04-28",
+        "dateModified": "2026-12-26",
         "publisher": {
           "@type": "Organization",
           "name": "Algopush",
@@ -66,7 +66,7 @@
         "speakable": {
           "@type": "SpeakableSpecification",
           "xPath": [
-            "https://algopush.com/html/head/title"
+            "/html/head/title"
           ],
           "cssSelector": ["h1", "main p:first-of-type"]
         }
@@ -462,6 +462,14 @@
       }
     }
   </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
 </head>
 
 <body>
@@ -882,10 +890,10 @@ class Solution:
 
     <h3>2. All Elements Equal</h3>
     <pre><code><b>Input:</b> nums = [2,2,2,2], k = 10
-<b>Output:</b> 4
-[2]×1=2, [2]×1=2, [2]×1=2, [2]×1=2
-No subarrays of length ≥2 have score &lt; 10:
-[2,2]×2=8, [2,2,2]×3=18, etc.</code></pre>
+<b>Output:</b> 7
+4 subarrays of length 1: score 2 × 1 = 2
+3 subarrays of length 2: score 4 × 2 = 8
+Length 3 already scores 6 × 3 = 18, which is not less than 10</code></pre>
 
     <h3>3. Large k Values</h3>
     <pre><code><b>Input:</b> nums = [1,2,3,...,100000], k = 10<sup>15</sup>

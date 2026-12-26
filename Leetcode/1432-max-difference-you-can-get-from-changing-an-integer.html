@@ -501,6 +501,14 @@
             }
         }
     </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
 </head>
 
 <body>
@@ -1078,8 +1086,8 @@ Difference: 9 - 1 = 8</code></pre>
         <h3>3. Numbers starting with 1</h3>
         <pre><code>Input: 123 → Output: 820 (923 - 103)</code></pre>
 
-        <h3>4. Numbers with no replaceable digits</h3>
-        <pre><code>Input: 9999 → Output: 0 (no replacements needed)</code></pre>
+        <h3>4. All digits equal to 9</h3>
+        <pre><code>Input: 9999 → Output: 8888 (9999 - 1111)</code></pre>
 
         <div class="callout warning">
             <strong>Important:</strong> Always ensure no leading zeros in the generated numbers

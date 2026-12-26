@@ -506,6 +506,14 @@
             }
         }
     </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
 </head>
 
 <body>
@@ -870,27 +878,18 @@ Explanation: No possible partition exists where both subsets have product 15.</c
                 <div class="tab-content active" id="cpp-backtrack-tab">
                     <pre><code><span class="code-token-keyword">class</span> <span class="code-token-function">Solution</span> {
 <span class="code-token-keyword">public</span>:
-    <span class="code-token-keyword">bool</span> <span class="code-token-function">checkEqualPartitions</span>(vector&lt;<span class="code-token-keyword">int</span>&gt;& nums, <span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span> target) {
-        <span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span> total = 1;
-        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> num : nums) {
-            total *= num;
-            <span class="code-token-keyword">if</span> (total > target * target) <span class="code-token-keyword">return</span> <span class="code-token-keyword">false</span>;
-        }
-        <span class="code-token-keyword">if</span> (total != target * target) <span class="code-token-keyword">return</span> <span class="code-token-keyword">false</span>;
-
-        <span class="code-token-keyword">return</span> <span class="code-token-function">backtrack</span>(nums, 0, 1, target);
+    <span class="code-token-keyword">bool</span> checkEqualPartitions(vector&lt;<span class="code-token-keyword">int</span>&gt;&amp; nums, <span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span> target) {
+        <span class="code-token-keyword">return</span> backtrack(nums, 0, 1, 1, target);
     }
-
-    <span class="code-token-keyword">bool</span> <span class="code-token-function">backtrack</span>(vector&lt;<span class="code-token-keyword">int</span>&gt;& nums, <span class="code-token-keyword">int</span> start, <span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span> product, <span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span> target) {
-        <span class="code-token-keyword">if</span> (product == target) <span class="code-token-keyword">return</span> <span class="code-token-keyword">true</span>;
-        <span class="code-token-keyword">if</span> (product > target || start >= nums.size()) <span class="code-token-keyword">return</span> <span class="code-token-keyword">false</span>;
-
-        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> i = start; i &lt; nums.size(); i++) {
-            <span class="code-token-keyword">if</span> (<span class="code-token-function">backtrack</span>(nums, i + 1, product * nums[i], target)) {
-                <span class="code-token-keyword">return</span> <span class="code-token-keyword">true</span>;
-            }
-        }
-        <span class="code-token-keyword">return</span> <span class="code-token-keyword">false</span>;
+    
+    <span class="code-token-comment">// Put nums[i] into the first or the second subset</span>
+    <span class="code-token-keyword">bool</span> backtrack(vector&lt;<span class="code-token-keyword">int</span>&gt;&amp; nums, <span class="code-token-keyword">int</span> i, <span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span> first, <span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span> second, <span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span> target) {
+        <span class="code-token-comment">// Prune: products only grow, so neither may exceed the target</span>
+        <span class="code-token-keyword">if</span> (first &gt; target || second &gt; target) <span class="code-token-keyword">return</span> <span class="code-token-keyword">false</span>;
+        <span class="code-token-keyword">if</span> (i == nums.size()) <span class="code-token-keyword">return</span> first == target &amp;&amp; second == target;
+        
+        <span class="code-token-keyword">return</span> backtrack(nums, i + 1, first * nums[i], second, target)
+            || backtrack(nums, i + 1, first, second * nums[i], target);
     }
 };</code></pre>
                 </div>
@@ -955,7 +954,7 @@ Explanation: No possible partition exists where both subsets have product 15.</c
                 <ul>
                     <li>Backtracking approach may be too slow for larger inputs (n > 20) due to exponential time
                         complexity.</li>
-                    <li>Due to there exponential time complexity, this code will cause Run Time Error.</li>
+                    <li>In C++, avoid computing target × target. With target up to 10<sup>15</sup>, it overflows a 64-bit integer.</li>
                 </ul>
             </div>
         </div>
@@ -1002,11 +1001,12 @@ Explanation: No possible partition exists where both subsets have product 15.</c
         <h3>1. Single Element Array</h3>
         <pre><code>Input: nums = [5], target = 5 → Output: false (Need two non-empty subsets)</code></pre>
 
-        <h3>2. All Elements Equal to Target</h3>
-        <pre><code>Input: nums = [2,2,2], target = 2 → Output: true ([2] and [2,2])</code></pre>
+        <h3>2. Array Containing 1 and the Target</h3>
+        <pre><code>Input: nums = [1,2,3,6], target = 6 → Output: true ([1,6] and [2,3])</code></pre>
 
         <h3>3. Large Target Value</h3>
-        <pre><code>Input: nums = [1,2,3,4,5,6,7,8,9,10], target = 3628800 → Output: true</code></pre>
+        <pre><code>Input: nums = [1,2,3,4,5,6,7,8,9,10], target = 3628800 → Output: false
+The whole array multiplies to 3628800, so two subsets cannot each reach it</code></pre>
 
         <div class="callout warning">
             <strong>Testing Tip:</strong> Always test with arrays containing 1 and the target value itself.
@@ -1046,7 +1046,7 @@ Explanation: No possible partition exists where both subsets have product 15.</c
 
             <details>
                 <summary>What if the target is 1?</summary>
-                <p>We need to find two subsets whose product is 1, which means one subset must contain only 1s.</p>
+                <p>Both subsets would have to contain only 1s. The numbers are distinct, so 1 appears at most once and the answer is always false.</p>
             </details>
 
             <details>

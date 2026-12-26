@@ -40,7 +40,7 @@
         "url": "https://algopush.com"
       },
       "datePublished": "2025-07-31",
-      "dateModified": "2025-07-31",
+      "dateModified": "2026-12-26",
       "publisher": {
         "@type": "Organization",
         "name": "Algopush",
@@ -547,6 +547,14 @@
       }
     }
   </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
 </head>
 
 <body>
@@ -1014,15 +1022,15 @@ Explanation: Only OR value is 0</code></pre>
 
     <h3>2. Increasing Powers of Two</h3>
     <pre><code>Input: [1,2,4,8] → Output: 10
-Explanation: OR values: 1,2,4,8,3,5,9,6,10,7,15</code></pre>
+Explanation: OR values: 1,2,4,8,3,6,12,7,14,15</code></pre>
 
     <h3>3. All Identical Values</h3>
     <pre><code>Input: [3,3,3] → Output: 1
 Explanation: Only OR value is 3</code></pre>
 
     <h3>4. Mixed Values</h3>
-    <pre><code>Input: [1,3,5] → Output: 5
-Explanation: OR values: 1,3,5,3,7,7</code></pre>
+    <pre><code>Input: [1,3,5] → Output: 4
+Explanation: [1]=1, [3]=3, [5]=5, [1,3]=3, [3,5]=7, [1,3,5]=7 → distinct values {1,3,5,7}</code></pre>
 
     <h3>5. Large Input (50,000 elements)</h3>
     <pre><code>Optimal solution handles in milliseconds

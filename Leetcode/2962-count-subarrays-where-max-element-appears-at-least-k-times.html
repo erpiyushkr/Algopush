@@ -52,7 +52,7 @@
         },
         "image": "https://algopush.com/Leetcode/Images/2962.png",
         "datePublished": "2025-05-03",
-        "dateModified": "2025-05-03",
+        "dateModified": "2026-12-26",
         "publisher": {
           "@type": "Organization",
           "name": "Algopush",
@@ -68,7 +68,7 @@
         "speakable": {
           "@type": "SpeakableSpecification",
           "xPath": [
-            "https://algopush.com/html/head/title"
+            "/html/head/title"
           ],
           "cssSelector": ["h1", "main p:first-of-type"]
         }
@@ -519,6 +519,14 @@
       }
     }
   </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
 </head>
 
 <body>
@@ -1046,12 +1054,15 @@ All subarrays of length ≥2 contain the max element (3) at least twice:
 <b>Input:</b> nums = [5], k = 2
 <b>Output:</b> 0 (can't have count ≥2 in single element array)</code></pre>
 
-    <h3>3. Max Element Doesn't Appear Enough</h3>
+    <h3>3. Max Element Appears a Few Times</h3>
     <pre><code><b>Input:</b> nums = [1,2,1,2], k = 1
-<b>Output:</b> 4 (each single element subarray contains max once)
+<b>Output:</b> 8 (10 subarrays in total, and only [1] and [1] do not contain a 2)
 
 <b>Input:</b> nums = [1,2,1,2], k = 2
-<b>Output:</b> 0 (max element 2 never appears twice in any subarray)</code></pre>
+<b>Output:</b> 2 ([2,1,2] and [1,2,1,2])
+
+<b>Input:</b> nums = [1,2,1,2], k = 3
+<b>Output:</b> 0 (the max element 2 appears only twice)</code></pre>
 
     <h3>4. Large k Value</h3>
     <pre><code><b>Input:</b> nums = [1,1,1,...,1] (10<sup>5</sup> elements), k = 10<sup>5</sup>

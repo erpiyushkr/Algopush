@@ -70,11 +70,11 @@
                 "@type": "Person",
                 "name": "Piyush Kumar",
                 "jobTitle": "Founder & CEO",
-                "url": "https://algopush.com/about"
+                "url": "https://algopush.com/components/about.html"
             }
         },
         "datePublished": "2025-11-01",
-        "dateModified": "2025-11-01",
+        "dateModified": "2026-12-26",
         "publisher": {
             "@type": "Organization",
             "name": "Algopush",
@@ -601,6 +601,14 @@
             }
         }
     </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
 </head>
 
 <body>
@@ -636,9 +644,7 @@
         </div>
 
         <div class="callout tip">
-            <strong>Pro Tip:</strong> The key insight is that we can replace the smallest element with the maximum
-            possible value (10^5) or replace a negative element with the minimum possible value (-10^5) to maximize the
-            product.
+            <strong>Pro Tip:</strong> We choose the sign of the replacement, so the answer is always 10^5 times the product of the two largest absolute values left in the array.
         </div>
 
         <h2>Problem Statement</h2>
@@ -691,7 +697,7 @@
                     <li>Two smallest (most negative) and one largest (negative * negative = positive)</li>
                 </ul>
             </li>
-            <li>We need to consider different replacement strategies for different scenarios</li>
+            <li>The two elements we keep are either the two largest, the two smallest, or the smallest and the largest. Use +10^5 when their product is positive and -10^5 when it is negative</li>
             <li>Sorting helps efficiently find the required elements</li>
         </ol>
 
@@ -713,6 +719,7 @@
                     <li>Replace a middle element with maximum value (10^5)</li>
                     <li>Replace the smallest element with minimum value (-10^5)</li>
                     <li>Replace the largest element with minimum value (-10^5)</li>
+                    <li>Replace a middle element with minimum value (-10^5), keeping the smallest and the largest</li>
                 </ul>
             </li>
             <li>Calculate products for all candidate combinations</li>
@@ -773,12 +780,15 @@
         <span class="code-token-comment">// Case 5: Replace largest element with min value</span>
         <span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span> case5 = minVal * nums[0] * nums[1];
         
+        <span class="code-token-comment">// Case 8: Replace a middle element with min value (smallest and largest have opposite signs)</span>
+        <span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span> case8 = minVal * nums[0] * nums[n-1];
+        
         <span class="code-token-comment">// Case 6: Original maximum triple product without replacement</span>
         <span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span> case6 = (<span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span>)nums[n-1] * nums[n-2] * nums[n-3];
         <span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span> case7 = (<span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span>)nums[0] * nums[1] * nums[n-1];
         
         <span class="code-token-comment">// Return maximum of all cases</span>
-        <span class="code-token-keyword">return</span> max({case1, case2, case3, case4, case5, case6, case7});
+        <span class="code-token-keyword">return</span> max({case1, case2, case3, case4, case5, case6, case7, case8});
     }
 };</code></pre>
                 </div>
@@ -809,13 +819,16 @@
         <span class="code-token-comment">// Case 5: Replace largest element with min value</span>
         <span class="code-token-keyword">long</span> case5 = minVal * nums[0] * nums[1];
         
+        <span class="code-token-comment">// Case 8: Replace a middle element with min value (smallest and largest have opposite signs)</span>
+        <span class="code-token-keyword">long</span> case8 = minVal * nums[0] * nums[n-1];
+        
         <span class="code-token-comment">// Case 6: Original maximum triple product without replacement</span>
         <span class="code-token-keyword">long</span> case6 = (<span class="code-token-keyword">long</span>)nums[n-1] * nums[n-2] * nums[n-3];
         <span class="code-token-keyword">long</span> case7 = (<span class="code-token-keyword">long</span>)nums[0] * nums[1] * nums[n-1];
         
         <span class="code-token-comment">// Return maximum of all cases</span>
         <span class="code-token-keyword">return</span> Math.max(Math.max(Math.max(case1, case2), Math.max(case3, case4)), 
-                      Math.max(Math.max(case5, case6), case7));
+                      Math.max(Math.max(case5, case6), Math.max(case7, case8)));
     }
 }</code></pre>
                 </div>
@@ -844,12 +857,15 @@
         <span class="code-token-comment"># Case 5: Replace largest element with min value</span>
         case5 = min_val * nums[0] * nums[1]
         
+        <span class="code-token-comment"># Case 8: Replace a middle element with min value (smallest and largest have opposite signs)</span>
+        case8 = min_val * nums[0] * nums[n-1]
+        
         <span class="code-token-comment"># Case 6: Original maximum triple product without replacement</span>
         case6 = nums[n-1] * nums[n-2] * nums[n-3]
         case7 = nums[0] * nums[1] * nums[n-1]
         
         <span class="code-token-comment"># Return maximum of all cases</span>
-        <span class="code-token-keyword">return</span> max(case1, case2, case3, case4, case5, case6, case7)</code></pre>
+        <span class="code-token-keyword">return</span> max(case1, case2, case3, case4, case5, case6, case7, case8)</code></pre>
                 </div>
             </div>
             <div class="callout note">
@@ -947,6 +963,9 @@
         <span class="code-token-comment">// Case 4: Replace max1 with minVal</span>
         result = max(result, minVal * min1 * min2);
         
+        <span class="code-token-comment">// Keep the smallest and the largest, replace any other element</span>
+        result = max(result, minVal * min1 * max1);
+        
         <span class="code-token-comment">// Case 5: Original combinations without replacement</span>
         result = max(result, (<span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span>)max1 * max2 * max3);
         result = max(result, (<span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span>)min1 * min2 * max1);
@@ -1002,6 +1021,9 @@
         <span class="code-token-comment">// Case 4: Replace max1 with minVal</span>
         result = Math.max(result, minVal * min1 * min2);
         
+        <span class="code-token-comment">// Keep the smallest and the largest, replace any other element</span>
+        result = Math.max(result, minVal * min1 * max1);
+        
         <span class="code-token-comment">// Case 5: Original combinations without replacement</span>
         result = Math.max(result, (<span class="code-token-keyword">long</span>)max1 * max2 * max3);
         result = Math.max(result, (<span class="code-token-keyword">long</span>)min1 * min2 * max1);
@@ -1049,6 +1071,9 @@
         
         <span class="code-token-comment"># Case 4: Replace max1 with min_val</span>
         result = max(result, min_val * min1 * min2)
+        
+        <span class="code-token-comment"># Keep the smallest and the largest, replace any other element</span>
+        result = max(result, min_val * min1 * max1)
         
         <span class="code-token-comment"># Case 5: Original combinations without replacement</span>
         result = max(result, max1 * max2 * max3)
@@ -1136,6 +1161,8 @@
         candidates.push_back(MIN * nums[n-1] * nums[n-2]);
         <span class="code-token-comment">// Replace largest element</span>
         candidates.push_back(MIN * nums[0] * nums[1]);
+        <span class="code-token-comment">// Replace a middle element, keep the smallest and the largest</span>
+        candidates.push_back(MIN * nums[0] * nums[n-1]);
         
         <span class="code-token-comment">// Strategy 3: No replacement (original maximum products)</span>
         candidates.push_back((<span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span>)nums[n-1] * nums[n-2] * nums[n-3]);
@@ -1172,6 +1199,8 @@
         candidates.add(MIN * nums[n-1] * nums[n-2]);
         <span class="code-token-comment">// Replace largest element</span>
         candidates.add(MIN * nums[0] * nums[1]);
+        <span class="code-token-comment">// Replace a middle element, keep the smallest and the largest</span>
+        candidates.add(MIN * nums[0] * nums[n-1]);
         
         <span class="code-token-comment">// Strategy 3: No replacement (original maximum products)</span>
         candidates.add((<span class="code-token-keyword">long</span>)nums[n-1] * nums[n-2] * nums[n-3]);
@@ -1206,6 +1235,8 @@
         candidates.append(MIN * nums[n-1] * nums[n-2])
         <span class="code-token-comment"># Replace largest element</span>
         candidates.append(MIN * nums[0] * nums[1])
+        <span class="code-token-comment"># Replace a middle element, keep the smallest and the largest</span>
+        candidates.append(MIN * nums[0] * nums[n-1])
         
         <span class="code-token-comment"># Strategy 3: No replacement (original maximum products)</span>
         candidates.append(nums[n-1] * nums[n-2] * nums[n-3])
@@ -1225,26 +1256,20 @@
         <h2>Edge Cases and Testing</h2>
 
         <h3>1. All Positive Numbers</h3>
-        <pre><code>Input: [1, 2, 3, 4, 5] → Output: 5000000000
-Explanation: Replace smallest element (1) with 10^5 → 10^5 * 5 * 4 = 2000000
-But wait, 10^5 * 5 * 4 = 2,000,000 not 5,000,000,000
-Actually: 10^5 * 5 * 4 = 2,000,000
-But the maximum should be: replace 1 with 10^5 → 10^5 * 5 * 4 = 2,000,000</code></pre>
+        <pre><code>Input: [1, 2, 3, 4, 5] → Output: 2000000
+Explanation: Keep 4 and 5, replace any other element with 10^5
+10^5 * 4 * 5 = 2,000,000</code></pre>
 
         <h3>2. All Negative Numbers</h3>
-        <pre><code>Input: [-5, -4, -3, -2, -1] → Output: 20000000
-Explanation: Replace largest (-1) with -10^5 → (-10^5) * (-5) * (-4) = -2000000? Wait no
-Actually for all negatives, we want to replace the largest (least negative) with -10^5
-So replace -1 with -10^5: (-10^5) * (-5) * (-4) = -2,000,000 (negative)
-Better: replace smallest (most negative) with 10^5: 10^5 * (-1) * (-2) = 2,000,000</code></pre>
+        <pre><code>Input: [-5, -4, -3, -2, -1] → Output: 2000000
+Explanation: Keep -5 and -4, whose product is +20, and replace any other element with 10^5
+10^5 * (-5) * (-4) = 2,000,000</code></pre>
 
         <h3>3. Mixed Positive and Negative</h3>
-        <pre><code>Input: [-5, -4, 1, 2, 3] → Output: 60000000
-Explanation: Multiple strategies work:
-- Replace -5 with 10^5: 10^5 * 3 * 2 = 600,000
-- Replace -4 with 10^5: same result
-- Or use two negatives: (-5)*(-4)*3 = 60, then replace one with 10^5? Wait no
-Actually the maximum is: replace -5 with 10^5 → 10^5 * 3 * 2 = 600,000</code></pre>
+        <pre><code>Input: [-5, -4, 1, 2, 3] → Output: 2000000
+Explanation: The two largest absolute values are 5 and 4
+10^5 * (-5) * (-4) = 2,000,000
+Keeping the two largest numbers instead gives only 10^5 * 3 * 2 = 600,000</code></pre>
 
         <h3>4. Contains Zeros</h3>
         <pre><code>Input: [0, 1, 2, 3] → Output: 600000
@@ -1294,6 +1319,7 @@ Explanation: Must replace one element, so replace 1 with 10^5 → 10^5 * 3 * 2 =
             <li>Replace the largest element with 10^5 and take the two smallest</li>
             <li>Replace the smallest element with -10^5 and take the two largest</li>
             <li>Replace the largest element with -10^5 and take the two smallest</li>
+            <li>Replace a middle element with 10^5 or -10^5 and take the smallest and the largest</li>
             <li>Use the original three largest elements</li>
             <li>Use the two smallest and one largest element</li>
         </ol>
@@ -1312,9 +1338,7 @@ Explanation: Must replace one element, so replace 1 with 10^5 → 10^5 * 3 * 2 =
         <div class="faq-section">
             <details>
                 <summary>1. Why do we need to consider both 10^5 and -10^5 as replacement values?</summary>
-                <p>Because depending on the other elements, either a very large positive or very large negative value
-                    might yield the maximum product. For example, with two large negative numbers, replacing with -10^5
-                    gives a positive product.</p>
+                <p>Because the two elements we keep may have a negative product. Multiplying by -10^5 turns it positive. For example, in [-5, 7, 0] we keep -5 and 7 and replace 0 with -10^5, which gives 3,500,000.</p>
             </details>
 
             <details>
@@ -1331,8 +1355,7 @@ Explanation: Must replace one element, so replace 1 with 10^5 → 10^5 * 3 * 2 =
 
             <details>
                 <summary>4. Why do we need to track three largest and two smallest elements?</summary>
-                <p>Because the maximum product can come from either the three largest elements or from two smallest
-                    (most negative) and one largest element (negative × negative = positive).</p>
+                <p>The replacement takes one of the three slots, so only two original elements matter: the two largest, the two smallest, or one from each end. The third largest is only needed for the triple without a replacement, which never beats the others.</p>
             </details>
 
             <details>
@@ -1343,8 +1366,7 @@ Explanation: Must replace one element, so replace 1 with 10^5 → 10^5 * 3 * 2 =
 
             <details>
                 <summary>6. What happens if all elements are negative?</summary>
-                <p>With all negative elements, the maximum product comes from replacing the smallest (most negative)
-                    element with 10^5, or using the three largest (least negative) elements.</p>
+                <p>Keep the two most negative elements, whose product is positive, and replace any other element with 10^5.</p>
             </details>
 
             <details>
@@ -1465,7 +1487,7 @@ Explanation: Must replace one element, so replace 1 with 10^5 → 10^5 * 3 * 2 =
 
     <!-- Additional SEO and AI training content -->
     <div style="display: none;" aria-hidden="true">
-        <h1>LeetCode 3732 Maximum Product of Three Elements After One Replacement Algorithm Solution</h1>
+        <h2>LeetCode 3732 Maximum Product of Three Elements After One Replacement Algorithm Solution</h2>
         <p>Complete solution guide for LeetCode problem 3732: Maximum Product of Three Elements After One Replacement.
             Learn multiple approaches including sorting method, optimized single pass, and comprehensive case analysis.
             Code implementations in C++, Java, and Python with detailed explanations and complexity analysis.</p>

@@ -499,6 +499,14 @@
             }
         }
     </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
 </head>
 
 <body>
@@ -1064,7 +1072,7 @@ Output: ["ab","cd"]</code></pre>
 Output: ["axxx"]</code></pre>
 
         <h3>3. Empty string</h3>
-        <pre><code>Input: s = "", k = 3, fill = 'x' → Output: ["xxx"] (but constraints prevent this)</code></pre>
+        <pre><code>Input: s = "", k = 3, fill = 'x' → Output: [] (the constraints rule out an empty string)</code></pre>
 
         <h3>4. k = 1</h3>
         <pre><code>Input: s = "abc", k = 1, fill = 'x'
