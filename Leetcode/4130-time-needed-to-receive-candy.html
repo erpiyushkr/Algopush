@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeetCode 4130: Time Needed to Receive Candy Solution</title>
+    <meta name="description" content="LeetCode 4130: simulate the two queues, then see why the answer is just two ceiling divisions. Tested C++, Java and Python code with examples.">
+    <meta name="author" content="Piyush Kumar, Algopush">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://algopush.com/Leetcode/4130-time-needed-to-receive-candy.html">
+
+    <!-- Favicon -->
+    <link rel="icon" href="https://algopush.com/components/favicon.png" type="image/x-icon">
+    <link rel="apple-touch-icon" href="https://algopush.com/components/favicon.png">
+
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="LeetCode 4130: Time Needed to Receive Candy">
+    <meta property="og:description" content="LeetCode 4130: simulate the two queues, then see why the answer is just two ceiling divisions. Tested C++, Java and Python code with examples.">
+    <meta property="og:image" content="https://algopush.com/Leetcode/Images/4130.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://algopush.com/Leetcode/4130-time-needed-to-receive-candy.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Algopush">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="LeetCode 4130: Time Needed to Receive Candy">
+    <meta name="twitter:description" content="LeetCode 4130: simulate the two queues, then see why the answer is just two ceiling divisions. Tested C++, Java and Python code with examples.">
+    <meta name="twitter:image" content="https://algopush.com/Leetcode/Images/4130.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "LeetCode 4130: Time Needed to Receive Candy",
+    "description": "LeetCode 4130: simulate the two queues, then see why the answer is just two ceiling divisions. Tested C++, Java and Python code with examples.",
+    "url": "https://algopush.com/Leetcode/4130-time-needed-to-receive-candy.html",
+    "mainEntityOfPage": "https://algopush.com/Leetcode/4130-time-needed-to-receive-candy.html",
+    "image": "https://algopush.com/Leetcode/Images/4130.png",
+    "datePublished": "2026-12-27",
+    "dateModified": "2026-12-27",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Piyush Kumar",
+      "url": "https://algopush.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Algopush",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://algopush.com/components/logo.png"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://algopush.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "LeetCode",
+        "item": "https://algopush.com/Leetcode/leetcode.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Time Needed to Receive Candy",
+        "item": "https://algopush.com/Leetcode/4130-time-needed-to-receive-candy.html"
+      }
+    ]
+  }
+]
+    </script>
+
+    <style>
+        :root {
+            --primary-color: #102c41;
+            --secondary-color: #196391;
+            --accent-color: #102c41;
+            --meta-color: #b84504;
+            --light-bg: #f5f9fc;
+            --highlight-color: #f5f9fc;
+            --text-color: black;
+            --light-text: #7f8c8d;
+            --border-radius: 0.375rem;
+            --box-shadow: 0 0.25rem 0.375rem rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --callout-tip: #e8f8f5;
+            --callout-note: #eaf2f8;
+            --callout-warning: #fef5e7;
+            --callout-danger: #ffebee;
+            --callout-tip-border: #1abc9c;
+            --callout-note-border: #3498db;
+            --callout-warning-border: #f39c12;
+            --callout-danger-border: #f44336;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        main {
+            max-width: 920px;
+            margin: 2rem auto;
+            padding: clamp(1rem, 5vw, 2rem);
+            background: #fff;
+            box-shadow: var(--box-shadow);
+            border-radius: var(--border-radius);
+        }
+
+        .problem-visual {
+            max-width: 100%;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+        }
+
+        .problem-visual img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
+            border-left: 0.25rem solid var(--accent-color);
+            padding-left: 0.8rem;
+            margin-top: 2.5rem;
+        }
+
+        h3 {
+            font-size: clamp(1.1rem, 3.5vw, 1.3rem);
+            color: var(--secondary-color);
+            margin-top: 1.8rem;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #ddd;
+            margin: 2rem 0;
+        }
+
+        pre {
+            background: #f8f9fa;
+            padding: 1.2rem;
+            border-radius: var(--border-radius);
+            overflow-x: auto;
+            border-left: 0.25rem solid var(--accent-color);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 1rem 0;
+        }
+
+        code {
+            font-family: monospace;
+            color: #2c3e50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            padding: 0.8rem;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 500;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .code-container {
+            position: relative;
+            margin: 1rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .code-header {
+            background: var(--primary-color);
+            padding: 0.5rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .code-filename {
+            font-weight: 600;
+        }
+
+        .code-copy {
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            padding: 0.25rem 0.75rem;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .code-copy:hover {
+            background: var(--highlight-color);
+        }
+
+        .code-token-keyword {
+            color: #b31d28;
+        }
+
+        .code-token-function {
+            color: #6f42c1;
+        }
+
+        .code-token-comment {
+            color: #57606a;
+            font-style: italic;
+        }
+
+        .code-token-string {
+            color: #032f62;
+        }
+
+        .code-token-number {
+            color: #005cc5;
+        }
+
+        .code-tabs {
+            margin: 0.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .tab-buttons {
+            display: flex;
+            background: #eaecee;
+            border-bottom: 1px solid #ddd;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab-button {
+            padding: 0.7rem 1.2rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-color);
+            transition: var(--transition);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .tab-button.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tab-button:hover:not(.active) {
+            background: #d5dbdb;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .faq-section {
+            margin: 2rem 0;
+        }
+
+        .faq-section details {
+            margin: 0.8rem 0;
+            padding: 0.1rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            background: white;
+            transition: var(--transition);
+        }
+
+        .faq-section details[open] {
+            border-color: var(--accent-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            background: #f9f9f9;
+        }
+
+        .faq-section summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary-color);
+            padding: 0.8rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .faq-section summary:hover {
+            color: var(--accent-color);
+            background: #f5f5f5;
+        }
+
+        .faq-section p {
+            margin-top: 1rem;
+            padding: 0 1rem 1rem;
+        }
+
+        .breadcrumb {
+            padding: 0.8rem 1rem;
+            background: linear-gradient(to right, #f5f5f5, white);
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--secondary-color);
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .problem-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: var(--border-radius);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .meta-item .label {
+            font-weight: 600;
+            color: var(--meta-color);
+        }
+
+        .callout {
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            border-left: 0.25rem solid;
+        }
+
+        .callout.tip {
+            background-color: var(--callout-tip);
+            border-color: var(--callout-tip-border);
+        }
+
+        .callout.note {
+            background-color: var(--callout-note);
+            border-color: var(--callout-note-border);
+        }
+
+        .callout.warning {
+            background-color: var(--callout-warning);
+            border-color: var(--callout-warning-border);
+        }
+
+        .callout.danger {
+            background-color: var(--callout-danger);
+            border-color: var(--callout-danger-border);
+        }
+
+        .callout strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .visual-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .visual-item {
+            flex: 1 1 clamp(280px, 30vw, 350px);
+            min-width: min(280px, 100%);
+            padding: clamp(0.75rem, 2vw, 1rem);
+            border-radius: var(--border-radius);
+            background: #f8f9fa;
+            box-shadow: var(--box-shadow);
+            box-sizing: border-box;
+        }
+
+        .visual-item h4 {
+            color: var(--secondary-color);
+            margin-top: 0;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+
+            .visual-container {
+                flex-direction: column;
+            }
+
+            .visual-item {
+                flex: 1 1 100%;
+                min-width: 100%;
+            }
+
+            .problem-meta {
+                flex-direction: column;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+            main {
+                padding: 1rem;
+            }
+
+            pre {
+                padding: 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .tab-button {
+                padding: 0.6rem;
+                font-size: 0.9rem;
+            }
+
+            .code-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .code-copy {
+                margin-top: 0.5rem;
+            }
+
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        .table-wrap table {
+            margin: 0;
+        }
+
+        main p a,
+        main li a {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        code {
+            overflow-wrap: anywhere;
+        }
+
+        pre code {
+            overflow-wrap: normal;
+        }
+
+        .code-copy {
+            min-height: 2rem;
+        }
+
+        .published {
+            font-size: 0.9rem;
+            color: #57606a;
+        }
+    </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main>
+
+        <h1>4130. Time Needed to Receive Candy</h1>
+        <div class="breadcrumb">
+            <a href="https://algopush.com">Home</a> &gt;
+            <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode</a> &gt;
+            <span>Time Needed to Receive Candy</span>
+        </div>
+
+        <div class="problem-meta">
+            <div class="meta-item">
+                <span class="label">Difficulty:</span>
+                <span class="value">Medium</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Topics:</span>
+                <span class="value">Math, Simulation, Queue</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Contest:</span>
+                <span class="value">Biweekly Contest 197, Question 1</span>
+            </div>
+        </div>
+        <p class="published">Published <time datetime="2026-12-27">27 December 2026</time></p>
+
+        <div class="callout tip">
+            <strong>Short answer</strong>
+            Bob is child number <code>numChildren + 1</code>. He is served in round <code>min(ceil((c + 1) / 8), ceil((a + c + 1) / 12))</code>, and the first round starts at time 0.
+        </div>
+
+        <h2>The Problem in Brief</h2>
+        <p>A shop opens a bag of 12 candies at time 0 and again every 5 minutes. Each bag gives 8 candies to the children’s queue and 4 to the adults’ queue. If one queue is too short to use its share, the rest goes to the other queue.</p>
+        <p>Everyone takes one candy and leaves. Bob is the last child. Return the time at which he gets his candy.</p>
+        <p><strong>Limits:</strong> 0 ≤ numAdults, numChildren ≤ 100.</p>
+
+        <div class="visual-container">
+            <div class="visual-item">
+                <h3>Example 1</h3>
+                <p><strong>Input:</strong> <code>numAdults = 0, numChildren = 20</code></p>
+                <p><strong>Output:</strong> <code>5</code></p>
+                <p>With no adults, all 12 candies go to children. Bob is number 21 and gets one from the second bag.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 2</h3>
+                <p><strong>Input:</strong> <code>numAdults = 50, numChildren = 20</code></p>
+                <p><strong>Output:</strong> <code>10</code></p>
+                <p>There are always at least 4 adults, so 8 children are served per bag. Bob needs the third bag.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 3</h3>
+                <p><strong>Input:</strong> <code>numAdults = 3, numChildren = 8</code></p>
+                <p><strong>Output:</strong> <code>0</code></p>
+                <p>One adult candy is left over, so the first bag serves 9 children.</p>
+            </div>
+        </div>
+
+        <div class="callout note">
+            <strong>Original problem</strong>
+            <a href="https://leetcode.com/problems/time-needed-to-receive-candy/" target="_blank" rel="noopener noreferrer">Read the full statement on LeetCode ↗</a>
+        </div>
+
+        <h2>Key Insight</h2>
+        <p>As long as Bob is waiting behind at least 8 children, the children use all of their candies. Extra candies can only come from the adults’ share.</p>
+        <p>After <code>r</code> bags, adults have taken <code>min(a, 4r)</code> candies and children the rest, <code>12r - min(a, 4r)</code>. That equals the larger of <code>8r</code> and <code>12r - a</code>. Bob is served when this number reaches <code>c + 1</code>.</p>
+
+        <div class="problem-visual">
+            <img src="https://algopush.com/Leetcode/Images/4130.png" alt="Worked example for Time Needed to Receive Candy. Time: 0, 5, 10; To adults: 4, 2, 0; To children: 8, 10, 12; Children left: 13, 3, done. 6 adults, 20 children: Bob waits 10 minutes" width="1200" height="630" loading="lazy" decoding="async">
+        </div>
+
+        <div class="callout warning">
+            <strong>Common mistake: always dividing by 8</strong>
+            Using only <code>ceil((c + 1) / 8)</code> ignores the candies adults leave behind. With no adults and 20 children it predicts 10 minutes, but the answer is 5.
+        </div>
+
+        <h2>Solution</h2>
+        <h3>Steps</h3>
+        <ol>
+            <li>Let <code>need = numChildren + 1</code>, Bob’s place in the queue.</li>
+            <li>Find the bags needed at 8 children per bag: <code>ceil(need / 8)</code>.</li>
+            <li>Find the bags needed if everyone shares every candy: <code>ceil((numAdults + need) / 12)</code>.</li>
+            <li>Take the smaller number of bags, subtract 1 and multiply by 5.</li>
+        </ol>
+
+        <h3>Code</h3>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Solution</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="cpp-main">C++</button>
+                    <button type="button" class="tab-button" data-tab="java-main">Java</button>
+                    <button type="button" class="tab-button" data-tab="py-main">Python</button>
+                </div>
+
+                <div class="tab-content active" id="cpp-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+<span class="code-token-keyword">public</span>:
+    <span class="code-token-keyword">int</span> <span class="code-token-function">candyDistribution</span>(<span class="code-token-keyword">int</span> numAdults, <span class="code-token-keyword">int</span> numChildren) {
+        <span class="code-token-keyword">int</span> need = numChildren + <span class="code-token-number">1</span>;                       <span class="code-token-comment">// Bob's place</span>
+        <span class="code-token-keyword">int</span> byChildren = (need + <span class="code-token-number">7</span>) / <span class="code-token-number">8</span>;                  <span class="code-token-comment">// 8 per bag</span>
+        <span class="code-token-keyword">int</span> byEveryone = (numAdults + need + <span class="code-token-number">11</span>) / <span class="code-token-number">12</span>;    <span class="code-token-comment">// 12 per bag</span>
+        <span class="code-token-keyword">return</span> (<span class="code-token-function">min</span>(byChildren, byEveryone) - <span class="code-token-number">1</span>) * <span class="code-token-number">5</span>;
+    }
+};</code></pre>
+                </div>
+                <div class="tab-content" id="java-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+    <span class="code-token-keyword">public</span> <span class="code-token-keyword">int</span> <span class="code-token-function">candyDistribution</span>(<span class="code-token-keyword">int</span> numAdults, <span class="code-token-keyword">int</span> numChildren) {
+        <span class="code-token-keyword">int</span> need = numChildren + <span class="code-token-number">1</span>;                       <span class="code-token-comment">// Bob's place</span>
+        <span class="code-token-keyword">int</span> byChildren = (need + <span class="code-token-number">7</span>) / <span class="code-token-number">8</span>;                  <span class="code-token-comment">// 8 per bag</span>
+        <span class="code-token-keyword">int</span> byEveryone = (numAdults + need + <span class="code-token-number">11</span>) / <span class="code-token-number">12</span>;    <span class="code-token-comment">// 12 per bag</span>
+        <span class="code-token-keyword">return</span> (Math.<span class="code-token-function">min</span>(byChildren, byEveryone) - <span class="code-token-number">1</span>) * <span class="code-token-number">5</span>;
+    }
+}</code></pre>
+                </div>
+                <div class="tab-content" id="py-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">candyDistribution</span>(self, numAdults: int, numChildren: int) -&gt; int:
+        need = numChildren + <span class="code-token-number">1</span>                         <span class="code-token-comment"># Bob's place</span>
+        by_children = (need + <span class="code-token-number">7</span>) // <span class="code-token-number">8</span>                  <span class="code-token-comment"># 8 per bag</span>
+        by_everyone = (numAdults + need + <span class="code-token-number">11</span>) // <span class="code-token-number">12</span>    <span class="code-token-comment"># 12 per bag</span>
+        <span class="code-token-keyword">return</span> (<span class="code-token-function">min</span>(by_children, by_everyone) - <span class="code-token-number">1</span>) * <span class="code-token-number">5</span></code></pre>
+                </div>
+            </div>
+        </div>
+
+        <h3>Why It Works</h3>
+        <p>Bob is served after <code>r</code> bags when <code>8r ≥ need</code> or <code>12r - a ≥ need</code>. The first condition gives the first ceiling, and the second gives the other. Either one is enough, so the smaller <code>r</code> wins.</p>
+
+        <h3>Complexity</h3>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Time</th><th scope="col">Space</th></tr></thead>
+                <tbody>
+                    <tr><td>O(1)</td><td>O(1)</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>The simulation below takes about 13 rounds at most, so both versions pass easily.</p>
+
+        <h2>Step-by-Step Example</h2>
+        <p>Take 6 adults and 20 children, so Bob is child number 21.</p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Time</th><th scope="col">Adults waiting</th><th scope="col">Candies for children</th><th scope="col">Children left, with Bob</th></tr></thead>
+                <tbody>
+                    <tr><td>0</td><td>6</td><td>8</td><td>21 - 8 = 13</td></tr>
+                    <tr><td>5</td><td>2</td><td>8 + 2 = 10</td><td>13 - 10 = 3</td></tr>
+                    <tr><td>10</td><td>0</td><td>12</td><td>Bob is served, answer 10</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Simulation: Follow the Queues</h2>
+        <p>This is the version to write first in a contest. In each round, work out how many children can be served. If Bob is among them, stop.</p>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Python version</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="py-alt">Python</button>
+                </div>
+
+                <div class="tab-content active" id="py-alt-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">candyDistribution</span>(self, numAdults: int, numChildren: int) -&gt; int:
+        adults, children, time = numAdults, numChildren + <span class="code-token-number">1</span>, <span class="code-token-number">0</span>
+        <span class="code-token-keyword">while</span> <span class="code-token-keyword">True</span>:
+            for_children = <span class="code-token-number">8</span> + <span class="code-token-function">max</span>(<span class="code-token-number">0</span>, <span class="code-token-number">4</span> - adults)
+            <span class="code-token-keyword">if</span> children &lt;= for_children:
+                <span class="code-token-keyword">return</span> time
+            children -= for_children
+            adults = <span class="code-token-function">max</span>(<span class="code-token-number">0</span>, adults - <span class="code-token-number">4</span>)
+            time += <span class="code-token-number">5</span></code></pre>
+                </div>
+            </div>
+        </div>
+        <p><strong>Time:</strong> O(c). <strong>Space:</strong> O(1).</p>
+
+        <div class="callout note">
+            <strong>How this code was tested</strong>
+            The C++, Java and Python solutions on this page were run on 10,201 small inputs and checked against a separate brute-force solution. They were also run on 2 large inputs, where all three gave matching results.
+        </div>
+
+        <h2>Edge Cases</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Why it matters</th></tr></thead>
+                <tbody>
+                    <tr><td><code>numAdults = 0, numChildren = 0</code></td><td><code>0</code></td><td>Bob is alone and served at once</td></tr>
+                    <tr><td><code>numAdults = 100, numChildren = 7</code></td><td><code>0</code></td><td>Bob is the 8th child, so he makes the first bag</td></tr>
+                    <tr><td><code>numAdults = 4, numChildren = 8</code></td><td><code>5</code></td><td>Four adults use their full share, so child 9 waits</td></tr>
+                    <tr><td><code>numAdults = 100, numChildren = 100</code></td><td><code>60</code></td><td>The largest input</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>FAQs</h2>
+        <div class="faq-section">
+            <details>
+                <summary>What if the children do not use their 8 candies?</summary>
+                <p>Then every waiting child has been served, including Bob, so the process is already over for us.</p>
+            </details>
+            <details>
+                <summary>Why subtract 1 from the number of bags?</summary>
+                <p>The first bag opens at time 0, the second at 5, and so on. Bag number r opens at 5 × (r - 1).</p>
+            </details>
+            <details>
+                <summary>How does (need + 7) / 8 round up?</summary>
+                <p>Adding 7 before an integer division by 8 pushes every incomplete group up to the next whole number.</p>
+            </details>
+            <details>
+                <summary>Which version is better in an interview?</summary>
+                <p>Start with the simulation because it is easy to explain. Then offer the formula and show that both agree.</p>
+            </details>
+        </div>
+
+        <h2>Related Problems</h2>
+        <ul>
+            <li><a href="https://algopush.com/Leetcode/4117-minimum-range-after-sum-operations.html">4117. Minimum Range After Sum Operations</a>: another process that turns into a formula.</li>
+            <li><a href="https://algopush.com/Leetcode/2138-divide-a-string-into-groups-of-size-k.html">2138. Divide a String Into Groups of Size k</a>: splits items into groups of a fixed size.</li>
+            <li><a href="https://algopush.com/Leetcode/4132-valid-prefix-sum-rearrangement.html">4132. Valid Prefix Sum Rearrangement</a>: shows how one careful adjustment replaces a search.</li>
+        </ul>
+        <p>Browse all <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode solutions on Algopush</a>.</p>
+    </main>
+
+    <div id="footer"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Tab functionality
+            document.querySelectorAll('.code-tabs').forEach(container => {
+                const tabButtons = container.querySelectorAll('.tab-button');
+                const tabContents = container.querySelectorAll('.tab-content');
+
+                // Initialize first tab
+                if (!container.querySelector('.tab-button.active')) {
+                    tabButtons[0]?.classList.add('active');
+                    tabContents[0]?.classList.add('active');
+                }
+
+                tabButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const tabName = button.getAttribute('data-tab');
+                        tabButtons.forEach(btn => btn.classList.remove('active'));
+                        tabContents.forEach(content => content.classList.remove('active'));
+                        button.classList.add('active');
+                        container.querySelector(`#${tabName}-tab`).classList.add('active');
+                    });
+                });
+            });
+
+            // Copy button functionality
+            document.querySelectorAll('.code-copy').forEach(button => {
+                button.addEventListener('click', () => {
+                    const activeTab = button.closest('.code-container').querySelector('.tab-content.active');
+                    const code = activeTab.querySelector('code').innerText;
+                    navigator.clipboard.writeText(code).then(() => {
+                        const originalText = button.textContent;
+                        button.textContent = 'Copied!';
+                        setTimeout(() => button.textContent = originalText, 2000);
+                    });
+                });
+            });
+
+            // Load header and footer
+            fetch("https://algopush.com/components/header.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("header").innerHTML = data;
+                });
+
+            fetch("https://algopush.com/components/footer.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("footer").innerHTML = data;
+                });
+        });
+    </script>
+</body>
+
+</html>

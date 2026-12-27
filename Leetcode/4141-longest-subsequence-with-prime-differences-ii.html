@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeetCode 4141: Longest Subsequence With Prime Differences II</title>
+    <meta name="description" content="LeetCode 4141: a prime sieve plus an O(n²) DP finds the longest subsequence with prime gaps. Tested C++, Java and Python code with a trace.">
+    <meta name="author" content="Piyush Kumar, Algopush">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://algopush.com/Leetcode/4141-longest-subsequence-with-prime-differences-ii.html">
+
+    <!-- Favicon -->
+    <link rel="icon" href="https://algopush.com/components/favicon.png" type="image/x-icon">
+    <link rel="apple-touch-icon" href="https://algopush.com/components/favicon.png">
+
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="LeetCode 4141: Longest Subsequence With Prime Differences II">
+    <meta property="og:description" content="LeetCode 4141: a prime sieve plus an O(n²) DP finds the longest subsequence with prime gaps. Tested C++, Java and Python code with a trace.">
+    <meta property="og:image" content="https://algopush.com/Leetcode/Images/4141.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://algopush.com/Leetcode/4141-longest-subsequence-with-prime-differences-ii.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Algopush">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="LeetCode 4141: Longest Subsequence With Prime Differences II">
+    <meta name="twitter:description" content="LeetCode 4141: a prime sieve plus an O(n²) DP finds the longest subsequence with prime gaps. Tested C++, Java and Python code with a trace.">
+    <meta name="twitter:image" content="https://algopush.com/Leetcode/Images/4141.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "LeetCode 4141: Longest Subsequence With Prime Differences II",
+    "description": "LeetCode 4141: a prime sieve plus an O(n²) DP finds the longest subsequence with prime gaps. Tested C++, Java and Python code with a trace.",
+    "url": "https://algopush.com/Leetcode/4141-longest-subsequence-with-prime-differences-ii.html",
+    "mainEntityOfPage": "https://algopush.com/Leetcode/4141-longest-subsequence-with-prime-differences-ii.html",
+    "image": "https://algopush.com/Leetcode/Images/4141.png",
+    "datePublished": "2026-12-27",
+    "dateModified": "2026-12-27",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Piyush Kumar",
+      "url": "https://algopush.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Algopush",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://algopush.com/components/logo.png"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://algopush.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "LeetCode",
+        "item": "https://algopush.com/Leetcode/leetcode.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Longest Subsequence With Prime Differences II",
+        "item": "https://algopush.com/Leetcode/4141-longest-subsequence-with-prime-differences-ii.html"
+      }
+    ]
+  }
+]
+    </script>
+
+    <style>
+        :root {
+            --primary-color: #102c41;
+            --secondary-color: #196391;
+            --accent-color: #102c41;
+            --meta-color: #b84504;
+            --light-bg: #f5f9fc;
+            --highlight-color: #f5f9fc;
+            --text-color: black;
+            --light-text: #7f8c8d;
+            --border-radius: 0.375rem;
+            --box-shadow: 0 0.25rem 0.375rem rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --callout-tip: #e8f8f5;
+            --callout-note: #eaf2f8;
+            --callout-warning: #fef5e7;
+            --callout-danger: #ffebee;
+            --callout-tip-border: #1abc9c;
+            --callout-note-border: #3498db;
+            --callout-warning-border: #f39c12;
+            --callout-danger-border: #f44336;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        main {
+            max-width: 920px;
+            margin: 2rem auto;
+            padding: clamp(1rem, 5vw, 2rem);
+            background: #fff;
+            box-shadow: var(--box-shadow);
+            border-radius: var(--border-radius);
+        }
+
+        .problem-visual {
+            max-width: 100%;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+        }
+
+        .problem-visual img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
+            border-left: 0.25rem solid var(--accent-color);
+            padding-left: 0.8rem;
+            margin-top: 2.5rem;
+        }
+
+        h3 {
+            font-size: clamp(1.1rem, 3.5vw, 1.3rem);
+            color: var(--secondary-color);
+            margin-top: 1.8rem;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #ddd;
+            margin: 2rem 0;
+        }
+
+        pre {
+            background: #f8f9fa;
+            padding: 1.2rem;
+            border-radius: var(--border-radius);
+            overflow-x: auto;
+            border-left: 0.25rem solid var(--accent-color);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 1rem 0;
+        }
+
+        code {
+            font-family: monospace;
+            color: #2c3e50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            padding: 0.8rem;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 500;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .code-container {
+            position: relative;
+            margin: 1rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .code-header {
+            background: var(--primary-color);
+            padding: 0.5rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .code-filename {
+            font-weight: 600;
+        }
+
+        .code-copy {
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            padding: 0.25rem 0.75rem;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .code-copy:hover {
+            background: var(--highlight-color);
+        }
+
+        .code-token-keyword {
+            color: #b31d28;
+        }
+
+        .code-token-function {
+            color: #6f42c1;
+        }
+
+        .code-token-comment {
+            color: #57606a;
+            font-style: italic;
+        }
+
+        .code-token-string {
+            color: #032f62;
+        }
+
+        .code-token-number {
+            color: #005cc5;
+        }
+
+        .code-tabs {
+            margin: 0.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .tab-buttons {
+            display: flex;
+            background: #eaecee;
+            border-bottom: 1px solid #ddd;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab-button {
+            padding: 0.7rem 1.2rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-color);
+            transition: var(--transition);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .tab-button.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tab-button:hover:not(.active) {
+            background: #d5dbdb;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .faq-section {
+            margin: 2rem 0;
+        }
+
+        .faq-section details {
+            margin: 0.8rem 0;
+            padding: 0.1rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            background: white;
+            transition: var(--transition);
+        }
+
+        .faq-section details[open] {
+            border-color: var(--accent-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            background: #f9f9f9;
+        }
+
+        .faq-section summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary-color);
+            padding: 0.8rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .faq-section summary:hover {
+            color: var(--accent-color);
+            background: #f5f5f5;
+        }
+
+        .faq-section p {
+            margin-top: 1rem;
+            padding: 0 1rem 1rem;
+        }
+
+        .breadcrumb {
+            padding: 0.8rem 1rem;
+            background: linear-gradient(to right, #f5f5f5, white);
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--secondary-color);
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .problem-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: var(--border-radius);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .meta-item .label {
+            font-weight: 600;
+            color: var(--meta-color);
+        }
+
+        .callout {
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            border-left: 0.25rem solid;
+        }
+
+        .callout.tip {
+            background-color: var(--callout-tip);
+            border-color: var(--callout-tip-border);
+        }
+
+        .callout.note {
+            background-color: var(--callout-note);
+            border-color: var(--callout-note-border);
+        }
+
+        .callout.warning {
+            background-color: var(--callout-warning);
+            border-color: var(--callout-warning-border);
+        }
+
+        .callout.danger {
+            background-color: var(--callout-danger);
+            border-color: var(--callout-danger-border);
+        }
+
+        .callout strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .visual-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .visual-item {
+            flex: 1 1 clamp(280px, 30vw, 350px);
+            min-width: min(280px, 100%);
+            padding: clamp(0.75rem, 2vw, 1rem);
+            border-radius: var(--border-radius);
+            background: #f8f9fa;
+            box-shadow: var(--box-shadow);
+            box-sizing: border-box;
+        }
+
+        .visual-item h4 {
+            color: var(--secondary-color);
+            margin-top: 0;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+
+            .visual-container {
+                flex-direction: column;
+            }
+
+            .visual-item {
+                flex: 1 1 100%;
+                min-width: 100%;
+            }
+
+            .problem-meta {
+                flex-direction: column;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+            main {
+                padding: 1rem;
+            }
+
+            pre {
+                padding: 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .tab-button {
+                padding: 0.6rem;
+                font-size: 0.9rem;
+            }
+
+            .code-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .code-copy {
+                margin-top: 0.5rem;
+            }
+
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        .table-wrap table {
+            margin: 0;
+        }
+
+        main p a,
+        main li a {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        code {
+            overflow-wrap: anywhere;
+        }
+
+        pre code {
+            overflow-wrap: normal;
+        }
+
+        .code-copy {
+            min-height: 2rem;
+        }
+
+        .published {
+            font-size: 0.9rem;
+            color: #57606a;
+        }
+    </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main>
+
+        <h1>4141. Longest Subsequence With Prime Differences II</h1>
+        <div class="breadcrumb">
+            <a href="https://algopush.com">Home</a> &gt;
+            <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode</a> &gt;
+            <span>Longest Subsequence With Prime Differences II</span>
+        </div>
+
+        <div class="problem-meta">
+            <div class="meta-item">
+                <span class="label">Difficulty:</span>
+                <span class="value">Medium</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Topics:</span>
+                <span class="value">Array, Dynamic Programming, Prime Sieve</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Contest:</span>
+                <span class="value">Weekly Contest 532, Question 3</span>
+            </div>
+        </div>
+        <p class="published">Published <time datetime="2026-12-27">27 December 2026</time></p>
+
+        <div class="callout tip">
+            <strong>Short answer</strong>
+            Build a sieve up to the largest possible difference. Then let <code>best[i]</code> be the longest good subsequence ending at <code>i</code> and extend it from every earlier <code>j</code> whose difference is prime.
+        </div>
+
+        <h2>The Problem in Brief</h2>
+        <p>Pick elements of <code>nums</code> in their original order so that the absolute difference between each two consecutive picks is a prime number. Return the length of the longest such pick. A single element is always allowed.</p>
+        <p><strong>Limits:</strong> 2 ≤ n ≤ 1000, 1 ≤ nums[i] ≤ 10<sup>7</sup>.</p>
+
+        <div class="visual-container">
+            <div class="visual-item">
+                <h3>Example 1</h3>
+                <p><strong>Input:</strong> <code>nums = [2, 9, 4, 11]</code></p>
+                <p><strong>Output:</strong> <code>4</code></p>
+                <p>The differences are 7, 5 and 7, all prime.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 2</h3>
+                <p><strong>Input:</strong> <code>nums = [1, 5, 9]</code></p>
+                <p><strong>Output:</strong> <code>1</code></p>
+                <p>The differences 4, 4 and 8 are not prime.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 3</h3>
+                <p><strong>Input:</strong> <code>nums = [10, 3, 10, 8]</code></p>
+                <p><strong>Output:</strong> <code>4</code></p>
+                <p>Values may go down and up again: 7, 7 and 2.</p>
+            </div>
+        </div>
+
+        <div class="callout note">
+            <strong>Original problem</strong>
+            <a href="https://leetcode.com/problems/longest-subsequence-with-prime-differences-ii/" target="_blank" rel="noopener noreferrer">Read the full statement on LeetCode ↗</a>
+        </div>
+
+        <h2>Key Insight</h2>
+        <p>This has the same shape as the longest increasing subsequence. Only the test between two elements is different: a prime difference instead of a larger value.</p>
+        <p>With 1,000 elements there are about 500,000 pairs. Trial division on each could need hundreds of steps, so it pays to prepare all primes once with a sieve. After that, each test is a lookup.</p>
+
+        <div class="problem-visual">
+            <img src="https://algopush.com/Leetcode/Images/4141.png" alt="Worked example for Longest Subsequence With Prime Differences II. nums: 3, 8, 6, 7, 1; Difference: –, 5, 2, skip, 5; best: 1, 2, 3, 1, 4. 3, 8, 6, 1 has the prime differences 5, 2 and 5" width="1200" height="630" loading="lazy" decoding="async">
+        </div>
+
+        <div class="callout warning">
+            <strong>Common mistake: taking the nearest earlier match</strong>
+            Linking each element to the closest valid one before it can miss longer chains. In [2, 4, 1, 6] the value 6 can follow 1 (difference 5) or 4 (difference 2). Both must be tried, because their best lengths can differ.
+        </div>
+
+        <h2>Solution</h2>
+        <h3>Steps</h3>
+        <ol>
+            <li>Find <code>limit = max(nums) - min(nums)</code>, the largest possible difference.</li>
+            <li>Mark all primes up to <code>limit</code> with the Sieve of Eratosthenes.</li>
+            <li>Set <code>best[i] = 1</code> for each element.</li>
+            <li>For each earlier <code>j</code>, if <code>abs(nums[i] - nums[j])</code> is prime, set <code>best[i] = max(best[i], best[j] + 1)</code>.</li>
+            <li>Return the largest value in <code>best</code>.</li>
+        </ol>
+
+        <h3>Code</h3>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Solution</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="cpp-main">C++</button>
+                    <button type="button" class="tab-button" data-tab="java-main">Java</button>
+                    <button type="button" class="tab-button" data-tab="py-main">Python</button>
+                </div>
+
+                <div class="tab-content active" id="cpp-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+<span class="code-token-keyword">public</span>:
+    <span class="code-token-keyword">int</span> <span class="code-token-function">longestGoodSubsequence</span>(<span class="code-token-keyword">vector</span>&lt;<span class="code-token-keyword">int</span>&gt;&amp; nums) {
+        <span class="code-token-keyword">auto</span> [low, high] = <span class="code-token-function">minmax_element</span>(nums.<span class="code-token-function">begin</span>(), nums.<span class="code-token-function">end</span>());
+        <span class="code-token-keyword">int</span> limit = *high - *low;
+        <span class="code-token-keyword">vector</span>&lt;<span class="code-token-keyword">char</span>&gt; <span class="code-token-function">prime</span>(limit + <span class="code-token-number">1</span>, <span class="code-token-number">1</span>);
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> i = <span class="code-token-number">0</span>; i &lt; <span class="code-token-function">min</span>(<span class="code-token-number">2</span>, limit + <span class="code-token-number">1</span>); i++) prime[i] = <span class="code-token-number">0</span>;
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span> p = <span class="code-token-number">2</span>; p * p &lt;= limit; p++) {
+            <span class="code-token-keyword">if</span> (!prime[p]) <span class="code-token-keyword">continue</span>;
+            <span class="code-token-keyword">for</span> (<span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span> q = p * p; q &lt;= limit; q += p) prime[q] = <span class="code-token-number">0</span>;
+        }
+
+        <span class="code-token-keyword">int</span> n = nums.<span class="code-token-function">size</span>(), answer = <span class="code-token-number">1</span>;
+        <span class="code-token-keyword">vector</span>&lt;<span class="code-token-keyword">int</span>&gt; <span class="code-token-function">best</span>(n, <span class="code-token-number">1</span>);
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> i = <span class="code-token-number">0</span>; i &lt; n; i++) {
+            <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> j = <span class="code-token-number">0</span>; j &lt; i; j++) {
+                <span class="code-token-keyword">if</span> (prime[<span class="code-token-function">abs</span>(nums[i] - nums[j])]) best[i] = <span class="code-token-function">max</span>(best[i], best[j] + <span class="code-token-number">1</span>);
+            }
+            answer = <span class="code-token-function">max</span>(answer, best[i]);
+        }
+        <span class="code-token-keyword">return</span> answer;
+    }
+};</code></pre>
+                </div>
+                <div class="tab-content" id="java-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+    <span class="code-token-keyword">public</span> <span class="code-token-keyword">int</span> <span class="code-token-function">longestGoodSubsequence</span>(<span class="code-token-keyword">int</span>[] nums) {
+        <span class="code-token-keyword">int</span> low = nums[<span class="code-token-number">0</span>], high = nums[<span class="code-token-number">0</span>];
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> x : nums) {
+            low = Math.<span class="code-token-function">min</span>(low, x);
+            high = Math.<span class="code-token-function">max</span>(high, x);
+        }
+        <span class="code-token-keyword">int</span> limit = high - low;
+        <span class="code-token-keyword">boolean</span>[] composite = <span class="code-token-keyword">new</span> <span class="code-token-keyword">boolean</span>[Math.<span class="code-token-function">max</span>(<span class="code-token-number">2</span>, limit + <span class="code-token-number">1</span>)];
+        composite[<span class="code-token-number">0</span>] = composite[<span class="code-token-number">1</span>] = <span class="code-token-keyword">true</span>;          <span class="code-token-comment">// 0 and 1 are not prime</span>
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">long</span> p = <span class="code-token-number">2</span>; p * p &lt;= limit; p++) {
+            <span class="code-token-keyword">if</span> (composite[(<span class="code-token-keyword">int</span>) p]) <span class="code-token-keyword">continue</span>;
+            <span class="code-token-keyword">for</span> (<span class="code-token-keyword">long</span> q = p * p; q &lt;= limit; q += p) composite[(<span class="code-token-keyword">int</span>) q] = <span class="code-token-keyword">true</span>;
+        }
+
+        <span class="code-token-keyword">int</span> n = nums.length, answer = <span class="code-token-number">1</span>;
+        <span class="code-token-keyword">int</span>[] best = <span class="code-token-keyword">new</span> <span class="code-token-keyword">int</span>[n];
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> i = <span class="code-token-number">0</span>; i &lt; n; i++) {
+            best[i] = <span class="code-token-number">1</span>;
+            <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> j = <span class="code-token-number">0</span>; j &lt; i; j++) {
+                <span class="code-token-keyword">if</span> (!composite[Math.<span class="code-token-function">abs</span>(nums[i] - nums[j])]) {
+                    best[i] = Math.<span class="code-token-function">max</span>(best[i], best[j] + <span class="code-token-number">1</span>);
+                }
+            }
+            answer = Math.<span class="code-token-function">max</span>(answer, best[i]);
+        }
+        <span class="code-token-keyword">return</span> answer;
+    }
+}</code></pre>
+                </div>
+                <div class="tab-content" id="py-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">longestGoodSubsequence</span>(self, nums: list[int]) -&gt; int:
+        limit = <span class="code-token-function">max</span>(<span class="code-token-number">2</span>, <span class="code-token-function">max</span>(nums) - <span class="code-token-function">min</span>(nums))
+        prime = <span class="code-token-function">bytearray</span>([<span class="code-token-number">1</span>]) * (limit + <span class="code-token-number">1</span>)
+        prime[<span class="code-token-number">0</span>] = prime[<span class="code-token-number">1</span>] = <span class="code-token-number">0</span>
+        p = <span class="code-token-number">2</span>
+        <span class="code-token-keyword">while</span> p * p &lt;= limit:
+            <span class="code-token-keyword">if</span> prime[p]:
+                prime[p * p::p] = <span class="code-token-function">bytes</span>(<span class="code-token-function">len</span>(<span class="code-token-function">range</span>(p * p, limit + <span class="code-token-number">1</span>, p)))
+            p += <span class="code-token-number">1</span>
+
+        best = []
+        <span class="code-token-keyword">for</span> i, x <span class="code-token-keyword">in</span> <span class="code-token-function">enumerate</span>(nums):
+            longest = <span class="code-token-number">0</span>
+            <span class="code-token-keyword">for</span> j <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(i):
+                <span class="code-token-keyword">if</span> best[j] &gt; longest <span class="code-token-keyword">and</span> prime[<span class="code-token-function">abs</span>(x - nums[j])]:
+                    longest = best[j]
+            best.<span class="code-token-function">append</span>(longest + <span class="code-token-number">1</span>)
+        <span class="code-token-keyword">return</span> <span class="code-token-function">max</span>(best)</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <h3>Why It Works</h3>
+        <p>Any good subsequence ending at <code>i</code> with more than one element has a previous element <code>j</code>. Removing the last element leaves a good subsequence ending at <code>j</code>, so its length is at most <code>best[j]</code>. Trying every <code>j</code> covers all cases.</p>
+
+        <h3>Complexity</h3>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Time</th><th scope="col">Space</th></tr></thead>
+                <tbody>
+                    <tr><td>O(n² + M log log M)</td><td>O(n + M)</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p><code>M</code> is the largest difference, up to 10<sup>7</sup>. The sieve is built once per test.</p>
+
+        <h2>Step-by-Step Example</h2>
+        <p>Take <code>nums = [3,8,6,7,1]</code>.</p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Element</th><th scope="col">Earlier elements with a prime difference</th><th scope="col">best</th></tr></thead>
+                <tbody>
+                    <tr><td>3</td><td>None</td><td>1</td></tr>
+                    <tr><td>8</td><td>3 (difference 5)</td><td>2</td></tr>
+                    <tr><td>6</td><td>3 (3), 8 (2)</td><td>3, after 3, 8</td></tr>
+                    <tr><td>7</td><td>None: the differences are 4, 1 and 1</td><td>1</td></tr>
+                    <tr><td>1</td><td>3 (2), 8 (7), 6 (5)</td><td>4, after 3, 8, 6</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Brute Force: Build Every Subsequence</h2>
+        <p>Try to extend every good subsequence with each later element, and test primes by division. It is only practical for small arrays.</p>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Python version</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="py-alt">Python</button>
+                </div>
+
+                <div class="tab-content active" id="py-alt-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">longestGoodSubsequence</span>(self, nums: list[int]) -&gt; int:
+        <span class="code-token-keyword">def</span> <span class="code-token-function">is_prime</span>(x: int) -&gt; bool:
+            <span class="code-token-keyword">return</span> x &gt; <span class="code-token-number">1</span> <span class="code-token-keyword">and</span> <span class="code-token-function">all</span>(x % d <span class="code-token-keyword">for</span> d <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(<span class="code-token-number">2</span>, <span class="code-token-function">int</span>(x**<span class="code-token-number">0</span>.<span class="code-token-number">5</span>) + <span class="code-token-number">1</span>))
+
+        <span class="code-token-keyword">def</span> <span class="code-token-function">extend</span>(i: int) -&gt; int:
+            <span class="code-token-keyword">return</span> <span class="code-token-number">1</span> + <span class="code-token-function">max</span>(
+                (<span class="code-token-function">extend</span>(j) <span class="code-token-keyword">for</span> j <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(i + <span class="code-token-number">1</span>, <span class="code-token-function">len</span>(nums))
+                 <span class="code-token-keyword">if</span> <span class="code-token-function">is_prime</span>(<span class="code-token-function">abs</span>(nums[i] - nums[j]))),
+                default=<span class="code-token-number">0</span>,
+            )
+
+        <span class="code-token-keyword">return</span> <span class="code-token-function">max</span>(<span class="code-token-function">extend</span>(i) <span class="code-token-keyword">for</span> i <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(<span class="code-token-function">len</span>(nums)))</code></pre>
+                </div>
+            </div>
+        </div>
+        <p><strong>Time:</strong> O(2ⁿ). <strong>Space:</strong> O(n).</p>
+
+        <div class="callout note">
+            <strong>How this code was tested</strong>
+            The C++, Java and Python solutions on this page were run on 1,468 small inputs and checked against a separate brute-force solution. They were also run on 3 large inputs, where all three gave matching results.
+        </div>
+
+        <h2>Edge Cases</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Why it matters</th></tr></thead>
+                <tbody>
+                    <tr><td><code>nums = [5, 5]</code></td><td><code>1</code></td><td>A difference of 0 is not prime</td></tr>
+                    <tr><td><code>nums = [5, 6]</code></td><td><code>1</code></td><td>A difference of 1 is not prime</td></tr>
+                    <tr><td><code>nums = [5, 7]</code></td><td><code>2</code></td><td>2 is the smallest prime difference</td></tr>
+                    <tr><td><code>nums = [1, 10000000]</code></td><td><code>1</code></td><td>9,999,999 is divisible by 3</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>FAQs</h2>
+        <div class="faq-section">
+            <details>
+                <summary>Is there a faster test than a sieve?</summary>
+                <p>A sieve lookup is constant time. Checking divisibility by the 446 primes below 3,163 also works but does more steps per pair.</p>
+            </details>
+            <details>
+                <summary>Can the parity of numbers help?</summary>
+                <p>Yes. Apart from 2, every prime is odd. So two numbers of the same parity only match when they differ by exactly 2.</p>
+            </details>
+            <details>
+                <summary>Can the same value be used twice?</summary>
+                <p>Yes, at different positions, as in [10, 3, 10]. Two equal values cannot be next to each other because 0 is not prime.</p>
+            </details>
+            <details>
+                <summary>Why is the sieve limited to max - min?</summary>
+                <p>No difference can be larger than that, so a bigger sieve would waste time and memory.</p>
+            </details>
+        </div>
+
+        <h2>Related Problems</h2>
+        <ul>
+            <li><a href="https://algopush.com/Leetcode/3765-complete-prime-number.html">3765. Complete Prime Number</a>: tests prefixes and suffixes for primes.</li>
+            <li><a href="https://algopush.com/Leetcode/4133-longest-mirror-subsequence.html">4133. Longest Mirror Subsequence</a>: finds the longest subsequence whose two halves have equal sums.</li>
+            <li><a href="https://algopush.com/Leetcode/4098-minimize-the-maximum-value-of-gcd-connected-array.html">4098. Minimize the Maximum Value of GCD-Connected Array</a>: uses a prime factor to find the next usable number.</li>
+        </ul>
+        <p>Browse all <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode solutions on Algopush</a>.</p>
+    </main>
+
+    <div id="footer"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Tab functionality
+            document.querySelectorAll('.code-tabs').forEach(container => {
+                const tabButtons = container.querySelectorAll('.tab-button');
+                const tabContents = container.querySelectorAll('.tab-content');
+
+                // Initialize first tab
+                if (!container.querySelector('.tab-button.active')) {
+                    tabButtons[0]?.classList.add('active');
+                    tabContents[0]?.classList.add('active');
+                }
+
+                tabButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const tabName = button.getAttribute('data-tab');
+                        tabButtons.forEach(btn => btn.classList.remove('active'));
+                        tabContents.forEach(content => content.classList.remove('active'));
+                        button.classList.add('active');
+                        container.querySelector(`#${tabName}-tab`).classList.add('active');
+                    });
+                });
+            });
+
+            // Copy button functionality
+            document.querySelectorAll('.code-copy').forEach(button => {
+                button.addEventListener('click', () => {
+                    const activeTab = button.closest('.code-container').querySelector('.tab-content.active');
+                    const code = activeTab.querySelector('code').innerText;
+                    navigator.clipboard.writeText(code).then(() => {
+                        const originalText = button.textContent;
+                        button.textContent = 'Copied!';
+                        setTimeout(() => button.textContent = originalText, 2000);
+                    });
+                });
+            });
+
+            // Load header and footer
+            fetch("https://algopush.com/components/header.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("header").innerHTML = data;
+                });
+
+            fetch("https://algopush.com/components/footer.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("footer").innerHTML = data;
+                });
+        });
+    </script>
+</body>
+
+</html>

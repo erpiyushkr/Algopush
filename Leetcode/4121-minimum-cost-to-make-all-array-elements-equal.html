@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeetCode 4121: Minimum Cost to Make All Array Elements Equal</title>
+    <meta name="description" content="LeetCode 4121 in O(n): test each run of equal values and pay only for what lies outside it. Clear proof with tested C++, Java and Python code.">
+    <meta name="author" content="Piyush Kumar, Algopush">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://algopush.com/Leetcode/4121-minimum-cost-to-make-all-array-elements-equal.html">
+
+    <!-- Favicon -->
+    <link rel="icon" href="https://algopush.com/components/favicon.png" type="image/x-icon">
+    <link rel="apple-touch-icon" href="https://algopush.com/components/favicon.png">
+
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="LeetCode 4121: Minimum Cost to Make All Array Elements Equal">
+    <meta property="og:description" content="LeetCode 4121 in O(n): test each run of equal values and pay only for what lies outside it. Clear proof with tested C++, Java and Python code.">
+    <meta property="og:image" content="https://algopush.com/Leetcode/Images/4121.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://algopush.com/Leetcode/4121-minimum-cost-to-make-all-array-elements-equal.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Algopush">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="LeetCode 4121: Minimum Cost to Make All Array Elements Equal">
+    <meta name="twitter:description" content="LeetCode 4121 in O(n): test each run of equal values and pay only for what lies outside it. Clear proof with tested C++, Java and Python code.">
+    <meta name="twitter:image" content="https://algopush.com/Leetcode/Images/4121.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "LeetCode 4121: Minimum Cost to Make All Array Elements Equal",
+    "description": "LeetCode 4121 in O(n): test each run of equal values and pay only for what lies outside it. Clear proof with tested C++, Java and Python code.",
+    "url": "https://algopush.com/Leetcode/4121-minimum-cost-to-make-all-array-elements-equal.html",
+    "mainEntityOfPage": "https://algopush.com/Leetcode/4121-minimum-cost-to-make-all-array-elements-equal.html",
+    "image": "https://algopush.com/Leetcode/Images/4121.png",
+    "datePublished": "2026-12-27",
+    "dateModified": "2026-12-27",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Piyush Kumar",
+      "url": "https://algopush.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Algopush",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://algopush.com/components/logo.png"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://algopush.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "LeetCode",
+        "item": "https://algopush.com/Leetcode/leetcode.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Minimum Cost to Make All Array Elements Equal",
+        "item": "https://algopush.com/Leetcode/4121-minimum-cost-to-make-all-array-elements-equal.html"
+      }
+    ]
+  }
+]
+    </script>
+
+    <style>
+        :root {
+            --primary-color: #102c41;
+            --secondary-color: #196391;
+            --accent-color: #102c41;
+            --meta-color: #b84504;
+            --light-bg: #f5f9fc;
+            --highlight-color: #f5f9fc;
+            --text-color: black;
+            --light-text: #7f8c8d;
+            --border-radius: 0.375rem;
+            --box-shadow: 0 0.25rem 0.375rem rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --callout-tip: #e8f8f5;
+            --callout-note: #eaf2f8;
+            --callout-warning: #fef5e7;
+            --callout-danger: #ffebee;
+            --callout-tip-border: #1abc9c;
+            --callout-note-border: #3498db;
+            --callout-warning-border: #f39c12;
+            --callout-danger-border: #f44336;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        main {
+            max-width: 920px;
+            margin: 2rem auto;
+            padding: clamp(1rem, 5vw, 2rem);
+            background: #fff;
+            box-shadow: var(--box-shadow);
+            border-radius: var(--border-radius);
+        }
+
+        .problem-visual {
+            max-width: 100%;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+        }
+
+        .problem-visual img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
+            border-left: 0.25rem solid var(--accent-color);
+            padding-left: 0.8rem;
+            margin-top: 2.5rem;
+        }
+
+        h3 {
+            font-size: clamp(1.1rem, 3.5vw, 1.3rem);
+            color: var(--secondary-color);
+            margin-top: 1.8rem;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #ddd;
+            margin: 2rem 0;
+        }
+
+        pre {
+            background: #f8f9fa;
+            padding: 1.2rem;
+            border-radius: var(--border-radius);
+            overflow-x: auto;
+            border-left: 0.25rem solid var(--accent-color);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 1rem 0;
+        }
+
+        code {
+            font-family: monospace;
+            color: #2c3e50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            padding: 0.8rem;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 500;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .code-container {
+            position: relative;
+            margin: 1rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .code-header {
+            background: var(--primary-color);
+            padding: 0.5rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .code-filename {
+            font-weight: 600;
+        }
+
+        .code-copy {
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            padding: 0.25rem 0.75rem;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .code-copy:hover {
+            background: var(--highlight-color);
+        }
+
+        .code-token-keyword {
+            color: #b31d28;
+        }
+
+        .code-token-function {
+            color: #6f42c1;
+        }
+
+        .code-token-comment {
+            color: #57606a;
+            font-style: italic;
+        }
+
+        .code-token-string {
+            color: #032f62;
+        }
+
+        .code-token-number {
+            color: #005cc5;
+        }
+
+        .code-tabs {
+            margin: 0.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .tab-buttons {
+            display: flex;
+            background: #eaecee;
+            border-bottom: 1px solid #ddd;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab-button {
+            padding: 0.7rem 1.2rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-color);
+            transition: var(--transition);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .tab-button.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tab-button:hover:not(.active) {
+            background: #d5dbdb;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .faq-section {
+            margin: 2rem 0;
+        }
+
+        .faq-section details {
+            margin: 0.8rem 0;
+            padding: 0.1rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            background: white;
+            transition: var(--transition);
+        }
+
+        .faq-section details[open] {
+            border-color: var(--accent-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            background: #f9f9f9;
+        }
+
+        .faq-section summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary-color);
+            padding: 0.8rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .faq-section summary:hover {
+            color: var(--accent-color);
+            background: #f5f5f5;
+        }
+
+        .faq-section p {
+            margin-top: 1rem;
+            padding: 0 1rem 1rem;
+        }
+
+        .breadcrumb {
+            padding: 0.8rem 1rem;
+            background: linear-gradient(to right, #f5f5f5, white);
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--secondary-color);
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .problem-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: var(--border-radius);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .meta-item .label {
+            font-weight: 600;
+            color: var(--meta-color);
+        }
+
+        .callout {
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            border-left: 0.25rem solid;
+        }
+
+        .callout.tip {
+            background-color: var(--callout-tip);
+            border-color: var(--callout-tip-border);
+        }
+
+        .callout.note {
+            background-color: var(--callout-note);
+            border-color: var(--callout-note-border);
+        }
+
+        .callout.warning {
+            background-color: var(--callout-warning);
+            border-color: var(--callout-warning-border);
+        }
+
+        .callout.danger {
+            background-color: var(--callout-danger);
+            border-color: var(--callout-danger-border);
+        }
+
+        .callout strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .visual-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .visual-item {
+            flex: 1 1 clamp(280px, 30vw, 350px);
+            min-width: min(280px, 100%);
+            padding: clamp(0.75rem, 2vw, 1rem);
+            border-radius: var(--border-radius);
+            background: #f8f9fa;
+            box-shadow: var(--box-shadow);
+            box-sizing: border-box;
+        }
+
+        .visual-item h4 {
+            color: var(--secondary-color);
+            margin-top: 0;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+
+            .visual-container {
+                flex-direction: column;
+            }
+
+            .visual-item {
+                flex: 1 1 100%;
+                min-width: 100%;
+            }
+
+            .problem-meta {
+                flex-direction: column;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+            main {
+                padding: 1rem;
+            }
+
+            pre {
+                padding: 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .tab-button {
+                padding: 0.6rem;
+                font-size: 0.9rem;
+            }
+
+            .code-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .code-copy {
+                margin-top: 0.5rem;
+            }
+
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        .table-wrap table {
+            margin: 0;
+        }
+
+        main p a,
+        main li a {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        code {
+            overflow-wrap: anywhere;
+        }
+
+        pre code {
+            overflow-wrap: normal;
+        }
+
+        .code-copy {
+            min-height: 2rem;
+        }
+
+        .published {
+            font-size: 0.9rem;
+            color: #57606a;
+        }
+    </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main>
+
+        <h1>4121. Minimum Cost to Make All Array Elements Equal</h1>
+        <div class="breadcrumb">
+            <a href="https://algopush.com">Home</a> &gt;
+            <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode</a> &gt;
+            <span>Minimum Cost to Make All Array Elements Equal</span>
+        </div>
+
+        <div class="problem-meta">
+            <div class="meta-item">
+                <span class="label">Difficulty:</span>
+                <span class="value">Medium</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Topics:</span>
+                <span class="value">Array, Greedy</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Contest:</span>
+                <span class="value">Weekly Contest 529, Question 2</span>
+            </div>
+        </div>
+        <p class="published">Published <time datetime="2026-12-27">27 December 2026</time></p>
+
+        <div class="callout tip">
+            <strong>Short answer</strong>
+            Pick a run of equal values <code>v</code> from index <code>l</code> to <code>r</code>. Spreading it over the whole array costs <code>v * (l + n - 1 - r)</code>. Try every run and keep the cheapest.
+        </div>
+
+        <h2>The Problem in Brief</h2>
+        <p>You may pick an index <code>i</code> that is not the first or last one and copy <code>nums[i]</code> over everything to its left, or over everything to its right. The cost is <code>nums[i]</code> times the number of positions covered, even if some already had that value.</p>
+        <p>Return the smallest total cost that makes the whole array equal.</p>
+        <p><strong>Limits:</strong> 3 ≤ n ≤ 10<sup>5</sup>, 1 ≤ nums[i] ≤ 10<sup>9</sup>.</p>
+
+        <div class="visual-container">
+            <div class="visual-item">
+                <h3>Example 1</h3>
+                <p><strong>Input:</strong> <code>nums = [5, 2, 2, 9]</code></p>
+                <p><strong>Output:</strong> <code>4</code></p>
+                <p>The run of 2s covers one position on each side: 2 + 2 = 4.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 2</h3>
+                <p><strong>Input:</strong> <code>nums = [1, 8, 7]</code></p>
+                <p><strong>Output:</strong> <code>16</code></p>
+                <p>Only the middle element may be copied. It covers one position on each side: 8 + 8 = 16.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 3</h3>
+                <p><strong>Input:</strong> <code>nums = [4, 4, 4]</code></p>
+                <p><strong>Output:</strong> <code>0</code></p>
+                <p>Everything is already equal.</p>
+            </div>
+        </div>
+
+        <div class="callout note">
+            <strong>Original problem</strong>
+            <a href="https://leetcode.com/problems/minimum-cost-to-make-all-array-elements-equal/" target="_blank" rel="noopener noreferrer">Read the full statement on LeetCode ↗</a>
+        </div>
+
+        <h2>Key Insight</h2>
+        <p>Suppose the final value is <code>v</code>. Every position that is not <code>v</code> must be covered by a copy of <code>v</code> coming from its right (a prefix operation) or its left (a suffix operation).</p>
+        <p>If you copy left from one place and copy right from another, everything between them must already be <code>v</code>. So the two operations start from the two ends of one run of equal values.</p>
+
+        <div class="problem-visual">
+            <img src="https://algopush.com/Leetcode/Images/4121.png" alt="Worked example for Minimum Cost to Make All Array Elements Equal. nums: 1, 6, 3, 3, 8, 2; Copy: ←, ←, l, r, →, →; Paid: 3, 3, 0, 0, 3, 3. Four positions outside the run × 3 = 12" width="1200" height="630" loading="lazy" decoding="async">
+        </div>
+
+        <div class="callout warning">
+            <strong>Common mistake: testing each index on its own</strong>
+            Treating every index separately gives <code>nums[i] * (n - 1)</code>. In [5, 2, 2, 9] that is 6 instead of 4. The equal neighbour does not need to be paid for if you copy from the correct end of the run.
+        </div>
+
+        <h2>Solution</h2>
+        <h3>Steps</h3>
+        <ol>
+            <li>Split the array into runs of equal values.</li>
+            <li>Skip a run that is only the first element or only the last element. It cannot be the source of a copy.</li>
+            <li>For the rest, calculate <code>v * (l + n - 1 - r)</code>.</li>
+            <li>Return the smallest cost. A run covering the whole array costs 0.</li>
+        </ol>
+
+        <h3>Code</h3>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Solution</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="cpp-main">C++</button>
+                    <button type="button" class="tab-button" data-tab="java-main">Java</button>
+                    <button type="button" class="tab-button" data-tab="py-main">Python</button>
+                </div>
+
+                <div class="tab-content active" id="cpp-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+<span class="code-token-keyword">public</span>:
+    <span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span> <span class="code-token-function">minCost</span>(<span class="code-token-keyword">vector</span>&lt;<span class="code-token-keyword">int</span>&gt;&amp; nums) {
+        <span class="code-token-keyword">int</span> n = nums.<span class="code-token-function">size</span>();
+        <span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span> best = LLONG_MAX;
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> l = <span class="code-token-number">0</span>; l &lt; n; ) {
+            <span class="code-token-keyword">int</span> r = l;
+            <span class="code-token-keyword">while</span> (r + <span class="code-token-number">1</span> &lt; n &amp;&amp; nums[r + <span class="code-token-number">1</span>] == nums[l]) r++;
+
+            <span class="code-token-keyword">bool</span> onlyFirst = r == <span class="code-token-number">0</span>, onlyLast = l == n - <span class="code-token-number">1</span>;
+            <span class="code-token-keyword">if</span> (!onlyFirst &amp;&amp; !onlyLast) {
+                best = <span class="code-token-function">min</span>(best, (<span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span>)nums[l] * (l + n - <span class="code-token-number">1</span> - r));
+            }
+            l = r + <span class="code-token-number">1</span>;
+        }
+        <span class="code-token-keyword">return</span> best;
+    }
+};</code></pre>
+                </div>
+                <div class="tab-content" id="java-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+    <span class="code-token-keyword">public</span> <span class="code-token-keyword">long</span> <span class="code-token-function">minCost</span>(<span class="code-token-keyword">int</span>[] nums) {
+        <span class="code-token-keyword">int</span> n = nums.length;
+        <span class="code-token-keyword">long</span> best = Long.MAX_VALUE;
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> l = <span class="code-token-number">0</span>; l &lt; n; ) {
+            <span class="code-token-keyword">int</span> r = l;
+            <span class="code-token-keyword">while</span> (r + <span class="code-token-number">1</span> &lt; n &amp;&amp; nums[r + <span class="code-token-number">1</span>] == nums[l]) r++;
+
+            <span class="code-token-keyword">boolean</span> onlyFirst = r == <span class="code-token-number">0</span>, onlyLast = l == n - <span class="code-token-number">1</span>;
+            <span class="code-token-keyword">if</span> (!onlyFirst &amp;&amp; !onlyLast) {
+                best = Math.<span class="code-token-function">min</span>(best, (<span class="code-token-keyword">long</span>) nums[l] * (l + n - <span class="code-token-number">1</span> - r));
+            }
+            l = r + <span class="code-token-number">1</span>;
+        }
+        <span class="code-token-keyword">return</span> best;
+    }
+}</code></pre>
+                </div>
+                <div class="tab-content" id="py-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">minCost</span>(self, nums: list[int]) -&gt; int:
+        n = <span class="code-token-function">len</span>(nums)
+        best = <span class="code-token-function">float</span>(<span class="code-token-string">'inf'</span>)
+        l = <span class="code-token-number">0</span>
+        <span class="code-token-keyword">while</span> l &lt; n:
+            r = l
+            <span class="code-token-keyword">while</span> r + <span class="code-token-number">1</span> &lt; n <span class="code-token-keyword">and</span> nums[r + <span class="code-token-number">1</span>] == nums[l]:
+                r += <span class="code-token-number">1</span>
+
+            only_first, only_last = r == <span class="code-token-number">0</span>, l == n - <span class="code-token-number">1</span>
+            <span class="code-token-keyword">if</span> <span class="code-token-keyword">not</span> only_first <span class="code-token-keyword">and</span> <span class="code-token-keyword">not</span> only_last:
+                best = <span class="code-token-function">min</span>(best, nums[l] * (l + n - <span class="code-token-number">1</span> - r))
+            l = r + <span class="code-token-number">1</span>
+        <span class="code-token-keyword">return</span> best</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <h3>Why It Works</h3>
+        <p>Copying left from index <code>l</code> costs <code>v * l</code>. Copying right from index <code>r</code> costs <code>v * (n - 1 - r)</code>. Both use the fewest positions possible for that run.</p>
+        <p>Writing another value first cannot help. Each position outside the run must still be covered by a copy of <code>v</code>, and that cost does not depend on what was there before.</p>
+
+        <h3>Complexity</h3>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Time</th><th scope="col">Space</th></tr></thead>
+                <tbody>
+                    <tr><td>O(n)</td><td>O(1)</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>Two pointers visit each element once. The cost can reach about 10<sup>14</sup>, so use 64-bit integers.</p>
+
+        <h2>Step-by-Step Example</h2>
+        <p>Take <code>nums = [1,6,3,3,8,2]</code>, so <code>n = 6</code>.</p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Run</th><th scope="col">Positions</th><th scope="col">Outside</th><th scope="col">Cost</th></tr></thead>
+                <tbody>
+                    <tr><td>1</td><td>0</td><td>Skipped, first element only</td><td>-</td></tr>
+                    <tr><td>6</td><td>1</td><td>5</td><td>30</td></tr>
+                    <tr><td>3, 3</td><td>2 to 3</td><td>4</td><td>12</td></tr>
+                    <tr><td>8</td><td>4</td><td>5</td><td>40</td></tr>
+                    <tr><td>2</td><td>5</td><td>Skipped, last element only</td><td>-</td></tr>
+                    <tr><td>Best</td><td></td><td></td><td>12</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Brute Force: Cheapest Path Between Arrays</h2>
+        <p>Treat each array as a state and each operation as a paid step, then use Dijkstra’s algorithm. It is only practical for about six elements, but it considers every sequence of operations.</p>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Python version</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="py-alt">Python</button>
+                </div>
+
+                <div class="tab-content active" id="py-alt-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">import</span> heapq
+
+<span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">minCost</span>(self, nums: list[int]) -&gt; int:
+        n, start = <span class="code-token-function">len</span>(nums), <span class="code-token-function">tuple</span>(nums)
+        heap, dist = [(<span class="code-token-number">0</span>, start)], {start: <span class="code-token-number">0</span>}
+        <span class="code-token-keyword">while</span> heap:
+            cost, a = heapq.<span class="code-token-function">heappop</span>(heap)
+            <span class="code-token-keyword">if</span> <span class="code-token-function">len</span>(<span class="code-token-function">set</span>(a)) == <span class="code-token-number">1</span>:
+                <span class="code-token-keyword">return</span> cost
+            <span class="code-token-keyword">if</span> cost &gt; dist[a]:
+                <span class="code-token-keyword">continue</span>
+            <span class="code-token-keyword">for</span> i <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(<span class="code-token-number">1</span>, n - <span class="code-token-number">1</span>):
+                left = ((a[i],) * i + a[i:], i * a[i])
+                right = (a[:i + <span class="code-token-number">1</span>] + (a[i],) * (n - i - <span class="code-token-number">1</span>), (n - i - <span class="code-token-number">1</span>) * a[i])
+                <span class="code-token-keyword">for</span> b, extra <span class="code-token-keyword">in</span> (left, right):
+                    <span class="code-token-keyword">if</span> cost + extra &lt; dist.<span class="code-token-function">get</span>(b, <span class="code-token-function">float</span>(<span class="code-token-string">'inf'</span>)):
+                        dist[b] = cost + extra
+                        heapq.<span class="code-token-function">heappush</span>(heap, (cost + extra, b))
+        <span class="code-token-keyword">return</span> -<span class="code-token-number">1</span></code></pre>
+                </div>
+            </div>
+        </div>
+        <p><strong>Time:</strong> Exponential. <strong>Space:</strong> Exponential.</p>
+
+        <div class="callout note">
+            <strong>How this code was tested</strong>
+            The C++, Java and Python solutions on this page were run on 266 small inputs and checked against a separate brute-force solution. They were also run on 3 large inputs, where all three gave matching results.
+        </div>
+
+        <h2>Edge Cases</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Why it matters</th></tr></thead>
+                <tbody>
+                    <tr><td><code>nums = [1, 9, 1]</code></td><td><code>18</code></td><td>Both cheap values are at the ends, so 9 must be used</td></tr>
+                    <tr><td><code>nums = [1, 1, 9]</code></td><td><code>1</code></td><td>A run of two at the start is allowed, because index 1 is usable</td></tr>
+                    <tr><td><code>nums = [7, 7, 7, 7]</code></td><td><code>0</code></td><td>One run covers everything</td></tr>
+                    <tr><td><code>nums = [1000000000, 1000000000, 1]</code></td><td><code>1000000000</code></td><td>Cost for one position is 10<sup>9</sup></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>FAQs</h2>
+        <div class="faq-section">
+            <details>
+                <summary>Why can a single element at the end not be used?</summary>
+                <p>The rules only allow indices strictly between the first and last. A run touching the end is fine when it has at least two elements.</p>
+            </details>
+            <details>
+                <summary>Can two runs of the same value be combined?</summary>
+                <p>Not for free. The gap between them would have to be covered, and any copy that covers it also covers one whole side.</p>
+            </details>
+            <details>
+                <summary>Does the order of the two copies matter?</summary>
+                <p>No. The left copy and right copy touch different positions and the run keeps its value.</p>
+            </details>
+            <details>
+                <summary>Is there always a valid run?</summary>
+                <p>Yes. The array has at least three elements, so at least one run contains an inner index.</p>
+            </details>
+        </div>
+
+        <h2>Related Problems</h2>
+        <ul>
+            <li><a href="https://algopush.com/Leetcode/3542-minimum-operations-to-convert-all-elements-to-zero.html">3542. Minimum Operations to Convert All Elements to Zero</a>: removes values in groups using a stack.</li>
+            <li><a href="https://algopush.com/Leetcode/2348-number-of-zero-filled-subarrays.html">2348. Number of Zero-Filled Subarrays</a>: counts results from runs of equal values.</li>
+            <li><a href="https://algopush.com/Leetcode/2918-minimum-equal-sum-of-two-arrays-after-replacing-zeros.html">2918. Minimum Equal Sum of Two Arrays After Replacing Zeros</a>: another minimum total with a simple bound.</li>
+        </ul>
+        <p>Browse all <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode solutions on Algopush</a>.</p>
+    </main>
+
+    <div id="footer"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Tab functionality
+            document.querySelectorAll('.code-tabs').forEach(container => {
+                const tabButtons = container.querySelectorAll('.tab-button');
+                const tabContents = container.querySelectorAll('.tab-content');
+
+                // Initialize first tab
+                if (!container.querySelector('.tab-button.active')) {
+                    tabButtons[0]?.classList.add('active');
+                    tabContents[0]?.classList.add('active');
+                }
+
+                tabButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const tabName = button.getAttribute('data-tab');
+                        tabButtons.forEach(btn => btn.classList.remove('active'));
+                        tabContents.forEach(content => content.classList.remove('active'));
+                        button.classList.add('active');
+                        container.querySelector(`#${tabName}-tab`).classList.add('active');
+                    });
+                });
+            });
+
+            // Copy button functionality
+            document.querySelectorAll('.code-copy').forEach(button => {
+                button.addEventListener('click', () => {
+                    const activeTab = button.closest('.code-container').querySelector('.tab-content.active');
+                    const code = activeTab.querySelector('code').innerText;
+                    navigator.clipboard.writeText(code).then(() => {
+                        const originalText = button.textContent;
+                        button.textContent = 'Copied!';
+                        setTimeout(() => button.textContent = originalText, 2000);
+                    });
+                });
+            });
+
+            // Load header and footer
+            fetch("https://algopush.com/components/header.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("header").innerHTML = data;
+                });
+
+            fetch("https://algopush.com/components/footer.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("footer").innerHTML = data;
+                });
+        });
+    </script>
+</body>
+
+</html>

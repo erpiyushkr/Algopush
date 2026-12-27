@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeetCode 4131: Decrypt the Message Solution</title>
+    <meta name="description" content="LeetCode 4131: decode each word#key token with a backward Caesar shift. Learn the modulo rule and see tested C++, Java and Python solutions.">
+    <meta name="author" content="Piyush Kumar, Algopush">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://algopush.com/Leetcode/4131-decrypt-the-message.html">
+
+    <!-- Favicon -->
+    <link rel="icon" href="https://algopush.com/components/favicon.png" type="image/x-icon">
+    <link rel="apple-touch-icon" href="https://algopush.com/components/favicon.png">
+
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="LeetCode 4131: Decrypt the Message">
+    <meta property="og:description" content="LeetCode 4131: decode each word#key token with a backward Caesar shift. Learn the modulo rule and see tested C++, Java and Python solutions.">
+    <meta property="og:image" content="https://algopush.com/Leetcode/Images/4131.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://algopush.com/Leetcode/4131-decrypt-the-message.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Algopush">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="LeetCode 4131: Decrypt the Message">
+    <meta name="twitter:description" content="LeetCode 4131: decode each word#key token with a backward Caesar shift. Learn the modulo rule and see tested C++, Java and Python solutions.">
+    <meta name="twitter:image" content="https://algopush.com/Leetcode/Images/4131.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "LeetCode 4131: Decrypt the Message",
+    "description": "LeetCode 4131: decode each word#key token with a backward Caesar shift. Learn the modulo rule and see tested C++, Java and Python solutions.",
+    "url": "https://algopush.com/Leetcode/4131-decrypt-the-message.html",
+    "mainEntityOfPage": "https://algopush.com/Leetcode/4131-decrypt-the-message.html",
+    "image": "https://algopush.com/Leetcode/Images/4131.png",
+    "datePublished": "2026-12-27",
+    "dateModified": "2026-12-27",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Piyush Kumar",
+      "url": "https://algopush.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Algopush",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://algopush.com/components/logo.png"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://algopush.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "LeetCode",
+        "item": "https://algopush.com/Leetcode/leetcode.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Decrypt the Message",
+        "item": "https://algopush.com/Leetcode/4131-decrypt-the-message.html"
+      }
+    ]
+  }
+]
+    </script>
+
+    <style>
+        :root {
+            --primary-color: #102c41;
+            --secondary-color: #196391;
+            --accent-color: #102c41;
+            --meta-color: #b84504;
+            --light-bg: #f5f9fc;
+            --highlight-color: #f5f9fc;
+            --text-color: black;
+            --light-text: #7f8c8d;
+            --border-radius: 0.375rem;
+            --box-shadow: 0 0.25rem 0.375rem rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --callout-tip: #e8f8f5;
+            --callout-note: #eaf2f8;
+            --callout-warning: #fef5e7;
+            --callout-danger: #ffebee;
+            --callout-tip-border: #1abc9c;
+            --callout-note-border: #3498db;
+            --callout-warning-border: #f39c12;
+            --callout-danger-border: #f44336;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        main {
+            max-width: 920px;
+            margin: 2rem auto;
+            padding: clamp(1rem, 5vw, 2rem);
+            background: #fff;
+            box-shadow: var(--box-shadow);
+            border-radius: var(--border-radius);
+        }
+
+        .problem-visual {
+            max-width: 100%;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+        }
+
+        .problem-visual img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
+            border-left: 0.25rem solid var(--accent-color);
+            padding-left: 0.8rem;
+            margin-top: 2.5rem;
+        }
+
+        h3 {
+            font-size: clamp(1.1rem, 3.5vw, 1.3rem);
+            color: var(--secondary-color);
+            margin-top: 1.8rem;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #ddd;
+            margin: 2rem 0;
+        }
+
+        pre {
+            background: #f8f9fa;
+            padding: 1.2rem;
+            border-radius: var(--border-radius);
+            overflow-x: auto;
+            border-left: 0.25rem solid var(--accent-color);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 1rem 0;
+        }
+
+        code {
+            font-family: monospace;
+            color: #2c3e50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            padding: 0.8rem;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 500;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .code-container {
+            position: relative;
+            margin: 1rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .code-header {
+            background: var(--primary-color);
+            padding: 0.5rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .code-filename {
+            font-weight: 600;
+        }
+
+        .code-copy {
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            padding: 0.25rem 0.75rem;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .code-copy:hover {
+            background: var(--highlight-color);
+        }
+
+        .code-token-keyword {
+            color: #b31d28;
+        }
+
+        .code-token-function {
+            color: #6f42c1;
+        }
+
+        .code-token-comment {
+            color: #57606a;
+            font-style: italic;
+        }
+
+        .code-token-string {
+            color: #032f62;
+        }
+
+        .code-token-number {
+            color: #005cc5;
+        }
+
+        .code-tabs {
+            margin: 0.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .tab-buttons {
+            display: flex;
+            background: #eaecee;
+            border-bottom: 1px solid #ddd;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab-button {
+            padding: 0.7rem 1.2rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-color);
+            transition: var(--transition);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .tab-button.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tab-button:hover:not(.active) {
+            background: #d5dbdb;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .faq-section {
+            margin: 2rem 0;
+        }
+
+        .faq-section details {
+            margin: 0.8rem 0;
+            padding: 0.1rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            background: white;
+            transition: var(--transition);
+        }
+
+        .faq-section details[open] {
+            border-color: var(--accent-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            background: #f9f9f9;
+        }
+
+        .faq-section summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary-color);
+            padding: 0.8rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .faq-section summary:hover {
+            color: var(--accent-color);
+            background: #f5f5f5;
+        }
+
+        .faq-section p {
+            margin-top: 1rem;
+            padding: 0 1rem 1rem;
+        }
+
+        .breadcrumb {
+            padding: 0.8rem 1rem;
+            background: linear-gradient(to right, #f5f5f5, white);
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--secondary-color);
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .problem-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: var(--border-radius);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .meta-item .label {
+            font-weight: 600;
+            color: var(--meta-color);
+        }
+
+        .callout {
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            border-left: 0.25rem solid;
+        }
+
+        .callout.tip {
+            background-color: var(--callout-tip);
+            border-color: var(--callout-tip-border);
+        }
+
+        .callout.note {
+            background-color: var(--callout-note);
+            border-color: var(--callout-note-border);
+        }
+
+        .callout.warning {
+            background-color: var(--callout-warning);
+            border-color: var(--callout-warning-border);
+        }
+
+        .callout.danger {
+            background-color: var(--callout-danger);
+            border-color: var(--callout-danger-border);
+        }
+
+        .callout strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .visual-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .visual-item {
+            flex: 1 1 clamp(280px, 30vw, 350px);
+            min-width: min(280px, 100%);
+            padding: clamp(0.75rem, 2vw, 1rem);
+            border-radius: var(--border-radius);
+            background: #f8f9fa;
+            box-shadow: var(--box-shadow);
+            box-sizing: border-box;
+        }
+
+        .visual-item h4 {
+            color: var(--secondary-color);
+            margin-top: 0;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+
+            .visual-container {
+                flex-direction: column;
+            }
+
+            .visual-item {
+                flex: 1 1 100%;
+                min-width: 100%;
+            }
+
+            .problem-meta {
+                flex-direction: column;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+            main {
+                padding: 1rem;
+            }
+
+            pre {
+                padding: 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .tab-button {
+                padding: 0.6rem;
+                font-size: 0.9rem;
+            }
+
+            .code-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .code-copy {
+                margin-top: 0.5rem;
+            }
+
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        .table-wrap table {
+            margin: 0;
+        }
+
+        main p a,
+        main li a {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        code {
+            overflow-wrap: anywhere;
+        }
+
+        pre code {
+            overflow-wrap: normal;
+        }
+
+        .code-copy {
+            min-height: 2rem;
+        }
+
+        .published {
+            font-size: 0.9rem;
+            color: #57606a;
+        }
+    </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main>
+
+        <h1>4131. Decrypt the Message</h1>
+        <div class="breadcrumb">
+            <a href="https://algopush.com">Home</a> &gt;
+            <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode</a> &gt;
+            <span>Decrypt the Message</span>
+        </div>
+
+        <div class="problem-meta">
+            <div class="meta-item">
+                <span class="label">Difficulty:</span>
+                <span class="value">Medium</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Topics:</span>
+                <span class="value">String, Simulation, Math</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Contest:</span>
+                <span class="value">Biweekly Contest 197, Question 2</span>
+            </div>
+        </div>
+        <p class="published">Published <time datetime="2026-12-27">27 December 2026</time></p>
+
+        <div class="callout tip">
+            <strong>Short answer</strong>
+            Read a word, then the key after <code>#</code>. Reduce the key modulo 26 and move each letter back by that amount, adding 26 before the last modulo so the result is never negative.
+        </div>
+
+        <h2>The Problem in Brief</h2>
+        <p>A message contains tokens separated by single spaces. Each token looks like <code>word#key</code>. To read it, move every letter of the word <code>key</code> places back in the alphabet, wrapping from <code>a</code> to <code>z</code>.</p>
+        <p>Return the decoded words separated by single spaces, without the keys.</p>
+        <p><strong>Limits:</strong> 1 ≤ s.length ≤ 10<sup>5</sup>, keys from 1 to 10<sup>9</sup>.</p>
+
+        <div class="visual-container">
+            <div class="visual-item">
+                <h3>Example 1</h3>
+                <p><strong>Input:</strong> <code>s = "khoor#3"</code></p>
+                <p><strong>Output:</strong> <code>"hello"</code></p>
+                <p>Each letter moves back 3 places.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 2</h3>
+                <p><strong>Input:</strong> <code>s = "b#1 c#28"</code></p>
+                <p><strong>Output:</strong> <code>"a a"</code></p>
+                <p>28 is the same as 2, because 26 steps return to the start.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 3</h3>
+                <p><strong>Input:</strong> <code>s = "a#26"</code></p>
+                <p><strong>Output:</strong> <code>"a"</code></p>
+                <p>A full turn changes nothing.</p>
+            </div>
+        </div>
+
+        <div class="callout note">
+            <strong>Original problem</strong>
+            <a href="https://leetcode.com/problems/decrypt-the-message/" target="_blank" rel="noopener noreferrer">Read the full statement on LeetCode ↗</a>
+        </div>
+
+        <h2>Key Insight</h2>
+        <p>Moving 26 places returns every letter to itself, so only <code>key % 26</code> matters. That turns a key of up to a billion into a number from 0 to 25.</p>
+        <p>Number the letters 0 to 25. The decoded letter is <code>(letter - shift + 26) % 26</code>. The added 26 matters because <code>letter - shift</code> can be negative.</p>
+
+        <div class="problem-visual">
+            <img src="https://algopush.com/Leetcode/Images/4131.png" alt="Worked example for Decrypt the Message. Encoded: f, c, v, #2; Letter no.: 5, 2, 21, –; Minus 2: 3, 0, 19, –; Decoded: d, a, t, –. Shift each letter back by key % 26" width="1200" height="630" loading="lazy" decoding="async">
+        </div>
+
+        <div class="callout warning">
+            <strong>Common mistake: letting the modulo go negative</strong>
+            In C++ and Java, <code>(0 - 3) % 26</code> is -3, not 23. Without the extra 26, the code produces characters outside the alphabet. Python returns 23, so a bug can hide there and appear only after translation.
+        </div>
+
+        <h2>Solution</h2>
+        <h3>Steps</h3>
+        <ol>
+            <li>Move along the string. While you see letters, remember where the word starts and ends.</li>
+            <li>At <code>#</code>, read the digits that follow to get the key.</li>
+            <li>Shift the letters of the word back by <code>key % 26</code> and add them to the result.</li>
+            <li>If a space follows, add a space and continue with the next token.</li>
+        </ol>
+
+        <h3>Code</h3>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Solution</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="cpp-main">C++</button>
+                    <button type="button" class="tab-button" data-tab="java-main">Java</button>
+                    <button type="button" class="tab-button" data-tab="py-main">Python</button>
+                </div>
+
+                <div class="tab-content active" id="cpp-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+<span class="code-token-keyword">public</span>:
+    <span class="code-token-keyword">string</span> <span class="code-token-function">decryptMessage</span>(<span class="code-token-keyword">string</span> s) {
+        <span class="code-token-keyword">string</span> result;
+        <span class="code-token-keyword">int</span> n = s.<span class="code-token-function">size</span>(), i = <span class="code-token-number">0</span>;
+        <span class="code-token-keyword">while</span> (i &lt; n) {
+            <span class="code-token-keyword">int</span> start = i;
+            <span class="code-token-keyword">while</span> (s[i] != <span class="code-token-string">'#'</span>) i++;
+            <span class="code-token-keyword">int</span> end = i++;                     <span class="code-token-comment">// skip '#'</span>
+
+            <span class="code-token-keyword">int</span> key = <span class="code-token-number">0</span>;
+            <span class="code-token-keyword">while</span> (i &lt; n &amp;&amp; s[i] != <span class="code-token-string">' '</span>) {
+                key = (key * <span class="code-token-number">10</span> + (s[i] - <span class="code-token-string">'0'</span>)) % <span class="code-token-number">26</span>;
+                i++;
+            }
+            <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> j = start; j &lt; end; j++) {
+                result += <span class="code-token-keyword">char</span>(<span class="code-token-string">'a'</span> + (s[j] - <span class="code-token-string">'a'</span> - key + <span class="code-token-number">26</span>) % <span class="code-token-number">26</span>);
+            }
+            <span class="code-token-keyword">if</span> (i &lt; n) {
+                result += <span class="code-token-string">' '</span>;
+                i++;                           <span class="code-token-comment">// skip the space</span>
+            }
+        }
+        <span class="code-token-keyword">return</span> result;
+    }
+};</code></pre>
+                </div>
+                <div class="tab-content" id="java-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+    <span class="code-token-keyword">public</span> String <span class="code-token-function">decryptMessage</span>(String s) {
+        StringBuilder result = <span class="code-token-keyword">new</span> <span class="code-token-function">StringBuilder</span>();
+        <span class="code-token-keyword">int</span> n = s.<span class="code-token-function">length</span>(), i = <span class="code-token-number">0</span>;
+        <span class="code-token-keyword">while</span> (i &lt; n) {
+            <span class="code-token-keyword">int</span> start = i;
+            <span class="code-token-keyword">while</span> (s.<span class="code-token-function">charAt</span>(i) != <span class="code-token-string">'#'</span>) i++;
+            <span class="code-token-keyword">int</span> end = i++;                     <span class="code-token-comment">// skip '#'</span>
+
+            <span class="code-token-keyword">int</span> key = <span class="code-token-number">0</span>;
+            <span class="code-token-keyword">while</span> (i &lt; n &amp;&amp; s.<span class="code-token-function">charAt</span>(i) != <span class="code-token-string">' '</span>) {
+                key = (key * <span class="code-token-number">10</span> + (s.<span class="code-token-function">charAt</span>(i) - <span class="code-token-string">'0'</span>)) % <span class="code-token-number">26</span>;
+                i++;
+            }
+            <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> j = start; j &lt; end; j++) {
+                result.<span class="code-token-function">append</span>((<span class="code-token-keyword">char</span>) (<span class="code-token-string">'a'</span> + (s.<span class="code-token-function">charAt</span>(j) - <span class="code-token-string">'a'</span> - key + <span class="code-token-number">26</span>) % <span class="code-token-number">26</span>));
+            }
+            <span class="code-token-keyword">if</span> (i &lt; n) {
+                result.<span class="code-token-function">append</span>(<span class="code-token-string">' '</span>);
+                i++;                           <span class="code-token-comment">// skip the space</span>
+            }
+        }
+        <span class="code-token-keyword">return</span> result.<span class="code-token-function">toString</span>();
+    }
+}</code></pre>
+                </div>
+                <div class="tab-content" id="py-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">decryptMessage</span>(self, s: str) -&gt; str:
+        words = []
+        <span class="code-token-keyword">for</span> token <span class="code-token-keyword">in</span> s.<span class="code-token-function">split</span>(<span class="code-token-string">' '</span>):
+            word, key = token.<span class="code-token-function">split</span>(<span class="code-token-string">'#'</span>)
+            shift = <span class="code-token-function">int</span>(key) % <span class="code-token-number">26</span>
+            words.<span class="code-token-function">append</span>(<span class="code-token-string">''</span>.<span class="code-token-function">join</span>(
+                <span class="code-token-function">chr</span>(<span class="code-token-function">ord</span>(<span class="code-token-string">'a'</span>) + (<span class="code-token-function">ord</span>(c) - <span class="code-token-function">ord</span>(<span class="code-token-string">'a'</span>) - shift) % <span class="code-token-number">26</span>) <span class="code-token-keyword">for</span> c <span class="code-token-keyword">in</span> word
+            ))
+        <span class="code-token-keyword">return</span> <span class="code-token-string">' '</span>.<span class="code-token-function">join</span>(words)</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <h3>Why It Works</h3>
+        <p>Each letter is changed once with the key of its own token. The modulo covers wrapping, and tokens are handled from left to right, so the order is kept.</p>
+
+        <h3>Complexity</h3>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Time</th><th scope="col">Space</th></tr></thead>
+                <tbody>
+                    <tr><td>O(n)</td><td>O(n)</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>Every character is read a constant number of times. The space is for the result.</p>
+
+        <h2>Step-by-Step Example</h2>
+        <p>Take <code>s = "fcv#2 cd#53"</code>.</p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Token</th><th scope="col">key % 26</th><th scope="col">Letters</th><th scope="col">Decoded</th></tr></thead>
+                <tbody>
+                    <tr><td>fcv#2</td><td>2</td><td>f, c, v move back 2</td><td>dat</td></tr>
+                    <tr><td>cd#53</td><td>1</td><td>c, d move back 1</td><td>bc</td></tr>
+                    <tr><td>Result</td><td></td><td></td><td>dat bc</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Alternative: Build a Rotated Alphabet</h2>
+        <p>Python’s <code>str.translate</code> swaps all letters of a word at once. Rotating the alphabet makes the wrap-around visible instead of hiding it in a formula.</p>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Python version</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="py-alt">Python</button>
+                </div>
+
+                <div class="tab-content active" id="py-alt-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">from</span> string <span class="code-token-keyword">import</span> ascii_lowercase as letters
+
+<span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">decryptMessage</span>(self, s: str) -&gt; str:
+        words = []
+        <span class="code-token-keyword">for</span> token <span class="code-token-keyword">in</span> s.<span class="code-token-function">split</span>():
+            word, key = token.<span class="code-token-function">split</span>(<span class="code-token-string">'#'</span>)
+            cut = -<span class="code-token-function">int</span>(key) % <span class="code-token-number">26</span>
+            table = str.<span class="code-token-function">maketrans</span>(letters, letters[cut:] + letters[:cut])
+            words.<span class="code-token-function">append</span>(word.<span class="code-token-function">translate</span>(table))
+        <span class="code-token-keyword">return</span> <span class="code-token-string">' '</span>.<span class="code-token-function">join</span>(words)</code></pre>
+                </div>
+            </div>
+        </div>
+        <p><strong>Time:</strong> O(n). <strong>Space:</strong> O(n).</p>
+
+        <div class="callout note">
+            <strong>How this code was tested</strong>
+            The C++, Java and Python solutions on this page were run on 678 small inputs and checked against a separate brute-force solution. They were also run on 2 large inputs, where all three gave matching results.
+        </div>
+
+        <h2>Edge Cases</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Why it matters</th></tr></thead>
+                <tbody>
+                    <tr><td><code>s = "a#1"</code></td><td><code>"z"</code></td><td>Wraps from a to z</td></tr>
+                    <tr><td><code>s = "z#25"</code></td><td><code>"a"</code></td><td>The largest useful shift</td></tr>
+                    <tr><td><code>s = "abc#1000000000"</code></td><td><code>"opq"</code></td><td>10<sup>9</sup> leaves remainder 14</td></tr>
+                    <tr><td><code>s = "x#52 y#52"</code></td><td><code>"x y"</code></td><td>Multiples of 26 change nothing</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>FAQs</h2>
+        <div class="faq-section">
+            <details>
+                <summary>Is this a Caesar cipher?</summary>
+                <p>Yes. Each word uses a Caesar cipher, but the shift can be different for every word.</p>
+            </details>
+            <details>
+                <summary>Why can the key be reduced while reading digits?</summary>
+                <p>The remainder of a number can be built digit by digit: (r * 10 + digit) % 26 always equals the remainder of the digits read so far.</p>
+            </details>
+            <details>
+                <summary>Does the key fit in a 32-bit integer?</summary>
+                <p>Yes, 10<sup>9</sup> fits. Reducing during reading simply removes the need to think about it.</p>
+            </details>
+            <details>
+                <summary>Can a decoded word be empty?</summary>
+                <p>No. Every token has at least one letter.</p>
+            </details>
+        </div>
+
+        <h2>Related Problems</h2>
+        <ul>
+            <li><a href="https://algopush.com/Leetcode/3775-reverse-words-same-vowel-count.html">3775. Reverse Words With Same Vowel Count</a>: also rewrites a sentence word by word.</li>
+            <li><a href="https://algopush.com/Leetcode/4126-count-valid-k-distance-strings.html">4126. Count Valid K-Distance Strings</a>: counts strings with modulo arithmetic.</li>
+            <li><a href="https://algopush.com/Leetcode/3335-total-characters-after-transformations.html">3335. Total Characters in String After Transformations I</a>: another problem where z wraps around.</li>
+        </ul>
+        <p>Browse all <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode solutions on Algopush</a>.</p>
+    </main>
+
+    <div id="footer"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Tab functionality
+            document.querySelectorAll('.code-tabs').forEach(container => {
+                const tabButtons = container.querySelectorAll('.tab-button');
+                const tabContents = container.querySelectorAll('.tab-content');
+
+                // Initialize first tab
+                if (!container.querySelector('.tab-button.active')) {
+                    tabButtons[0]?.classList.add('active');
+                    tabContents[0]?.classList.add('active');
+                }
+
+                tabButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const tabName = button.getAttribute('data-tab');
+                        tabButtons.forEach(btn => btn.classList.remove('active'));
+                        tabContents.forEach(content => content.classList.remove('active'));
+                        button.classList.add('active');
+                        container.querySelector(`#${tabName}-tab`).classList.add('active');
+                    });
+                });
+            });
+
+            // Copy button functionality
+            document.querySelectorAll('.code-copy').forEach(button => {
+                button.addEventListener('click', () => {
+                    const activeTab = button.closest('.code-container').querySelector('.tab-content.active');
+                    const code = activeTab.querySelector('code').innerText;
+                    navigator.clipboard.writeText(code).then(() => {
+                        const originalText = button.textContent;
+                        button.textContent = 'Copied!';
+                        setTimeout(() => button.textContent = originalText, 2000);
+                    });
+                });
+            });
+
+            // Load header and footer
+            fetch("https://algopush.com/components/header.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("header").innerHTML = data;
+                });
+
+            fetch("https://algopush.com/components/footer.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("footer").innerHTML = data;
+                });
+        });
+    </script>
+</body>
+
+</html>

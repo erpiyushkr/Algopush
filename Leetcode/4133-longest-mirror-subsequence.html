@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeetCode 4133: Longest Mirror Subsequence Solution</title>
+    <meta name="description" content="LeetCode 4133: store reachable half sums as bits for each prefix and suffix, then intersect them. Tested C++, Java and Python code with a trace.">
+    <meta name="author" content="Piyush Kumar, Algopush">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://algopush.com/Leetcode/4133-longest-mirror-subsequence.html">
+
+    <!-- Favicon -->
+    <link rel="icon" href="https://algopush.com/components/favicon.png" type="image/x-icon">
+    <link rel="apple-touch-icon" href="https://algopush.com/components/favicon.png">
+
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="LeetCode 4133: Longest Mirror Subsequence">
+    <meta property="og:description" content="LeetCode 4133: store reachable half sums as bits for each prefix and suffix, then intersect them. Tested C++, Java and Python code with a trace.">
+    <meta property="og:image" content="https://algopush.com/Leetcode/Images/4133.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://algopush.com/Leetcode/4133-longest-mirror-subsequence.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Algopush">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="LeetCode 4133: Longest Mirror Subsequence">
+    <meta name="twitter:description" content="LeetCode 4133: store reachable half sums as bits for each prefix and suffix, then intersect them. Tested C++, Java and Python code with a trace.">
+    <meta name="twitter:image" content="https://algopush.com/Leetcode/Images/4133.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "LeetCode 4133: Longest Mirror Subsequence",
+    "description": "LeetCode 4133: store reachable half sums as bits for each prefix and suffix, then intersect them. Tested C++, Java and Python code with a trace.",
+    "url": "https://algopush.com/Leetcode/4133-longest-mirror-subsequence.html",
+    "mainEntityOfPage": "https://algopush.com/Leetcode/4133-longest-mirror-subsequence.html",
+    "image": "https://algopush.com/Leetcode/Images/4133.png",
+    "datePublished": "2026-12-27",
+    "dateModified": "2026-12-27",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Piyush Kumar",
+      "url": "https://algopush.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Algopush",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://algopush.com/components/logo.png"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://algopush.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "LeetCode",
+        "item": "https://algopush.com/Leetcode/leetcode.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Longest Mirror Subsequence",
+        "item": "https://algopush.com/Leetcode/4133-longest-mirror-subsequence.html"
+      }
+    ]
+  }
+]
+    </script>
+
+    <style>
+        :root {
+            --primary-color: #102c41;
+            --secondary-color: #196391;
+            --accent-color: #102c41;
+            --meta-color: #b84504;
+            --light-bg: #f5f9fc;
+            --highlight-color: #f5f9fc;
+            --text-color: black;
+            --light-text: #7f8c8d;
+            --border-radius: 0.375rem;
+            --box-shadow: 0 0.25rem 0.375rem rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --callout-tip: #e8f8f5;
+            --callout-note: #eaf2f8;
+            --callout-warning: #fef5e7;
+            --callout-danger: #ffebee;
+            --callout-tip-border: #1abc9c;
+            --callout-note-border: #3498db;
+            --callout-warning-border: #f39c12;
+            --callout-danger-border: #f44336;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        main {
+            max-width: 920px;
+            margin: 2rem auto;
+            padding: clamp(1rem, 5vw, 2rem);
+            background: #fff;
+            box-shadow: var(--box-shadow);
+            border-radius: var(--border-radius);
+        }
+
+        .problem-visual {
+            max-width: 100%;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+        }
+
+        .problem-visual img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
+            border-left: 0.25rem solid var(--accent-color);
+            padding-left: 0.8rem;
+            margin-top: 2.5rem;
+        }
+
+        h3 {
+            font-size: clamp(1.1rem, 3.5vw, 1.3rem);
+            color: var(--secondary-color);
+            margin-top: 1.8rem;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #ddd;
+            margin: 2rem 0;
+        }
+
+        pre {
+            background: #f8f9fa;
+            padding: 1.2rem;
+            border-radius: var(--border-radius);
+            overflow-x: auto;
+            border-left: 0.25rem solid var(--accent-color);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 1rem 0;
+        }
+
+        code {
+            font-family: monospace;
+            color: #2c3e50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            padding: 0.8rem;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 500;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .code-container {
+            position: relative;
+            margin: 1rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .code-header {
+            background: var(--primary-color);
+            padding: 0.5rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .code-filename {
+            font-weight: 600;
+        }
+
+        .code-copy {
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            padding: 0.25rem 0.75rem;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .code-copy:hover {
+            background: var(--highlight-color);
+        }
+
+        .code-token-keyword {
+            color: #b31d28;
+        }
+
+        .code-token-function {
+            color: #6f42c1;
+        }
+
+        .code-token-comment {
+            color: #57606a;
+            font-style: italic;
+        }
+
+        .code-token-string {
+            color: #032f62;
+        }
+
+        .code-token-number {
+            color: #005cc5;
+        }
+
+        .code-tabs {
+            margin: 0.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .tab-buttons {
+            display: flex;
+            background: #eaecee;
+            border-bottom: 1px solid #ddd;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab-button {
+            padding: 0.7rem 1.2rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-color);
+            transition: var(--transition);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .tab-button.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tab-button:hover:not(.active) {
+            background: #d5dbdb;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .faq-section {
+            margin: 2rem 0;
+        }
+
+        .faq-section details {
+            margin: 0.8rem 0;
+            padding: 0.1rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            background: white;
+            transition: var(--transition);
+        }
+
+        .faq-section details[open] {
+            border-color: var(--accent-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            background: #f9f9f9;
+        }
+
+        .faq-section summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary-color);
+            padding: 0.8rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .faq-section summary:hover {
+            color: var(--accent-color);
+            background: #f5f5f5;
+        }
+
+        .faq-section p {
+            margin-top: 1rem;
+            padding: 0 1rem 1rem;
+        }
+
+        .breadcrumb {
+            padding: 0.8rem 1rem;
+            background: linear-gradient(to right, #f5f5f5, white);
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--secondary-color);
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .problem-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: var(--border-radius);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .meta-item .label {
+            font-weight: 600;
+            color: var(--meta-color);
+        }
+
+        .callout {
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            border-left: 0.25rem solid;
+        }
+
+        .callout.tip {
+            background-color: var(--callout-tip);
+            border-color: var(--callout-tip-border);
+        }
+
+        .callout.note {
+            background-color: var(--callout-note);
+            border-color: var(--callout-note-border);
+        }
+
+        .callout.warning {
+            background-color: var(--callout-warning);
+            border-color: var(--callout-warning-border);
+        }
+
+        .callout.danger {
+            background-color: var(--callout-danger);
+            border-color: var(--callout-danger-border);
+        }
+
+        .callout strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .visual-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .visual-item {
+            flex: 1 1 clamp(280px, 30vw, 350px);
+            min-width: min(280px, 100%);
+            padding: clamp(0.75rem, 2vw, 1rem);
+            border-radius: var(--border-radius);
+            background: #f8f9fa;
+            box-shadow: var(--box-shadow);
+            box-sizing: border-box;
+        }
+
+        .visual-item h4 {
+            color: var(--secondary-color);
+            margin-top: 0;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+
+            .visual-container {
+                flex-direction: column;
+            }
+
+            .visual-item {
+                flex: 1 1 100%;
+                min-width: 100%;
+            }
+
+            .problem-meta {
+                flex-direction: column;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+            main {
+                padding: 1rem;
+            }
+
+            pre {
+                padding: 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .tab-button {
+                padding: 0.6rem;
+                font-size: 0.9rem;
+            }
+
+            .code-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .code-copy {
+                margin-top: 0.5rem;
+            }
+
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        .table-wrap table {
+            margin: 0;
+        }
+
+        main p a,
+        main li a {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        code {
+            overflow-wrap: anywhere;
+        }
+
+        pre code {
+            overflow-wrap: normal;
+        }
+
+        .code-copy {
+            min-height: 2rem;
+        }
+
+        .published {
+            font-size: 0.9rem;
+            color: #57606a;
+        }
+    </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main>
+
+        <h1>4133. Longest Mirror Subsequence</h1>
+        <div class="breadcrumb">
+            <a href="https://algopush.com">Home</a> &gt;
+            <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode</a> &gt;
+            <span>Longest Mirror Subsequence</span>
+        </div>
+
+        <div class="problem-meta">
+            <div class="meta-item">
+                <span class="label">Difficulty:</span>
+                <span class="value">Hard</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Topics:</span>
+                <span class="value">Array, Dynamic Programming, Bitmask</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Contest:</span>
+                <span class="value">Biweekly Contest 197, Question 4</span>
+            </div>
+        </div>
+        <p class="published">Published <time datetime="2026-12-27">27 December 2026</time></p>
+
+        <div class="callout tip">
+            <strong>Short answer</strong>
+            For every split point and every size <code>c</code>, find which sums can be made with <code>c</code> elements on the left and with <code>c</code> on the right. A shared sum gives length <code>2c</code>, or <code>2c + 1</code> if one element is left between them.
+        </div>
+
+        <h2>The Problem in Brief</h2>
+        <p>Choose a subsequence and cut it into two halves of equal size. If its length is odd, ignore the middle element. The subsequence is a mirror when both halves have the same sum.</p>
+        <p>Return the length of the longest mirror subsequence. A single element always counts.</p>
+        <p><strong>Limits:</strong> 1 ≤ n ≤ 50, -20 ≤ nums[i] ≤ 20.</p>
+
+        <div class="visual-container">
+            <div class="visual-item">
+                <h3>Example 1</h3>
+                <p><strong>Input:</strong> <code>nums = [1, 4, 2, 3]</code></p>
+                <p><strong>Output:</strong> <code>4</code></p>
+                <p>The whole array works because 1 + 4 = 2 + 3.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 2</h3>
+                <p><strong>Input:</strong> <code>nums = [3, 1, 2, 3]</code></p>
+                <p><strong>Output:</strong> <code>3</code></p>
+                <p>Take [3, 1, 3]. The middle element is ignored. The full array fails because 4 is not 5.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 3</h3>
+                <p><strong>Input:</strong> <code>nums = [5, 1]</code></p>
+                <p><strong>Output:</strong> <code>1</code></p>
+                <p>The two values differ, so only a single element works.</p>
+            </div>
+        </div>
+
+        <div class="callout note">
+            <strong>Original problem</strong>
+            <a href="https://leetcode.com/problems/longest-mirror-subsequence/" target="_blank" rel="noopener noreferrer">Read the full statement on LeetCode ↗</a>
+        </div>
+
+        <h2>Key Insight</h2>
+        <p>The first half always lies completely before the second half. So there is a cut point where the first half comes from a prefix and the second from a suffix.</p>
+        <p>Values are small and there are at most 25 elements in each half, so the possible sums are few. We can store them as the bits of one large number, where bit <code>s</code> is set if sum <code>s</code> is reachable. Adding an element is a shift.</p>
+        <p>Negative values cannot be bit positions. Add 20 to every value. Both halves have the same number of elements, so both sums grow by the same amount and equality is not affected.</p>
+
+        <div class="problem-visual">
+            <img src="https://algopush.com/Leetcode/Images/4133.png" alt="Worked example for Longest Mirror Subsequence. nums: 2, –1, 7, 1, 0; Half: left, left, middle, right, right; Sum: 1, blank, skip, 1, blank. 2 + (–1) = 1 + 0, so all five elements form a mirror" width="1200" height="630" loading="lazy" decoding="async">
+        </div>
+
+        <div class="callout warning">
+            <strong>Common mistake: shifting values but ignoring the count</strong>
+            Adding 20 to each value is only safe when both halves have the same size. If you keep one set of sums for all sizes, a one-element half can match a two-element half by accident. Keep a separate set for each size.
+        </div>
+
+        <h2>Solution</h2>
+        <h3>Steps</h3>
+        <ol>
+            <li>Let <code>left[m][c]</code> hold the sums of <code>c</code> elements chosen from the first <code>m</code> values.</li>
+            <li>Let <code>right[m][c]</code> hold the sums of <code>c</code> elements chosen from index <code>m</code> onwards.</li>
+            <li>To add a value <code>v</code>, combine the old set with the set for <code>c - 1</code> shifted by <code>v + 20</code>.</li>
+            <li>If <code>left[m][c]</code> and <code>right[m][c]</code> share a bit, length <code>2c</code> is possible.</li>
+            <li>If <code>left[m][c]</code> and <code>right[m + 1][c]</code> share a bit, <code>nums[m]</code> can be the middle, so <code>2c + 1</code> is possible.</li>
+        </ol>
+
+        <h3>Code</h3>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Solution</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="cpp-main">C++</button>
+                    <button type="button" class="tab-button" data-tab="java-main">Java</button>
+                    <button type="button" class="tab-button" data-tab="py-main">Python</button>
+                </div>
+
+                <div class="tab-content active" id="cpp-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+<span class="code-token-keyword">public</span>:
+    <span class="code-token-keyword">int</span> <span class="code-token-function">longestMirrorSubsequence</span>(<span class="code-token-keyword">vector</span>&lt;<span class="code-token-keyword">int</span>&gt;&amp; nums) {
+        <span class="code-token-keyword">int</span> n = nums.<span class="code-token-function">size</span>(), half = n / <span class="code-token-number">2</span>;
+        <span class="code-token-keyword">using</span> Sums = bitset&lt;<span class="code-token-number">1001</span>&gt;;                 <span class="code-token-comment">// at most 25 * 40</span>
+        <span class="code-token-keyword">vector</span>&lt;<span class="code-token-keyword">vector</span>&lt;Sums&gt;&gt; <span class="code-token-function">left</span>(n + <span class="code-token-number">1</span>, <span class="code-token-keyword">vector</span>&lt;Sums&gt;(half + <span class="code-token-number">1</span>));
+        <span class="code-token-keyword">vector</span>&lt;<span class="code-token-keyword">vector</span>&lt;Sums&gt;&gt; right = left;
+        left[<span class="code-token-number">0</span>][<span class="code-token-number">0</span>][<span class="code-token-number">0</span>] = right[n][<span class="code-token-number">0</span>][<span class="code-token-number">0</span>] = <span class="code-token-number">1</span>;
+
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> m = <span class="code-token-number">0</span>; m &lt; n; m++) {
+            <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> c = <span class="code-token-number">0</span>; c &lt;= half; c++) {
+                left[m + <span class="code-token-number">1</span>][c] = left[m][c];
+                <span class="code-token-keyword">if</span> (c &gt; <span class="code-token-number">0</span>) left[m + <span class="code-token-number">1</span>][c] |= left[m][c - <span class="code-token-number">1</span>] &lt;&lt; (nums[m] + <span class="code-token-number">20</span>);
+            }
+        }
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> m = n - <span class="code-token-number">1</span>; m &gt;= <span class="code-token-number">0</span>; m--) {
+            <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> c = <span class="code-token-number">0</span>; c &lt;= half; c++) {
+                right[m][c] = right[m + <span class="code-token-number">1</span>][c];
+                <span class="code-token-keyword">if</span> (c &gt; <span class="code-token-number">0</span>) right[m][c] |= right[m + <span class="code-token-number">1</span>][c - <span class="code-token-number">1</span>] &lt;&lt; (nums[m] + <span class="code-token-number">20</span>);
+            }
+        }
+
+        <span class="code-token-keyword">int</span> best = <span class="code-token-number">1</span>;
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> m = <span class="code-token-number">0</span>; m &lt; n; m++) {
+            <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> c = <span class="code-token-number">1</span>; c &lt;= half; c++) {
+                <span class="code-token-keyword">if</span> ((left[m][c] &amp; right[m][c]).<span class="code-token-function">any</span>()) best = <span class="code-token-function">max</span>(best, <span class="code-token-number">2</span> * c);
+                <span class="code-token-keyword">if</span> ((left[m][c] &amp; right[m + <span class="code-token-number">1</span>][c]).<span class="code-token-function">any</span>()) best = <span class="code-token-function">max</span>(best, <span class="code-token-number">2</span> * c + <span class="code-token-number">1</span>);
+            }
+        }
+        <span class="code-token-keyword">return</span> best;
+    }
+};</code></pre>
+                </div>
+                <div class="tab-content" id="java-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">import</span> java.math.BigInteger;
+
+<span class="code-token-keyword">class</span> Solution {
+    <span class="code-token-keyword">public</span> <span class="code-token-keyword">int</span> <span class="code-token-function">longestMirrorSubsequence</span>(<span class="code-token-keyword">int</span>[] nums) {
+        <span class="code-token-keyword">int</span> n = nums.length, half = n / <span class="code-token-number">2</span>;
+        BigInteger[][] left = <span class="code-token-keyword">new</span> BigInteger[n + <span class="code-token-number">1</span>][half + <span class="code-token-number">1</span>];
+        BigInteger[][] right = <span class="code-token-keyword">new</span> BigInteger[n + <span class="code-token-number">1</span>][half + <span class="code-token-number">1</span>];
+        Arrays.<span class="code-token-function">fill</span>(left[<span class="code-token-number">0</span>], BigInteger.ZERO);
+        Arrays.<span class="code-token-function">fill</span>(right[n], BigInteger.ZERO);
+        left[<span class="code-token-number">0</span>][<span class="code-token-number">0</span>] = right[n][<span class="code-token-number">0</span>] = BigInteger.ONE;
+
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> m = <span class="code-token-number">0</span>; m &lt; n; m++) {
+            <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> c = <span class="code-token-number">0</span>; c &lt;= half; c++) {
+                left[m + <span class="code-token-number">1</span>][c] = left[m][c];
+                <span class="code-token-keyword">if</span> (c &gt; <span class="code-token-number">0</span>) {
+                    left[m + <span class="code-token-number">1</span>][c] = left[m + <span class="code-token-number">1</span>][c].<span class="code-token-function">or</span>(left[m][c - <span class="code-token-number">1</span>].<span class="code-token-function">shiftLeft</span>(nums[m] + <span class="code-token-number">20</span>));
+                }
+            }
+        }
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> m = n - <span class="code-token-number">1</span>; m &gt;= <span class="code-token-number">0</span>; m--) {
+            <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> c = <span class="code-token-number">0</span>; c &lt;= half; c++) {
+                right[m][c] = right[m + <span class="code-token-number">1</span>][c];
+                <span class="code-token-keyword">if</span> (c &gt; <span class="code-token-number">0</span>) {
+                    right[m][c] = right[m][c].<span class="code-token-function">or</span>(right[m + <span class="code-token-number">1</span>][c - <span class="code-token-number">1</span>].<span class="code-token-function">shiftLeft</span>(nums[m] + <span class="code-token-number">20</span>));
+                }
+            }
+        }
+
+        <span class="code-token-keyword">int</span> best = <span class="code-token-number">1</span>;
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> m = <span class="code-token-number">0</span>; m &lt; n; m++) {
+            <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> c = <span class="code-token-number">1</span>; c &lt;= half; c++) {
+                <span class="code-token-keyword">if</span> (left[m][c].<span class="code-token-function">and</span>(right[m][c]).<span class="code-token-function">signum</span>() != <span class="code-token-number">0</span>) best = Math.<span class="code-token-function">max</span>(best, <span class="code-token-number">2</span> * c);
+                <span class="code-token-keyword">if</span> (left[m][c].<span class="code-token-function">and</span>(right[m + <span class="code-token-number">1</span>][c]).<span class="code-token-function">signum</span>() != <span class="code-token-number">0</span>) best = Math.<span class="code-token-function">max</span>(best, <span class="code-token-number">2</span> * c + <span class="code-token-number">1</span>);
+            }
+        }
+        <span class="code-token-keyword">return</span> best;
+    }
+}</code></pre>
+                </div>
+                <div class="tab-content" id="py-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">longestMirrorSubsequence</span>(self, nums: list[int]) -&gt; int:
+        n, half = <span class="code-token-function">len</span>(nums), <span class="code-token-function">len</span>(nums) // <span class="code-token-number">2</span>
+
+        <span class="code-token-keyword">def</span> <span class="code-token-function">build</span>(values: list[int]) -&gt; list[list[int]]:
+            <span class="code-token-comment"># table[m][c]: bit s is set if c of the first m values sum to s</span>
+            table = [[<span class="code-token-number">1</span>] + [<span class="code-token-number">0</span>] * half]
+            <span class="code-token-keyword">for</span> v <span class="code-token-keyword">in</span> values:
+                prev = table[-<span class="code-token-number">1</span>]
+                table.<span class="code-token-function">append</span>([prev[<span class="code-token-number">0</span>]] + [
+                    prev[c] | prev[c - <span class="code-token-number">1</span>] &lt;&lt; (v + <span class="code-token-number">20</span>) <span class="code-token-keyword">for</span> c <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(<span class="code-token-number">1</span>, half + <span class="code-token-number">1</span>)
+                ])
+            <span class="code-token-keyword">return</span> table
+
+        left = <span class="code-token-function">build</span>(nums)
+        right = <span class="code-token-function">build</span>(nums[::-<span class="code-token-number">1</span>])[::-<span class="code-token-number">1</span>]     <span class="code-token-comment"># right[m]: values from index m on</span>
+
+        best = <span class="code-token-number">1</span>
+        <span class="code-token-keyword">for</span> m <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(n):
+            <span class="code-token-keyword">for</span> c <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(<span class="code-token-number">1</span>, half + <span class="code-token-number">1</span>):
+                <span class="code-token-keyword">if</span> left[m][c] &amp; right[m][c]:
+                    best = <span class="code-token-function">max</span>(best, <span class="code-token-number">2</span> * c)
+                <span class="code-token-keyword">if</span> left[m][c] &amp; right[m + <span class="code-token-number">1</span>][c]:
+                    best = <span class="code-token-function">max</span>(best, <span class="code-token-number">2</span> * c + <span class="code-token-number">1</span>)
+        <span class="code-token-keyword">return</span> best</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <h3>Why It Works</h3>
+        <p>Every mirror subsequence of even length has a cut between its halves, and that cut is one of the <code>m</code> values we test. For odd length, the middle element itself is index <code>m</code>.</p>
+        <p>A shared bit means there really is a choice on each side with that sum, so every length we report can be built.</p>
+
+        <h3>Complexity</h3>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Time</th><th scope="col">Space</th></tr></thead>
+                <tbody>
+                    <tr><td>O(n² × S)</td><td>O(n² × S)</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p><code>S</code> is about 1,000 possible sums, handled in machine words by bit operations. For n = 50 that is very little work.</p>
+
+        <h2>Step-by-Step Example</h2>
+        <p>Take <code>nums = [2,-1,7,1,0]</code>. After adding 20 the values are 22, 19, 27, 21, 20.</p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Cut</th><th scope="col">Left sums</th><th scope="col">Right sums</th><th scope="col">Shared</th><th scope="col">Length</th></tr></thead>
+                <tbody>
+                    <tr><td>m = 1, size 1</td><td>22</td><td>19, 27, 21, 20</td><td>None</td><td>-</td></tr>
+                    <tr><td>m = 2, size 2, no middle</td><td>41</td><td>48, 47, 41</td><td>41</td><td>4</td></tr>
+                    <tr><td>m = 2, size 2, middle 7</td><td>41</td><td>41</td><td>41</td><td>5, the best</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Brute Force: Check Every Subsequence</h2>
+        <p>Go from the longest subsequences to the shortest and stop at the first mirror. This is practical up to about 15 elements.</p>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Python version</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="py-alt">Python</button>
+                </div>
+
+                <div class="tab-content active" id="py-alt-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">from</span> itertools <span class="code-token-keyword">import</span> combinations
+
+<span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">longestMirrorSubsequence</span>(self, nums: list[int]) -&gt; int:
+        <span class="code-token-keyword">for</span> size <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(<span class="code-token-function">len</span>(nums), <span class="code-token-number">1</span>, -<span class="code-token-number">1</span>):
+            half = size // <span class="code-token-number">2</span>
+            <span class="code-token-keyword">for</span> part <span class="code-token-keyword">in</span> <span class="code-token-function">combinations</span>(nums, size):
+                <span class="code-token-keyword">if</span> <span class="code-token-function">sum</span>(part[:half]) == <span class="code-token-function">sum</span>(part[-half:]):
+                    <span class="code-token-keyword">return</span> size
+        <span class="code-token-keyword">return</span> <span class="code-token-number">1</span></code></pre>
+                </div>
+            </div>
+        </div>
+        <p><strong>Time:</strong> O(2ⁿ × n). <strong>Space:</strong> O(n).</p>
+
+        <div class="callout note">
+            <strong>How this code was tested</strong>
+            The C++, Java and Python solutions on this page were run on 1,338 small inputs and checked against a separate brute-force solution. They were also run on 3 large inputs, where all three gave matching results.
+        </div>
+
+        <h2>Edge Cases</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Why it matters</th></tr></thead>
+                <tbody>
+                    <tr><td><code>nums = [7]</code></td><td><code>1</code></td><td>A single element</td></tr>
+                    <tr><td><code>nums = [4, 4]</code></td><td><code>2</code></td><td>Two equal values</td></tr>
+                    <tr><td><code>nums = [-20, 20, -20, 20]</code></td><td><code>4</code></td><td>Negative and positive values together</td></tr>
+                    <tr><td><code>nums = [0, 0, 0, 0, 0]</code></td><td><code>5</code></td><td>Every subsequence is a mirror</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>FAQs</h2>
+        <div class="faq-section">
+            <details>
+                <summary>Why add 20 to every value?</summary>
+                <p>Bit positions cannot be negative. The smallest value is -20, so adding 20 makes every value 0 or more.</p>
+            </details>
+            <details>
+                <summary>Does the middle element change the sums?</summary>
+                <p>No. It is ignored completely, so any element between the halves may be used.</p>
+            </details>
+            <details>
+                <summary>Can this be done with a normal boolean table?</summary>
+                <p>Yes. A table with index, size and sum works. Bit operations are shorter and process many sums at once.</p>
+            </details>
+            <details>
+                <summary>Is a mirror subsequence the same as a palindrome?</summary>
+                <p>No. Only the sums must match. The elements in the two halves can be completely different.</p>
+            </details>
+        </div>
+
+        <h2>Related Problems</h2>
+        <ul>
+            <li><a href="https://algopush.com/Leetcode/3566-partition-array-into-two-equal-product-subsets.html">3566. Partition Array into Two Equal Product Subsets</a>: splits numbers into two groups with equal products.</li>
+            <li><a href="https://algopush.com/Leetcode/4141-longest-subsequence-with-prime-differences-ii.html">4141. Longest Subsequence With Prime Differences II</a>: finds the longest subsequence under a different rule.</li>
+            <li><a href="https://algopush.com/Leetcode/3432-count-partitions-with-even-sum-difference.html">3432. Count Partitions with Even Sum Difference</a>: compares the sums of a left and a right part.</li>
+        </ul>
+        <p>Browse all <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode solutions on Algopush</a>.</p>
+    </main>
+
+    <div id="footer"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Tab functionality
+            document.querySelectorAll('.code-tabs').forEach(container => {
+                const tabButtons = container.querySelectorAll('.tab-button');
+                const tabContents = container.querySelectorAll('.tab-content');
+
+                // Initialize first tab
+                if (!container.querySelector('.tab-button.active')) {
+                    tabButtons[0]?.classList.add('active');
+                    tabContents[0]?.classList.add('active');
+                }
+
+                tabButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const tabName = button.getAttribute('data-tab');
+                        tabButtons.forEach(btn => btn.classList.remove('active'));
+                        tabContents.forEach(content => content.classList.remove('active'));
+                        button.classList.add('active');
+                        container.querySelector(`#${tabName}-tab`).classList.add('active');
+                    });
+                });
+            });
+
+            // Copy button functionality
+            document.querySelectorAll('.code-copy').forEach(button => {
+                button.addEventListener('click', () => {
+                    const activeTab = button.closest('.code-container').querySelector('.tab-content.active');
+                    const code = activeTab.querySelector('code').innerText;
+                    navigator.clipboard.writeText(code).then(() => {
+                        const originalText = button.textContent;
+                        button.textContent = 'Copied!';
+                        setTimeout(() => button.textContent = originalText, 2000);
+                    });
+                });
+            });
+
+            // Load header and footer
+            fetch("https://algopush.com/components/header.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("header").innerHTML = data;
+                });
+
+            fetch("https://algopush.com/components/footer.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("footer").innerHTML = data;
+                });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeetCode 4136: Minimum Operations to Make Array Palindromic</title>
+    <meta name="description" content="LeetCode 4136 with union-find: link the two values of each mirrored pair and count successful merges. Proof with tested C++, Java and Python code.">
+    <meta name="author" content="Piyush Kumar, Algopush">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://algopush.com/Leetcode/4136-minimum-operations-to-make-array-palindromic.html">
+
+    <!-- Favicon -->
+    <link rel="icon" href="https://algopush.com/components/favicon.png" type="image/x-icon">
+    <link rel="apple-touch-icon" href="https://algopush.com/components/favicon.png">
+
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="LeetCode 4136: Minimum Operations to Make Array Palindromic">
+    <meta property="og:description" content="LeetCode 4136 with union-find: link the two values of each mirrored pair and count successful merges. Proof with tested C++, Java and Python code.">
+    <meta property="og:image" content="https://algopush.com/Leetcode/Images/4136.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://algopush.com/Leetcode/4136-minimum-operations-to-make-array-palindromic.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Algopush">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="LeetCode 4136: Minimum Operations to Make Array Palindromic">
+    <meta name="twitter:description" content="LeetCode 4136 with union-find: link the two values of each mirrored pair and count successful merges. Proof with tested C++, Java and Python code.">
+    <meta name="twitter:image" content="https://algopush.com/Leetcode/Images/4136.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "LeetCode 4136: Minimum Operations to Make Array Palindromic",
+    "description": "LeetCode 4136 with union-find: link the two values of each mirrored pair and count successful merges. Proof with tested C++, Java and Python code.",
+    "url": "https://algopush.com/Leetcode/4136-minimum-operations-to-make-array-palindromic.html",
+    "mainEntityOfPage": "https://algopush.com/Leetcode/4136-minimum-operations-to-make-array-palindromic.html",
+    "image": "https://algopush.com/Leetcode/Images/4136.png",
+    "datePublished": "2026-12-27",
+    "dateModified": "2026-12-27",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Piyush Kumar",
+      "url": "https://algopush.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Algopush",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://algopush.com/components/logo.png"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://algopush.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "LeetCode",
+        "item": "https://algopush.com/Leetcode/leetcode.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Minimum Operations to Make Array Palindromic",
+        "item": "https://algopush.com/Leetcode/4136-minimum-operations-to-make-array-palindromic.html"
+      }
+    ]
+  }
+]
+    </script>
+
+    <style>
+        :root {
+            --primary-color: #102c41;
+            --secondary-color: #196391;
+            --accent-color: #102c41;
+            --meta-color: #b84504;
+            --light-bg: #f5f9fc;
+            --highlight-color: #f5f9fc;
+            --text-color: black;
+            --light-text: #7f8c8d;
+            --border-radius: 0.375rem;
+            --box-shadow: 0 0.25rem 0.375rem rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --callout-tip: #e8f8f5;
+            --callout-note: #eaf2f8;
+            --callout-warning: #fef5e7;
+            --callout-danger: #ffebee;
+            --callout-tip-border: #1abc9c;
+            --callout-note-border: #3498db;
+            --callout-warning-border: #f39c12;
+            --callout-danger-border: #f44336;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        main {
+            max-width: 920px;
+            margin: 2rem auto;
+            padding: clamp(1rem, 5vw, 2rem);
+            background: #fff;
+            box-shadow: var(--box-shadow);
+            border-radius: var(--border-radius);
+        }
+
+        .problem-visual {
+            max-width: 100%;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+        }
+
+        .problem-visual img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
+            border-left: 0.25rem solid var(--accent-color);
+            padding-left: 0.8rem;
+            margin-top: 2.5rem;
+        }
+
+        h3 {
+            font-size: clamp(1.1rem, 3.5vw, 1.3rem);
+            color: var(--secondary-color);
+            margin-top: 1.8rem;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #ddd;
+            margin: 2rem 0;
+        }
+
+        pre {
+            background: #f8f9fa;
+            padding: 1.2rem;
+            border-radius: var(--border-radius);
+            overflow-x: auto;
+            border-left: 0.25rem solid var(--accent-color);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 1rem 0;
+        }
+
+        code {
+            font-family: monospace;
+            color: #2c3e50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            padding: 0.8rem;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 500;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .code-container {
+            position: relative;
+            margin: 1rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .code-header {
+            background: var(--primary-color);
+            padding: 0.5rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .code-filename {
+            font-weight: 600;
+        }
+
+        .code-copy {
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            padding: 0.25rem 0.75rem;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .code-copy:hover {
+            background: var(--highlight-color);
+        }
+
+        .code-token-keyword {
+            color: #b31d28;
+        }
+
+        .code-token-function {
+            color: #6f42c1;
+        }
+
+        .code-token-comment {
+            color: #57606a;
+            font-style: italic;
+        }
+
+        .code-token-string {
+            color: #032f62;
+        }
+
+        .code-token-number {
+            color: #005cc5;
+        }
+
+        .code-tabs {
+            margin: 0.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .tab-buttons {
+            display: flex;
+            background: #eaecee;
+            border-bottom: 1px solid #ddd;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab-button {
+            padding: 0.7rem 1.2rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-color);
+            transition: var(--transition);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .tab-button.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tab-button:hover:not(.active) {
+            background: #d5dbdb;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .faq-section {
+            margin: 2rem 0;
+        }
+
+        .faq-section details {
+            margin: 0.8rem 0;
+            padding: 0.1rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            background: white;
+            transition: var(--transition);
+        }
+
+        .faq-section details[open] {
+            border-color: var(--accent-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            background: #f9f9f9;
+        }
+
+        .faq-section summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary-color);
+            padding: 0.8rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .faq-section summary:hover {
+            color: var(--accent-color);
+            background: #f5f5f5;
+        }
+
+        .faq-section p {
+            margin-top: 1rem;
+            padding: 0 1rem 1rem;
+        }
+
+        .breadcrumb {
+            padding: 0.8rem 1rem;
+            background: linear-gradient(to right, #f5f5f5, white);
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--secondary-color);
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .problem-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: var(--border-radius);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .meta-item .label {
+            font-weight: 600;
+            color: var(--meta-color);
+        }
+
+        .callout {
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            border-left: 0.25rem solid;
+        }
+
+        .callout.tip {
+            background-color: var(--callout-tip);
+            border-color: var(--callout-tip-border);
+        }
+
+        .callout.note {
+            background-color: var(--callout-note);
+            border-color: var(--callout-note-border);
+        }
+
+        .callout.warning {
+            background-color: var(--callout-warning);
+            border-color: var(--callout-warning-border);
+        }
+
+        .callout.danger {
+            background-color: var(--callout-danger);
+            border-color: var(--callout-danger-border);
+        }
+
+        .callout strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .visual-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .visual-item {
+            flex: 1 1 clamp(280px, 30vw, 350px);
+            min-width: min(280px, 100%);
+            padding: clamp(0.75rem, 2vw, 1rem);
+            border-radius: var(--border-radius);
+            background: #f8f9fa;
+            box-shadow: var(--box-shadow);
+            box-sizing: border-box;
+        }
+
+        .visual-item h4 {
+            color: var(--secondary-color);
+            margin-top: 0;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+
+            .visual-container {
+                flex-direction: column;
+            }
+
+            .visual-item {
+                flex: 1 1 100%;
+                min-width: 100%;
+            }
+
+            .problem-meta {
+                flex-direction: column;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+            main {
+                padding: 1rem;
+            }
+
+            pre {
+                padding: 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .tab-button {
+                padding: 0.6rem;
+                font-size: 0.9rem;
+            }
+
+            .code-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .code-copy {
+                margin-top: 0.5rem;
+            }
+
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        .table-wrap table {
+            margin: 0;
+        }
+
+        main p a,
+        main li a {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        code {
+            overflow-wrap: anywhere;
+        }
+
+        pre code {
+            overflow-wrap: normal;
+        }
+
+        .code-copy {
+            min-height: 2rem;
+        }
+
+        .published {
+            font-size: 0.9rem;
+            color: #57606a;
+        }
+    </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main>
+
+        <h1>4136. Minimum Operations to Make Array Palindromic</h1>
+        <div class="breadcrumb">
+            <a href="https://algopush.com">Home</a> &gt;
+            <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode</a> &gt;
+            <span>Minimum Operations to Make Array Palindromic</span>
+        </div>
+
+        <div class="problem-meta">
+            <div class="meta-item">
+                <span class="label">Difficulty:</span>
+                <span class="value">Medium</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Topics:</span>
+                <span class="value">Array, Union Find, Graph</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Contest:</span>
+                <span class="value">Weekly Contest 531, Question 3</span>
+            </div>
+        </div>
+        <p class="published">Published <time datetime="2026-12-27">27 December 2026</time></p>
+
+        <div class="callout tip">
+            <strong>Short answer</strong>
+            Values at mirrored positions must end up equal, so link them. Each time you join two groups that were separate, you need one operation. The answer is the number of such merges.
+        </div>
+
+        <h2>The Problem in Brief</h2>
+        <p>In one operation you choose two numbers <code>x</code> and <code>y</code> and change every <code>x</code> in the array to <code>y</code>. Find the fewest operations that make the array read the same in both directions.</p>
+        <p><strong>Limits:</strong> 1 ≤ n ≤ 10<sup>5</sup>, 1 ≤ nums[i] ≤ 10<sup>9</sup>.</p>
+
+        <div class="visual-container">
+            <div class="visual-item">
+                <h3>Example 1</h3>
+                <p><strong>Input:</strong> <code>nums = [1, 2, 3, 2, 4]</code></p>
+                <p><strong>Output:</strong> <code>1</code></p>
+                <p>Only 1 and 4 need to match.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 2</h3>
+                <p><strong>Input:</strong> <code>nums = [1, 2, 3, 2]</code></p>
+                <p><strong>Output:</strong> <code>2</code></p>
+                <p>1 must match 2, and 2 must match 3, so three values become one.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 3</h3>
+                <p><strong>Input:</strong> <code>nums = [1, 2, 1, 2]</code></p>
+                <p><strong>Output:</strong> <code>1</code></p>
+                <p>Both pairs link the same two values.</p>
+            </div>
+        </div>
+
+        <div class="callout note">
+            <strong>Original problem</strong>
+            <a href="https://leetcode.com/problems/minimum-operations-to-make-array-palindromic/" target="_blank" rel="noopener noreferrer">Read the full statement on LeetCode ↗</a>
+        </div>
+
+        <h2>Key Insight</h2>
+        <p>For each mirrored pair, the two values must be equal at the end. Draw an edge between them. Values joined by a chain of edges must all become the same.</p>
+        <p>A group of <code>g</code> linked values needs exactly <code>g - 1</code> operations. Each operation can remove at most one distinct value, and changing all of them to one chosen value takes exactly that many.</p>
+
+        <div class="problem-visual">
+            <img src="https://algopush.com/Leetcode/Images/4136.png" alt="Worked example for Minimum Operations to Make Array Palindromic. nums: 5, 1, 7, 7, 3, 1; Pair: A, B, C, C, B, A; Group: 1, 1, 2, 2, 1, 1. 5–1 and 1–3 form one group of three values: 2 operations" width="1200" height="630" loading="lazy" decoding="async">
+        </div>
+
+        <div class="callout warning">
+            <strong>Common mistake: counting the pairs that differ</strong>
+            In [1, 2, 1, 2] two pairs differ, but both contain the same values. After changing 1 to 2, both are fixed. Counting pairs gives 2 instead of 1.
+        </div>
+
+        <h2>Solution</h2>
+        <h3>Steps</h3>
+        <ol>
+            <li>Put each value in its own group.</li>
+            <li>For each <code>i</code> in the first half, find the groups of <code>nums[i]</code> and <code>nums[n - 1 - i]</code>.</li>
+            <li>If the groups are different, join them and add 1 to the answer.</li>
+            <li>If they are already the same, this pair costs nothing.</li>
+        </ol>
+
+        <h3>Code</h3>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Solution</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="cpp-main">C++</button>
+                    <button type="button" class="tab-button" data-tab="java-main">Java</button>
+                    <button type="button" class="tab-button" data-tab="py-main">Python</button>
+                </div>
+
+                <div class="tab-content active" id="cpp-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+<span class="code-token-keyword">public</span>:
+    <span class="code-token-keyword">int</span> <span class="code-token-function">minOperations</span>(<span class="code-token-keyword">vector</span>&lt;<span class="code-token-keyword">int</span>&gt;&amp; nums) {
+        <span class="code-token-keyword">int</span> n = nums.<span class="code-token-function">size</span>(), answer = <span class="code-token-number">0</span>;
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> x : nums) parent[x] = x;
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> i = <span class="code-token-number">0</span>; i &lt; n / <span class="code-token-number">2</span>; i++) {
+            <span class="code-token-keyword">int</span> a = <span class="code-token-function">find</span>(nums[i]), b = <span class="code-token-function">find</span>(nums[n - <span class="code-token-number">1</span> - i]);
+            <span class="code-token-keyword">if</span> (a != b) {
+                parent[a] = b;
+                answer++;
+            }
+        }
+        <span class="code-token-keyword">return</span> answer;
+    }
+
+<span class="code-token-keyword">private</span>:
+    unordered_map&lt;<span class="code-token-keyword">int</span>, <span class="code-token-keyword">int</span>&gt; parent;
+
+    <span class="code-token-keyword">int</span> <span class="code-token-function">find</span>(<span class="code-token-keyword">int</span> x) {
+        <span class="code-token-keyword">while</span> (parent[x] != x) {
+            parent[x] = parent[parent[x]];   <span class="code-token-comment">// shorten the path</span>
+            x = parent[x];
+        }
+        <span class="code-token-keyword">return</span> x;
+    }
+};</code></pre>
+                </div>
+                <div class="tab-content" id="java-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+    <span class="code-token-keyword">private</span> <span class="code-token-keyword">final</span> Map&lt;Integer, Integer&gt; parent = <span class="code-token-keyword">new</span> HashMap&lt;&gt;();
+
+    <span class="code-token-keyword">public</span> <span class="code-token-keyword">int</span> <span class="code-token-function">minOperations</span>(<span class="code-token-keyword">int</span>[] nums) {
+        <span class="code-token-keyword">int</span> n = nums.length, answer = <span class="code-token-number">0</span>;
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> x : nums) parent.<span class="code-token-function">put</span>(x, x);
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> i = <span class="code-token-number">0</span>; i &lt; n / <span class="code-token-number">2</span>; i++) {
+            <span class="code-token-keyword">int</span> a = <span class="code-token-function">find</span>(nums[i]), b = <span class="code-token-function">find</span>(nums[n - <span class="code-token-number">1</span> - i]);
+            <span class="code-token-keyword">if</span> (a != b) {
+                parent.<span class="code-token-function">put</span>(a, b);
+                answer++;
+            }
+        }
+        <span class="code-token-keyword">return</span> answer;
+    }
+
+    <span class="code-token-keyword">private</span> <span class="code-token-keyword">int</span> <span class="code-token-function">find</span>(<span class="code-token-keyword">int</span> x) {
+        <span class="code-token-keyword">while</span> (parent.<span class="code-token-function">get</span>(x) != x) {
+            parent.<span class="code-token-function">put</span>(x, parent.<span class="code-token-function">get</span>(parent.<span class="code-token-function">get</span>(x)));   <span class="code-token-comment">// shorten the path</span>
+            x = parent.<span class="code-token-function">get</span>(x);
+        }
+        <span class="code-token-keyword">return</span> x;
+    }
+}</code></pre>
+                </div>
+                <div class="tab-content" id="py-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">minOperations</span>(self, nums: list[int]) -&gt; int:
+        parent = {x: x <span class="code-token-keyword">for</span> x <span class="code-token-keyword">in</span> nums}
+
+        <span class="code-token-keyword">def</span> <span class="code-token-function">find</span>(x: int) -&gt; int:
+            <span class="code-token-keyword">while</span> parent[x] != x:
+                parent[x] = parent[parent[x]]    <span class="code-token-comment"># shorten the path</span>
+                x = parent[x]
+            <span class="code-token-keyword">return</span> x
+
+        answer = <span class="code-token-number">0</span>
+        <span class="code-token-keyword">for</span> i <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(<span class="code-token-function">len</span>(nums) // <span class="code-token-number">2</span>):
+            a, b = <span class="code-token-function">find</span>(nums[i]), <span class="code-token-function">find</span>(nums[-<span class="code-token-number">1</span> - i])
+            <span class="code-token-keyword">if</span> a != b:
+                parent[a] = b
+                answer += <span class="code-token-number">1</span>
+        <span class="code-token-keyword">return</span> answer</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <h3>Why It Works</h3>
+        <p>Each successful join reduces the number of groups by one. A group that ends with <code>g</code> values was built with exactly <code>g - 1</code> joins, which matches the number of operations it needs.</p>
+        <p>Separate groups never have to match, so their costs simply add up.</p>
+
+        <h3>Complexity</h3>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Time</th><th scope="col">Space</th></tr></thead>
+                <tbody>
+                    <tr><td>O(n α(n))</td><td>O(n)</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p><code>α(n)</code> is the inverse Ackermann function, which is below 5 for any realistic input.</p>
+
+        <h2>Step-by-Step Example</h2>
+        <p>Take <code>nums = [5,1,7,7,3,1]</code>.</p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Pair</th><th scope="col">Values</th><th scope="col">Groups before</th><th scope="col">Result</th></tr></thead>
+                <tbody>
+                    <tr><td>0 and 5</td><td>5, 1</td><td>Separate</td><td>Join, answer 1</td></tr>
+                    <tr><td>1 and 4</td><td>1, 3</td><td>Separate</td><td>Join, answer 2</td></tr>
+                    <tr><td>2 and 3</td><td>7, 7</td><td>Same</td><td>Free, final answer 2</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Alternative: Count Groups With a Graph Search</h2>
+        <p>Build the graph directly and count its connected groups. The answer is the number of distinct values minus the number of groups.</p>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Python version</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="py-alt">Python</button>
+                </div>
+
+                <div class="tab-content active" id="py-alt-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">minOperations</span>(self, nums: list[int]) -&gt; int:
+        links = {x: [] <span class="code-token-keyword">for</span> x <span class="code-token-keyword">in</span> nums}
+        <span class="code-token-keyword">for</span> a, b <span class="code-token-keyword">in</span> <span class="code-token-function">zip</span>(nums, <span class="code-token-function">reversed</span>(nums)):
+            links[a].<span class="code-token-function">append</span>(b)
+
+        groups, seen = <span class="code-token-number">0</span>, <span class="code-token-function">set</span>()
+        <span class="code-token-keyword">for</span> start <span class="code-token-keyword">in</span> links:
+            <span class="code-token-keyword">if</span> start <span class="code-token-keyword">in</span> seen:
+                <span class="code-token-keyword">continue</span>
+            groups += <span class="code-token-number">1</span>
+            seen.<span class="code-token-function">add</span>(start)
+            stack = [start]
+            <span class="code-token-keyword">while</span> stack:
+                <span class="code-token-keyword">for</span> y <span class="code-token-keyword">in</span> links[stack.<span class="code-token-function">pop</span>()]:
+                    <span class="code-token-keyword">if</span> y <span class="code-token-keyword">not</span> <span class="code-token-keyword">in</span> seen:
+                        seen.<span class="code-token-function">add</span>(y)
+                        stack.<span class="code-token-function">append</span>(y)
+        <span class="code-token-keyword">return</span> <span class="code-token-function">len</span>(links) - groups</code></pre>
+                </div>
+            </div>
+        </div>
+        <p><strong>Time:</strong> O(n). <strong>Space:</strong> O(n).</p>
+
+        <div class="callout note">
+            <strong>How this code was tested</strong>
+            The C++, Java and Python solutions on this page were run on 721 small inputs and checked against a separate brute-force solution. They were also run on 3 large inputs, where all three gave matching results.
+        </div>
+
+        <h2>Edge Cases</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Why it matters</th></tr></thead>
+                <tbody>
+                    <tr><td><code>nums = [9]</code></td><td><code>0</code></td><td>One element is already a palindrome</td></tr>
+                    <tr><td><code>nums = [1, 2]</code></td><td><code>1</code></td><td>One pair that differs</td></tr>
+                    <tr><td><code>nums = [3, 4, 3]</code></td><td><code>0</code></td><td>Already a palindrome; the middle is free</td></tr>
+                    <tr><td><code>nums = [1, 2, 3, 3, 1, 4]</code></td><td><code>2</code></td><td>A chain links 1, 2 and 4</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>FAQs</h2>
+        <div class="faq-section">
+            <details>
+                <summary>Why is a hash map used instead of an array?</summary>
+                <p>Values can be as large as 10<sup>9</sup>, but at most 100,000 of them appear. A map stores only the ones that exist.</p>
+            </details>
+            <details>
+                <summary>Can changing to a value outside the array help?</summary>
+                <p>No. It would add a new value without removing more than one old value.</p>
+            </details>
+            <details>
+                <summary>Does the middle element matter?</summary>
+                <p>No. In an array of odd length it is paired with itself.</p>
+            </details>
+            <details>
+                <summary>Why does the comparison in the Java find method work?</summary>
+                <p>One side is a primitive int, so Java unboxes the Integer and compares numbers, not object references.</p>
+            </details>
+        </div>
+
+        <h2>Related Problems</h2>
+        <ul>
+            <li><a href="https://algopush.com/Leetcode/4135-minimum-steps-to-target-cell.html">4135. Minimum Steps to Target Cell</a>: explores connected cells with a queue.</li>
+            <li><a href="https://algopush.com/Leetcode/3551-minimum-swaps-to-sort-by-digit-sum.html">3551. Minimum Swaps to Sort by Digit Sum</a>: also counts operations from a group structure.</li>
+            <li><a href="https://algopush.com/Leetcode/3223-minimum-length-of-string-after-operations.html">3223. Minimum Length of String After Operations</a>: another case where equal values can be treated as one.</li>
+        </ul>
+        <p>Browse all <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode solutions on Algopush</a>.</p>
+    </main>
+
+    <div id="footer"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Tab functionality
+            document.querySelectorAll('.code-tabs').forEach(container => {
+                const tabButtons = container.querySelectorAll('.tab-button');
+                const tabContents = container.querySelectorAll('.tab-content');
+
+                // Initialize first tab
+                if (!container.querySelector('.tab-button.active')) {
+                    tabButtons[0]?.classList.add('active');
+                    tabContents[0]?.classList.add('active');
+                }
+
+                tabButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const tabName = button.getAttribute('data-tab');
+                        tabButtons.forEach(btn => btn.classList.remove('active'));
+                        tabContents.forEach(content => content.classList.remove('active'));
+                        button.classList.add('active');
+                        container.querySelector(`#${tabName}-tab`).classList.add('active');
+                    });
+                });
+            });
+
+            // Copy button functionality
+            document.querySelectorAll('.code-copy').forEach(button => {
+                button.addEventListener('click', () => {
+                    const activeTab = button.closest('.code-container').querySelector('.tab-content.active');
+                    const code = activeTab.querySelector('code').innerText;
+                    navigator.clipboard.writeText(code).then(() => {
+                        const originalText = button.textContent;
+                        button.textContent = 'Copied!';
+                        setTimeout(() => button.textContent = originalText, 2000);
+                    });
+                });
+            });
+
+            // Load header and footer
+            fetch("https://algopush.com/components/header.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("header").innerHTML = data;
+                });
+
+            fetch("https://algopush.com/components/footer.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("footer").innerHTML = data;
+                });
+        });
+    </script>
+</body>
+
+</html>

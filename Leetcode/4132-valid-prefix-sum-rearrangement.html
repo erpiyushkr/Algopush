@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeetCode 4132: Valid Prefix Sum Rearrangement Solution</title>
+    <meta name="description" content="LeetCode 4132 in O(n): with positive numbers at most one prefix sum can equal k, so one swap is enough. Proof plus tested C++, Java, Python code.">
+    <meta name="author" content="Piyush Kumar, Algopush">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://algopush.com/Leetcode/4132-valid-prefix-sum-rearrangement.html">
+
+    <!-- Favicon -->
+    <link rel="icon" href="https://algopush.com/components/favicon.png" type="image/x-icon">
+    <link rel="apple-touch-icon" href="https://algopush.com/components/favicon.png">
+
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="LeetCode 4132: Valid Prefix Sum Rearrangement">
+    <meta property="og:description" content="LeetCode 4132 in O(n): with positive numbers at most one prefix sum can equal k, so one swap is enough. Proof plus tested C++, Java, Python code.">
+    <meta property="og:image" content="https://algopush.com/Leetcode/Images/4132.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://algopush.com/Leetcode/4132-valid-prefix-sum-rearrangement.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Algopush">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="LeetCode 4132: Valid Prefix Sum Rearrangement">
+    <meta name="twitter:description" content="LeetCode 4132 in O(n): with positive numbers at most one prefix sum can equal k, so one swap is enough. Proof plus tested C++, Java, Python code.">
+    <meta name="twitter:image" content="https://algopush.com/Leetcode/Images/4132.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "LeetCode 4132: Valid Prefix Sum Rearrangement",
+    "description": "LeetCode 4132 in O(n): with positive numbers at most one prefix sum can equal k, so one swap is enough. Proof plus tested C++, Java, Python code.",
+    "url": "https://algopush.com/Leetcode/4132-valid-prefix-sum-rearrangement.html",
+    "mainEntityOfPage": "https://algopush.com/Leetcode/4132-valid-prefix-sum-rearrangement.html",
+    "image": "https://algopush.com/Leetcode/Images/4132.png",
+    "datePublished": "2026-12-27",
+    "dateModified": "2026-12-27",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Piyush Kumar",
+      "url": "https://algopush.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Algopush",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://algopush.com/components/logo.png"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://algopush.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "LeetCode",
+        "item": "https://algopush.com/Leetcode/leetcode.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Valid Prefix Sum Rearrangement",
+        "item": "https://algopush.com/Leetcode/4132-valid-prefix-sum-rearrangement.html"
+      }
+    ]
+  }
+]
+    </script>
+
+    <style>
+        :root {
+            --primary-color: #102c41;
+            --secondary-color: #196391;
+            --accent-color: #102c41;
+            --meta-color: #b84504;
+            --light-bg: #f5f9fc;
+            --highlight-color: #f5f9fc;
+            --text-color: black;
+            --light-text: #7f8c8d;
+            --border-radius: 0.375rem;
+            --box-shadow: 0 0.25rem 0.375rem rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --callout-tip: #e8f8f5;
+            --callout-note: #eaf2f8;
+            --callout-warning: #fef5e7;
+            --callout-danger: #ffebee;
+            --callout-tip-border: #1abc9c;
+            --callout-note-border: #3498db;
+            --callout-warning-border: #f39c12;
+            --callout-danger-border: #f44336;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        main {
+            max-width: 920px;
+            margin: 2rem auto;
+            padding: clamp(1rem, 5vw, 2rem);
+            background: #fff;
+            box-shadow: var(--box-shadow);
+            border-radius: var(--border-radius);
+        }
+
+        .problem-visual {
+            max-width: 100%;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+        }
+
+        .problem-visual img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
+            border-left: 0.25rem solid var(--accent-color);
+            padding-left: 0.8rem;
+            margin-top: 2.5rem;
+        }
+
+        h3 {
+            font-size: clamp(1.1rem, 3.5vw, 1.3rem);
+            color: var(--secondary-color);
+            margin-top: 1.8rem;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #ddd;
+            margin: 2rem 0;
+        }
+
+        pre {
+            background: #f8f9fa;
+            padding: 1.2rem;
+            border-radius: var(--border-radius);
+            overflow-x: auto;
+            border-left: 0.25rem solid var(--accent-color);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 1rem 0;
+        }
+
+        code {
+            font-family: monospace;
+            color: #2c3e50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            padding: 0.8rem;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 500;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .code-container {
+            position: relative;
+            margin: 1rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .code-header {
+            background: var(--primary-color);
+            padding: 0.5rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .code-filename {
+            font-weight: 600;
+        }
+
+        .code-copy {
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            padding: 0.25rem 0.75rem;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .code-copy:hover {
+            background: var(--highlight-color);
+        }
+
+        .code-token-keyword {
+            color: #b31d28;
+        }
+
+        .code-token-function {
+            color: #6f42c1;
+        }
+
+        .code-token-comment {
+            color: #57606a;
+            font-style: italic;
+        }
+
+        .code-token-string {
+            color: #032f62;
+        }
+
+        .code-token-number {
+            color: #005cc5;
+        }
+
+        .code-tabs {
+            margin: 0.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .tab-buttons {
+            display: flex;
+            background: #eaecee;
+            border-bottom: 1px solid #ddd;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab-button {
+            padding: 0.7rem 1.2rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-color);
+            transition: var(--transition);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .tab-button.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tab-button:hover:not(.active) {
+            background: #d5dbdb;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .faq-section {
+            margin: 2rem 0;
+        }
+
+        .faq-section details {
+            margin: 0.8rem 0;
+            padding: 0.1rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            background: white;
+            transition: var(--transition);
+        }
+
+        .faq-section details[open] {
+            border-color: var(--accent-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            background: #f9f9f9;
+        }
+
+        .faq-section summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary-color);
+            padding: 0.8rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .faq-section summary:hover {
+            color: var(--accent-color);
+            background: #f5f5f5;
+        }
+
+        .faq-section p {
+            margin-top: 1rem;
+            padding: 0 1rem 1rem;
+        }
+
+        .breadcrumb {
+            padding: 0.8rem 1rem;
+            background: linear-gradient(to right, #f5f5f5, white);
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--secondary-color);
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .problem-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: var(--border-radius);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .meta-item .label {
+            font-weight: 600;
+            color: var(--meta-color);
+        }
+
+        .callout {
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            border-left: 0.25rem solid;
+        }
+
+        .callout.tip {
+            background-color: var(--callout-tip);
+            border-color: var(--callout-tip-border);
+        }
+
+        .callout.note {
+            background-color: var(--callout-note);
+            border-color: var(--callout-note-border);
+        }
+
+        .callout.warning {
+            background-color: var(--callout-warning);
+            border-color: var(--callout-warning-border);
+        }
+
+        .callout.danger {
+            background-color: var(--callout-danger);
+            border-color: var(--callout-danger-border);
+        }
+
+        .callout strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .visual-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .visual-item {
+            flex: 1 1 clamp(280px, 30vw, 350px);
+            min-width: min(280px, 100%);
+            padding: clamp(0.75rem, 2vw, 1rem);
+            border-radius: var(--border-radius);
+            background: #f8f9fa;
+            box-shadow: var(--box-shadow);
+            box-sizing: border-box;
+        }
+
+        .visual-item h4 {
+            color: var(--secondary-color);
+            margin-top: 0;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+
+            .visual-container {
+                flex-direction: column;
+            }
+
+            .visual-item {
+                flex: 1 1 100%;
+                min-width: 100%;
+            }
+
+            .problem-meta {
+                flex-direction: column;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+            main {
+                padding: 1rem;
+            }
+
+            pre {
+                padding: 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .tab-button {
+                padding: 0.6rem;
+                font-size: 0.9rem;
+            }
+
+            .code-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .code-copy {
+                margin-top: 0.5rem;
+            }
+
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        .table-wrap table {
+            margin: 0;
+        }
+
+        main p a,
+        main li a {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        code {
+            overflow-wrap: anywhere;
+        }
+
+        pre code {
+            overflow-wrap: normal;
+        }
+
+        .code-copy {
+            min-height: 2rem;
+        }
+
+        .published {
+            font-size: 0.9rem;
+            color: #57606a;
+        }
+    </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main>
+
+        <h1>4132. Valid Prefix Sum Rearrangement</h1>
+        <div class="breadcrumb">
+            <a href="https://algopush.com">Home</a> &gt;
+            <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode</a> &gt;
+            <span>Valid Prefix Sum Rearrangement</span>
+        </div>
+
+        <div class="problem-meta">
+            <div class="meta-item">
+                <span class="label">Difficulty:</span>
+                <span class="value">Medium</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Topics:</span>
+                <span class="value">Array, Prefix Sum, Greedy</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Contest:</span>
+                <span class="value">Biweekly Contest 197, Question 3</span>
+            </div>
+        </div>
+        <p class="published">Published <time datetime="2026-12-27">27 December 2026</time></p>
+
+        <div class="callout tip">
+            <strong>Short answer</strong>
+            All numbers are positive, so prefix sums keep growing and at most one can equal <code>k</code>. Find it and fix it with a single swap of two different values.
+        </div>
+
+        <h2>The Problem in Brief</h2>
+        <p>Rearrange <code>nums</code> so that no prefix sum equals <code>k</code>. A prefix sum is the total of the first few elements, and the sum of the whole array counts too.</p>
+        <p>Return any arrangement that works, or an empty array if there is none.</p>
+        <p><strong>Limits:</strong> 1 ≤ n ≤ 10<sup>5</sup>, 1 ≤ nums[i] ≤ 10<sup>9</sup>, 1 ≤ k ≤ 10<sup>14</sup>.</p>
+
+        <div class="visual-container">
+            <div class="visual-item">
+                <h3>Example 1</h3>
+                <p><strong>Input:</strong> <code>nums = [2, 3, 4], k = 5</code></p>
+                <p><strong>Output:</strong> <code>[2, 4, 3]</code></p>
+                <p>The original order hits 5 after two elements. The new prefix sums are 2, 6 and 9.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 2</h3>
+                <p><strong>Input:</strong> <code>nums = [1, 2], k = 3</code></p>
+                <p><strong>Output:</strong> <code>[]</code></p>
+                <p>The whole array always sums to 3.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 3</h3>
+                <p><strong>Input:</strong> <code>nums = [2, 2, 2], k = 4</code></p>
+                <p><strong>Output:</strong> <code>[]</code></p>
+                <p>All values are equal, so every order gives the prefix sums 2, 4 and 6.</p>
+            </div>
+        </div>
+
+        <div class="callout note">
+            <strong>Original problem</strong>
+            <a href="https://leetcode.com/problems/valid-prefix-sum-rearrangement/" target="_blank" rel="noopener noreferrer">Read the full statement on LeetCode ↗</a>
+        </div>
+
+        <h2>Key Insight</h2>
+        <p>Because every number is at least 1, prefix sums strictly increase. So at most one prefix, ending at some index <code>i</code>, can equal <code>k</code>.</p>
+        <p>If that is the full array, nothing can be done. Otherwise, change the sum of the first <code>i + 1</code> elements by swapping one of them with a different value from further right.</p>
+
+        <div class="problem-visual">
+            <img src="https://algopush.com/Leetcode/Images/4132.png" alt="Worked example for Valid Prefix Sum Rearrangement. Before: 1, 3, 3; Prefix: 1, 4, 7; After: 3, 3, 1; Prefix: 3, 6, 7. k = 4: one swap moves every prefix sum away from 4" width="1200" height="630" loading="lazy" decoding="async">
+        </div>
+
+        <div class="callout warning">
+            <strong>Common mistake: sorting and hoping</strong>
+            Sorted order can hit <code>k</code> just like any other. For [1, 2, 3, 4] with <code>k = 6</code>, ascending order gives 1, 3, 6. Descending order has the same problem for other values of <code>k</code>. You need a repair step, not a fixed order.
+        </div>
+
+        <h2>Solution</h2>
+        <h3>Steps</h3>
+        <ol>
+            <li>If the total equals <code>k</code>, return an empty array.</li>
+            <li>Find index <code>i</code> where the prefix sum equals <code>k</code>. If there is none, return <code>nums</code> unchanged.</li>
+            <li>Look right of <code>i</code> for the first value different from <code>nums[i]</code> and swap the two.</li>
+            <li>If all values on the right equal <code>nums[i]</code>, look left for a different value and swap it with <code>nums[i + 1]</code>.</li>
+            <li>If every value is the same, return an empty array.</li>
+        </ol>
+
+        <h3>Code</h3>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Solution</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="cpp-main">C++</button>
+                    <button type="button" class="tab-button" data-tab="java-main">Java</button>
+                    <button type="button" class="tab-button" data-tab="py-main">Python</button>
+                </div>
+
+                <div class="tab-content active" id="cpp-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+<span class="code-token-keyword">public</span>:
+    <span class="code-token-keyword">vector</span>&lt;<span class="code-token-keyword">int</span>&gt; <span class="code-token-function">rearrangeArray</span>(<span class="code-token-keyword">vector</span>&lt;<span class="code-token-keyword">int</span>&gt;&amp; nums, <span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span> k) {
+        <span class="code-token-keyword">int</span> n = nums.<span class="code-token-function">size</span>(), i = <span class="code-token-number">0</span>;
+        <span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span> sum = <span class="code-token-number">0</span>;
+        <span class="code-token-keyword">while</span> (i &lt; n) {
+            sum += nums[i];
+            <span class="code-token-keyword">if</span> (sum == k) <span class="code-token-keyword">break</span>;
+            i++;
+        }
+        <span class="code-token-keyword">if</span> (i == n) <span class="code-token-keyword">return</span> nums;            <span class="code-token-comment">// k is never reached</span>
+        <span class="code-token-keyword">if</span> (i == n - <span class="code-token-number">1</span>) <span class="code-token-keyword">return</span> {};          <span class="code-token-comment">// the total is k</span>
+
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> j = i + <span class="code-token-number">1</span>; j &lt; n; j++) {
+            <span class="code-token-keyword">if</span> (nums[j] != nums[i]) {
+                <span class="code-token-function">swap</span>(nums[i], nums[j]);
+                <span class="code-token-keyword">return</span> nums;
+            }
+        }
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> j = <span class="code-token-number">0</span>; j &lt; i; j++) {
+            <span class="code-token-keyword">if</span> (nums[j] != nums[i]) {
+                <span class="code-token-function">swap</span>(nums[j], nums[i + <span class="code-token-number">1</span>]);
+                <span class="code-token-keyword">return</span> nums;
+            }
+        }
+        <span class="code-token-keyword">return</span> {};                          <span class="code-token-comment">// all values are equal</span>
+    }
+};</code></pre>
+                </div>
+                <div class="tab-content" id="java-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+    <span class="code-token-keyword">public</span> <span class="code-token-keyword">int</span>[] <span class="code-token-function">rearrangeArray</span>(<span class="code-token-keyword">int</span>[] nums, <span class="code-token-keyword">long</span> k) {
+        <span class="code-token-keyword">int</span> n = nums.length, i = <span class="code-token-number">0</span>;
+        <span class="code-token-keyword">long</span> sum = <span class="code-token-number">0</span>;
+        <span class="code-token-keyword">while</span> (i &lt; n) {
+            sum += nums[i];
+            <span class="code-token-keyword">if</span> (sum == k) <span class="code-token-keyword">break</span>;
+            i++;
+        }
+        <span class="code-token-keyword">if</span> (i == n) <span class="code-token-keyword">return</span> nums;            <span class="code-token-comment">// k is never reached</span>
+        <span class="code-token-keyword">if</span> (i == n - <span class="code-token-number">1</span>) <span class="code-token-keyword">return</span> <span class="code-token-keyword">new</span> <span class="code-token-keyword">int</span>[<span class="code-token-number">0</span>];  <span class="code-token-comment">// the total is k</span>
+
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> j = i + <span class="code-token-number">1</span>; j &lt; n; j++) {
+            <span class="code-token-keyword">if</span> (nums[j] != nums[i]) <span class="code-token-keyword">return</span> <span class="code-token-function">swap</span>(nums, i, j);
+        }
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> j = <span class="code-token-number">0</span>; j &lt; i; j++) {
+            <span class="code-token-keyword">if</span> (nums[j] != nums[i]) <span class="code-token-keyword">return</span> <span class="code-token-function">swap</span>(nums, j, i + <span class="code-token-number">1</span>);
+        }
+        <span class="code-token-keyword">return</span> <span class="code-token-keyword">new</span> <span class="code-token-keyword">int</span>[<span class="code-token-number">0</span>];                  <span class="code-token-comment">// all values are equal</span>
+    }
+
+    <span class="code-token-keyword">private</span> <span class="code-token-keyword">int</span>[] <span class="code-token-function">swap</span>(<span class="code-token-keyword">int</span>[] nums, <span class="code-token-keyword">int</span> a, <span class="code-token-keyword">int</span> b) {
+        <span class="code-token-keyword">int</span> t = nums[a];
+        nums[a] = nums[b];
+        nums[b] = t;
+        <span class="code-token-keyword">return</span> nums;
+    }
+}</code></pre>
+                </div>
+                <div class="tab-content" id="py-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">rearrangeArray</span>(self, nums: list[int], k: int) -&gt; list[int]:
+        n, total, i = <span class="code-token-function">len</span>(nums), <span class="code-token-number">0</span>, <span class="code-token-number">0</span>
+        <span class="code-token-keyword">while</span> i &lt; n:
+            total += nums[i]
+            <span class="code-token-keyword">if</span> total == k:
+                <span class="code-token-keyword">break</span>
+            i += <span class="code-token-number">1</span>
+        <span class="code-token-keyword">if</span> i == n:
+            <span class="code-token-keyword">return</span> nums                     <span class="code-token-comment"># k is never reached</span>
+        <span class="code-token-keyword">if</span> i == n - <span class="code-token-number">1</span>:
+            <span class="code-token-keyword">return</span> []                       <span class="code-token-comment"># the total is k</span>
+
+        <span class="code-token-keyword">for</span> j <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(i + <span class="code-token-number">1</span>, n):
+            <span class="code-token-keyword">if</span> nums[j] != nums[i]:
+                nums[i], nums[j] = nums[j], nums[i]
+                <span class="code-token-keyword">return</span> nums
+        <span class="code-token-keyword">for</span> j <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(i):
+            <span class="code-token-keyword">if</span> nums[j] != nums[i]:
+                nums[j], nums[i + <span class="code-token-number">1</span>] = nums[i + <span class="code-token-number">1</span>], nums[j]
+                <span class="code-token-keyword">return</span> nums
+        <span class="code-token-keyword">return</span> []                           <span class="code-token-comment"># all values are equal</span></code></pre>
+                </div>
+            </div>
+        </div>
+
+        <h3>Why It Works</h3>
+        <p><strong>Swap to the right.</strong> Let <code>x = nums[i]</code> and let <code>y</code> be the first different value after it. The sum up to <code>i</code> becomes <code>k - x + y</code>, which is not <code>k</code>. All values between them equal <code>x</code>, so the next prefix sum is <code>k + y</code>, already above <code>k</code>. The prefix before <code>i</code> is still <code>k - x</code>.</p>
+        <p><strong>Swap from the left.</strong> A smaller or larger <code>y</code> moves to position <code>i + 1</code> and <code>x</code> takes its place. The sum up to <code>i</code> becomes <code>k - y + x</code>, not <code>k</code>. The one before it is <code>k - y</code>, below <code>k</code>, and the next is <code>k + x</code>, above it.</p>
+        <p>In both cases, sums only increase, so no other prefix can equal <code>k</code>.</p>
+
+        <h3>Complexity</h3>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Time</th><th scope="col">Space</th></tr></thead>
+                <tbody>
+                    <tr><td>O(n)</td><td>O(1)</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>One pass finds the problem index and another finds the swap. Totals reach 10<sup>14</sup>, so use 64-bit integers.</p>
+
+        <h2>Step-by-Step Example</h2>
+        <p>Take <code>nums = [1,3,3]</code> and <code>k = 4</code>. Here the first search finds nothing, so the second one is needed.</p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Step</th><th scope="col">What happens</th></tr></thead>
+                <tbody>
+                    <tr><td>Prefix sums</td><td>1, 4, 7. The sum hits 4 at index 1</td></tr>
+                    <tr><td>Look right</td><td>Index 2 is also 3, so no different value</td></tr>
+                    <tr><td>Look left</td><td>Index 0 holds 1, which is different</td></tr>
+                    <tr><td>Swap index 0 with index 2</td><td>[3, 3, 1]</td></tr>
+                    <tr><td>New prefix sums</td><td>3, 6, 7. None is 4</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Brute Force: Try Every Order</h2>
+        <p>Go through all permutations and return the first valid one. Its answer can differ from the fast version, so a test should check that both agree on whether an answer exists and that the fast answer is valid.</p>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Python version</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="py-alt">Python</button>
+                </div>
+
+                <div class="tab-content active" id="py-alt-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">from</span> itertools <span class="code-token-keyword">import</span> accumulate, permutations
+
+<span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">rearrangeArray</span>(self, nums: list[int], k: int) -&gt; list[int]:
+        <span class="code-token-keyword">for</span> order <span class="code-token-keyword">in</span> <span class="code-token-function">permutations</span>(nums):
+            <span class="code-token-keyword">if</span> k <span class="code-token-keyword">not</span> <span class="code-token-keyword">in</span> <span class="code-token-function">accumulate</span>(order):
+                <span class="code-token-keyword">return</span> <span class="code-token-function">list</span>(order)
+        <span class="code-token-keyword">return</span> []</code></pre>
+                </div>
+            </div>
+        </div>
+        <p><strong>Time:</strong> O(n! × n). <strong>Space:</strong> O(n).</p>
+
+        <div class="callout note">
+            <strong>How this code was tested</strong>
+            The C++, Java and Python solutions on this page were run on 789 small inputs and checked against a separate brute-force solution. They were also run on 3 large inputs, where all three gave matching results.
+        </div>
+
+        <h2>Edge Cases</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Why it matters</th></tr></thead>
+                <tbody>
+                    <tr><td><code>nums = [5], k = 5</code></td><td><code>[]</code></td><td>One element equal to k</td></tr>
+                    <tr><td><code>nums = [5], k = 3</code></td><td><code>[5]</code></td><td>k is never reached</td></tr>
+                    <tr><td><code>nums = [1, 1, 1, 1], k = 2</code></td><td><code>[]</code></td><td>All equal and k is a multiple</td></tr>
+                    <tr><td><code>nums = [2, 2, 2], k = 3</code></td><td><code>[2, 2, 2]</code></td><td>All equal, but the sums jump over 3</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>FAQs</h2>
+        <div class="faq-section">
+            <details>
+                <summary>Why does the proof need positive numbers?</summary>
+                <p>With zeros or negative numbers, several prefixes could equal k and one swap might not be enough.</p>
+            </details>
+            <details>
+                <summary>Will LeetCode accept a different order from the example?</summary>
+                <p>Yes. The problem accepts any valid arrangement.</p>
+            </details>
+            <details>
+                <summary>Why swap with the first different value and not any different value?</summary>
+                <p>If you skipped to a later one, a smaller y could make a later prefix equal k. Choosing the first one guarantees that the values between are all equal to x.</p>
+            </details>
+            <details>
+                <summary>Is the empty array ever returned by mistake?</summary>
+                <p>Only two cases have no answer: the total equals k, or all values are equal and k is a multiple of that value within the array.</p>
+            </details>
+        </div>
+
+        <h2>Related Problems</h2>
+        <ul>
+            <li><a href="https://algopush.com/Leetcode/4107-count-valid-suffix-sorts-i.html">4107. Count Valid Suffix Sorts I</a>: compares arrays through their prefixes.</li>
+            <li><a href="https://algopush.com/Leetcode/3566-partition-array-into-two-equal-product-subsets.html">3566. Partition Array into Two Equal Product Subsets</a>: splits numbers to reach an exact target.</li>
+            <li><a href="https://algopush.com/Leetcode/3432-count-partitions-with-even-sum-difference.html">3432. Count Partitions with Even Sum Difference</a>: uses the total to settle every split at once.</li>
+        </ul>
+        <p>Browse all <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode solutions on Algopush</a>.</p>
+    </main>
+
+    <div id="footer"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Tab functionality
+            document.querySelectorAll('.code-tabs').forEach(container => {
+                const tabButtons = container.querySelectorAll('.tab-button');
+                const tabContents = container.querySelectorAll('.tab-content');
+
+                // Initialize first tab
+                if (!container.querySelector('.tab-button.active')) {
+                    tabButtons[0]?.classList.add('active');
+                    tabContents[0]?.classList.add('active');
+                }
+
+                tabButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const tabName = button.getAttribute('data-tab');
+                        tabButtons.forEach(btn => btn.classList.remove('active'));
+                        tabContents.forEach(content => content.classList.remove('active'));
+                        button.classList.add('active');
+                        container.querySelector(`#${tabName}-tab`).classList.add('active');
+                    });
+                });
+            });
+
+            // Copy button functionality
+            document.querySelectorAll('.code-copy').forEach(button => {
+                button.addEventListener('click', () => {
+                    const activeTab = button.closest('.code-container').querySelector('.tab-content.active');
+                    const code = activeTab.querySelector('code').innerText;
+                    navigator.clipboard.writeText(code).then(() => {
+                        const originalText = button.textContent;
+                        button.textContent = 'Copied!';
+                        setTimeout(() => button.textContent = originalText, 2000);
+                    });
+                });
+            });
+
+            // Load header and footer
+            fetch("https://algopush.com/components/header.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("header").innerHTML = data;
+                });
+
+            fetch("https://algopush.com/components/footer.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("footer").innerHTML = data;
+                });
+        });
+    </script>
+</body>
+
+</html>

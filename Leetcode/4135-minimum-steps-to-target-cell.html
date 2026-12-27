@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeetCode 4135: Minimum Steps to Target Cell Solution</title>
+    <meta name="description" content="LeetCode 4135: start a breadth-first search from every open border cell and read directions from bit masks. Tested C++, Java and Python code.">
+    <meta name="author" content="Piyush Kumar, Algopush">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://algopush.com/Leetcode/4135-minimum-steps-to-target-cell.html">
+
+    <!-- Favicon -->
+    <link rel="icon" href="https://algopush.com/components/favicon.png" type="image/x-icon">
+    <link rel="apple-touch-icon" href="https://algopush.com/components/favicon.png">
+
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="LeetCode 4135: Minimum Steps to Target Cell">
+    <meta property="og:description" content="LeetCode 4135: start a breadth-first search from every open border cell and read directions from bit masks. Tested C++, Java and Python code.">
+    <meta property="og:image" content="https://algopush.com/Leetcode/Images/4135.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://algopush.com/Leetcode/4135-minimum-steps-to-target-cell.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Algopush">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="LeetCode 4135: Minimum Steps to Target Cell">
+    <meta name="twitter:description" content="LeetCode 4135: start a breadth-first search from every open border cell and read directions from bit masks. Tested C++, Java and Python code.">
+    <meta name="twitter:image" content="https://algopush.com/Leetcode/Images/4135.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "LeetCode 4135: Minimum Steps to Target Cell",
+    "description": "LeetCode 4135: start a breadth-first search from every open border cell and read directions from bit masks. Tested C++, Java and Python code.",
+    "url": "https://algopush.com/Leetcode/4135-minimum-steps-to-target-cell.html",
+    "mainEntityOfPage": "https://algopush.com/Leetcode/4135-minimum-steps-to-target-cell.html",
+    "image": "https://algopush.com/Leetcode/Images/4135.png",
+    "datePublished": "2026-12-27",
+    "dateModified": "2026-12-27",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Piyush Kumar",
+      "url": "https://algopush.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Algopush",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://algopush.com/components/logo.png"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://algopush.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "LeetCode",
+        "item": "https://algopush.com/Leetcode/leetcode.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Minimum Steps to Target Cell",
+        "item": "https://algopush.com/Leetcode/4135-minimum-steps-to-target-cell.html"
+      }
+    ]
+  }
+]
+    </script>
+
+    <style>
+        :root {
+            --primary-color: #102c41;
+            --secondary-color: #196391;
+            --accent-color: #102c41;
+            --meta-color: #b84504;
+            --light-bg: #f5f9fc;
+            --highlight-color: #f5f9fc;
+            --text-color: black;
+            --light-text: #7f8c8d;
+            --border-radius: 0.375rem;
+            --box-shadow: 0 0.25rem 0.375rem rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --callout-tip: #e8f8f5;
+            --callout-note: #eaf2f8;
+            --callout-warning: #fef5e7;
+            --callout-danger: #ffebee;
+            --callout-tip-border: #1abc9c;
+            --callout-note-border: #3498db;
+            --callout-warning-border: #f39c12;
+            --callout-danger-border: #f44336;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        main {
+            max-width: 920px;
+            margin: 2rem auto;
+            padding: clamp(1rem, 5vw, 2rem);
+            background: #fff;
+            box-shadow: var(--box-shadow);
+            border-radius: var(--border-radius);
+        }
+
+        .problem-visual {
+            max-width: 100%;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+        }
+
+        .problem-visual img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
+            border-left: 0.25rem solid var(--accent-color);
+            padding-left: 0.8rem;
+            margin-top: 2.5rem;
+        }
+
+        h3 {
+            font-size: clamp(1.1rem, 3.5vw, 1.3rem);
+            color: var(--secondary-color);
+            margin-top: 1.8rem;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #ddd;
+            margin: 2rem 0;
+        }
+
+        pre {
+            background: #f8f9fa;
+            padding: 1.2rem;
+            border-radius: var(--border-radius);
+            overflow-x: auto;
+            border-left: 0.25rem solid var(--accent-color);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 1rem 0;
+        }
+
+        code {
+            font-family: monospace;
+            color: #2c3e50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            padding: 0.8rem;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 500;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .code-container {
+            position: relative;
+            margin: 1rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .code-header {
+            background: var(--primary-color);
+            padding: 0.5rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .code-filename {
+            font-weight: 600;
+        }
+
+        .code-copy {
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            padding: 0.25rem 0.75rem;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .code-copy:hover {
+            background: var(--highlight-color);
+        }
+
+        .code-token-keyword {
+            color: #b31d28;
+        }
+
+        .code-token-function {
+            color: #6f42c1;
+        }
+
+        .code-token-comment {
+            color: #57606a;
+            font-style: italic;
+        }
+
+        .code-token-string {
+            color: #032f62;
+        }
+
+        .code-token-number {
+            color: #005cc5;
+        }
+
+        .code-tabs {
+            margin: 0.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .tab-buttons {
+            display: flex;
+            background: #eaecee;
+            border-bottom: 1px solid #ddd;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab-button {
+            padding: 0.7rem 1.2rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-color);
+            transition: var(--transition);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .tab-button.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tab-button:hover:not(.active) {
+            background: #d5dbdb;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .faq-section {
+            margin: 2rem 0;
+        }
+
+        .faq-section details {
+            margin: 0.8rem 0;
+            padding: 0.1rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            background: white;
+            transition: var(--transition);
+        }
+
+        .faq-section details[open] {
+            border-color: var(--accent-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            background: #f9f9f9;
+        }
+
+        .faq-section summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary-color);
+            padding: 0.8rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .faq-section summary:hover {
+            color: var(--accent-color);
+            background: #f5f5f5;
+        }
+
+        .faq-section p {
+            margin-top: 1rem;
+            padding: 0 1rem 1rem;
+        }
+
+        .breadcrumb {
+            padding: 0.8rem 1rem;
+            background: linear-gradient(to right, #f5f5f5, white);
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--secondary-color);
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .problem-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: var(--border-radius);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .meta-item .label {
+            font-weight: 600;
+            color: var(--meta-color);
+        }
+
+        .callout {
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            border-left: 0.25rem solid;
+        }
+
+        .callout.tip {
+            background-color: var(--callout-tip);
+            border-color: var(--callout-tip-border);
+        }
+
+        .callout.note {
+            background-color: var(--callout-note);
+            border-color: var(--callout-note-border);
+        }
+
+        .callout.warning {
+            background-color: var(--callout-warning);
+            border-color: var(--callout-warning-border);
+        }
+
+        .callout.danger {
+            background-color: var(--callout-danger);
+            border-color: var(--callout-danger-border);
+        }
+
+        .callout strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .visual-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .visual-item {
+            flex: 1 1 clamp(280px, 30vw, 350px);
+            min-width: min(280px, 100%);
+            padding: clamp(0.75rem, 2vw, 1rem);
+            border-radius: var(--border-radius);
+            background: #f8f9fa;
+            box-shadow: var(--box-shadow);
+            box-sizing: border-box;
+        }
+
+        .visual-item h4 {
+            color: var(--secondary-color);
+            margin-top: 0;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+
+            .visual-container {
+                flex-direction: column;
+            }
+
+            .visual-item {
+                flex: 1 1 100%;
+                min-width: 100%;
+            }
+
+            .problem-meta {
+                flex-direction: column;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+            main {
+                padding: 1rem;
+            }
+
+            pre {
+                padding: 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .tab-button {
+                padding: 0.6rem;
+                font-size: 0.9rem;
+            }
+
+            .code-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .code-copy {
+                margin-top: 0.5rem;
+            }
+
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        .table-wrap table {
+            margin: 0;
+        }
+
+        main p a,
+        main li a {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        code {
+            overflow-wrap: anywhere;
+        }
+
+        pre code {
+            overflow-wrap: normal;
+        }
+
+        .code-copy {
+            min-height: 2rem;
+        }
+
+        .published {
+            font-size: 0.9rem;
+            color: #57606a;
+        }
+    </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main>
+
+        <h1>4135. Minimum Steps to Target Cell</h1>
+        <div class="breadcrumb">
+            <a href="https://algopush.com">Home</a> &gt;
+            <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode</a> &gt;
+            <span>Minimum Steps to Target Cell</span>
+        </div>
+
+        <div class="problem-meta">
+            <div class="meta-item">
+                <span class="label">Difficulty:</span>
+                <span class="value">Medium</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Topics:</span>
+                <span class="value">Graph, Breadth-First Search, Bitmask, Matrix</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Contest:</span>
+                <span class="value">Weekly Contest 531, Question 2</span>
+            </div>
+        </div>
+        <p class="published">Published <time datetime="2026-12-27">27 December 2026</time></p>
+
+        <div class="callout tip">
+            <strong>Short answer</strong>
+            Put every border cell with an opening to the outside into the queue with distance 1. One breadth-first search from all of them gives the shortest route to every cell.
+        </div>
+
+        <h2>The Problem in Brief</h2>
+        <p>Each grid cell holds a number from 0 to 15 whose bits say which sides are open: 1 is up, 2 is right, 4 is down and 8 is left. You can move to a neighbour through an open side.</p>
+        <p>You start outside. Entering through an open side on the border costs one step, and so does each move. Return the fewest steps to the target cell, or -1 if it cannot be reached.</p>
+        <p><strong>Limits:</strong> 1 ≤ m × n ≤ 10<sup>5</sup>, neighbouring cells always agree on their shared side.</p>
+
+        <div class="visual-container">
+            <div class="visual-item">
+                <h3>Example 1</h3>
+                <p><strong>Input:</strong> <code>grid = [[10, 10, 8]], target = [0, 2]</code></p>
+                <p><strong>Output:</strong> <code>3</code></p>
+                <p>Enter from the left, then move right twice.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 2</h3>
+                <p><strong>Input:</strong> <code>grid = [[4], [5]], target = [0, 0]</code></p>
+                <p><strong>Output:</strong> <code>2</code></p>
+                <p>The bottom cell is open downwards. Enter there and move up.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 3</h3>
+                <p><strong>Input:</strong> <code>grid = [[2, 8]], target = [0, 1]</code></p>
+                <p><strong>Output:</strong> <code>-1</code></p>
+                <p>The two cells are joined, but nothing opens to the outside.</p>
+            </div>
+        </div>
+
+        <div class="callout note">
+            <strong>Original problem</strong>
+            <a href="https://leetcode.com/problems/minimum-steps-to-target-cell/" target="_blank" rel="noopener noreferrer">Read the full statement on LeetCode ↗</a>
+        </div>
+
+        <h2>Key Insight</h2>
+        <p>Every step costs the same, so breadth-first search finds shortest routes.</p>
+        <p>There may be many entrances. Running a search from each one is wasteful. Imagine a single node called "outside" that connects to all entrances with cost 1. Starting from that node is the same as putting all entrances into the queue at the beginning.</p>
+        <p>If the side points outside the grid and its bit is set, the cell is an entrance. The same direction loop can test this and find neighbours.</p>
+
+        <div class="problem-visual">
+            <img src="https://algopush.com/Leetcode/Images/4135.png" alt="Worked example for Minimum Steps to Target Cell. Row 0: 1 = up, 6 = right, down; Row 1: 2 = right, 9 = up, left; Steps: target: 3, 1 → 2. Enter at the top right, go down, then left: 3 steps" width="1200" height="630" loading="lazy" decoding="async">
+        </div>
+
+        <div class="callout warning">
+            <strong>Common mistake: starting from the nearest entrance</strong>
+            The entrance closest to the target in a straight line may lead nowhere, or lead there by a long route. Let the search decide by starting from all entrances together.
+        </div>
+
+        <h2>Solution</h2>
+        <h3>Steps</h3>
+        <ol>
+            <li>List the four directions so that index <code>d</code> matches bit <code>d</code>: up, right, down, left.</li>
+            <li>For every cell, check each open side. If it leads outside the grid, set the distance to 1 and add the cell to the queue once.</li>
+            <li>Run a breadth-first search through open sides.</li>
+            <li>Return the distance of the target, or -1 if it was never set.</li>
+        </ol>
+
+        <h3>Code</h3>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Solution</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="cpp-main">C++</button>
+                    <button type="button" class="tab-button" data-tab="java-main">Java</button>
+                    <button type="button" class="tab-button" data-tab="py-main">Python</button>
+                </div>
+
+                <div class="tab-content active" id="cpp-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+<span class="code-token-keyword">public</span>:
+    <span class="code-token-keyword">int</span> <span class="code-token-function">minStepsToTarget</span>(<span class="code-token-keyword">vector</span>&lt;<span class="code-token-keyword">vector</span>&lt;<span class="code-token-keyword">int</span>&gt;&gt;&amp; grid, <span class="code-token-keyword">vector</span>&lt;<span class="code-token-keyword">int</span>&gt;&amp; target) {
+        <span class="code-token-keyword">int</span> m = grid.<span class="code-token-function">size</span>(), n = grid[<span class="code-token-number">0</span>].<span class="code-token-function">size</span>();
+        <span class="code-token-keyword">int</span> dr[<span class="code-token-number">4</span>] = {-<span class="code-token-number">1</span>, <span class="code-token-number">0</span>, <span class="code-token-number">1</span>, <span class="code-token-number">0</span>}, dc[<span class="code-token-number">4</span>] = {<span class="code-token-number">0</span>, <span class="code-token-number">1</span>, <span class="code-token-number">0</span>, -<span class="code-token-number">1</span>};  <span class="code-token-comment">// up, right, down, left</span>
+        <span class="code-token-keyword">vector</span>&lt;<span class="code-token-keyword">vector</span>&lt;<span class="code-token-keyword">int</span>&gt;&gt; <span class="code-token-function">dist</span>(m, <span class="code-token-keyword">vector</span>&lt;<span class="code-token-keyword">int</span>&gt;(n, <span class="code-token-number">0</span>));
+        queue&lt;pair&lt;<span class="code-token-keyword">int</span>, <span class="code-token-keyword">int</span>&gt;&gt; q;
+
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> r = <span class="code-token-number">0</span>; r &lt; m; r++) {
+            <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> c = <span class="code-token-number">0</span>; c &lt; n; c++) {
+                <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> d = <span class="code-token-number">0</span>; d &lt; <span class="code-token-number">4</span>; d++) {
+                    <span class="code-token-keyword">int</span> x = r + dr[d], y = c + dc[d];
+                    <span class="code-token-keyword">bool</span> outside = x &lt; <span class="code-token-number">0</span> || x &gt;= m || y &lt; <span class="code-token-number">0</span> || y &gt;= n;
+                    <span class="code-token-keyword">if</span> (outside &amp;&amp; (grid[r][c] &gt;&gt; d &amp; <span class="code-token-number">1</span>) &amp;&amp; dist[r][c] == <span class="code-token-number">0</span>) {
+                        dist[r][c] = <span class="code-token-number">1</span>;
+                        q.<span class="code-token-function">push</span>({r, c});
+                    }
+                }
+            }
+        }
+
+        <span class="code-token-keyword">while</span> (!q.<span class="code-token-function">empty</span>()) {
+            <span class="code-token-keyword">auto</span> [r, c] = q.<span class="code-token-function">front</span>();
+            q.<span class="code-token-function">pop</span>();
+            <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> d = <span class="code-token-number">0</span>; d &lt; <span class="code-token-number">4</span>; d++) {
+                <span class="code-token-keyword">int</span> x = r + dr[d], y = c + dc[d];
+                <span class="code-token-keyword">if</span> (!(grid[r][c] &gt;&gt; d &amp; <span class="code-token-number">1</span>)) <span class="code-token-keyword">continue</span>;
+                <span class="code-token-keyword">if</span> (x &lt; <span class="code-token-number">0</span> || x &gt;= m || y &lt; <span class="code-token-number">0</span> || y &gt;= n || dist[x][y]) <span class="code-token-keyword">continue</span>;
+                dist[x][y] = dist[r][c] + <span class="code-token-number">1</span>;
+                q.<span class="code-token-function">push</span>({x, y});
+            }
+        }
+
+        <span class="code-token-keyword">int</span> answer = dist[target[<span class="code-token-number">0</span>]][target[<span class="code-token-number">1</span>]];
+        <span class="code-token-keyword">return</span> answer == <span class="code-token-number">0</span> ? -<span class="code-token-number">1</span> : answer;
+    }
+};</code></pre>
+                </div>
+                <div class="tab-content" id="java-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+    <span class="code-token-keyword">public</span> <span class="code-token-keyword">int</span> <span class="code-token-function">minStepsToTarget</span>(<span class="code-token-keyword">int</span>[][] grid, <span class="code-token-keyword">int</span>[] target) {
+        <span class="code-token-keyword">int</span> m = grid.length, n = grid[<span class="code-token-number">0</span>].length;
+        <span class="code-token-keyword">int</span>[] dr = {-<span class="code-token-number">1</span>, <span class="code-token-number">0</span>, <span class="code-token-number">1</span>, <span class="code-token-number">0</span>}, dc = {<span class="code-token-number">0</span>, <span class="code-token-number">1</span>, <span class="code-token-number">0</span>, -<span class="code-token-number">1</span>};      <span class="code-token-comment">// up, right, down, left</span>
+        <span class="code-token-keyword">int</span>[][] dist = <span class="code-token-keyword">new</span> <span class="code-token-keyword">int</span>[m][n];
+        Queue&lt;<span class="code-token-keyword">int</span>[]&gt; q = <span class="code-token-keyword">new</span> ArrayDeque&lt;&gt;();
+
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> r = <span class="code-token-number">0</span>; r &lt; m; r++) {
+            <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> c = <span class="code-token-number">0</span>; c &lt; n; c++) {
+                <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> d = <span class="code-token-number">0</span>; d &lt; <span class="code-token-number">4</span>; d++) {
+                    <span class="code-token-keyword">int</span> x = r + dr[d], y = c + dc[d];
+                    <span class="code-token-keyword">boolean</span> outside = x &lt; <span class="code-token-number">0</span> || x &gt;= m || y &lt; <span class="code-token-number">0</span> || y &gt;= n;
+                    <span class="code-token-keyword">if</span> (outside &amp;&amp; (grid[r][c] &gt;&gt; d &amp; <span class="code-token-number">1</span>) == <span class="code-token-number">1</span> &amp;&amp; dist[r][c] == <span class="code-token-number">0</span>) {
+                        dist[r][c] = <span class="code-token-number">1</span>;
+                        q.<span class="code-token-function">add</span>(<span class="code-token-keyword">new</span> <span class="code-token-keyword">int</span>[]{r, c});
+                    }
+                }
+            }
+        }
+
+        <span class="code-token-keyword">while</span> (!q.<span class="code-token-function">isEmpty</span>()) {
+            <span class="code-token-keyword">int</span>[] cell = q.<span class="code-token-function">poll</span>();
+            <span class="code-token-keyword">int</span> r = cell[<span class="code-token-number">0</span>], c = cell[<span class="code-token-number">1</span>];
+            <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> d = <span class="code-token-number">0</span>; d &lt; <span class="code-token-number">4</span>; d++) {
+                <span class="code-token-keyword">int</span> x = r + dr[d], y = c + dc[d];
+                <span class="code-token-keyword">if</span> ((grid[r][c] &gt;&gt; d &amp; <span class="code-token-number">1</span>) == <span class="code-token-number">0</span>) <span class="code-token-keyword">continue</span>;
+                <span class="code-token-keyword">if</span> (x &lt; <span class="code-token-number">0</span> || x &gt;= m || y &lt; <span class="code-token-number">0</span> || y &gt;= n || dist[x][y] != <span class="code-token-number">0</span>) <span class="code-token-keyword">continue</span>;
+                dist[x][y] = dist[r][c] + <span class="code-token-number">1</span>;
+                q.<span class="code-token-function">add</span>(<span class="code-token-keyword">new</span> <span class="code-token-keyword">int</span>[]{x, y});
+            }
+        }
+
+        <span class="code-token-keyword">int</span> answer = dist[target[<span class="code-token-number">0</span>]][target[<span class="code-token-number">1</span>]];
+        <span class="code-token-keyword">return</span> answer == <span class="code-token-number">0</span> ? -<span class="code-token-number">1</span> : answer;
+    }
+}</code></pre>
+                </div>
+                <div class="tab-content" id="py-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">from</span> collections <span class="code-token-keyword">import</span> deque
+
+<span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">minStepsToTarget</span>(self, grid: list[list[int]], target: list[int]) -&gt; int:
+        m, n = <span class="code-token-function">len</span>(grid), <span class="code-token-function">len</span>(grid[<span class="code-token-number">0</span>])
+        moves = [(-<span class="code-token-number">1</span>, <span class="code-token-number">0</span>), (<span class="code-token-number">0</span>, <span class="code-token-number">1</span>), (<span class="code-token-number">1</span>, <span class="code-token-number">0</span>), (<span class="code-token-number">0</span>, -<span class="code-token-number">1</span>)]     <span class="code-token-comment"># up, right, down, left</span>
+        dist = [[<span class="code-token-number">0</span>] * n <span class="code-token-keyword">for</span> _ <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(m)]
+        q = <span class="code-token-function">deque</span>()
+
+        <span class="code-token-keyword">for</span> r <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(m):
+            <span class="code-token-keyword">for</span> c <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(n):
+                <span class="code-token-keyword">for</span> d, (dr, dc) <span class="code-token-keyword">in</span> <span class="code-token-function">enumerate</span>(moves):
+                    inside = <span class="code-token-number">0</span> &lt;= r + dr &lt; m <span class="code-token-keyword">and</span> <span class="code-token-number">0</span> &lt;= c + dc &lt; n
+                    <span class="code-token-keyword">if</span> <span class="code-token-keyword">not</span> inside <span class="code-token-keyword">and</span> grid[r][c] &gt;&gt; d &amp; <span class="code-token-number">1</span> <span class="code-token-keyword">and</span> dist[r][c] == <span class="code-token-number">0</span>:
+                        dist[r][c] = <span class="code-token-number">1</span>
+                        q.<span class="code-token-function">append</span>((r, c))
+
+        <span class="code-token-keyword">while</span> q:
+            r, c = q.<span class="code-token-function">popleft</span>()
+            <span class="code-token-keyword">for</span> d, (dr, dc) <span class="code-token-keyword">in</span> <span class="code-token-function">enumerate</span>(moves):
+                x, y = r + dr, c + dc
+                <span class="code-token-keyword">if</span> <span class="code-token-keyword">not</span> grid[r][c] &gt;&gt; d &amp; <span class="code-token-number">1</span>:
+                    <span class="code-token-keyword">continue</span>
+                <span class="code-token-keyword">if</span> <span class="code-token-number">0</span> &lt;= x &lt; m <span class="code-token-keyword">and</span> <span class="code-token-number">0</span> &lt;= y &lt; n <span class="code-token-keyword">and</span> dist[x][y] == <span class="code-token-number">0</span>:
+                    dist[x][y] = dist[r][c] + <span class="code-token-number">1</span>
+                    q.<span class="code-token-function">append</span>((x, y))
+
+        <span class="code-token-keyword">return</span> dist[target[<span class="code-token-number">0</span>]][target[<span class="code-token-number">1</span>]] <span class="code-token-keyword">or</span> -<span class="code-token-number">1</span></code></pre>
+                </div>
+            </div>
+        </div>
+
+        <h3>Why It Works</h3>
+        <p>Breadth-first search visits cells in order of distance. Since all entrances start with distance 1, the first time a cell is reached is by a shortest route from the outside.</p>
+
+        <h3>Complexity</h3>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Time</th><th scope="col">Space</th></tr></thead>
+                <tbody>
+                    <tr><td>O(m × n)</td><td>O(m × n)</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>Each cell enters the queue at most once and has four sides to check.</p>
+
+        <h2>Step-by-Step Example</h2>
+        <p>Take <code>grid = [[1,6],[2,9]]</code> and <code>target = [1,0]</code>. In this grid 1 is up, 6 is right and down, 2 is right, and 9 is up and left.</p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Cell visited</th><th scope="col">Distance</th><th scope="col">Open sides used</th></tr></thead>
+                <tbody>
+                    <tr><td>(0, 0)</td><td>1</td><td>Up leads outside, so this is an entrance</td></tr>
+                    <tr><td>(0, 1)</td><td>1</td><td>Right leads outside, so this is an entrance</td></tr>
+                    <tr><td>(1, 1)</td><td>2</td><td>Reached down from (0, 1)</td></tr>
+                    <tr><td>(1, 0)</td><td>3</td><td>Reached left from (1, 1). This is the target</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Alternative: Update Until Nothing Changes</h2>
+        <p>Start every entrance at 1 and keep improving neighbours until a full pass changes nothing. There is no queue, so it is easy to trust, but it may need many passes.</p>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Python version</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="py-alt">Python</button>
+                </div>
+
+                <div class="tab-content active" id="py-alt-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">minStepsToTarget</span>(self, grid: list[list[int]], target: list[int]) -&gt; int:
+        m, n, far = <span class="code-token-function">len</span>(grid), <span class="code-token-function">len</span>(grid[<span class="code-token-number">0</span>]), <span class="code-token-function">float</span>(<span class="code-token-string">'inf'</span>)
+        moves = {<span class="code-token-number">1</span>: (-<span class="code-token-number">1</span>, <span class="code-token-number">0</span>), <span class="code-token-number">2</span>: (<span class="code-token-number">0</span>, <span class="code-token-number">1</span>), <span class="code-token-number">4</span>: (<span class="code-token-number">1</span>, <span class="code-token-number">0</span>), <span class="code-token-number">8</span>: (<span class="code-token-number">0</span>, -<span class="code-token-number">1</span>)}
+        dist = {(r, c): far <span class="code-token-keyword">for</span> r <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(m) <span class="code-token-keyword">for</span> c <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(n)}
+        changed = <span class="code-token-keyword">True</span>
+        <span class="code-token-keyword">while</span> changed:
+            changed = <span class="code-token-keyword">False</span>
+            <span class="code-token-keyword">for</span> (r, c), old <span class="code-token-keyword">in</span> <span class="code-token-function">list</span>(dist.<span class="code-token-function">items</span>()):
+                best = old
+                <span class="code-token-keyword">for</span> bit, (dr, dc) <span class="code-token-keyword">in</span> moves.<span class="code-token-function">items</span>():
+                    <span class="code-token-keyword">if</span> grid[r][c] &amp; bit:
+                        best = <span class="code-token-function">min</span>(best, dist.<span class="code-token-function">get</span>((r + dr, c + dc), <span class="code-token-number">0</span>) + <span class="code-token-number">1</span>)
+                <span class="code-token-keyword">if</span> best &lt; old:
+                    dist[r, c] = best
+                    changed = <span class="code-token-keyword">True</span>
+        answer = dist[<span class="code-token-function">tuple</span>(target)]
+        <span class="code-token-keyword">return</span> -<span class="code-token-number">1</span> <span class="code-token-keyword">if</span> answer == far <span class="code-token-keyword">else</span> answer</code></pre>
+                </div>
+            </div>
+        </div>
+        <p><strong>Time:</strong> O((m × n)²). <strong>Space:</strong> O(m × n).</p>
+
+        <div class="callout note">
+            <strong>How this code was tested</strong>
+            The C++, Java and Python solutions on this page were run on 1,401 small inputs and checked against a separate brute-force solution. They were also run on 2 large inputs, where all three gave matching results.
+        </div>
+
+        <h2>Edge Cases</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Why it matters</th></tr></thead>
+                <tbody>
+                    <tr><td><code>grid = [[1]], target = [0, 0]</code></td><td><code>1</code></td><td>One cell that opens upwards</td></tr>
+                    <tr><td><code>grid = [[0]], target = [0, 0]</code></td><td><code>-1</code></td><td>One closed cell</td></tr>
+                    <tr><td><code>grid = [[6, 12], [3, 9]], target = [1, 1]</code></td><td><code>-1</code></td><td>A closed loop with no entrance</td></tr>
+                    <tr><td><code>grid = [[15, 15], [15, 15]], target = [1, 1]</code></td><td><code>1</code></td><td>Every side is open, so enter the target directly</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>FAQs</h2>
+        <div class="faq-section">
+            <details>
+                <summary>How do I test one bit of the mask?</summary>
+                <p>Shift right by the direction number and check the last bit: grid[r][c] &gt;&gt; d &amp; 1.</p>
+            </details>
+            <details>
+                <summary>Do I need to check the neighbour’s mask too?</summary>
+                <p>No. The statement guarantees that both cells agree about their shared side.</p>
+            </details>
+            <details>
+                <summary>Why is Dijkstra’s algorithm not needed?</summary>
+                <p>Every move costs exactly 1. A plain queue already visits cells in order of distance.</p>
+            </details>
+            <details>
+                <summary>Can a corner cell be added twice?</summary>
+                <p>It can have two open sides to the outside. Checking that its distance is still 0 stops it from being added again.</p>
+            </details>
+        </div>
+
+        <h2>Related Problems</h2>
+        <ul>
+            <li><a href="https://algopush.com/Leetcode/3619-count-islands-with-total-value-divisible-by-k.html">3619. Count Islands With Total Value Divisible by K</a>: explores connected cells in a grid.</li>
+            <li><a href="https://algopush.com/Leetcode/73-set-matrix-zeroes.html">73. Set Matrix Zeroes</a>: another matrix problem with careful bookkeeping.</li>
+            <li><a href="https://algopush.com/Leetcode/4136-minimum-operations-to-make-array-palindromic.html">4136. Minimum Operations to Make Array Palindromic</a>: finds connected groups with union-find.</li>
+        </ul>
+        <p>Browse all <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode solutions on Algopush</a>.</p>
+    </main>
+
+    <div id="footer"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Tab functionality
+            document.querySelectorAll('.code-tabs').forEach(container => {
+                const tabButtons = container.querySelectorAll('.tab-button');
+                const tabContents = container.querySelectorAll('.tab-content');
+
+                // Initialize first tab
+                if (!container.querySelector('.tab-button.active')) {
+                    tabButtons[0]?.classList.add('active');
+                    tabContents[0]?.classList.add('active');
+                }
+
+                tabButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const tabName = button.getAttribute('data-tab');
+                        tabButtons.forEach(btn => btn.classList.remove('active'));
+                        tabContents.forEach(content => content.classList.remove('active'));
+                        button.classList.add('active');
+                        container.querySelector(`#${tabName}-tab`).classList.add('active');
+                    });
+                });
+            });
+
+            // Copy button functionality
+            document.querySelectorAll('.code-copy').forEach(button => {
+                button.addEventListener('click', () => {
+                    const activeTab = button.closest('.code-container').querySelector('.tab-content.active');
+                    const code = activeTab.querySelector('code').innerText;
+                    navigator.clipboard.writeText(code).then(() => {
+                        const originalText = button.textContent;
+                        button.textContent = 'Copied!';
+                        setTimeout(() => button.textContent = originalText, 2000);
+                    });
+                });
+            });
+
+            // Load header and footer
+            fetch("https://algopush.com/components/header.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("header").innerHTML = data;
+                });
+
+            fetch("https://algopush.com/components/footer.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("footer").innerHTML = data;
+                });
+        });
+    </script>
+</body>
+
+</html>

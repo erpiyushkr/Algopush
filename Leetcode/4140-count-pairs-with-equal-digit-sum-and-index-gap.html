@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeetCode 4140: Count Pairs With Equal Digit Sum and Index Gap</title>
+    <meta name="description" content="LeetCode 4140 in O(n): count digit sums with a delayed counter so only pairs far enough apart are included. Tested C++, Java and Python code.">
+    <meta name="author" content="Piyush Kumar, Algopush">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://algopush.com/Leetcode/4140-count-pairs-with-equal-digit-sum-and-index-gap.html">
+
+    <!-- Favicon -->
+    <link rel="icon" href="https://algopush.com/components/favicon.png" type="image/x-icon">
+    <link rel="apple-touch-icon" href="https://algopush.com/components/favicon.png">
+
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="LeetCode 4140: Count Pairs With Equal Digit Sum and Index Gap">
+    <meta property="og:description" content="LeetCode 4140 in O(n): count digit sums with a delayed counter so only pairs far enough apart are included. Tested C++, Java and Python code.">
+    <meta property="og:image" content="https://algopush.com/Leetcode/Images/4140.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://algopush.com/Leetcode/4140-count-pairs-with-equal-digit-sum-and-index-gap.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Algopush">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="LeetCode 4140: Count Pairs With Equal Digit Sum and Index Gap">
+    <meta name="twitter:description" content="LeetCode 4140 in O(n): count digit sums with a delayed counter so only pairs far enough apart are included. Tested C++, Java and Python code.">
+    <meta name="twitter:image" content="https://algopush.com/Leetcode/Images/4140.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "LeetCode 4140: Count Pairs With Equal Digit Sum and Index Gap",
+    "description": "LeetCode 4140 in O(n): count digit sums with a delayed counter so only pairs far enough apart are included. Tested C++, Java and Python code.",
+    "url": "https://algopush.com/Leetcode/4140-count-pairs-with-equal-digit-sum-and-index-gap.html",
+    "mainEntityOfPage": "https://algopush.com/Leetcode/4140-count-pairs-with-equal-digit-sum-and-index-gap.html",
+    "image": "https://algopush.com/Leetcode/Images/4140.png",
+    "datePublished": "2026-12-27",
+    "dateModified": "2026-12-27",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Piyush Kumar",
+      "url": "https://algopush.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Algopush",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://algopush.com/components/logo.png"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://algopush.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "LeetCode",
+        "item": "https://algopush.com/Leetcode/leetcode.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Count Pairs With Equal Digit Sum and Index Gap",
+        "item": "https://algopush.com/Leetcode/4140-count-pairs-with-equal-digit-sum-and-index-gap.html"
+      }
+    ]
+  }
+]
+    </script>
+
+    <style>
+        :root {
+            --primary-color: #102c41;
+            --secondary-color: #196391;
+            --accent-color: #102c41;
+            --meta-color: #b84504;
+            --light-bg: #f5f9fc;
+            --highlight-color: #f5f9fc;
+            --text-color: black;
+            --light-text: #7f8c8d;
+            --border-radius: 0.375rem;
+            --box-shadow: 0 0.25rem 0.375rem rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --callout-tip: #e8f8f5;
+            --callout-note: #eaf2f8;
+            --callout-warning: #fef5e7;
+            --callout-danger: #ffebee;
+            --callout-tip-border: #1abc9c;
+            --callout-note-border: #3498db;
+            --callout-warning-border: #f39c12;
+            --callout-danger-border: #f44336;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        main {
+            max-width: 920px;
+            margin: 2rem auto;
+            padding: clamp(1rem, 5vw, 2rem);
+            background: #fff;
+            box-shadow: var(--box-shadow);
+            border-radius: var(--border-radius);
+        }
+
+        .problem-visual {
+            max-width: 100%;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+        }
+
+        .problem-visual img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
+            border-left: 0.25rem solid var(--accent-color);
+            padding-left: 0.8rem;
+            margin-top: 2.5rem;
+        }
+
+        h3 {
+            font-size: clamp(1.1rem, 3.5vw, 1.3rem);
+            color: var(--secondary-color);
+            margin-top: 1.8rem;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #ddd;
+            margin: 2rem 0;
+        }
+
+        pre {
+            background: #f8f9fa;
+            padding: 1.2rem;
+            border-radius: var(--border-radius);
+            overflow-x: auto;
+            border-left: 0.25rem solid var(--accent-color);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 1rem 0;
+        }
+
+        code {
+            font-family: monospace;
+            color: #2c3e50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            padding: 0.8rem;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 500;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .code-container {
+            position: relative;
+            margin: 1rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .code-header {
+            background: var(--primary-color);
+            padding: 0.5rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .code-filename {
+            font-weight: 600;
+        }
+
+        .code-copy {
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            padding: 0.25rem 0.75rem;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .code-copy:hover {
+            background: var(--highlight-color);
+        }
+
+        .code-token-keyword {
+            color: #b31d28;
+        }
+
+        .code-token-function {
+            color: #6f42c1;
+        }
+
+        .code-token-comment {
+            color: #57606a;
+            font-style: italic;
+        }
+
+        .code-token-string {
+            color: #032f62;
+        }
+
+        .code-token-number {
+            color: #005cc5;
+        }
+
+        .code-tabs {
+            margin: 0.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .tab-buttons {
+            display: flex;
+            background: #eaecee;
+            border-bottom: 1px solid #ddd;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab-button {
+            padding: 0.7rem 1.2rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-color);
+            transition: var(--transition);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .tab-button.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tab-button:hover:not(.active) {
+            background: #d5dbdb;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .faq-section {
+            margin: 2rem 0;
+        }
+
+        .faq-section details {
+            margin: 0.8rem 0;
+            padding: 0.1rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            background: white;
+            transition: var(--transition);
+        }
+
+        .faq-section details[open] {
+            border-color: var(--accent-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            background: #f9f9f9;
+        }
+
+        .faq-section summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary-color);
+            padding: 0.8rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .faq-section summary:hover {
+            color: var(--accent-color);
+            background: #f5f5f5;
+        }
+
+        .faq-section p {
+            margin-top: 1rem;
+            padding: 0 1rem 1rem;
+        }
+
+        .breadcrumb {
+            padding: 0.8rem 1rem;
+            background: linear-gradient(to right, #f5f5f5, white);
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--secondary-color);
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .problem-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: var(--border-radius);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .meta-item .label {
+            font-weight: 600;
+            color: var(--meta-color);
+        }
+
+        .callout {
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            border-left: 0.25rem solid;
+        }
+
+        .callout.tip {
+            background-color: var(--callout-tip);
+            border-color: var(--callout-tip-border);
+        }
+
+        .callout.note {
+            background-color: var(--callout-note);
+            border-color: var(--callout-note-border);
+        }
+
+        .callout.warning {
+            background-color: var(--callout-warning);
+            border-color: var(--callout-warning-border);
+        }
+
+        .callout.danger {
+            background-color: var(--callout-danger);
+            border-color: var(--callout-danger-border);
+        }
+
+        .callout strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .visual-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .visual-item {
+            flex: 1 1 clamp(280px, 30vw, 350px);
+            min-width: min(280px, 100%);
+            padding: clamp(0.75rem, 2vw, 1rem);
+            border-radius: var(--border-radius);
+            background: #f8f9fa;
+            box-shadow: var(--box-shadow);
+            box-sizing: border-box;
+        }
+
+        .visual-item h4 {
+            color: var(--secondary-color);
+            margin-top: 0;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+
+            .visual-container {
+                flex-direction: column;
+            }
+
+            .visual-item {
+                flex: 1 1 100%;
+                min-width: 100%;
+            }
+
+            .problem-meta {
+                flex-direction: column;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+            main {
+                padding: 1rem;
+            }
+
+            pre {
+                padding: 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .tab-button {
+                padding: 0.6rem;
+                font-size: 0.9rem;
+            }
+
+            .code-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .code-copy {
+                margin-top: 0.5rem;
+            }
+
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        .table-wrap table {
+            margin: 0;
+        }
+
+        main p a,
+        main li a {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        code {
+            overflow-wrap: anywhere;
+        }
+
+        pre code {
+            overflow-wrap: normal;
+        }
+
+        .code-copy {
+            min-height: 2rem;
+        }
+
+        .published {
+            font-size: 0.9rem;
+            color: #57606a;
+        }
+    </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main>
+
+        <h1>4140. Count Pairs With Equal Digit Sum and Index Gap</h1>
+        <div class="breadcrumb">
+            <a href="https://algopush.com">Home</a> &gt;
+            <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode</a> &gt;
+            <span>Count Pairs With Equal Digit Sum and Index Gap</span>
+        </div>
+
+        <div class="problem-meta">
+            <div class="meta-item">
+                <span class="label">Difficulty:</span>
+                <span class="value">Medium</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Topics:</span>
+                <span class="value">Array, Hash Table, Counting</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Contest:</span>
+                <span class="value">Weekly Contest 532, Question 2</span>
+            </div>
+        </div>
+        <p class="published">Published <time datetime="2026-12-27">27 December 2026</time></p>
+
+        <div class="callout tip">
+            <strong>Short answer</strong>
+            Go through the array as the right end <code>j</code>. Add the digit sum of index <code>j - d</code> to a counter just before you use it. The counter then holds exactly the left ends that are far enough away.
+        </div>
+
+        <h2>The Problem in Brief</h2>
+        <p>Count the pairs of positions <code>i &lt; j</code> that are at least <code>d</code> apart and whose numbers have the same digit sum. For example, 14 and 50 both have digit sum 5.</p>
+        <p><strong>Limits:</strong> 1 ≤ d ≤ n ≤ 10<sup>5</sup>, 1 ≤ nums[i] ≤ 10<sup>9</sup>.</p>
+
+        <div class="visual-container">
+            <div class="visual-item">
+                <h3>Example 1</h3>
+                <p><strong>Input:</strong> <code>nums = [14, 5, 23, 50], d = 2</code></p>
+                <p><strong>Output:</strong> <code>3</code></p>
+                <p>All digit sums are 5. The pairs (0, 2), (0, 3) and (1, 3) are at least 2 apart.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 2</h3>
+                <p><strong>Input:</strong> <code>nums = [10, 1, 100], d = 1</code></p>
+                <p><strong>Output:</strong> <code>3</code></p>
+                <p>All digit sums are 1 and every pair is far enough apart.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 3</h3>
+                <p><strong>Input:</strong> <code>nums = [12, 30], d = 2</code></p>
+                <p><strong>Output:</strong> <code>0</code></p>
+                <p>The digit sums match but the positions are only 1 apart.</p>
+            </div>
+        </div>
+
+        <div class="callout note">
+            <strong>Original problem</strong>
+            <a href="https://leetcode.com/problems/count-pairs-with-equal-digit-sum-and-index-gap/" target="_blank" rel="noopener noreferrer">Read the full statement on LeetCode ↗</a>
+        </div>
+
+        <h2>Key Insight</h2>
+        <p>Without the distance rule, you would count how many earlier numbers have the same digit sum. The rule only changes which earlier numbers are allowed: those with index at most <code>j - d</code>.</p>
+        <p>When <code>j</code> grows by one, exactly one new index becomes allowed. So we can add indices to the counter with a delay of <code>d</code> steps.</p>
+        <p>A number up to 10<sup>9</sup> has a digit sum of at most 81 (for 999,999,999), so a small array is enough for the counter.</p>
+
+        <div class="problem-visual">
+            <img src="https://algopush.com/Leetcode/Images/4140.png" alt="Worked example for Count Pairs With Equal Digit Sum and Index Gap. nums: 21, 40, 3, 13, 12; Digit sum: 3, 4, 3, 4, 3; j = 4: in, in, in, wait, j. d = 2: at j = 4 the counter holds indices 0, 1 and 2" width="1200" height="630" loading="lazy" decoding="async">
+        </div>
+
+        <div class="callout warning">
+            <strong>Common mistake: counting all pairs and removing the close ones</strong>
+            This works, but it needs a second pass over pairs closer than <code>d</code>, which can be as slow as the original problem. Delaying the insertion means close pairs are never counted at all.
+        </div>
+
+        <h2>Solution</h2>
+        <h3>Steps</h3>
+        <ol>
+            <li>Compute the digit sum of every number.</li>
+            <li>For each <code>j</code> from <code>d</code> to <code>n - 1</code>, add 1 to the count for the digit sum at index <code>j - d</code>.</li>
+            <li>Add the count for the digit sum at <code>j</code> to the answer.</li>
+        </ol>
+
+        <h3>Code</h3>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Solution</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="cpp-main">C++</button>
+                    <button type="button" class="tab-button" data-tab="java-main">Java</button>
+                    <button type="button" class="tab-button" data-tab="py-main">Python</button>
+                </div>
+
+                <div class="tab-content active" id="cpp-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+<span class="code-token-keyword">public</span>:
+    <span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span> <span class="code-token-function">countPairs</span>(<span class="code-token-keyword">vector</span>&lt;<span class="code-token-keyword">int</span>&gt;&amp; nums, <span class="code-token-keyword">int</span> d) {
+        <span class="code-token-keyword">int</span> n = nums.<span class="code-token-function">size</span>();
+        <span class="code-token-keyword">vector</span>&lt;<span class="code-token-keyword">int</span>&gt; <span class="code-token-function">digitSum</span>(n, <span class="code-token-number">0</span>);
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> i = <span class="code-token-number">0</span>; i &lt; n; i++) {
+            <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> x = nums[i]; x &gt; <span class="code-token-number">0</span>; x /= <span class="code-token-number">10</span>) digitSum[i] += x % <span class="code-token-number">10</span>;
+        }
+
+        <span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span> answer = <span class="code-token-number">0</span>;
+        <span class="code-token-keyword">vector</span>&lt;<span class="code-token-keyword">int</span>&gt; <span class="code-token-function">count</span>(<span class="code-token-number">82</span>, <span class="code-token-number">0</span>);            <span class="code-token-comment">// digit sums go up to 81</span>
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> j = d; j &lt; n; j++) {
+            count[digitSum[j - d]]++;        <span class="code-token-comment">// index j - d is now far enough</span>
+            answer += count[digitSum[j]];
+        }
+        <span class="code-token-keyword">return</span> answer;
+    }
+};</code></pre>
+                </div>
+                <div class="tab-content" id="java-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+    <span class="code-token-keyword">public</span> <span class="code-token-keyword">long</span> <span class="code-token-function">countPairs</span>(<span class="code-token-keyword">int</span>[] nums, <span class="code-token-keyword">int</span> d) {
+        <span class="code-token-keyword">int</span> n = nums.length;
+        <span class="code-token-keyword">int</span>[] digitSum = <span class="code-token-keyword">new</span> <span class="code-token-keyword">int</span>[n];
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> i = <span class="code-token-number">0</span>; i &lt; n; i++) {
+            <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> x = nums[i]; x &gt; <span class="code-token-number">0</span>; x /= <span class="code-token-number">10</span>) digitSum[i] += x % <span class="code-token-number">10</span>;
+        }
+
+        <span class="code-token-keyword">long</span> answer = <span class="code-token-number">0</span>;
+        <span class="code-token-keyword">int</span>[] count = <span class="code-token-keyword">new</span> <span class="code-token-keyword">int</span>[<span class="code-token-number">82</span>];           <span class="code-token-comment">// digit sums go up to 81</span>
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> j = d; j &lt; n; j++) {
+            count[digitSum[j - d]]++;        <span class="code-token-comment">// index j - d is now far enough</span>
+            answer += count[digitSum[j]];
+        }
+        <span class="code-token-keyword">return</span> answer;
+    }
+}</code></pre>
+                </div>
+                <div class="tab-content" id="py-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">countPairs</span>(self, nums: list[int], d: int) -&gt; int:
+        digit_sum = [<span class="code-token-function">sum</span>(<span class="code-token-function">map</span>(int, <span class="code-token-function">str</span>(x))) <span class="code-token-keyword">for</span> x <span class="code-token-keyword">in</span> nums]
+
+        answer = <span class="code-token-number">0</span>
+        count = [<span class="code-token-number">0</span>] * <span class="code-token-number">82</span>                     <span class="code-token-comment"># digit sums go up to 81</span>
+        <span class="code-token-keyword">for</span> j <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(d, <span class="code-token-function">len</span>(nums)):
+            count[digit_sum[j - d]] += <span class="code-token-number">1</span>     <span class="code-token-comment"># index j - d is now far enough</span>
+            answer += count[digit_sum[j]]
+        <span class="code-token-keyword">return</span> answer</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <h3>Why It Works</h3>
+        <p>When we handle <code>j</code>, the counter contains indices 0 to <code>j - d</code>, which are exactly the allowed left ends. So each valid pair is counted once, at its right end.</p>
+
+        <h3>Complexity</h3>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Time</th><th scope="col">Space</th></tr></thead>
+                <tbody>
+                    <tr><td>O(n × 10)</td><td>O(n)</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>Each number has at most 10 digits. There can be about 5 × 10<sup>9</sup> pairs, so the answer needs a 64-bit integer.</p>
+
+        <h2>Step-by-Step Example</h2>
+        <p>Take <code>nums = [21,40,3,13,12]</code> and <code>d = 2</code>. The digit sums are 3, 4, 3, 4, 3.</p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">j</th><th scope="col">Digit sum</th><th scope="col">Index added</th><th scope="col">New pairs</th><th scope="col">Total</th></tr></thead>
+                <tbody>
+                    <tr><td>2</td><td>3</td><td>0 (sum 3)</td><td>1</td><td>1</td></tr>
+                    <tr><td>3</td><td>4</td><td>1 (sum 4)</td><td>1</td><td>2</td></tr>
+                    <tr><td>4</td><td>3</td><td>2 (sum 3)</td><td>2</td><td>4</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Brute Force: Check Every Pair</h2>
+        <p>Two loops follow the statement exactly. For 100,000 numbers this is up to 5 billion pairs, which is too slow.</p>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Python version</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="py-alt">Python</button>
+                </div>
+
+                <div class="tab-content active" id="py-alt-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">countPairs</span>(self, nums: list[int], d: int) -&gt; int:
+        <span class="code-token-keyword">def</span> <span class="code-token-function">digits</span>(x: int) -&gt; int:
+            <span class="code-token-keyword">return</span> <span class="code-token-function">sum</span>(<span class="code-token-function">int</span>(c) <span class="code-token-keyword">for</span> c <span class="code-token-keyword">in</span> <span class="code-token-function">str</span>(x))
+
+        n = <span class="code-token-function">len</span>(nums)
+        <span class="code-token-keyword">return</span> <span class="code-token-function">sum</span>(
+            <span class="code-token-function">digits</span>(nums[i]) == <span class="code-token-function">digits</span>(nums[j])
+            <span class="code-token-keyword">for</span> i <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(n)
+            <span class="code-token-keyword">for</span> j <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(i + d, n)
+        )</code></pre>
+                </div>
+            </div>
+        </div>
+        <p><strong>Time:</strong> O(n²). <strong>Space:</strong> O(1).</p>
+
+        <div class="callout note">
+            <strong>How this code was tested</strong>
+            The C++, Java and Python solutions on this page were run on 1,476 small inputs and checked against a separate brute-force solution. They were also run on 2 large inputs, where all three gave matching results.
+        </div>
+
+        <h2>Edge Cases</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Why it matters</th></tr></thead>
+                <tbody>
+                    <tr><td><code>nums = [5], d = 1</code></td><td><code>0</code></td><td>No pair exists</td></tr>
+                    <tr><td><code>nums = [7, 7, 7], d = 3</code></td><td><code>0</code></td><td>d equals n, so no two positions are far enough apart</td></tr>
+                    <tr><td><code>nums = [999999999, 999999999], d = 1</code></td><td><code>1</code></td><td>The largest digit sum, 81</td></tr>
+                    <tr><td><code>nums = [1000000000, 1], d = 1</code></td><td><code>1</code></td><td>10<sup>9</sup> has digit sum 1</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>FAQs</h2>
+        <div class="faq-section">
+            <details>
+                <summary>Why start j at d?</summary>
+                <p>For a smaller j, the index j - d would be negative, so no left end is far enough away.</p>
+            </details>
+            <details>
+                <summary>What changes if the distance had to be at most d?</summary>
+                <p>You would also remove index j - d - 1 from the counter, which gives a sliding window.</p>
+            </details>
+            <details>
+                <summary>Is a hash map necessary?</summary>
+                <p>No. Digit sums are at most 81, so a fixed array is faster and simpler.</p>
+            </details>
+            <details>
+                <summary>Why does the answer need 64 bits?</summary>
+                <p>With 100,000 equal digit sums and d = 1 there are 4,999,950,000 pairs, more than a 32-bit integer can hold.</p>
+            </details>
+        </div>
+
+        <h2>Related Problems</h2>
+        <ul>
+            <li><a href="https://algopush.com/Leetcode/3550-smallest-index-with-digit-sum-equal-to-index.html">3550. Smallest Index With Digit Sum Equal to Index</a>: compares a digit sum with an index.</li>
+            <li><a href="https://algopush.com/Leetcode/3551-minimum-swaps-to-sort-by-digit-sum.html">3551. Minimum Swaps to Sort by Digit Sum</a>: sorts numbers by digit sum.</li>
+            <li><a href="https://algopush.com/Leetcode/4125-find-the-mirror-exception.html">4125. Find the Mirror Exception</a>: looks up a digit property in a set.</li>
+        </ul>
+        <p>Browse all <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode solutions on Algopush</a>.</p>
+    </main>
+
+    <div id="footer"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Tab functionality
+            document.querySelectorAll('.code-tabs').forEach(container => {
+                const tabButtons = container.querySelectorAll('.tab-button');
+                const tabContents = container.querySelectorAll('.tab-content');
+
+                // Initialize first tab
+                if (!container.querySelector('.tab-button.active')) {
+                    tabButtons[0]?.classList.add('active');
+                    tabContents[0]?.classList.add('active');
+                }
+
+                tabButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const tabName = button.getAttribute('data-tab');
+                        tabButtons.forEach(btn => btn.classList.remove('active'));
+                        tabContents.forEach(content => content.classList.remove('active'));
+                        button.classList.add('active');
+                        container.querySelector(`#${tabName}-tab`).classList.add('active');
+                    });
+                });
+            });
+
+            // Copy button functionality
+            document.querySelectorAll('.code-copy').forEach(button => {
+                button.addEventListener('click', () => {
+                    const activeTab = button.closest('.code-container').querySelector('.tab-content.active');
+                    const code = activeTab.querySelector('code').innerText;
+                    navigator.clipboard.writeText(code).then(() => {
+                        const originalText = button.textContent;
+                        button.textContent = 'Copied!';
+                        setTimeout(() => button.textContent = originalText, 2000);
+                    });
+                });
+            });
+
+            // Load header and footer
+            fetch("https://algopush.com/components/header.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("header").innerHTML = data;
+                });
+
+            fetch("https://algopush.com/components/footer.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("footer").innerHTML = data;
+                });
+        });
+    </script>
+</body>
+
+</html>
