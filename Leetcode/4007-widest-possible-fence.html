@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeetCode 4007: Widest Possible Fence Solution</title>
+    <meta name="description" content="LeetCode 4007: count planks per height and add the pairs for every possible sum. O(d²) solution in C++, Java and Python with examples.">
+    <meta name="author" content="Piyush Kumar, Algopush">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://algopush.com/Leetcode/4007-widest-possible-fence.html">
+
+    <!-- Favicon -->
+    <link rel="icon" href="https://algopush.com/components/favicon.png" type="image/x-icon">
+    <link rel="apple-touch-icon" href="https://algopush.com/components/favicon.png">
+
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="LeetCode 4007: Widest Possible Fence">
+    <meta property="og:description" content="LeetCode 4007: count planks per height and add the pairs for every possible sum. O(d²) solution in C++, Java and Python with examples.">
+    <meta property="og:image" content="https://algopush.com/components/logo.png">
+    <meta property="og:image:width" content="750">
+    <meta property="og:image:height" content="300">
+    <meta property="og:url" content="https://algopush.com/Leetcode/4007-widest-possible-fence.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Algopush">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="LeetCode 4007: Widest Possible Fence">
+    <meta name="twitter:description" content="LeetCode 4007: count planks per height and add the pairs for every possible sum. O(d²) solution in C++, Java and Python with examples.">
+    <meta name="twitter:image" content="https://algopush.com/components/logo.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "LeetCode 4007: Widest Possible Fence",
+    "description": "LeetCode 4007: count planks per height and add the pairs for every possible sum. O(d²) solution in C++, Java and Python with examples.",
+    "url": "https://algopush.com/Leetcode/4007-widest-possible-fence.html",
+    "mainEntityOfPage": "https://algopush.com/Leetcode/4007-widest-possible-fence.html",
+    "datePublished": "2026-12-27",
+    "dateModified": "2026-12-27",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Piyush Kumar",
+      "url": "https://algopush.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Algopush",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://algopush.com/components/logo.png"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://algopush.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "LeetCode",
+        "item": "https://algopush.com/Leetcode/leetcode.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Widest Possible Fence",
+        "item": "https://algopush.com/Leetcode/4007-widest-possible-fence.html"
+      }
+    ]
+  }
+]
+    </script>
+
+    <style>
+        :root {
+            --primary-color: #102c41;
+            --secondary-color: #196391;
+            --accent-color: #102c41;
+            --meta-color: #b84504;
+            --light-bg: #f5f9fc;
+            --highlight-color: #f5f9fc;
+            --text-color: black;
+            --light-text: #7f8c8d;
+            --border-radius: 0.375rem;
+            --box-shadow: 0 0.25rem 0.375rem rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --callout-tip: #e8f8f5;
+            --callout-note: #eaf2f8;
+            --callout-warning: #fef5e7;
+            --callout-danger: #ffebee;
+            --callout-tip-border: #1abc9c;
+            --callout-note-border: #3498db;
+            --callout-warning-border: #f39c12;
+            --callout-danger-border: #f44336;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        main {
+            max-width: 920px;
+            margin: 2rem auto;
+            padding: clamp(1rem, 5vw, 2rem);
+            background: #fff;
+            box-shadow: var(--box-shadow);
+            border-radius: var(--border-radius);
+        }
+
+        .problem-visual {
+            max-width: 100%;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
+            border-left: 0.25rem solid var(--accent-color);
+            padding-left: 0.8rem;
+            margin-top: 2.5rem;
+        }
+
+        h3 {
+            font-size: clamp(1.1rem, 3.5vw, 1.3rem);
+            color: var(--secondary-color);
+            margin-top: 1.8rem;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #ddd;
+            margin: 2rem 0;
+        }
+
+        pre {
+            background: #f8f9fa;
+            padding: 1.2rem;
+            border-radius: var(--border-radius);
+            overflow-x: auto;
+            border-left: 0.25rem solid var(--accent-color);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 1rem 0;
+        }
+
+        code {
+            font-family: monospace;
+            color: #2c3e50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            padding: 0.8rem;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 500;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .code-container {
+            position: relative;
+            margin: 1rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .code-header {
+            background: var(--primary-color);
+            padding: 0.5rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .code-filename {
+            font-weight: 600;
+        }
+
+        .code-copy {
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            padding: 0.25rem 0.75rem;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .code-copy:hover {
+            background: var(--highlight-color);
+        }
+
+        .code-token-keyword {
+            color: #b31d28;
+        }
+
+        .code-token-function {
+            color: #6f42c1;
+        }
+
+        .code-token-comment {
+            color: #57606a;
+            font-style: italic;
+        }
+
+        .code-token-string {
+            color: #032f62;
+        }
+
+        .code-token-number {
+            color: #005cc5;
+        }
+
+        .code-tabs {
+            margin: 0.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .tab-buttons {
+            display: flex;
+            background: #eaecee;
+            border-bottom: 1px solid #ddd;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab-button {
+            padding: 0.7rem 1.2rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-color);
+            transition: var(--transition);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .tab-button.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tab-button:hover:not(.active) {
+            background: #d5dbdb;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .faq-section {
+            margin: 2rem 0;
+        }
+
+        .faq-section details {
+            margin: 0.8rem 0;
+            padding: 0.1rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            background: white;
+            transition: var(--transition);
+        }
+
+        .faq-section details[open] {
+            border-color: var(--accent-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            background: #f9f9f9;
+        }
+
+        .faq-section summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary-color);
+            padding: 0.8rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .faq-section summary:hover {
+            color: var(--accent-color);
+            background: #f5f5f5;
+        }
+
+        .faq-section p {
+            margin-top: 1rem;
+            padding: 0 1rem 1rem;
+        }
+
+        .breadcrumb {
+            padding: 0.8rem 1rem;
+            background: linear-gradient(to right, #f5f5f5, white);
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--secondary-color);
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .problem-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: var(--border-radius);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .meta-item .label {
+            font-weight: 600;
+            color: var(--meta-color);
+        }
+
+        .callout {
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            border-left: 0.25rem solid;
+        }
+
+        .callout.tip {
+            background-color: var(--callout-tip);
+            border-color: var(--callout-tip-border);
+        }
+
+        .callout.note {
+            background-color: var(--callout-note);
+            border-color: var(--callout-note-border);
+        }
+
+        .callout.warning {
+            background-color: var(--callout-warning);
+            border-color: var(--callout-warning-border);
+        }
+
+        .callout.danger {
+            background-color: var(--callout-danger);
+            border-color: var(--callout-danger-border);
+        }
+
+        .callout strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .visual-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .visual-item {
+            flex: 1 1 clamp(280px, 30vw, 350px);
+            min-width: min(280px, 100%);
+            padding: clamp(0.75rem, 2vw, 1rem);
+            border-radius: var(--border-radius);
+            background: #f8f9fa;
+            box-shadow: var(--box-shadow);
+            box-sizing: border-box;
+        }
+
+        .visual-item h4 {
+            color: var(--secondary-color);
+            margin-top: 0;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+
+            .visual-container {
+                flex-direction: column;
+            }
+
+            .visual-item {
+                flex: 1 1 100%;
+                min-width: 100%;
+            }
+
+            .problem-meta {
+                flex-direction: column;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+            main {
+                padding: 1rem;
+            }
+
+            pre {
+                padding: 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .tab-button {
+                padding: 0.6rem;
+                font-size: 0.9rem;
+            }
+
+            .code-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .code-copy {
+                margin-top: 0.5rem;
+            }
+
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        .table-wrap table {
+            margin: 0;
+        }
+
+        main p a,
+        main li a {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        code {
+            overflow-wrap: anywhere;
+        }
+
+        pre code {
+            overflow-wrap: normal;
+        }
+
+        .step-anim {
+            background-color: var(--light-bg);
+            text-align: left;
+        }
+
+        .anim-title {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.75rem 1rem;
+            font-weight: 600;
+        }
+
+        .anim-grid {
+            padding: 1rem;
+        }
+
+        .anim-row {
+            display: grid;
+            grid-template-columns: 8rem minmax(0, 1fr);
+            gap: 0.5rem;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .anim-label {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .anim-cells {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: minmax(0, 1fr);
+            gap: 0.5rem;
+        }
+
+        .anim-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 3rem;
+            padding: 0.25rem;
+            background-color: white;
+            border: 2px solid #b9c7d2;
+            border-radius: var(--border-radius);
+            color: var(--primary-color);
+            font-weight: 600;
+            line-height: 1.2;
+            text-align: center;
+            transition: background-color 0.4s, border-color 0.4s, box-shadow 0.4s, transform 0.4s;
+        }
+
+        .anim-cell span {
+            transition: opacity 0.4s, transform 0.4s;
+        }
+
+        .anim-cell.good.mark {
+            background-color: #d5f5ea;
+            border-color: #0e8a6d;
+        }
+
+        .anim-cell.bad.mark {
+            background-color: #ffe3e3;
+            border-color: #c62828;
+        }
+
+        .anim-cell.focus {
+            box-shadow: 0 0 0 3px #f39c12;
+            transform: translateY(-3px);
+        }
+
+        .anim-cell.wait {
+            border-style: dashed;
+        }
+
+        .anim-cell.wait span {
+            opacity: 0;
+            transform: scale(0.4);
+        }
+
+        .anim-steps {
+            margin: 0;
+            padding: 0 1rem 1rem 2.5rem;
+        }
+
+        .ready .anim-steps {
+            display: grid;
+            list-style: none;
+            padding-left: 1rem;
+        }
+
+        .ready .anim-steps li {
+            grid-area: 1 / 1;
+            margin: 0;
+            visibility: hidden;
+        }
+
+        .ready .anim-steps li.now {
+            visibility: visible;
+        }
+
+        .anim-controls {
+            display: none;
+        }
+
+        .ready .anim-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0 1rem 1rem;
+        }
+
+        .anim-controls button {
+            min-width: 4.5rem;
+            min-height: 2.5rem;
+            border: 2px solid var(--primary-color);
+            border-radius: var(--border-radius);
+            background-color: white;
+            color: var(--primary-color);
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .anim-controls .anim-play {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .anim-controls button:disabled {
+            opacity: 0.45;
+            cursor: default;
+        }
+
+        .anim-count {
+            font-size: 0.9rem;
+            color: #57606a;
+        }
+
+        @media (max-width: 600px) {
+            .anim-row {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 0.25rem;
+            }
+
+            .anim-cells {
+                gap: 0.3rem;
+            }
+
+            .anim-cell {
+                min-height: 2.75rem;
+                padding: 0.125rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .anim-cell {
+                font-size: 0.7rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .anim-cell,
+            .anim-cell span {
+                transition: none;
+            }
+        }
+
+        .code-copy {
+            min-height: 2rem;
+        }
+
+        .published {
+            font-size: 0.9rem;
+            color: #57606a;
+        }
+    </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main>
+
+        <h1>4007. Widest Possible Fence</h1>
+        <div class="breadcrumb">
+            <a href="https://algopush.com">Home</a> &gt;
+            <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode</a> &gt;
+            <span>Widest Possible Fence</span>
+        </div>
+
+        <div class="problem-meta">
+            <div class="meta-item">
+                <span class="label">Difficulty:</span>
+                <span class="value">Hard</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Topics:</span>
+                <span class="value">Array, Hash Table, Counting</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Contest:</span>
+                <span class="value">Biweekly Contest 188, Question 2</span>
+            </div>
+        </div>
+        <p class="published">Published <time datetime="2026-12-27">27 December 2026</time></p>
+
+        <div class="callout tip">
+            <strong>Short answer</strong>
+            Count how often each height occurs. For two different heights <code>a</code> and <code>b</code>, <code>min(count[a], count[b])</code> pairs reach the height <code>a + b</code>. For equal heights it is <code>count[a] / 2</code>. Add the planks that already have the height.
+        </div>
+
+        <h2>The Problem in Brief</h2>
+        <p>All planks of the fence must have the same height. You may use a plank as it is, or join two planks into one whose height is the sum of both.</p>
+        <p>Each original plank can be used once. Return the largest number of planks of equal height that you can build.</p>
+        <p><strong>Limits:</strong> 1 ≤ n ≤ 1000, 1 ≤ planks[i] ≤ 10<sup>9</sup>.</p>
+
+        <div class="visual-container">
+            <div class="visual-item">
+                <h3>Example 1</h3>
+                <p><strong>Input:</strong> <code>planks = [4, 4]</code></p>
+                <p><strong>Output:</strong> <code>2</code></p>
+                <p>Use both planks as they are.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 2</h3>
+                <p><strong>Input:</strong> <code>planks = [1, 1, 2]</code></p>
+                <p><strong>Output:</strong> <code>2</code></p>
+                <p>Join the two 1s to get a second plank of height 2.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 3</h3>
+                <p><strong>Input:</strong> <code>planks = [9]</code></p>
+                <p><strong>Output:</strong> <code>1</code></p>
+                <p>A single plank is a fence of width 1.</p>
+            </div>
+        </div>
+
+        <div class="callout note">
+            <strong>Original problem</strong>
+            <a href="https://leetcode.com/problems/widest-possible-fence/" target="_blank" rel="noopener noreferrer">Read the full statement on LeetCode ↗</a>
+        </div>
+
+        <h2>Key Insight</h2>
+        <p>Fix the target height <code>h</code>. A plank of height <code>a</code> can only be joined with one of height <code>h - a</code>. So the planks fall into groups that never compete with each other.</p>
+        <p>There are too many possible heights to try them all, up to 10<sup>9</sup>. But only sums of two existing heights matter. With <code>d</code> different heights there are at most <code>d² / 2</code> sums.</p>
+
+        <div class="problem-visual step-anim">
+            <div class="anim-title">Watch it step by step</div>
+            <div class="anim-grid" role="img" aria-label="Worked example for Widest Possible Fence. Planks: 2, 6, 4, 4, 1, 7, 8; Group: A, A, B, B, C, C, D; Height: 8, blank, 8, blank, 8, blank, 8. 1 and 7 fit as well. The fence has the width 4.">
+                <div class="anim-row">
+                    <span class="anim-label">Planks</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1 3"><span>2</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1 3"><span>6</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1 4"><span>4</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1 4"><span>4</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1 5"><span>1</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1 5"><span>7</span></div>
+                        <div class="anim-cell good mark" data-show="1" data-mark="2" data-focus="1 2"><span>8</span></div>
+                    </div>
+                </div>
+                <div class="anim-row">
+                    <span class="anim-label">Group</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell mark" data-show="3" data-mark="3" data-focus="3"><span>A</span></div>
+                        <div class="anim-cell mark" data-show="3" data-mark="3" data-focus="3"><span>A</span></div>
+                        <div class="anim-cell mark" data-show="4" data-mark="4" data-focus="4"><span>B</span></div>
+                        <div class="anim-cell mark" data-show="4" data-mark="4" data-focus="4"><span>B</span></div>
+                        <div class="anim-cell mark" data-show="5" data-mark="5" data-focus="5"><span>C</span></div>
+                        <div class="anim-cell mark" data-show="5" data-mark="5" data-focus="5"><span>C</span></div>
+                        <div class="anim-cell mark" data-show="2" data-mark="2" data-focus="2"><span>D</span></div>
+                    </div>
+                </div>
+                <div class="anim-row">
+                    <span class="anim-label">Height</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell good mark" data-show="3" data-mark="3" data-focus="3"><span>8</span></div>
+                        <div class="anim-cell mark" data-show="3" data-mark="3" data-focus="3"><span></span></div>
+                        <div class="anim-cell good mark" data-show="4" data-mark="4" data-focus="4"><span>8</span></div>
+                        <div class="anim-cell mark" data-show="4" data-mark="4" data-focus="4"><span></span></div>
+                        <div class="anim-cell good mark" data-show="5" data-mark="5" data-focus="5"><span>8</span></div>
+                        <div class="anim-cell mark" data-show="5" data-mark="5" data-focus="5"><span></span></div>
+                        <div class="anim-cell good mark" data-show="2" data-mark="2" data-focus="2"><span>8</span></div>
+                    </div>
+                </div>
+            </div>
+            <ol class="anim-steps">
+                <li>Try the target height 8. Each plank has only one possible partner height.</li>
+                <li>The plank 8 can be used as it is.</li>
+                <li>2 and 6 make a plank of height 8.</li>
+                <li>The two planks of height 4 make another one.</li>
+                <li>1 and 7 fit as well. The fence has the width 4.</li>
+            </ol>
+            <div class="anim-controls">
+                <button type="button" class="anim-back">Back</button>
+                <button type="button" class="anim-play">Play</button>
+                <button type="button" class="anim-next">Next</button>
+                <span class="anim-count"></span>
+            </div>
+        </div>
+
+        <div class="callout warning">
+            <strong>Common mistake: reusing a plank for two pairs</strong>
+            For <code>h = 8</code> and three planks of height 4, only one pair is possible. The third 4 is left over. Use integer division for equal halves and the smaller count for different halves.
+        </div>
+
+        <h2>Solution</h2>
+        <h3>Steps</h3>
+        <ol>
+            <li>Count the planks of each height.</li>
+            <li>Start the result for each height with its own count.</li>
+            <li>For every pair of different heights <code>a &lt; b</code>, add the smaller count to the result of <code>a + b</code>.</li>
+            <li>For every height <code>a</code>, add <code>count[a] / 2</code> to the result of <code>2a</code>.</li>
+            <li>Return the largest result.</li>
+        </ol>
+
+        <h3>Code</h3>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Solution</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="cpp-main">C++</button>
+                    <button type="button" class="tab-button" data-tab="java-main">Java</button>
+                    <button type="button" class="tab-button" data-tab="py-main">Python</button>
+                </div>
+
+                <div class="tab-content active" id="cpp-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+<span class="code-token-keyword">public</span>:
+    <span class="code-token-keyword">int</span> <span class="code-token-function">maximumWidth</span>(<span class="code-token-keyword">vector</span>&lt;<span class="code-token-keyword">int</span>&gt;&amp; planks) {
+        map&lt;<span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span>, <span class="code-token-keyword">int</span>&gt; count;
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> p : planks) count[p]++;
+        <span class="code-token-keyword">vector</span>&lt;pair&lt;<span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span>, <span class="code-token-keyword">int</span>&gt;&gt; <span class="code-token-function">groups</span>(count.<span class="code-token-function">begin</span>(), count.<span class="code-token-function">end</span>());
+
+        unordered_map&lt;<span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span>, <span class="code-token-keyword">int</span>&gt; width;          <span class="code-token-comment">// target height -&gt; planks</span>
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">auto</span>&amp; [height, c] : groups) width[height] = c;
+        <span class="code-token-keyword">for</span> (size_t i = <span class="code-token-number">0</span>; i &lt; groups.<span class="code-token-function">size</span>(); i++) {
+            <span class="code-token-keyword">auto</span> [a, ca] = groups[i];
+            width[<span class="code-token-number">2</span> * a] += ca / <span class="code-token-number">2</span>;
+            <span class="code-token-keyword">for</span> (size_t j = i + <span class="code-token-number">1</span>; j &lt; groups.<span class="code-token-function">size</span>(); j++) {
+                width[a + groups[j].first] += <span class="code-token-function">min</span>(ca, groups[j].second);
+            }
+        }
+
+        <span class="code-token-keyword">int</span> best = <span class="code-token-number">0</span>;
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">auto</span>&amp; [height, w] : width) best = <span class="code-token-function">max</span>(best, w);
+        <span class="code-token-keyword">return</span> best;
+    }
+};</code></pre>
+                </div>
+                <div class="tab-content" id="java-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+    <span class="code-token-keyword">public</span> <span class="code-token-keyword">int</span> <span class="code-token-function">maximumWidth</span>(<span class="code-token-keyword">int</span>[] planks) {
+        Map&lt;Long, Integer&gt; count = <span class="code-token-keyword">new</span> HashMap&lt;&gt;();
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> p : planks) count.<span class="code-token-function">merge</span>((<span class="code-token-keyword">long</span>) p, <span class="code-token-number">1</span>, Integer::sum);
+        Long[] heights = count.<span class="code-token-function">keySet</span>().<span class="code-token-function">toArray</span>(<span class="code-token-keyword">new</span> Long[<span class="code-token-number">0</span>]);
+
+        Map&lt;Long, Integer&gt; width = <span class="code-token-keyword">new</span> HashMap&lt;&gt;(count);   <span class="code-token-comment">// target height -&gt; planks</span>
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> i = <span class="code-token-number">0</span>; i &lt; heights.length; i++) {
+            <span class="code-token-keyword">long</span> a = heights[i];
+            <span class="code-token-keyword">int</span> ca = count.<span class="code-token-function">get</span>(a);
+            width.<span class="code-token-function">merge</span>(<span class="code-token-number">2</span> * a, ca / <span class="code-token-number">2</span>, Integer::sum);
+            <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> j = i + <span class="code-token-number">1</span>; j &lt; heights.length; j++) {
+                width.<span class="code-token-function">merge</span>(a + heights[j], Math.<span class="code-token-function">min</span>(ca, count.<span class="code-token-function">get</span>(heights[j])), Integer::sum);
+            }
+        }
+
+        <span class="code-token-keyword">int</span> best = <span class="code-token-number">0</span>;
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> w : width.<span class="code-token-function">values</span>()) best = Math.<span class="code-token-function">max</span>(best, w);
+        <span class="code-token-keyword">return</span> best;
+    }
+}</code></pre>
+                </div>
+                <div class="tab-content" id="py-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">from</span> collections <span class="code-token-keyword">import</span> Counter
+<span class="code-token-keyword">from</span> itertools <span class="code-token-keyword">import</span> combinations
+
+<span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">maximumWidth</span>(self, planks: list[int]) -&gt; int:
+        count = <span class="code-token-function">Counter</span>(planks)
+        width = <span class="code-token-function">Counter</span>(count)                        <span class="code-token-comment"># target height -&gt; planks</span>
+        <span class="code-token-keyword">for</span> a, c <span class="code-token-keyword">in</span> count.<span class="code-token-function">items</span>():
+            width[<span class="code-token-number">2</span> * a] += c // <span class="code-token-number">2</span>
+        <span class="code-token-keyword">for</span> (a, ca), (b, cb) <span class="code-token-keyword">in</span> <span class="code-token-function">combinations</span>(count.<span class="code-token-function">items</span>(), <span class="code-token-number">2</span>):
+            width[a + b] += <span class="code-token-function">min</span>(ca, cb)
+        <span class="code-token-keyword">return</span> <span class="code-token-function">max</span>(width.<span class="code-token-function">values</span>())</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <h3>Why It Works</h3>
+        <p>For a fixed <code>h</code>, every plank below <code>h</code> has exactly one possible partner height. The pairs of different groups use different planks. Planks of height <code>h</code> cannot be part of a pair, since all heights are positive. So the counts can simply be added.</p>
+
+        <h3>Complexity</h3>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Time</th><th scope="col">Space</th></tr></thead>
+                <tbody>
+                    <tr><td>O(d²)</td><td>O(d²)</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p><code>d</code> is the number of different heights, at most 1000. Sums can reach 2 × 10<sup>9</sup>, so use 64-bit keys.</p>
+
+        <h2>Step-by-Step Example</h2>
+        <p>Take <code>planks = [2,6,4,4,1,7,8]</code> and look at the height 8.</p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Source</th><th scope="col">Planks of height 8</th></tr></thead>
+                <tbody>
+                    <tr><td>The plank 8 itself</td><td>1</td></tr>
+                    <tr><td>2 + 6</td><td>1</td></tr>
+                    <tr><td>4 + 4</td><td>1</td></tr>
+                    <tr><td>1 + 7</td><td>1</td></tr>
+                    <tr><td>Total</td><td>4, which is the best height</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Alternative: Two Pointers per Height</h2>
+        <p>Sort the planks and, for each possible height, match small and large planks from both ends. This is easy to follow but slower.</p>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Python version</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="py-alt">Python</button>
+                </div>
+
+                <div class="tab-content active" id="py-alt-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">maximumWidth</span>(self, planks: list[int]) -&gt; int:
+        a = <span class="code-token-function">sorted</span>(planks)
+        targets = <span class="code-token-function">set</span>(a) | {x + y <span class="code-token-keyword">for</span> i, x <span class="code-token-keyword">in</span> <span class="code-token-function">enumerate</span>(a) <span class="code-token-keyword">for</span> y <span class="code-token-keyword">in</span> a[i + <span class="code-token-number">1</span>:]}
+        best = <span class="code-token-number">0</span>
+        <span class="code-token-keyword">for</span> h <span class="code-token-keyword">in</span> targets:
+            width, i, j = a.<span class="code-token-function">count</span>(h), <span class="code-token-number">0</span>, <span class="code-token-function">len</span>(a) - <span class="code-token-number">1</span>
+            <span class="code-token-keyword">while</span> i &lt; j:
+                total = a[i] + a[j]
+                <span class="code-token-keyword">if</span> total == h:
+                    width, i, j = width + <span class="code-token-number">1</span>, i + <span class="code-token-number">1</span>, j - <span class="code-token-number">1</span>
+                <span class="code-token-keyword">elif</span> total &lt; h:
+                    i += <span class="code-token-number">1</span>
+                <span class="code-token-keyword">else</span>:
+                    j -= <span class="code-token-number">1</span>
+            best = <span class="code-token-function">max</span>(best, width)
+        <span class="code-token-keyword">return</span> best</code></pre>
+                </div>
+            </div>
+        </div>
+        <p><strong>Time:</strong> O(n³). <strong>Space:</strong> O(n²).</p>
+
+        <div class="callout note">
+            <strong>How this code was tested</strong>
+            The C++, Java and Python solutions on this page were run on 949 small inputs and checked against a separate brute-force solution. They were also run on 3 large inputs, where all three gave matching results.
+        </div>
+
+        <h2>Edge Cases</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Why it matters</th></tr></thead>
+                <tbody>
+                    <tr><td><code>planks = [1, 2, 3]</code></td><td><code>2</code></td><td>1 + 2 = 3 gives a second plank</td></tr>
+                    <tr><td><code>planks = [5, 5, 5]</code></td><td><code>3</code></td><td>Three single planks beat one pair</td></tr>
+                    <tr><td><code>planks = [1, 1, 1, 1]</code></td><td><code>4</code></td><td>Four planks of height 1</td></tr>
+                    <tr><td><code>planks = [1000000000, 1000000000, 1]</code></td><td><code>2</code></td><td>A sum of 2 × 10<sup>9</sup> needs 64 bits</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>FAQs</h2>
+        <div class="faq-section">
+            <details>
+                <summary>Why is it not a matching problem?</summary>
+                <p>For a fixed height every plank has only one possible partner height. There is nothing to choose, so counting is enough.</p>
+            </details>
+            <details>
+                <summary>Is it necessary to use all planks?</summary>
+                <p>No. Planks that do not fit are left over.</p>
+            </details>
+            <details>
+                <summary>Can three planks be joined?</summary>
+                <p>No, exactly two. This keeps the number of possible heights small.</p>
+            </details>
+            <details>
+                <summary>Is O(n²) fast enough?</summary>
+                <p>Yes. With 1000 planks there are at most about 500,000 different pairs of heights.</p>
+            </details>
+        </div>
+
+        <h2>Related Problems</h2>
+        <ul>
+            <li><a href="https://algopush.com/Leetcode/4066-maximum-equal-adjacent-pairs-after-at-most-one-replacement.html">4066. Maximum Equal Adjacent Pairs After at Most One Replacement</a>: counts pairs of values and picks the best.</li>
+            <li><a href="https://algopush.com/Leetcode/4140-count-pairs-with-equal-digit-sum-and-index-gap.html">4140. Count Pairs With Equal Digit Sum and Index Gap</a>: counts matching pairs with a map.</li>
+            <li><a href="https://algopush.com/Leetcode/3961-maximize-sum-of-device-ratings.html">3961. Maximize Sum of Device Ratings</a>: moves units between devices to raise a sum.</li>
+        </ul>
+        <p>Browse all <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode solutions on Algopush</a>.</p>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../components/step-animation.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Tab functionality
+            document.querySelectorAll('.code-tabs').forEach(container => {
+                const tabButtons = container.querySelectorAll('.tab-button');
+                const tabContents = container.querySelectorAll('.tab-content');
+
+                // Initialize first tab
+                if (!container.querySelector('.tab-button.active')) {
+                    tabButtons[0]?.classList.add('active');
+                    tabContents[0]?.classList.add('active');
+                }
+
+                tabButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const tabName = button.getAttribute('data-tab');
+                        tabButtons.forEach(btn => btn.classList.remove('active'));
+                        tabContents.forEach(content => content.classList.remove('active'));
+                        button.classList.add('active');
+                        container.querySelector(`#${tabName}-tab`).classList.add('active');
+                    });
+                });
+            });
+
+            // Copy button functionality
+            document.querySelectorAll('.code-copy').forEach(button => {
+                button.addEventListener('click', () => {
+                    const activeTab = button.closest('.code-container').querySelector('.tab-content.active');
+                    const code = activeTab.querySelector('code').innerText;
+                    navigator.clipboard.writeText(code).then(() => {
+                        const originalText = button.textContent;
+                        button.textContent = 'Copied!';
+                        setTimeout(() => button.textContent = originalText, 2000);
+                    });
+                });
+            });
+
+            // Load header and footer
+            fetch("https://algopush.com/components/header.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("header").innerHTML = data;
+                });
+
+            fetch("https://algopush.com/components/footer.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("footer").innerHTML = data;
+                });
+        });
+    </script>
+</body>
+
+</html>

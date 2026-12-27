@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeetCode 4022: K-th Digit in Infinite String Solution</title>
+    <meta name="description" content="LeetCode 4022: find the digit length, the number and the digit, then flip the order in odd blocks. O(log k) code in C++, Java and Python.">
+    <meta name="author" content="Piyush Kumar, Algopush">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://algopush.com/Leetcode/4022-k-th-digit-in-infinite-string.html">
+
+    <!-- Favicon -->
+    <link rel="icon" href="https://algopush.com/components/favicon.png" type="image/x-icon">
+    <link rel="apple-touch-icon" href="https://algopush.com/components/favicon.png">
+
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="LeetCode 4022: K-th Digit in Infinite String">
+    <meta property="og:description" content="LeetCode 4022: find the digit length, the number and the digit, then flip the order in odd blocks. O(log k) code in C++, Java and Python.">
+    <meta property="og:image" content="https://algopush.com/components/logo.png">
+    <meta property="og:image:width" content="750">
+    <meta property="og:image:height" content="300">
+    <meta property="og:url" content="https://algopush.com/Leetcode/4022-k-th-digit-in-infinite-string.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Algopush">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="LeetCode 4022: K-th Digit in Infinite String">
+    <meta name="twitter:description" content="LeetCode 4022: find the digit length, the number and the digit, then flip the order in odd blocks. O(log k) code in C++, Java and Python.">
+    <meta name="twitter:image" content="https://algopush.com/components/logo.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "LeetCode 4022: K-th Digit in Infinite String",
+    "description": "LeetCode 4022: find the digit length, the number and the digit, then flip the order in odd blocks. O(log k) code in C++, Java and Python.",
+    "url": "https://algopush.com/Leetcode/4022-k-th-digit-in-infinite-string.html",
+    "mainEntityOfPage": "https://algopush.com/Leetcode/4022-k-th-digit-in-infinite-string.html",
+    "datePublished": "2026-12-27",
+    "dateModified": "2026-12-27",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Piyush Kumar",
+      "url": "https://algopush.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Algopush",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://algopush.com/components/logo.png"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://algopush.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "LeetCode",
+        "item": "https://algopush.com/Leetcode/leetcode.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "K-th Digit in Infinite String",
+        "item": "https://algopush.com/Leetcode/4022-k-th-digit-in-infinite-string.html"
+      }
+    ]
+  }
+]
+    </script>
+
+    <style>
+        :root {
+            --primary-color: #102c41;
+            --secondary-color: #196391;
+            --accent-color: #102c41;
+            --meta-color: #b84504;
+            --light-bg: #f5f9fc;
+            --highlight-color: #f5f9fc;
+            --text-color: black;
+            --light-text: #7f8c8d;
+            --border-radius: 0.375rem;
+            --box-shadow: 0 0.25rem 0.375rem rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --callout-tip: #e8f8f5;
+            --callout-note: #eaf2f8;
+            --callout-warning: #fef5e7;
+            --callout-danger: #ffebee;
+            --callout-tip-border: #1abc9c;
+            --callout-note-border: #3498db;
+            --callout-warning-border: #f39c12;
+            --callout-danger-border: #f44336;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        main {
+            max-width: 920px;
+            margin: 2rem auto;
+            padding: clamp(1rem, 5vw, 2rem);
+            background: #fff;
+            box-shadow: var(--box-shadow);
+            border-radius: var(--border-radius);
+        }
+
+        .problem-visual {
+            max-width: 100%;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
+            border-left: 0.25rem solid var(--accent-color);
+            padding-left: 0.8rem;
+            margin-top: 2.5rem;
+        }
+
+        h3 {
+            font-size: clamp(1.1rem, 3.5vw, 1.3rem);
+            color: var(--secondary-color);
+            margin-top: 1.8rem;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #ddd;
+            margin: 2rem 0;
+        }
+
+        pre {
+            background: #f8f9fa;
+            padding: 1.2rem;
+            border-radius: var(--border-radius);
+            overflow-x: auto;
+            border-left: 0.25rem solid var(--accent-color);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 1rem 0;
+        }
+
+        code {
+            font-family: monospace;
+            color: #2c3e50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            padding: 0.8rem;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 500;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .code-container {
+            position: relative;
+            margin: 1rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .code-header {
+            background: var(--primary-color);
+            padding: 0.5rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .code-filename {
+            font-weight: 600;
+        }
+
+        .code-copy {
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            padding: 0.25rem 0.75rem;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .code-copy:hover {
+            background: var(--highlight-color);
+        }
+
+        .code-token-keyword {
+            color: #b31d28;
+        }
+
+        .code-token-function {
+            color: #6f42c1;
+        }
+
+        .code-token-comment {
+            color: #57606a;
+            font-style: italic;
+        }
+
+        .code-token-string {
+            color: #032f62;
+        }
+
+        .code-token-number {
+            color: #005cc5;
+        }
+
+        .code-tabs {
+            margin: 0.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .tab-buttons {
+            display: flex;
+            background: #eaecee;
+            border-bottom: 1px solid #ddd;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab-button {
+            padding: 0.7rem 1.2rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-color);
+            transition: var(--transition);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .tab-button.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tab-button:hover:not(.active) {
+            background: #d5dbdb;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .faq-section {
+            margin: 2rem 0;
+        }
+
+        .faq-section details {
+            margin: 0.8rem 0;
+            padding: 0.1rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            background: white;
+            transition: var(--transition);
+        }
+
+        .faq-section details[open] {
+            border-color: var(--accent-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            background: #f9f9f9;
+        }
+
+        .faq-section summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary-color);
+            padding: 0.8rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .faq-section summary:hover {
+            color: var(--accent-color);
+            background: #f5f5f5;
+        }
+
+        .faq-section p {
+            margin-top: 1rem;
+            padding: 0 1rem 1rem;
+        }
+
+        .breadcrumb {
+            padding: 0.8rem 1rem;
+            background: linear-gradient(to right, #f5f5f5, white);
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--secondary-color);
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .problem-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: var(--border-radius);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .meta-item .label {
+            font-weight: 600;
+            color: var(--meta-color);
+        }
+
+        .callout {
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            border-left: 0.25rem solid;
+        }
+
+        .callout.tip {
+            background-color: var(--callout-tip);
+            border-color: var(--callout-tip-border);
+        }
+
+        .callout.note {
+            background-color: var(--callout-note);
+            border-color: var(--callout-note-border);
+        }
+
+        .callout.warning {
+            background-color: var(--callout-warning);
+            border-color: var(--callout-warning-border);
+        }
+
+        .callout.danger {
+            background-color: var(--callout-danger);
+            border-color: var(--callout-danger-border);
+        }
+
+        .callout strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .visual-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .visual-item {
+            flex: 1 1 clamp(280px, 30vw, 350px);
+            min-width: min(280px, 100%);
+            padding: clamp(0.75rem, 2vw, 1rem);
+            border-radius: var(--border-radius);
+            background: #f8f9fa;
+            box-shadow: var(--box-shadow);
+            box-sizing: border-box;
+        }
+
+        .visual-item h4 {
+            color: var(--secondary-color);
+            margin-top: 0;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+
+            .visual-container {
+                flex-direction: column;
+            }
+
+            .visual-item {
+                flex: 1 1 100%;
+                min-width: 100%;
+            }
+
+            .problem-meta {
+                flex-direction: column;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+            main {
+                padding: 1rem;
+            }
+
+            pre {
+                padding: 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .tab-button {
+                padding: 0.6rem;
+                font-size: 0.9rem;
+            }
+
+            .code-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .code-copy {
+                margin-top: 0.5rem;
+            }
+
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        .table-wrap table {
+            margin: 0;
+        }
+
+        main p a,
+        main li a {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        code {
+            overflow-wrap: anywhere;
+        }
+
+        pre code {
+            overflow-wrap: normal;
+        }
+
+        .step-anim {
+            background-color: var(--light-bg);
+            text-align: left;
+        }
+
+        .anim-title {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.75rem 1rem;
+            font-weight: 600;
+        }
+
+        .anim-grid {
+            padding: 1rem;
+        }
+
+        .anim-row {
+            display: grid;
+            grid-template-columns: 8rem minmax(0, 1fr);
+            gap: 0.5rem;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .anim-label {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .anim-cells {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: minmax(0, 1fr);
+            gap: 0.5rem;
+        }
+
+        .anim-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 3rem;
+            padding: 0.25rem;
+            background-color: white;
+            border: 2px solid #b9c7d2;
+            border-radius: var(--border-radius);
+            color: var(--primary-color);
+            font-weight: 600;
+            line-height: 1.2;
+            text-align: center;
+            transition: background-color 0.4s, border-color 0.4s, box-shadow 0.4s, transform 0.4s;
+        }
+
+        .anim-cell span {
+            transition: opacity 0.4s, transform 0.4s;
+        }
+
+        .anim-cell.good.mark {
+            background-color: #d5f5ea;
+            border-color: #0e8a6d;
+        }
+
+        .anim-cell.bad.mark {
+            background-color: #ffe3e3;
+            border-color: #c62828;
+        }
+
+        .anim-cell.focus {
+            box-shadow: 0 0 0 3px #f39c12;
+            transform: translateY(-3px);
+        }
+
+        .anim-cell.wait {
+            border-style: dashed;
+        }
+
+        .anim-cell.wait span {
+            opacity: 0;
+            transform: scale(0.4);
+        }
+
+        .anim-steps {
+            margin: 0;
+            padding: 0 1rem 1rem 2.5rem;
+        }
+
+        .ready .anim-steps {
+            display: grid;
+            list-style: none;
+            padding-left: 1rem;
+        }
+
+        .ready .anim-steps li {
+            grid-area: 1 / 1;
+            margin: 0;
+            visibility: hidden;
+        }
+
+        .ready .anim-steps li.now {
+            visibility: visible;
+        }
+
+        .anim-controls {
+            display: none;
+        }
+
+        .ready .anim-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0 1rem 1rem;
+        }
+
+        .anim-controls button {
+            min-width: 4.5rem;
+            min-height: 2.5rem;
+            border: 2px solid var(--primary-color);
+            border-radius: var(--border-radius);
+            background-color: white;
+            color: var(--primary-color);
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .anim-controls .anim-play {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .anim-controls button:disabled {
+            opacity: 0.45;
+            cursor: default;
+        }
+
+        .anim-count {
+            font-size: 0.9rem;
+            color: #57606a;
+        }
+
+        @media (max-width: 600px) {
+            .anim-row {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 0.25rem;
+            }
+
+            .anim-cells {
+                gap: 0.3rem;
+            }
+
+            .anim-cell {
+                min-height: 2.75rem;
+                padding: 0.125rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .anim-cell {
+                font-size: 0.7rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .anim-cell,
+            .anim-cell span {
+                transition: none;
+            }
+        }
+
+        .code-copy {
+            min-height: 2rem;
+        }
+
+        .published {
+            font-size: 0.9rem;
+            color: #57606a;
+        }
+    </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main>
+
+        <h1>4022. K-th Digit in Infinite String</h1>
+        <div class="breadcrumb">
+            <a href="https://algopush.com">Home</a> &gt;
+            <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode</a> &gt;
+            <span>K-th Digit in Infinite String</span>
+        </div>
+
+        <div class="problem-meta">
+            <div class="meta-item">
+                <span class="label">Difficulty:</span>
+                <span class="value">Medium</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Topics:</span>
+                <span class="value">Math, String</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Contest:</span>
+                <span class="value">Biweekly Contest 189, Question 3</span>
+            </div>
+        </div>
+        <p class="published">Published <time datetime="2026-12-27">27 December 2026</time></p>
+
+        <div class="callout tip">
+            <strong>Short answer</strong>
+            Skip whole groups of 1-digit, 2-digit, 3-digit numbers and so on. Inside the right group, find the number by division. If its block of ten is odd, mirror the last digit: <code>d</code> becomes <code>9 - d</code>.
+        </div>
+
+        <h2>The Problem in Brief</h2>
+        <p>Write the positive integers one after another in blocks of ten: 1 to 9, 10 to 19, 20 to 29 and so on. Blocks with an odd tens index are written backwards, so the string starts 1 to 9, then 19 down to 10, then 20 to 29.</p>
+        <p>Return the <code>k</code>-th digit of this endless string, counting from 1.</p>
+        <p><strong>Limits:</strong> 1 ≤ k ≤ 10<sup>15</sup>.</p>
+
+        <div class="visual-container">
+            <div class="visual-item">
+                <h3>Example 1</h3>
+                <p><strong>Input:</strong> <code>k = 10</code></p>
+                <p><strong>Output:</strong> <code>1</code></p>
+                <p>After the nine single digits comes 19. Its first digit is 1.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 2</h3>
+                <p><strong>Input:</strong> <code>k = 29</code></p>
+                <p><strong>Output:</strong> <code>0</code></p>
+                <p>The digits 10 to 29 belong to the numbers 19 down to 10. The last digit is 0.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 3</h3>
+                <p><strong>Input:</strong> <code>k = 30</code></p>
+                <p><strong>Output:</strong> <code>2</code></p>
+                <p>Then the string continues with 20.</p>
+            </div>
+        </div>
+
+        <div class="callout note">
+            <strong>Original problem</strong>
+            <a href="https://leetcode.com/problems/k-th-digit-in-infinite-string/" target="_blank" rel="noopener noreferrer">Read the full statement on LeetCode ↗</a>
+        </div>
+
+        <h2>Key Insight</h2>
+        <p>Reversing a block only changes the order of ten numbers. All of them have the same number of digits, so the block still covers the same positions.</p>
+        <p>So first solve the well-known version without reversals. That gives the number that would stand at this position. Then correct the last digit if the block is reversed.</p>
+
+        <div class="problem-visual step-anim">
+            <div class="anim-title">Watch it step by step</div>
+            <div class="anim-grid" role="img" aria-label="Worked example for K-th Digit in Infinite String. Position: 10, 11, 12, 13, 14, 15, 16, 17; Digit: 1, 9, 1, 8, 1, 7, 1, 6; Number: 19, 19, 18, 18, 17, 17, 16, 16. Position 17 is the second digit of 16. The answer is 6.">
+                <div class="anim-row">
+                    <span class="anim-label">Position</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1 2"><span>10</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1 2"><span>11</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1"><span>12</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1"><span>13</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1"><span>14</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1"><span>15</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1 4"><span>16</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1 5"><span>17</span></div>
+                    </div>
+                </div>
+                <div class="anim-row">
+                    <span class="anim-label">Digit</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell mark" data-show="2" data-mark="2" data-focus="2"><span>1</span></div>
+                        <div class="anim-cell mark" data-show="2" data-mark="2" data-focus="2"><span>9</span></div>
+                        <div class="anim-cell mark" data-show="3" data-mark="3" data-focus="3"><span>1</span></div>
+                        <div class="anim-cell mark" data-show="3" data-mark="3" data-focus="3"><span>8</span></div>
+                        <div class="anim-cell mark" data-show="3" data-mark="3" data-focus="3"><span>1</span></div>
+                        <div class="anim-cell mark" data-show="3" data-mark="3" data-focus="3"><span>7</span></div>
+                        <div class="anim-cell mark" data-show="4" data-mark="4" data-focus="4"><span>1</span></div>
+                        <div class="anim-cell good mark" data-show="5" data-mark="5" data-focus="5"><span>6</span></div>
+                    </div>
+                </div>
+                <div class="anim-row">
+                    <span class="anim-label">Number</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell mark" data-show="2" data-mark="2" data-focus="2"><span>19</span></div>
+                        <div class="anim-cell mark" data-show="2" data-mark="2" data-focus="2"><span>19</span></div>
+                        <div class="anim-cell mark" data-show="3" data-mark="3" data-focus="3"><span>18</span></div>
+                        <div class="anim-cell mark" data-show="3" data-mark="3" data-focus="3"><span>18</span></div>
+                        <div class="anim-cell mark" data-show="3" data-mark="3" data-focus="3"><span>17</span></div>
+                        <div class="anim-cell mark" data-show="3" data-mark="3" data-focus="3"><span>17</span></div>
+                        <div class="anim-cell mark" data-show="4" data-mark="4" data-focus="4"><span>16</span></div>
+                        <div class="anim-cell good mark" data-show="5" data-mark="5" data-focus="5"><span>16</span></div>
+                    </div>
+                </div>
+            </div>
+            <ol class="anim-steps">
+                <li>The digits 1 to 9 fill positions 1 to 9. We look for <code>k = 17</code>.</li>
+                <li>Block 1 is written backwards, so it starts with 19.</li>
+                <li>18 and 17 follow. In normal order these would be 11 and 12.</li>
+                <li>The fourth number is 16, not 13. Mirroring turns the last digit 3 into 6.</li>
+                <li>Position 17 is the second digit of 16. The answer is 6.</li>
+            </ol>
+            <div class="anim-controls">
+                <button type="button" class="anim-back">Back</button>
+                <button type="button" class="anim-play">Play</button>
+                <button type="button" class="anim-next">Next</button>
+                <span class="anim-count"></span>
+            </div>
+        </div>
+
+        <div class="callout warning">
+            <strong>Common mistake: mirroring the whole digit instead of the position</strong>
+            Only the last digit of the number is mirrored, because a reversed block runs from 9 down to 0 in the last place. The other digits are the same for all ten numbers.
+        </div>
+
+        <h2>Solution</h2>
+        <h3>Steps</h3>
+        <ol>
+            <li>Set <code>len = 1</code>, <code>count = 9</code> and <code>start = 1</code>.</li>
+            <li>While <code>k &gt; len × count</code>, subtract that product and move to the next length.</li>
+            <li>The number in normal order is <code>start + (k - 1) / len</code>.</li>
+            <li>If its tens index <code>number / 10</code> is odd, replace the last digit <code>d</code> with <code>9 - d</code>.</li>
+            <li>Return digit <code>(k - 1) % len</code> of the number, counted from the left.</li>
+        </ol>
+
+        <h3>Code</h3>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Solution</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="cpp-main">C++</button>
+                    <button type="button" class="tab-button" data-tab="java-main">Java</button>
+                    <button type="button" class="tab-button" data-tab="py-main">Python</button>
+                </div>
+
+                <div class="tab-content active" id="cpp-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+<span class="code-token-keyword">public</span>:
+    <span class="code-token-keyword">int</span> <span class="code-token-function">kthDigit</span>(<span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span> k) {
+        <span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span> len = <span class="code-token-number">1</span>, count = <span class="code-token-number">9</span>, start = <span class="code-token-number">1</span>;
+        <span class="code-token-keyword">while</span> (k &gt; len * count) {              <span class="code-token-comment">// skip all numbers with len digits</span>
+            k -= len * count;
+            len++;
+            count *= <span class="code-token-number">10</span>;
+            start *= <span class="code-token-number">10</span>;
+        }
+        <span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span> number = start + (k - <span class="code-token-number">1</span>) / len;
+        <span class="code-token-keyword">if</span> (number / <span class="code-token-number">10</span> % <span class="code-token-number">2</span> == <span class="code-token-number">1</span>) {            <span class="code-token-comment">// odd block: written backwards</span>
+            number = number / <span class="code-token-number">10</span> * <span class="code-token-number">10</span> + <span class="code-token-number">9</span> - number % <span class="code-token-number">10</span>;
+        }
+        <span class="code-token-keyword">return</span> <span class="code-token-function">to_string</span>(number)[(k - <span class="code-token-number">1</span>) % len] - <span class="code-token-string">'0'</span>;
+    }
+};</code></pre>
+                </div>
+                <div class="tab-content" id="java-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+    <span class="code-token-keyword">public</span> <span class="code-token-keyword">int</span> <span class="code-token-function">kthDigit</span>(<span class="code-token-keyword">long</span> k) {
+        <span class="code-token-keyword">long</span> len = <span class="code-token-number">1</span>, count = <span class="code-token-number">9</span>, start = <span class="code-token-number">1</span>;
+        <span class="code-token-keyword">while</span> (k &gt; len * count) {              <span class="code-token-comment">// skip all numbers with len digits</span>
+            k -= len * count;
+            len++;
+            count *= <span class="code-token-number">10</span>;
+            start *= <span class="code-token-number">10</span>;
+        }
+        <span class="code-token-keyword">long</span> number = start + (k - <span class="code-token-number">1</span>) / len;
+        <span class="code-token-keyword">if</span> (number / <span class="code-token-number">10</span> % <span class="code-token-number">2</span> == <span class="code-token-number">1</span>) {            <span class="code-token-comment">// odd block: written backwards</span>
+            number = number / <span class="code-token-number">10</span> * <span class="code-token-number">10</span> + <span class="code-token-number">9</span> - number % <span class="code-token-number">10</span>;
+        }
+        <span class="code-token-keyword">return</span> Long.<span class="code-token-function">toString</span>(number).<span class="code-token-function">charAt</span>((<span class="code-token-keyword">int</span>) ((k - <span class="code-token-number">1</span>) % len)) - <span class="code-token-string">'0'</span>;
+    }
+}</code></pre>
+                </div>
+                <div class="tab-content" id="py-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">kthDigit</span>(self, k: int) -&gt; int:
+        length, count, start = <span class="code-token-number">1</span>, <span class="code-token-number">9</span>, <span class="code-token-number">1</span>
+        <span class="code-token-keyword">while</span> k &gt; length * count:              <span class="code-token-comment"># skip all numbers of this length</span>
+            k -= length * count
+            length += <span class="code-token-number">1</span>
+            count *= <span class="code-token-number">10</span>
+            start *= <span class="code-token-number">10</span>
+        q, position = <span class="code-token-function">divmod</span>(k - <span class="code-token-number">1</span>, length)
+        number = start + q
+        <span class="code-token-keyword">if</span> number // <span class="code-token-number">10</span> % <span class="code-token-number">2</span>:                   <span class="code-token-comment"># odd block: written backwards</span>
+            number = number // <span class="code-token-number">10</span> * <span class="code-token-number">10</span> + <span class="code-token-number">9</span> - number % <span class="code-token-number">10</span>
+        <span class="code-token-keyword">return</span> <span class="code-token-function">int</span>(<span class="code-token-function">str</span>(number)[position])</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <h3>Why It Works</h3>
+        <p>For lengths of 2 and more, a group starts at a multiple of 10, so it consists of complete blocks. The first block contains 1 to 9 and is not reversed. Mirroring therefore stays inside the group, and the digit position inside the number is not affected.</p>
+
+        <h3>Complexity</h3>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Time</th><th scope="col">Space</th></tr></thead>
+                <tbody>
+                    <tr><td>O(log k)</td><td>O(log k)</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>There are at most 14 groups for <code>k</code> up to 10<sup>15</sup>.</p>
+
+        <h2>Step-by-Step Example</h2>
+        <p>Take <code>k = 17</code>.</p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Step</th><th scope="col">Result</th></tr></thead>
+                <tbody>
+                    <tr><td>Skip the 9 one-digit numbers</td><td>k = 17 - 9 = 8, length 2</td></tr>
+                    <tr><td>Number in normal order</td><td>10 + (8 - 1) / 2 = 13</td></tr>
+                    <tr><td>Block 1 is odd, so mirror the last digit</td><td>13 becomes 16</td></tr>
+                    <tr><td>Position in the number</td><td>(8 - 1) % 2 = 1, the second digit</td></tr>
+                    <tr><td>Answer</td><td>6</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Brute Force: Build the String</h2>
+        <p>Append block after block until the string is long enough.</p>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Python version</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="py-alt">Python</button>
+                </div>
+
+                <div class="tab-content active" id="py-alt-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">kthDigit</span>(self, k: int) -&gt; int:
+        text = <span class="code-token-string">"123456789"</span>
+        block = <span class="code-token-number">1</span>
+        <span class="code-token-keyword">while</span> <span class="code-token-function">len</span>(text) &lt; k:
+            numbers = [<span class="code-token-function">str</span>(<span class="code-token-number">10</span> * block + d) <span class="code-token-keyword">for</span> d <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(<span class="code-token-number">10</span>)]
+            text += <span class="code-token-string">""</span>.<span class="code-token-function">join</span>(numbers[::-<span class="code-token-number">1</span>] <span class="code-token-keyword">if</span> block % <span class="code-token-number">2</span> <span class="code-token-keyword">else</span> numbers)
+            block += <span class="code-token-number">1</span>
+        <span class="code-token-keyword">return</span> <span class="code-token-function">int</span>(text[k - <span class="code-token-number">1</span>])</code></pre>
+                </div>
+            </div>
+        </div>
+        <p><strong>Time:</strong> O(k). <strong>Space:</strong> O(k).</p>
+
+        <div class="callout note">
+            <strong>How this code was tested</strong>
+            The C++, Java and Python solutions on this page were run on 3,499 small inputs and checked against a separate brute-force solution. They were also run on 4 large inputs, where all three gave matching results.
+        </div>
+
+        <h2>Edge Cases</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Why it matters</th></tr></thead>
+                <tbody>
+                    <tr><td><code>k = 1</code></td><td><code>1</code></td><td>The very first digit</td></tr>
+                    <tr><td><code>k = 9</code></td><td><code>9</code></td><td>The last one-digit number</td></tr>
+                    <tr><td><code>k = 189</code></td><td><code>0</code></td><td>The last digit of the two-digit group</td></tr>
+                    <tr><td><code>k = 190</code></td><td><code>1</code></td><td>The first digit of 100</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>FAQs</h2>
+        <div class="faq-section">
+            <details>
+                <summary>Why is block 0 not a problem?</summary>
+                <p>It contains only 1 to 9 and is written forwards. No mirroring happens, so the missing 0 does not matter.</p>
+            </details>
+            <details>
+                <summary>Can len × count overflow?</summary>
+                <p>No. The loop stops once the product exceeds k. The largest product is about 1.4 × 10<sup>15</sup>.</p>
+            </details>
+            <details>
+                <summary>Is binary search a good alternative?</summary>
+                <p>It works: count the digits up to a number and search for the right one. Skipping groups is shorter and does the same job.</p>
+            </details>
+            <details>
+                <summary>How can I check the walkthrough?</summary>
+                <p>After 123456789 comes 19181716. Together that is 12345678919181716, and the 17th digit is 6.</p>
+            </details>
+        </div>
+
+        <h2>Related Problems</h2>
+        <ul>
+            <li><a href="https://algopush.com/Leetcode/4039-sum-of-decoded-numbers.html">4039. Sum of Decoded Numbers</a>: splits numbers into digit groups.</li>
+            <li><a href="https://algopush.com/Leetcode/4036-lexicographically-largest-string-after-pair-transformations.html">4036. Lexicographically Largest String After Pair Transformations</a>: turns a number into a string greedily.</li>
+            <li><a href="https://algopush.com/Leetcode/1295-find-numbers-with-even-number-of-digits.html">1295. Find Numbers with Even Number of Digits</a>: counts the digits of numbers.</li>
+        </ul>
+        <p>Browse all <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode solutions on Algopush</a>.</p>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../components/step-animation.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Tab functionality
+            document.querySelectorAll('.code-tabs').forEach(container => {
+                const tabButtons = container.querySelectorAll('.tab-button');
+                const tabContents = container.querySelectorAll('.tab-content');
+
+                // Initialize first tab
+                if (!container.querySelector('.tab-button.active')) {
+                    tabButtons[0]?.classList.add('active');
+                    tabContents[0]?.classList.add('active');
+                }
+
+                tabButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const tabName = button.getAttribute('data-tab');
+                        tabButtons.forEach(btn => btn.classList.remove('active'));
+                        tabContents.forEach(content => content.classList.remove('active'));
+                        button.classList.add('active');
+                        container.querySelector(`#${tabName}-tab`).classList.add('active');
+                    });
+                });
+            });
+
+            // Copy button functionality
+            document.querySelectorAll('.code-copy').forEach(button => {
+                button.addEventListener('click', () => {
+                    const activeTab = button.closest('.code-container').querySelector('.tab-content.active');
+                    const code = activeTab.querySelector('code').innerText;
+                    navigator.clipboard.writeText(code).then(() => {
+                        const originalText = button.textContent;
+                        button.textContent = 'Copied!';
+                        setTimeout(() => button.textContent = originalText, 2000);
+                    });
+                });
+            });
+
+            // Load header and footer
+            fetch("https://algopush.com/components/header.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("header").innerHTML = data;
+                });
+
+            fetch("https://algopush.com/components/footer.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("footer").innerHTML = data;
+                });
+        });
+    </script>
+</body>
+
+</html>

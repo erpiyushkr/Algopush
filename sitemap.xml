@@ -613,4 +613,354 @@
         <priority>0.8</priority>
     </url>
 
+    <url>
+        <loc>https://algopush.com/Leetcode/3840-house-robber-v.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/3882-minimum-xor-path-in-a-grid.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/3914-minimum-operations-to-make-array-non-decreasing.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/3919-minimum-cost-to-move-between-indices.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/3932-count-k-th-roots-in-a-range.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/3942-minimum-operations-to-sort-a-permutation.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/3960-frequency-balance-subarray.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/3961-maximize-sum-of-device-ratings.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/3964-minimum-lights-to-illuminate-a-road.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/3965-finish-time-of-tasks-i.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/3970-shortest-path-with-at-most-k-consecutive-identical-characters.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/3975-filter-occupied-intervals.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/3976-maximum-subarray-sum-after-multiplier.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/3979-maximum-valid-pair-sum.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/3983-subsequence-after-one-replacement.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/3987-minimum-total-cost-to-process-all-elements.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/3993-maximum-value-of-an-alternating-sequence.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/4001-aggregate-two-time-series.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/4002-count-valid-sequences.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/4007-widest-possible-fence.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/4008-minimum-initial-strength-to-defeat-all-monsters.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/4011-count-subarrays-with-even-odd-ratio-i.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/4012-count-of-unfinished-tasks-after-each-shift.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/4015-weighted-sum-of-a-tree.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/4021-minimum-operations-to-make-a-rotated-palindrome-i.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/4022-k-th-digit-in-infinite-string.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/4025-minimize-the-maximum-waiting-time-at-synchronized-traffic-lights.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/4026-maximum-gap-between-stations.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/4031-find-all-numbers-disappeared-in-an-array-ii.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/4032-longest-subarray-with-at-most-k-distinct-prime-factors.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/4035-maximum-valid-split-positions-i.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/4036-lexicographically-largest-string-after-pair-transformations.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/4039-sum-of-decoded-numbers.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/4044-count-good-cyclic-rotations.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/4049-count-values-with-equally-spaced-occurrences-ii.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/4053-minimum-operations-to-make-every-element-palindromic.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/4057-number-of-intersecting-interval-pairs-ii.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/4062-transform-array-using-pair-operations.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/4063-longest-subarray-divisible-by-k-with-at-most-one-negation-i.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/4066-maximum-equal-adjacent-pairs-after-at-most-one-replacement.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/4067-longest-subarray-with-restricted-pair-sums.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/4071-minimum-rotations-to-dial-a-number-ii.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/4076-longest-resilient-subarray-ii.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/4079-prime-subset-selection-i.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/4084-last-visited-cell-in-a-directional-grid.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/4085-find-root-of-a-colored-tree.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/4089-count-subarrays-with-loose-bounds.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/4090-count-magical-substring-pairs-i.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/4093-maximize-sum-after-at-most-k-digit-rearrangements.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://algopush.com/Leetcode/4094-count-frequency-staircase-subarrays-i.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
 </urlset>

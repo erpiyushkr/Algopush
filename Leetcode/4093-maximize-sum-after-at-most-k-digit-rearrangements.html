@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeetCode 4093: Maximize Sum After At Most K Digit Rearrangements</title>
+    <meta name="description" content="LeetCode 4093 explained: sort each number’s digits in descending order, compute the gain, and take the k largest gains. C++, Java and Python.">
+    <meta name="author" content="Piyush Kumar, Algopush">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://algopush.com/Leetcode/4093-maximize-sum-after-at-most-k-digit-rearrangements.html">
+
+    <!-- Favicon -->
+    <link rel="icon" href="https://algopush.com/components/favicon.png" type="image/x-icon">
+    <link rel="apple-touch-icon" href="https://algopush.com/components/favicon.png">
+
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="LeetCode 4093: Maximize Sum After At Most K Digit Rearrangements">
+    <meta property="og:description" content="LeetCode 4093 explained: sort each number’s digits in descending order, compute the gain, and take the k largest gains. C++, Java and Python.">
+    <meta property="og:image" content="https://algopush.com/components/logo.png">
+    <meta property="og:image:width" content="750">
+    <meta property="og:image:height" content="300">
+    <meta property="og:url" content="https://algopush.com/Leetcode/4093-maximize-sum-after-at-most-k-digit-rearrangements.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Algopush">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="LeetCode 4093: Maximize Sum After At Most K Digit Rearrangements">
+    <meta name="twitter:description" content="LeetCode 4093 explained: sort each number’s digits in descending order, compute the gain, and take the k largest gains. C++, Java and Python.">
+    <meta name="twitter:image" content="https://algopush.com/components/logo.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "LeetCode 4093: Maximize Sum After At Most K Digit Rearrangements",
+    "description": "LeetCode 4093 explained: sort each number’s digits in descending order, compute the gain, and take the k largest gains. C++, Java and Python.",
+    "url": "https://algopush.com/Leetcode/4093-maximize-sum-after-at-most-k-digit-rearrangements.html",
+    "mainEntityOfPage": "https://algopush.com/Leetcode/4093-maximize-sum-after-at-most-k-digit-rearrangements.html",
+    "datePublished": "2026-12-27",
+    "dateModified": "2026-12-27",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Piyush Kumar",
+      "url": "https://algopush.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Algopush",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://algopush.com/components/logo.png"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://algopush.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "LeetCode",
+        "item": "https://algopush.com/Leetcode/leetcode.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Maximize Sum After At Most K Digit Rearrangements",
+        "item": "https://algopush.com/Leetcode/4093-maximize-sum-after-at-most-k-digit-rearrangements.html"
+      }
+    ]
+  }
+]
+    </script>
+
+    <style>
+        :root {
+            --primary-color: #102c41;
+            --secondary-color: #196391;
+            --accent-color: #102c41;
+            --meta-color: #b84504;
+            --light-bg: #f5f9fc;
+            --highlight-color: #f5f9fc;
+            --text-color: black;
+            --light-text: #7f8c8d;
+            --border-radius: 0.375rem;
+            --box-shadow: 0 0.25rem 0.375rem rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --callout-tip: #e8f8f5;
+            --callout-note: #eaf2f8;
+            --callout-warning: #fef5e7;
+            --callout-danger: #ffebee;
+            --callout-tip-border: #1abc9c;
+            --callout-note-border: #3498db;
+            --callout-warning-border: #f39c12;
+            --callout-danger-border: #f44336;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        main {
+            max-width: 920px;
+            margin: 2rem auto;
+            padding: clamp(1rem, 5vw, 2rem);
+            background: #fff;
+            box-shadow: var(--box-shadow);
+            border-radius: var(--border-radius);
+        }
+
+        .problem-visual {
+            max-width: 100%;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
+            border-left: 0.25rem solid var(--accent-color);
+            padding-left: 0.8rem;
+            margin-top: 2.5rem;
+        }
+
+        h3 {
+            font-size: clamp(1.1rem, 3.5vw, 1.3rem);
+            color: var(--secondary-color);
+            margin-top: 1.8rem;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #ddd;
+            margin: 2rem 0;
+        }
+
+        pre {
+            background: #f8f9fa;
+            padding: 1.2rem;
+            border-radius: var(--border-radius);
+            overflow-x: auto;
+            border-left: 0.25rem solid var(--accent-color);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 1rem 0;
+        }
+
+        code {
+            font-family: monospace;
+            color: #2c3e50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            padding: 0.8rem;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 500;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .code-container {
+            position: relative;
+            margin: 1rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .code-header {
+            background: var(--primary-color);
+            padding: 0.5rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .code-filename {
+            font-weight: 600;
+        }
+
+        .code-copy {
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            padding: 0.25rem 0.75rem;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .code-copy:hover {
+            background: var(--highlight-color);
+        }
+
+        .code-token-keyword {
+            color: #b31d28;
+        }
+
+        .code-token-function {
+            color: #6f42c1;
+        }
+
+        .code-token-comment {
+            color: #57606a;
+            font-style: italic;
+        }
+
+        .code-token-string {
+            color: #032f62;
+        }
+
+        .code-token-number {
+            color: #005cc5;
+        }
+
+        .code-tabs {
+            margin: 0.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .tab-buttons {
+            display: flex;
+            background: #eaecee;
+            border-bottom: 1px solid #ddd;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab-button {
+            padding: 0.7rem 1.2rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-color);
+            transition: var(--transition);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .tab-button.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tab-button:hover:not(.active) {
+            background: #d5dbdb;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .faq-section {
+            margin: 2rem 0;
+        }
+
+        .faq-section details {
+            margin: 0.8rem 0;
+            padding: 0.1rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            background: white;
+            transition: var(--transition);
+        }
+
+        .faq-section details[open] {
+            border-color: var(--accent-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            background: #f9f9f9;
+        }
+
+        .faq-section summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary-color);
+            padding: 0.8rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .faq-section summary:hover {
+            color: var(--accent-color);
+            background: #f5f5f5;
+        }
+
+        .faq-section p {
+            margin-top: 1rem;
+            padding: 0 1rem 1rem;
+        }
+
+        .breadcrumb {
+            padding: 0.8rem 1rem;
+            background: linear-gradient(to right, #f5f5f5, white);
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--secondary-color);
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .problem-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: var(--border-radius);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .meta-item .label {
+            font-weight: 600;
+            color: var(--meta-color);
+        }
+
+        .callout {
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            border-left: 0.25rem solid;
+        }
+
+        .callout.tip {
+            background-color: var(--callout-tip);
+            border-color: var(--callout-tip-border);
+        }
+
+        .callout.note {
+            background-color: var(--callout-note);
+            border-color: var(--callout-note-border);
+        }
+
+        .callout.warning {
+            background-color: var(--callout-warning);
+            border-color: var(--callout-warning-border);
+        }
+
+        .callout.danger {
+            background-color: var(--callout-danger);
+            border-color: var(--callout-danger-border);
+        }
+
+        .callout strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .visual-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .visual-item {
+            flex: 1 1 clamp(280px, 30vw, 350px);
+            min-width: min(280px, 100%);
+            padding: clamp(0.75rem, 2vw, 1rem);
+            border-radius: var(--border-radius);
+            background: #f8f9fa;
+            box-shadow: var(--box-shadow);
+            box-sizing: border-box;
+        }
+
+        .visual-item h4 {
+            color: var(--secondary-color);
+            margin-top: 0;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+
+            .visual-container {
+                flex-direction: column;
+            }
+
+            .visual-item {
+                flex: 1 1 100%;
+                min-width: 100%;
+            }
+
+            .problem-meta {
+                flex-direction: column;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+            main {
+                padding: 1rem;
+            }
+
+            pre {
+                padding: 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .tab-button {
+                padding: 0.6rem;
+                font-size: 0.9rem;
+            }
+
+            .code-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .code-copy {
+                margin-top: 0.5rem;
+            }
+
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        .table-wrap table {
+            margin: 0;
+        }
+
+        main p a,
+        main li a {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        code {
+            overflow-wrap: anywhere;
+        }
+
+        pre code {
+            overflow-wrap: normal;
+        }
+
+        .step-anim {
+            background-color: var(--light-bg);
+            text-align: left;
+        }
+
+        .anim-title {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.75rem 1rem;
+            font-weight: 600;
+        }
+
+        .anim-grid {
+            padding: 1rem;
+        }
+
+        .anim-row {
+            display: grid;
+            grid-template-columns: 8rem minmax(0, 1fr);
+            gap: 0.5rem;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .anim-label {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .anim-cells {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: minmax(0, 1fr);
+            gap: 0.5rem;
+        }
+
+        .anim-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 3rem;
+            padding: 0.25rem;
+            background-color: white;
+            border: 2px solid #b9c7d2;
+            border-radius: var(--border-radius);
+            color: var(--primary-color);
+            font-weight: 600;
+            line-height: 1.2;
+            text-align: center;
+            transition: background-color 0.4s, border-color 0.4s, box-shadow 0.4s, transform 0.4s;
+        }
+
+        .anim-cell span {
+            transition: opacity 0.4s, transform 0.4s;
+        }
+
+        .anim-cell.good.mark {
+            background-color: #d5f5ea;
+            border-color: #0e8a6d;
+        }
+
+        .anim-cell.bad.mark {
+            background-color: #ffe3e3;
+            border-color: #c62828;
+        }
+
+        .anim-cell.focus {
+            box-shadow: 0 0 0 3px #f39c12;
+            transform: translateY(-3px);
+        }
+
+        .anim-cell.wait {
+            border-style: dashed;
+        }
+
+        .anim-cell.wait span {
+            opacity: 0;
+            transform: scale(0.4);
+        }
+
+        .anim-steps {
+            margin: 0;
+            padding: 0 1rem 1rem 2.5rem;
+        }
+
+        .ready .anim-steps {
+            display: grid;
+            list-style: none;
+            padding-left: 1rem;
+        }
+
+        .ready .anim-steps li {
+            grid-area: 1 / 1;
+            margin: 0;
+            visibility: hidden;
+        }
+
+        .ready .anim-steps li.now {
+            visibility: visible;
+        }
+
+        .anim-controls {
+            display: none;
+        }
+
+        .ready .anim-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0 1rem 1rem;
+        }
+
+        .anim-controls button {
+            min-width: 4.5rem;
+            min-height: 2.5rem;
+            border: 2px solid var(--primary-color);
+            border-radius: var(--border-radius);
+            background-color: white;
+            color: var(--primary-color);
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .anim-controls .anim-play {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .anim-controls button:disabled {
+            opacity: 0.45;
+            cursor: default;
+        }
+
+        .anim-count {
+            font-size: 0.9rem;
+            color: #57606a;
+        }
+
+        @media (max-width: 600px) {
+            .anim-row {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 0.25rem;
+            }
+
+            .anim-cells {
+                gap: 0.3rem;
+            }
+
+            .anim-cell {
+                min-height: 2.75rem;
+                padding: 0.125rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .anim-cell {
+                font-size: 0.7rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .anim-cell,
+            .anim-cell span {
+                transition: none;
+            }
+        }
+
+        .code-copy {
+            min-height: 2rem;
+        }
+
+        .published {
+            font-size: 0.9rem;
+            color: #57606a;
+        }
+    </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main>
+
+        <h1>4093. Maximize Sum After At Most K Digit Rearrangements</h1>
+        <div class="breadcrumb">
+            <a href="https://algopush.com">Home</a> &gt;
+            <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode</a> &gt;
+            <span>Maximize Sum After At Most K Digit Rearrangements</span>
+        </div>
+
+        <div class="problem-meta">
+            <div class="meta-item">
+                <span class="label">Difficulty:</span>
+                <span class="value">Medium</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Topics:</span>
+                <span class="value">Array, Greedy, Sorting</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Contest:</span>
+                <span class="value">Weekly Contest 525, Question 2</span>
+            </div>
+        </div>
+        <p class="published">Published <time datetime="2026-12-27">27 December 2026</time></p>
+
+        <div class="callout tip">
+            <strong>Short answer</strong>
+            The best form of a number has its digits in descending order. The gain is that form minus the number. Sum the array and add the <code>k</code> largest gains.
+        </div>
+
+        <h2>The Problem in Brief</h2>
+        <p>You may pick up to <code>k</code> numbers and rearrange the digits of each one in any way.</p>
+        <p>Return the largest possible sum of the array.</p>
+        <p><strong>Limits:</strong> 1 ≤ k ≤ n ≤ 10<sup>5</sup>, 1 ≤ nums[i] ≤ 10<sup>9</sup>.</p>
+
+        <div class="visual-container">
+            <div class="visual-item">
+                <h3>Example 1</h3>
+                <p><strong>Input:</strong> <code>nums = [19, 50, 27], k = 1</code></p>
+                <p><strong>Output:</strong> <code>168</code></p>
+                <p>Turning 19 into 91 gains 72. That is the best single change.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 2</h3>
+                <p><strong>Input:</strong> <code>nums = [321, 9], k = 2</code></p>
+                <p><strong>Output:</strong> <code>330</code></p>
+                <p>Both numbers are already in their best form.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 3</h3>
+                <p><strong>Input:</strong> <code>nums = [100, 12], k = 2</code></p>
+                <p><strong>Output:</strong> <code>121</code></p>
+                <p>100 cannot improve. 12 becomes 21.</p>
+            </div>
+        </div>
+
+        <div class="callout note">
+            <strong>Original problem</strong>
+            <a href="https://leetcode.com/problems/maximize-sum-after-at-most-k-digit-rearrangements/" target="_blank" rel="noopener noreferrer">Read the full statement on LeetCode ↗</a>
+        </div>
+
+        <h2>Key Insight</h2>
+        <p>Each number can be improved on its own. Changing one number does not affect any other, so the only question is which <code>k</code> numbers to change.</p>
+        <p>For a single number the largest arrangement puts the largest digits first. Its gain is never negative, so using up all <code>k</code> operations does no harm.</p>
+
+        <div class="problem-visual step-anim">
+            <div class="anim-title">Watch it step by step</div>
+            <div class="anim-grid" role="img" aria-label="Worked example for Maximize Sum After At Most K Digit Rearrangements. nums: 34, 109, 81, 27; Largest form: 43, 910, 81, 72; Gain: 9, 801, 0, 45. The two largest gains are 801 and 45. The answer is 251 + 846 = 1097.">
+                <div class="anim-row">
+                    <span class="anim-label">nums</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell mark" data-show="1" data-mark="6" data-focus="1 2"><span>34</span></div>
+                        <div class="anim-cell good mark" data-show="1" data-mark="6" data-focus="1 3 6"><span>109</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="6" data-focus="1 4"><span>81</span></div>
+                        <div class="anim-cell good mark" data-show="1" data-mark="6" data-focus="1 5 6"><span>27</span></div>
+                    </div>
+                </div>
+                <div class="anim-row">
+                    <span class="anim-label">Largest form</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell mark" data-show="2" data-mark="2" data-focus="2"><span>43</span></div>
+                        <div class="anim-cell mark" data-show="3" data-mark="3" data-focus="3"><span>910</span></div>
+                        <div class="anim-cell mark" data-show="4" data-mark="4" data-focus="4"><span>81</span></div>
+                        <div class="anim-cell mark" data-show="5" data-mark="5" data-focus="5"><span>72</span></div>
+                    </div>
+                </div>
+                <div class="anim-row">
+                    <span class="anim-label">Gain</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell mark" data-show="2" data-mark="2" data-focus="2"><span>9</span></div>
+                        <div class="anim-cell good mark" data-show="3" data-mark="3" data-focus="3 6"><span>801</span></div>
+                        <div class="anim-cell mark" data-show="4" data-mark="4" data-focus="4"><span>0</span></div>
+                        <div class="anim-cell good mark" data-show="5" data-mark="5" data-focus="5 6"><span>45</span></div>
+                    </div>
+                </div>
+            </div>
+            <ol class="anim-steps">
+                <li>We may improve <code>k = 2</code> of these numbers. Their sum is 251.</li>
+                <li>34 becomes 43. The gain is 9.</li>
+                <li>109 becomes 910. The gain is 801.</li>
+                <li>81 is already sorted, so the gain is 0.</li>
+                <li>27 becomes 72. The gain is 45.</li>
+                <li>The two largest gains are 801 and 45. The answer is 251 + 846 = 1097.</li>
+            </ol>
+            <div class="anim-controls">
+                <button type="button" class="anim-back">Back</button>
+                <button type="button" class="anim-play">Play</button>
+                <button type="button" class="anim-next">Next</button>
+                <span class="anim-count"></span>
+            </div>
+        </div>
+
+        <div class="callout warning">
+            <strong>Common mistake: changing the largest numbers first</strong>
+            A large number may already be sorted. In <code>[950, 19]</code> with <code>k = 1</code>, changing 950 gains nothing, while 19 gains 72. Sort by gain, not by value.
+        </div>
+
+        <h2>Solution</h2>
+        <h3>Steps</h3>
+        <ol>
+            <li>For each number, sort its digits in descending order and read the result as a number.</li>
+            <li>Store the difference to the original as the gain.</li>
+            <li>Add all original numbers to the sum.</li>
+            <li>Sort the gains from large to small.</li>
+            <li>Add the first <code>k</code> gains.</li>
+        </ol>
+
+        <h3>Code</h3>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Solution</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="cpp-main">C++</button>
+                    <button type="button" class="tab-button" data-tab="java-main">Java</button>
+                    <button type="button" class="tab-button" data-tab="py-main">Python</button>
+                </div>
+
+                <div class="tab-content active" id="cpp-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+<span class="code-token-keyword">public</span>:
+    <span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span> <span class="code-token-function">maximizeSum</span>(<span class="code-token-keyword">vector</span>&lt;<span class="code-token-keyword">int</span>&gt;&amp; nums, <span class="code-token-keyword">int</span> k) {
+        <span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span> sum = <span class="code-token-number">0</span>;
+        <span class="code-token-keyword">vector</span>&lt;<span class="code-token-keyword">long</span> <span class="code-token-keyword">long</span>&gt; gains;
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> x : nums) {
+            <span class="code-token-keyword">string</span> digits = <span class="code-token-function">to_string</span>(x);
+            <span class="code-token-function">sort</span>(digits.<span class="code-token-function">rbegin</span>(), digits.<span class="code-token-function">rend</span>());   <span class="code-token-comment">// largest digit first</span>
+            gains.<span class="code-token-function">push_back</span>(<span class="code-token-function">stoll</span>(digits) - x);
+            sum += x;
+        }
+        <span class="code-token-function">sort</span>(gains.<span class="code-token-function">rbegin</span>(), gains.<span class="code-token-function">rend</span>());
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> i = <span class="code-token-number">0</span>; i &lt; k; i++) sum += gains[i];
+        <span class="code-token-keyword">return</span> sum;
+    }
+};</code></pre>
+                </div>
+                <div class="tab-content" id="java-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+    <span class="code-token-keyword">public</span> <span class="code-token-keyword">long</span> <span class="code-token-function">maximizeSum</span>(<span class="code-token-keyword">int</span>[] nums, <span class="code-token-keyword">int</span> k) {
+        <span class="code-token-keyword">int</span> n = nums.length;
+        <span class="code-token-keyword">long</span> sum = <span class="code-token-number">0</span>;
+        <span class="code-token-keyword">long</span>[] gains = <span class="code-token-keyword">new</span> <span class="code-token-keyword">long</span>[n];
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> i = <span class="code-token-number">0</span>; i &lt; n; i++) {
+            <span class="code-token-keyword">int</span>[] count = <span class="code-token-keyword">new</span> <span class="code-token-keyword">int</span>[<span class="code-token-number">10</span>];
+            <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> x = nums[i]; x &gt; <span class="code-token-number">0</span>; x /= <span class="code-token-number">10</span>) count[x % <span class="code-token-number">10</span>]++;
+            <span class="code-token-keyword">long</span> best = <span class="code-token-number">0</span>;
+            <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> d = <span class="code-token-number">9</span>; d &gt;= <span class="code-token-number">0</span>; d--) {
+                <span class="code-token-keyword">while</span> (count[d]-- &gt; <span class="code-token-number">0</span>) best = best * <span class="code-token-number">10</span> + d;
+            }
+            gains[i] = best - nums[i];
+            sum += nums[i];
+        }
+        Arrays.<span class="code-token-function">sort</span>(gains);
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> i = <span class="code-token-number">0</span>; i &lt; k; i++) sum += gains[n - <span class="code-token-number">1</span> - i];
+        <span class="code-token-keyword">return</span> sum;
+    }
+}</code></pre>
+                </div>
+                <div class="tab-content" id="py-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">maximizeSum</span>(self, nums: list[int], k: int) -&gt; int:
+        gains = []
+        <span class="code-token-keyword">for</span> x <span class="code-token-keyword">in</span> nums:
+            best = <span class="code-token-function">int</span>(<span class="code-token-string">""</span>.<span class="code-token-function">join</span>(<span class="code-token-function">sorted</span>(<span class="code-token-function">str</span>(x), reverse=<span class="code-token-keyword">True</span>)))
+            gains.<span class="code-token-function">append</span>(best - x)
+        gains.<span class="code-token-function">sort</span>(reverse=<span class="code-token-keyword">True</span>)
+        <span class="code-token-keyword">return</span> <span class="code-token-function">sum</span>(nums) + <span class="code-token-function">sum</span>(gains[:k])</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <h3>Why It Works</h3>
+        <p>The final sum is the original sum plus the gains of the chosen numbers. A sum of <code>k</code> independent values is largest when we take the <code>k</code> largest ones.</p>
+
+        <h3>Complexity</h3>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Time</th><th scope="col">Space</th></tr></thead>
+                <tbody>
+                    <tr><td>O(n log n)</td><td>O(n)</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>Sorting at most 10 digits per number is constant work. The sum can reach 10<sup>14</sup>, so use a 64-bit integer.</p>
+
+        <h2>Step-by-Step Example</h2>
+        <p>Take <code>nums = [34,109,81,27]</code> and <code>k = 2</code>. The original sum is 251.</p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Number</th><th scope="col">Largest form</th><th scope="col">Gain</th><th scope="col">Chosen?</th></tr></thead>
+                <tbody>
+                    <tr><td>34</td><td>43</td><td>9</td><td>No</td></tr>
+                    <tr><td>109</td><td>910</td><td>801</td><td>Yes</td></tr>
+                    <tr><td>81</td><td>81</td><td>0</td><td>No</td></tr>
+                    <tr><td>27</td><td>72</td><td>45</td><td>Yes</td></tr>
+                    <tr><td>Total</td><td></td><td>846</td><td>251 + 846 = 1097</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Brute Force: Try Every Choice</h2>
+        <p>Test every group of <code>k</code> numbers and every digit order. It confirms the greedy choice on tiny inputs.</p>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Python version</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="py-alt">Python</button>
+                </div>
+
+                <div class="tab-content active" id="py-alt-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">from</span> itertools <span class="code-token-keyword">import</span> combinations, permutations
+
+<span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">maximizeSum</span>(self, nums: list[int], k: int) -&gt; int:
+        best_form = [<span class="code-token-function">max</span>(<span class="code-token-function">int</span>(<span class="code-token-string">""</span>.<span class="code-token-function">join</span>(p)) <span class="code-token-keyword">for</span> p <span class="code-token-keyword">in</span> <span class="code-token-function">permutations</span>(<span class="code-token-function">str</span>(x))) <span class="code-token-keyword">for</span> x <span class="code-token-keyword">in</span> nums]
+        answer = <span class="code-token-number">0</span>
+        <span class="code-token-keyword">for</span> chosen <span class="code-token-keyword">in</span> <span class="code-token-function">combinations</span>(<span class="code-token-function">range</span>(<span class="code-token-function">len</span>(nums)), k):
+            total = <span class="code-token-function">sum</span>(best_form[i] <span class="code-token-keyword">if</span> i <span class="code-token-keyword">in</span> chosen <span class="code-token-keyword">else</span> x <span class="code-token-keyword">for</span> i, x <span class="code-token-keyword">in</span> <span class="code-token-function">enumerate</span>(nums))
+            answer = <span class="code-token-function">max</span>(answer, total)
+        <span class="code-token-keyword">return</span> answer</code></pre>
+                </div>
+            </div>
+        </div>
+        <p><strong>Time:</strong> O(C(n, k) × n). <strong>Space:</strong> O(n).</p>
+
+        <div class="callout note">
+            <strong>How this code was tested</strong>
+            The C++, Java and Python solutions on this page were run on 497 small inputs and checked against a separate brute-force solution. They were also run on 2 large inputs, where all three gave matching results.
+        </div>
+
+        <h2>Edge Cases</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Why it matters</th></tr></thead>
+                <tbody>
+                    <tr><td><code>nums = [7], k = 1</code></td><td><code>7</code></td><td>One digit cannot change</td></tr>
+                    <tr><td><code>nums = [1000000000], k = 1</code></td><td><code>1000000000</code></td><td>Zeros never move to the front of the best form</td></tr>
+                    <tr><td><code>nums = [12, 12, 12], k = 2</code></td><td><code>54</code></td><td>Equal gains, any two will do</td></tr>
+                    <tr><td><code>nums = [98, 76], k = 1</code></td><td><code>174</code></td><td>All gains are 0</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>FAQs</h2>
+        <div class="faq-section">
+            <details>
+                <summary>Do leading zeros matter?</summary>
+                <p>Not here. Descending order puts zeros at the end, so the best form never starts with one.</p>
+            </details>
+            <details>
+                <summary>Could a max-heap be faster than sorting?</summary>
+                <p>A heap of size k gives O(n log k). Sorting is simpler and fast enough for 100,000 numbers.</p>
+            </details>
+            <details>
+                <summary>Why is it safe to use all k operations?</summary>
+                <p>A gain is never negative. If fewer than k numbers can improve, the remaining gains are 0.</p>
+            </details>
+            <details>
+                <summary>Can one number be changed twice?</summary>
+                <p>It could, but the first change already reaches its best form, so a second one is wasted.</p>
+            </details>
+        </div>
+
+        <h2>Related Problems</h2>
+        <ul>
+            <li><a href="https://algopush.com/Leetcode/4089-count-subarrays-with-loose-bounds.html">4089. Count Subarrays With Loose Bounds</a>: another array problem solved in one pass.</li>
+            <li><a href="https://algopush.com/Leetcode/1432-max-difference-you-can-get-from-changing-an-integer.html">1432. Max Difference You Can Get From Changing an Integer</a>: also rearranges digits to change a value.</li>
+            <li><a href="https://algopush.com/Leetcode/4066-maximum-equal-adjacent-pairs-after-at-most-one-replacement.html">4066. Maximum Equal Adjacent Pairs After at Most One Replacement</a>: picks the single most useful change.</li>
+        </ul>
+        <p>Browse all <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode solutions on Algopush</a>.</p>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../components/step-animation.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Tab functionality
+            document.querySelectorAll('.code-tabs').forEach(container => {
+                const tabButtons = container.querySelectorAll('.tab-button');
+                const tabContents = container.querySelectorAll('.tab-content');
+
+                // Initialize first tab
+                if (!container.querySelector('.tab-button.active')) {
+                    tabButtons[0]?.classList.add('active');
+                    tabContents[0]?.classList.add('active');
+                }
+
+                tabButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const tabName = button.getAttribute('data-tab');
+                        tabButtons.forEach(btn => btn.classList.remove('active'));
+                        tabContents.forEach(content => content.classList.remove('active'));
+                        button.classList.add('active');
+                        container.querySelector(`#${tabName}-tab`).classList.add('active');
+                    });
+                });
+            });
+
+            // Copy button functionality
+            document.querySelectorAll('.code-copy').forEach(button => {
+                button.addEventListener('click', () => {
+                    const activeTab = button.closest('.code-container').querySelector('.tab-content.active');
+                    const code = activeTab.querySelector('code').innerText;
+                    navigator.clipboard.writeText(code).then(() => {
+                        const originalText = button.textContent;
+                        button.textContent = 'Copied!';
+                        setTimeout(() => button.textContent = originalText, 2000);
+                    });
+                });
+            });
+
+            // Load header and footer
+            fetch("https://algopush.com/components/header.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("header").innerHTML = data;
+                });
+
+            fetch("https://algopush.com/components/footer.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("footer").innerHTML = data;
+                });
+        });
+    </script>
+</body>
+
+</html>

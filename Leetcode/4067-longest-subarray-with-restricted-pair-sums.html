@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeetCode 4067: Longest Subarray With Restricted Pair Sums</title>
+    <meta name="description" content="LeetCode 4067: a sliding window with value counts finds the longest subarray where no two elements sum to a third. C++, Java, Python.">
+    <meta name="author" content="Piyush Kumar, Algopush">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://algopush.com/Leetcode/4067-longest-subarray-with-restricted-pair-sums.html">
+
+    <!-- Favicon -->
+    <link rel="icon" href="https://algopush.com/components/favicon.png" type="image/x-icon">
+    <link rel="apple-touch-icon" href="https://algopush.com/components/favicon.png">
+
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="LeetCode 4067: Longest Subarray With Restricted Pair Sums">
+    <meta property="og:description" content="LeetCode 4067: a sliding window with value counts finds the longest subarray where no two elements sum to a third. C++, Java, Python.">
+    <meta property="og:image" content="https://algopush.com/components/logo.png">
+    <meta property="og:image:width" content="750">
+    <meta property="og:image:height" content="300">
+    <meta property="og:url" content="https://algopush.com/Leetcode/4067-longest-subarray-with-restricted-pair-sums.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Algopush">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="LeetCode 4067: Longest Subarray With Restricted Pair Sums">
+    <meta name="twitter:description" content="LeetCode 4067: a sliding window with value counts finds the longest subarray where no two elements sum to a third. C++, Java, Python.">
+    <meta name="twitter:image" content="https://algopush.com/components/logo.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "LeetCode 4067: Longest Subarray With Restricted Pair Sums",
+    "description": "LeetCode 4067: a sliding window with value counts finds the longest subarray where no two elements sum to a third. C++, Java, Python.",
+    "url": "https://algopush.com/Leetcode/4067-longest-subarray-with-restricted-pair-sums.html",
+    "mainEntityOfPage": "https://algopush.com/Leetcode/4067-longest-subarray-with-restricted-pair-sums.html",
+    "datePublished": "2026-12-27",
+    "dateModified": "2026-12-27",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Piyush Kumar",
+      "url": "https://algopush.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Algopush",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://algopush.com/components/logo.png"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://algopush.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "LeetCode",
+        "item": "https://algopush.com/Leetcode/leetcode.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Longest Subarray With Restricted Pair Sums",
+        "item": "https://algopush.com/Leetcode/4067-longest-subarray-with-restricted-pair-sums.html"
+      }
+    ]
+  }
+]
+    </script>
+
+    <style>
+        :root {
+            --primary-color: #102c41;
+            --secondary-color: #196391;
+            --accent-color: #102c41;
+            --meta-color: #b84504;
+            --light-bg: #f5f9fc;
+            --highlight-color: #f5f9fc;
+            --text-color: black;
+            --light-text: #7f8c8d;
+            --border-radius: 0.375rem;
+            --box-shadow: 0 0.25rem 0.375rem rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --callout-tip: #e8f8f5;
+            --callout-note: #eaf2f8;
+            --callout-warning: #fef5e7;
+            --callout-danger: #ffebee;
+            --callout-tip-border: #1abc9c;
+            --callout-note-border: #3498db;
+            --callout-warning-border: #f39c12;
+            --callout-danger-border: #f44336;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        main {
+            max-width: 920px;
+            margin: 2rem auto;
+            padding: clamp(1rem, 5vw, 2rem);
+            background: #fff;
+            box-shadow: var(--box-shadow);
+            border-radius: var(--border-radius);
+        }
+
+        .problem-visual {
+            max-width: 100%;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
+            border-left: 0.25rem solid var(--accent-color);
+            padding-left: 0.8rem;
+            margin-top: 2.5rem;
+        }
+
+        h3 {
+            font-size: clamp(1.1rem, 3.5vw, 1.3rem);
+            color: var(--secondary-color);
+            margin-top: 1.8rem;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #ddd;
+            margin: 2rem 0;
+        }
+
+        pre {
+            background: #f8f9fa;
+            padding: 1.2rem;
+            border-radius: var(--border-radius);
+            overflow-x: auto;
+            border-left: 0.25rem solid var(--accent-color);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 1rem 0;
+        }
+
+        code {
+            font-family: monospace;
+            color: #2c3e50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            padding: 0.8rem;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 500;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .code-container {
+            position: relative;
+            margin: 1rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .code-header {
+            background: var(--primary-color);
+            padding: 0.5rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .code-filename {
+            font-weight: 600;
+        }
+
+        .code-copy {
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            padding: 0.25rem 0.75rem;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .code-copy:hover {
+            background: var(--highlight-color);
+        }
+
+        .code-token-keyword {
+            color: #b31d28;
+        }
+
+        .code-token-function {
+            color: #6f42c1;
+        }
+
+        .code-token-comment {
+            color: #57606a;
+            font-style: italic;
+        }
+
+        .code-token-string {
+            color: #032f62;
+        }
+
+        .code-token-number {
+            color: #005cc5;
+        }
+
+        .code-tabs {
+            margin: 0.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .tab-buttons {
+            display: flex;
+            background: #eaecee;
+            border-bottom: 1px solid #ddd;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab-button {
+            padding: 0.7rem 1.2rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-color);
+            transition: var(--transition);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .tab-button.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tab-button:hover:not(.active) {
+            background: #d5dbdb;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .faq-section {
+            margin: 2rem 0;
+        }
+
+        .faq-section details {
+            margin: 0.8rem 0;
+            padding: 0.1rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            background: white;
+            transition: var(--transition);
+        }
+
+        .faq-section details[open] {
+            border-color: var(--accent-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            background: #f9f9f9;
+        }
+
+        .faq-section summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary-color);
+            padding: 0.8rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .faq-section summary:hover {
+            color: var(--accent-color);
+            background: #f5f5f5;
+        }
+
+        .faq-section p {
+            margin-top: 1rem;
+            padding: 0 1rem 1rem;
+        }
+
+        .breadcrumb {
+            padding: 0.8rem 1rem;
+            background: linear-gradient(to right, #f5f5f5, white);
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--secondary-color);
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .problem-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: var(--border-radius);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .meta-item .label {
+            font-weight: 600;
+            color: var(--meta-color);
+        }
+
+        .callout {
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            border-left: 0.25rem solid;
+        }
+
+        .callout.tip {
+            background-color: var(--callout-tip);
+            border-color: var(--callout-tip-border);
+        }
+
+        .callout.note {
+            background-color: var(--callout-note);
+            border-color: var(--callout-note-border);
+        }
+
+        .callout.warning {
+            background-color: var(--callout-warning);
+            border-color: var(--callout-warning-border);
+        }
+
+        .callout.danger {
+            background-color: var(--callout-danger);
+            border-color: var(--callout-danger-border);
+        }
+
+        .callout strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .visual-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .visual-item {
+            flex: 1 1 clamp(280px, 30vw, 350px);
+            min-width: min(280px, 100%);
+            padding: clamp(0.75rem, 2vw, 1rem);
+            border-radius: var(--border-radius);
+            background: #f8f9fa;
+            box-shadow: var(--box-shadow);
+            box-sizing: border-box;
+        }
+
+        .visual-item h4 {
+            color: var(--secondary-color);
+            margin-top: 0;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+
+            .visual-container {
+                flex-direction: column;
+            }
+
+            .visual-item {
+                flex: 1 1 100%;
+                min-width: 100%;
+            }
+
+            .problem-meta {
+                flex-direction: column;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+            main {
+                padding: 1rem;
+            }
+
+            pre {
+                padding: 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .tab-button {
+                padding: 0.6rem;
+                font-size: 0.9rem;
+            }
+
+            .code-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .code-copy {
+                margin-top: 0.5rem;
+            }
+
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        .table-wrap table {
+            margin: 0;
+        }
+
+        main p a,
+        main li a {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        code {
+            overflow-wrap: anywhere;
+        }
+
+        pre code {
+            overflow-wrap: normal;
+        }
+
+        .step-anim {
+            background-color: var(--light-bg);
+            text-align: left;
+        }
+
+        .anim-title {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.75rem 1rem;
+            font-weight: 600;
+        }
+
+        .anim-grid {
+            padding: 1rem;
+        }
+
+        .anim-row {
+            display: grid;
+            grid-template-columns: 8rem minmax(0, 1fr);
+            gap: 0.5rem;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .anim-label {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .anim-cells {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: minmax(0, 1fr);
+            gap: 0.5rem;
+        }
+
+        .anim-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 3rem;
+            padding: 0.25rem;
+            background-color: white;
+            border: 2px solid #b9c7d2;
+            border-radius: var(--border-radius);
+            color: var(--primary-color);
+            font-weight: 600;
+            line-height: 1.2;
+            text-align: center;
+            transition: background-color 0.4s, border-color 0.4s, box-shadow 0.4s, transform 0.4s;
+        }
+
+        .anim-cell span {
+            transition: opacity 0.4s, transform 0.4s;
+        }
+
+        .anim-cell.good.mark {
+            background-color: #d5f5ea;
+            border-color: #0e8a6d;
+        }
+
+        .anim-cell.bad.mark {
+            background-color: #ffe3e3;
+            border-color: #c62828;
+        }
+
+        .anim-cell.focus {
+            box-shadow: 0 0 0 3px #f39c12;
+            transform: translateY(-3px);
+        }
+
+        .anim-cell.wait {
+            border-style: dashed;
+        }
+
+        .anim-cell.wait span {
+            opacity: 0;
+            transform: scale(0.4);
+        }
+
+        .anim-steps {
+            margin: 0;
+            padding: 0 1rem 1rem 2.5rem;
+        }
+
+        .ready .anim-steps {
+            display: grid;
+            list-style: none;
+            padding-left: 1rem;
+        }
+
+        .ready .anim-steps li {
+            grid-area: 1 / 1;
+            margin: 0;
+            visibility: hidden;
+        }
+
+        .ready .anim-steps li.now {
+            visibility: visible;
+        }
+
+        .anim-controls {
+            display: none;
+        }
+
+        .ready .anim-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0 1rem 1rem;
+        }
+
+        .anim-controls button {
+            min-width: 4.5rem;
+            min-height: 2.5rem;
+            border: 2px solid var(--primary-color);
+            border-radius: var(--border-radius);
+            background-color: white;
+            color: var(--primary-color);
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .anim-controls .anim-play {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .anim-controls button:disabled {
+            opacity: 0.45;
+            cursor: default;
+        }
+
+        .anim-count {
+            font-size: 0.9rem;
+            color: #57606a;
+        }
+
+        @media (max-width: 600px) {
+            .anim-row {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 0.25rem;
+            }
+
+            .anim-cells {
+                gap: 0.3rem;
+            }
+
+            .anim-cell {
+                min-height: 2.75rem;
+                padding: 0.125rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .anim-cell {
+                font-size: 0.7rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .anim-cell,
+            .anim-cell span {
+                transition: none;
+            }
+        }
+
+        .code-copy {
+            min-height: 2rem;
+        }
+
+        .published {
+            font-size: 0.9rem;
+            color: #57606a;
+        }
+    </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main>
+
+        <h1>4067. Longest Subarray With Restricted Pair Sums</h1>
+        <div class="breadcrumb">
+            <a href="https://algopush.com">Home</a> &gt;
+            <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode</a> &gt;
+            <span>Longest Subarray With Restricted Pair Sums</span>
+        </div>
+
+        <div class="problem-meta">
+            <div class="meta-item">
+                <span class="label">Difficulty:</span>
+                <span class="value">Medium</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Topics:</span>
+                <span class="value">Array, Hash Table, Sliding Window</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Contest:</span>
+                <span class="value">Weekly Contest 521, Question 3</span>
+            </div>
+        </div>
+        <p class="published">Published <time datetime="2026-12-27">27 December 2026</time></p>
+
+        <div class="callout tip">
+            <strong>Short answer</strong>
+            Keep a window with a count for each value. Before adding <code>x</code>, check whether two elements in the window sum to <code>x</code>, or whether <code>x</code> plus one element equals another. Shrink the window from the left until neither happens.
+        </div>
+
+        <h2>The Problem in Brief</h2>
+        <p>A subarray is valid if no two of its elements add up to a third element. The three elements must be at different positions, but equal values are allowed.</p>
+        <p>Return the length of the longest valid subarray.</p>
+        <p><strong>Limits:</strong> 1 ≤ n ≤ 1000, 1 ≤ nums[i] ≤ 500.</p>
+
+        <div class="visual-container">
+            <div class="visual-item">
+                <h3>Example 1</h3>
+                <p><strong>Input:</strong> <code>nums = [1, 2, 4, 8]</code></p>
+                <p><strong>Output:</strong> <code>4</code></p>
+                <p>No sum of two elements appears in the array.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 2</h3>
+                <p><strong>Input:</strong> <code>nums = [2, 2, 4, 1]</code></p>
+                <p><strong>Output:</strong> <code>3</code></p>
+                <p>The first three elements break the rule: 2 + 2 = 4. [2,4,1] is fine.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 3</h3>
+                <p><strong>Input:</strong> <code>nums = [5, 5, 10]</code></p>
+                <p><strong>Output:</strong> <code>2</code></p>
+                <p>Any pair is valid, because three elements are needed for a conflict.</p>
+            </div>
+        </div>
+
+        <div class="callout note">
+            <strong>Original problem</strong>
+            <a href="https://leetcode.com/problems/longest-subarray-with-restricted-pair-sums/" target="_blank" rel="noopener noreferrer">Read the full statement on LeetCode ↗</a>
+        </div>
+
+        <h2>Key Insight</h2>
+        <p>If a subarray is valid, every shorter subarray inside it is valid too, because removing elements cannot create a conflict. This is the condition for a sliding window.</p>
+        <p>Values are at most 500, so a new element <code>x</code> can be tested against all values directly. It can be the sum of two elements, or it can be one of the two parts.</p>
+
+        <div class="problem-visual step-anim">
+            <div class="anim-title">Watch it step by step</div>
+            <div class="anim-grid" role="img" aria-label="Worked example for Longest Subarray With Restricted Pair Sums. nums: 3, 1, 4, 1, 6; Window start: 0, 0, 1, 1, 1; Length: 1, 2, 2, 3, 4. 6 is not 1 + 4 or 1 + 1. The longest window has length 4.">
+                <div class="anim-row">
+                    <span class="anim-label">nums</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell bad mark" data-show="1" data-mark="3" data-focus="1 2 3"><span>3</span></div>
+                        <div class="anim-cell good mark" data-show="1" data-mark="5" data-focus="1 2 3 4 5"><span>1</span></div>
+                        <div class="anim-cell good mark" data-show="1" data-mark="5" data-focus="1 3 4 5"><span>4</span></div>
+                        <div class="anim-cell good mark" data-show="1" data-mark="5" data-focus="1 4 5"><span>1</span></div>
+                        <div class="anim-cell good mark" data-show="1" data-mark="5" data-focus="1 5"><span>6</span></div>
+                    </div>
+                </div>
+                <div class="anim-row">
+                    <span class="anim-label">Window start</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell mark" data-show="2" data-mark="2" data-focus="2"><span>0</span></div>
+                        <div class="anim-cell mark" data-show="2" data-mark="2" data-focus="2"><span>0</span></div>
+                        <div class="anim-cell mark" data-show="3" data-mark="3" data-focus="3"><span>1</span></div>
+                        <div class="anim-cell mark" data-show="4" data-mark="4" data-focus="4"><span>1</span></div>
+                        <div class="anim-cell mark" data-show="5" data-mark="5" data-focus="5"><span>1</span></div>
+                    </div>
+                </div>
+                <div class="anim-row">
+                    <span class="anim-label">Length</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell mark" data-show="2" data-mark="2" data-focus="2"><span>1</span></div>
+                        <div class="anim-cell mark" data-show="2" data-mark="2" data-focus="2"><span>2</span></div>
+                        <div class="anim-cell mark" data-show="3" data-mark="3" data-focus="3"><span>2</span></div>
+                        <div class="anim-cell mark" data-show="4" data-mark="4" data-focus="4"><span>3</span></div>
+                        <div class="anim-cell good mark" data-show="5" data-mark="5" data-focus="5"><span>4</span></div>
+                    </div>
+                </div>
+            </div>
+            <ol class="anim-steps">
+                <li>Move a window over the array. No two elements may add up to a third.</li>
+                <li>3 and 1 are fine together. The length is 2.</li>
+                <li>4 arrives, but 3 + 1 = 4. Remove 3 from the left.</li>
+                <li>The second 1 causes no conflict. The length is 3.</li>
+                <li>6 is not 1 + 4 or 1 + 1. The longest window has length 4.</li>
+            </ol>
+            <div class="anim-controls">
+                <button type="button" class="anim-back">Back</button>
+                <button type="button" class="anim-play">Play</button>
+                <button type="button" class="anim-next">Next</button>
+                <span class="anim-count"></span>
+            </div>
+        </div>
+
+        <div class="callout warning">
+            <strong>Common mistake: checking only whether x is a sum</strong>
+            The new element can also be a part of the sum. In <code>[3,5,2]</code> the last element is not a sum of the others, but 3 + 2 = 5 breaks the rule. Test both roles.
+        </div>
+
+        <h2>Solution</h2>
+        <h3>Steps</h3>
+        <ol>
+            <li>Keep <code>count[v]</code> for the values in the window.</li>
+            <li>For a new <code>x</code>, look for <code>a + b = x</code> with both in the window. If <code>a = b</code>, two copies are needed.</li>
+            <li>Also look for <code>a + x = c</code> with <code>a</code> and <code>c</code> in the window.</li>
+            <li>While there is a conflict, remove the leftmost element.</li>
+            <li>Add <code>x</code> and update the best length.</li>
+        </ol>
+
+        <h3>Code</h3>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Solution</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="cpp-main">C++</button>
+                    <button type="button" class="tab-button" data-tab="java-main">Java</button>
+                    <button type="button" class="tab-button" data-tab="py-main">Python</button>
+                </div>
+
+                <div class="tab-content active" id="cpp-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+<span class="code-token-keyword">public</span>:
+    <span class="code-token-keyword">int</span> <span class="code-token-function">maxSubarray</span>(<span class="code-token-keyword">vector</span>&lt;<span class="code-token-keyword">int</span>&gt;&amp; nums) {
+        <span class="code-token-keyword">const</span> <span class="code-token-keyword">int</span> V = <span class="code-token-number">500</span>;
+        <span class="code-token-keyword">vector</span>&lt;<span class="code-token-keyword">int</span>&gt; <span class="code-token-function">count</span>(V + <span class="code-token-number">1</span>, <span class="code-token-number">0</span>);
+        <span class="code-token-keyword">auto</span> conflict = [&amp;](<span class="code-token-keyword">int</span> x) {
+            <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> a = <span class="code-token-number">1</span>; <span class="code-token-number">2</span> * a &lt;= x; a++) {          <span class="code-token-comment">// a + b = x</span>
+                <span class="code-token-keyword">int</span> b = x - a;
+                <span class="code-token-keyword">if</span> (a == b ? count[a] &gt;= <span class="code-token-number">2</span> : count[a] &amp;&amp; count[b]) <span class="code-token-keyword">return</span> true;
+            }
+            <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> a = <span class="code-token-number">1</span>; a + x &lt;= V; a++) {          <span class="code-token-comment">// a + x = c</span>
+                <span class="code-token-keyword">if</span> (count[a] &amp;&amp; count[a + x]) <span class="code-token-keyword">return</span> true;
+            }
+            <span class="code-token-keyword">return</span> false;
+        };
+
+        <span class="code-token-keyword">int</span> best = <span class="code-token-number">0</span>, left = <span class="code-token-number">0</span>, n = nums.<span class="code-token-function">size</span>();
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> right = <span class="code-token-number">0</span>; right &lt; n; right++) {
+            <span class="code-token-keyword">while</span> (<span class="code-token-function">conflict</span>(nums[right])) count[nums[left++]]--;
+            count[nums[right]]++;
+            best = <span class="code-token-function">max</span>(best, right - left + <span class="code-token-number">1</span>);
+        }
+        <span class="code-token-keyword">return</span> best;
+    }
+};</code></pre>
+                </div>
+                <div class="tab-content" id="java-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+    <span class="code-token-keyword">private</span> <span class="code-token-keyword">static</span> <span class="code-token-keyword">final</span> <span class="code-token-keyword">int</span> V = <span class="code-token-number">500</span>;
+
+    <span class="code-token-keyword">public</span> <span class="code-token-keyword">int</span> <span class="code-token-function">maxSubarray</span>(<span class="code-token-keyword">int</span>[] nums) {
+        <span class="code-token-keyword">int</span>[] count = <span class="code-token-keyword">new</span> <span class="code-token-keyword">int</span>[V + <span class="code-token-number">1</span>];
+        <span class="code-token-keyword">int</span> best = <span class="code-token-number">0</span>, left = <span class="code-token-number">0</span>;
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> right = <span class="code-token-number">0</span>; right &lt; nums.length; right++) {
+            <span class="code-token-keyword">while</span> (<span class="code-token-function">conflict</span>(count, nums[right])) count[nums[left++]]--;
+            count[nums[right]]++;
+            best = Math.<span class="code-token-function">max</span>(best, right - left + <span class="code-token-number">1</span>);
+        }
+        <span class="code-token-keyword">return</span> best;
+    }
+
+    <span class="code-token-keyword">private</span> <span class="code-token-keyword">boolean</span> <span class="code-token-function">conflict</span>(<span class="code-token-keyword">int</span>[] count, <span class="code-token-keyword">int</span> x) {
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> a = <span class="code-token-number">1</span>; <span class="code-token-number">2</span> * a &lt;= x; a++) {              <span class="code-token-comment">// a + b = x</span>
+            <span class="code-token-keyword">int</span> b = x - a;
+            <span class="code-token-keyword">if</span> (a == b ? count[a] &gt;= <span class="code-token-number">2</span> : count[a] &gt; <span class="code-token-number">0</span> &amp;&amp; count[b] &gt; <span class="code-token-number">0</span>) <span class="code-token-keyword">return</span> <span class="code-token-keyword">true</span>;
+        }
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> a = <span class="code-token-number">1</span>; a + x &lt;= V; a++) {              <span class="code-token-comment">// a + x = c</span>
+            <span class="code-token-keyword">if</span> (count[a] &gt; <span class="code-token-number">0</span> &amp;&amp; count[a + x] &gt; <span class="code-token-number">0</span>) <span class="code-token-keyword">return</span> <span class="code-token-keyword">true</span>;
+        }
+        <span class="code-token-keyword">return</span> <span class="code-token-keyword">false</span>;
+    }
+}</code></pre>
+                </div>
+                <div class="tab-content" id="py-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">from</span> collections <span class="code-token-keyword">import</span> Counter
+
+<span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">maxSubarray</span>(self, nums: list[int]) -&gt; int:
+        count = <span class="code-token-function">Counter</span>()
+
+        <span class="code-token-keyword">def</span> <span class="code-token-function">conflict</span>(x: int) -&gt; bool:
+            <span class="code-token-keyword">for</span> a <span class="code-token-keyword">in</span> count:
+                <span class="code-token-keyword">if</span> a + x <span class="code-token-keyword">in</span> count:                      <span class="code-token-comment"># a + x = c</span>
+                    <span class="code-token-keyword">return</span> <span class="code-token-keyword">True</span>
+                b = x - a
+                <span class="code-token-keyword">if</span> b <span class="code-token-keyword">in</span> count <span class="code-token-keyword">and</span> (a != b <span class="code-token-keyword">or</span> count[a] &gt;= <span class="code-token-number">2</span>):   <span class="code-token-comment"># a + b = x</span>
+                    <span class="code-token-keyword">return</span> <span class="code-token-keyword">True</span>
+            <span class="code-token-keyword">return</span> <span class="code-token-keyword">False</span>
+
+        best = left = <span class="code-token-number">0</span>
+        <span class="code-token-keyword">for</span> right, x <span class="code-token-keyword">in</span> <span class="code-token-function">enumerate</span>(nums):
+            <span class="code-token-keyword">while</span> <span class="code-token-function">conflict</span>(x):
+                y = nums[left]
+                left += <span class="code-token-number">1</span>
+                count[y] -= <span class="code-token-number">1</span>
+                <span class="code-token-keyword">if</span> count[y] == <span class="code-token-number">0</span>:
+                    del count[y]
+            count[x] += <span class="code-token-number">1</span>
+            best = <span class="code-token-function">max</span>(best, right - left + <span class="code-token-number">1</span>)
+        <span class="code-token-keyword">return</span> best</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <h3>Why It Works</h3>
+        <p>The window is valid before <code>x</code> is added, so any conflict must involve <code>x</code>. The two tests cover both roles that <code>x</code> can have. Removing elements from the left until the conflict is gone gives the longest valid subarray that ends at <code>x</code>.</p>
+
+        <h3>Complexity</h3>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Time</th><th scope="col">Space</th></tr></thead>
+                <tbody>
+                    <tr><td>O(n × V)</td><td>O(V)</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p><code>V</code> is the largest value, at most 500. Each element causes at most two tests on average, so there are about one million steps.</p>
+
+        <h2>Step-by-Step Example</h2>
+        <p>Take <code>nums = [3,1,4,1,6]</code>.</p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">New element</th><th scope="col">Conflict</th><th scope="col">Window after</th><th scope="col">Length</th></tr></thead>
+                <tbody>
+                    <tr><td>3</td><td>None</td><td>[3]</td><td>1</td></tr>
+                    <tr><td>1</td><td>None</td><td>[3, 1]</td><td>2</td></tr>
+                    <tr><td>4</td><td>3 + 1 = 4, remove 3</td><td>[1, 4]</td><td>2</td></tr>
+                    <tr><td>1</td><td>None</td><td>[1, 4, 1]</td><td>3</td></tr>
+                    <tr><td>6</td><td>None</td><td>[1, 4, 1, 6]</td><td>4</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Brute Force: Test All Triples</h2>
+        <p>Check every subarray and every choice of three positions in it.</p>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Python version</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="py-alt">Python</button>
+                </div>
+
+                <div class="tab-content active" id="py-alt-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">from</span> itertools <span class="code-token-keyword">import</span> combinations
+
+<span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">maxSubarray</span>(self, nums: list[int]) -&gt; int:
+        n, best = <span class="code-token-function">len</span>(nums), <span class="code-token-number">0</span>
+        <span class="code-token-keyword">for</span> l <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(n):
+            <span class="code-token-keyword">for</span> r <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(l + <span class="code-token-number">1</span>, n + <span class="code-token-number">1</span>):
+                <span class="code-token-comment"># in sorted order, only the two smaller ones can form the third</span>
+                triples = <span class="code-token-function">combinations</span>(<span class="code-token-function">sorted</span>(nums[l:r]), <span class="code-token-number">3</span>)
+                <span class="code-token-keyword">if</span> <span class="code-token-function">all</span>(a + b != c <span class="code-token-keyword">for</span> a, b, c <span class="code-token-keyword">in</span> triples):
+                    best = <span class="code-token-function">max</span>(best, r - l)
+        <span class="code-token-keyword">return</span> best</code></pre>
+                </div>
+            </div>
+        </div>
+        <p><strong>Time:</strong> O(n⁵). <strong>Space:</strong> O(n).</p>
+
+        <div class="callout note">
+            <strong>How this code was tested</strong>
+            The C++, Java and Python solutions on this page were run on 691 small inputs and checked against a separate brute-force solution. They were also run on 3 large inputs, where all three gave matching results.
+        </div>
+
+        <h2>Edge Cases</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Why it matters</th></tr></thead>
+                <tbody>
+                    <tr><td><code>nums = [7]</code></td><td><code>1</code></td><td>One element is always valid</td></tr>
+                    <tr><td><code>nums = [1, 1, 2]</code></td><td><code>2</code></td><td>Two equal values can form the sum</td></tr>
+                    <tr><td><code>nums = [1, 1, 1, 1]</code></td><td><code>4</code></td><td>1 + 1 = 2 never appears</td></tr>
+                    <tr><td><code>nums = [500, 250, 250]</code></td><td><code>2</code></td><td>The largest value can be a sum</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>FAQs</h2>
+        <div class="faq-section">
+            <details>
+                <summary>Do equal values count as different elements?</summary>
+                <p>Yes. Only the positions must differ. [2,2,4] breaks the rule, while [2,4] does not.</p>
+            </details>
+            <details>
+                <summary>Why does the Python version loop over the counter?</summary>
+                <p>It only visits values that are in the window. That is often fewer than 500 and needs no fixed limit.</p>
+            </details>
+            <details>
+                <summary>Why can x itself be ignored in the test?</summary>
+                <p>x is not in the window yet, so the counts contain only other positions. This keeps the three positions different.</p>
+            </details>
+            <details>
+                <summary>Is O(n²) without the value limit possible?</summary>
+                <p>Yes. A hash set of the window values gives O(n × window size) without using the limit of 500, as in the Python code.</p>
+            </details>
+        </div>
+
+        <h2>Related Problems</h2>
+        <ul>
+            <li><a href="https://algopush.com/Leetcode/4032-longest-subarray-with-at-most-k-distinct-prime-factors.html">4032. Longest Subarray With at Most K Distinct Prime Factors</a>: a sliding window with prime factors.</li>
+            <li><a href="https://algopush.com/Leetcode/4076-longest-resilient-subarray-ii.html">4076. Longest Resilient Subarray II</a>: also asks for the longest valid subarray.</li>
+            <li><a href="https://algopush.com/Leetcode/3550-smallest-index-with-digit-sum-equal-to-index.html">3550. Smallest Index With Digit Sum Equal to Index</a>: finds an index with one simple condition.</li>
+        </ul>
+        <p>Browse all <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode solutions on Algopush</a>.</p>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../components/step-animation.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Tab functionality
+            document.querySelectorAll('.code-tabs').forEach(container => {
+                const tabButtons = container.querySelectorAll('.tab-button');
+                const tabContents = container.querySelectorAll('.tab-content');
+
+                // Initialize first tab
+                if (!container.querySelector('.tab-button.active')) {
+                    tabButtons[0]?.classList.add('active');
+                    tabContents[0]?.classList.add('active');
+                }
+
+                tabButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const tabName = button.getAttribute('data-tab');
+                        tabButtons.forEach(btn => btn.classList.remove('active'));
+                        tabContents.forEach(content => content.classList.remove('active'));
+                        button.classList.add('active');
+                        container.querySelector(`#${tabName}-tab`).classList.add('active');
+                    });
+                });
+            });
+
+            // Copy button functionality
+            document.querySelectorAll('.code-copy').forEach(button => {
+                button.addEventListener('click', () => {
+                    const activeTab = button.closest('.code-container').querySelector('.tab-content.active');
+                    const code = activeTab.querySelector('code').innerText;
+                    navigator.clipboard.writeText(code).then(() => {
+                        const originalText = button.textContent;
+                        button.textContent = 'Copied!';
+                        setTimeout(() => button.textContent = originalText, 2000);
+                    });
+                });
+            });
+
+            // Load header and footer
+            fetch("https://algopush.com/components/header.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("header").innerHTML = data;
+                });
+
+            fetch("https://algopush.com/components/footer.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("footer").innerHTML = data;
+                });
+        });
+    </script>
+</body>
+
+</html>

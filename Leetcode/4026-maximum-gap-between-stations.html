@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeetCode 4026: Maximum Gap Between Stations Solution</title>
+    <meta name="description" content="LeetCode 4026: match every worker as early and as late as possible, then compare neighbours. O(n + m) in C++, Java and Python, explained.">
+    <meta name="author" content="Piyush Kumar, Algopush">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://algopush.com/Leetcode/4026-maximum-gap-between-stations.html">
+
+    <!-- Favicon -->
+    <link rel="icon" href="https://algopush.com/components/favicon.png" type="image/x-icon">
+    <link rel="apple-touch-icon" href="https://algopush.com/components/favicon.png">
+
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="LeetCode 4026: Maximum Gap Between Stations">
+    <meta property="og:description" content="LeetCode 4026: match every worker as early and as late as possible, then compare neighbours. O(n + m) in C++, Java and Python, explained.">
+    <meta property="og:image" content="https://algopush.com/components/logo.png">
+    <meta property="og:image:width" content="750">
+    <meta property="og:image:height" content="300">
+    <meta property="og:url" content="https://algopush.com/Leetcode/4026-maximum-gap-between-stations.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Algopush">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="LeetCode 4026: Maximum Gap Between Stations">
+    <meta name="twitter:description" content="LeetCode 4026: match every worker as early and as late as possible, then compare neighbours. O(n + m) in C++, Java and Python, explained.">
+    <meta name="twitter:image" content="https://algopush.com/components/logo.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "LeetCode 4026: Maximum Gap Between Stations",
+    "description": "LeetCode 4026: match every worker as early and as late as possible, then compare neighbours. O(n + m) in C++, Java and Python, explained.",
+    "url": "https://algopush.com/Leetcode/4026-maximum-gap-between-stations.html",
+    "mainEntityOfPage": "https://algopush.com/Leetcode/4026-maximum-gap-between-stations.html",
+    "datePublished": "2026-12-27",
+    "dateModified": "2026-12-27",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Piyush Kumar",
+      "url": "https://algopush.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Algopush",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://algopush.com/components/logo.png"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://algopush.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "LeetCode",
+        "item": "https://algopush.com/Leetcode/leetcode.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Maximum Gap Between Stations",
+        "item": "https://algopush.com/Leetcode/4026-maximum-gap-between-stations.html"
+      }
+    ]
+  }
+]
+    </script>
+
+    <style>
+        :root {
+            --primary-color: #102c41;
+            --secondary-color: #196391;
+            --accent-color: #102c41;
+            --meta-color: #b84504;
+            --light-bg: #f5f9fc;
+            --highlight-color: #f5f9fc;
+            --text-color: black;
+            --light-text: #7f8c8d;
+            --border-radius: 0.375rem;
+            --box-shadow: 0 0.25rem 0.375rem rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --callout-tip: #e8f8f5;
+            --callout-note: #eaf2f8;
+            --callout-warning: #fef5e7;
+            --callout-danger: #ffebee;
+            --callout-tip-border: #1abc9c;
+            --callout-note-border: #3498db;
+            --callout-warning-border: #f39c12;
+            --callout-danger-border: #f44336;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        main {
+            max-width: 920px;
+            margin: 2rem auto;
+            padding: clamp(1rem, 5vw, 2rem);
+            background: #fff;
+            box-shadow: var(--box-shadow);
+            border-radius: var(--border-radius);
+        }
+
+        .problem-visual {
+            max-width: 100%;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
+            border-left: 0.25rem solid var(--accent-color);
+            padding-left: 0.8rem;
+            margin-top: 2.5rem;
+        }
+
+        h3 {
+            font-size: clamp(1.1rem, 3.5vw, 1.3rem);
+            color: var(--secondary-color);
+            margin-top: 1.8rem;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #ddd;
+            margin: 2rem 0;
+        }
+
+        pre {
+            background: #f8f9fa;
+            padding: 1.2rem;
+            border-radius: var(--border-radius);
+            overflow-x: auto;
+            border-left: 0.25rem solid var(--accent-color);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 1rem 0;
+        }
+
+        code {
+            font-family: monospace;
+            color: #2c3e50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            padding: 0.8rem;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 500;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .code-container {
+            position: relative;
+            margin: 1rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .code-header {
+            background: var(--primary-color);
+            padding: 0.5rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .code-filename {
+            font-weight: 600;
+        }
+
+        .code-copy {
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            padding: 0.25rem 0.75rem;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .code-copy:hover {
+            background: var(--highlight-color);
+        }
+
+        .code-token-keyword {
+            color: #b31d28;
+        }
+
+        .code-token-function {
+            color: #6f42c1;
+        }
+
+        .code-token-comment {
+            color: #57606a;
+            font-style: italic;
+        }
+
+        .code-token-string {
+            color: #032f62;
+        }
+
+        .code-token-number {
+            color: #005cc5;
+        }
+
+        .code-tabs {
+            margin: 0.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .tab-buttons {
+            display: flex;
+            background: #eaecee;
+            border-bottom: 1px solid #ddd;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab-button {
+            padding: 0.7rem 1.2rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-color);
+            transition: var(--transition);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .tab-button.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tab-button:hover:not(.active) {
+            background: #d5dbdb;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .faq-section {
+            margin: 2rem 0;
+        }
+
+        .faq-section details {
+            margin: 0.8rem 0;
+            padding: 0.1rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            background: white;
+            transition: var(--transition);
+        }
+
+        .faq-section details[open] {
+            border-color: var(--accent-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            background: #f9f9f9;
+        }
+
+        .faq-section summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary-color);
+            padding: 0.8rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .faq-section summary:hover {
+            color: var(--accent-color);
+            background: #f5f5f5;
+        }
+
+        .faq-section p {
+            margin-top: 1rem;
+            padding: 0 1rem 1rem;
+        }
+
+        .breadcrumb {
+            padding: 0.8rem 1rem;
+            background: linear-gradient(to right, #f5f5f5, white);
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--secondary-color);
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .problem-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: var(--border-radius);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .meta-item .label {
+            font-weight: 600;
+            color: var(--meta-color);
+        }
+
+        .callout {
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            border-left: 0.25rem solid;
+        }
+
+        .callout.tip {
+            background-color: var(--callout-tip);
+            border-color: var(--callout-tip-border);
+        }
+
+        .callout.note {
+            background-color: var(--callout-note);
+            border-color: var(--callout-note-border);
+        }
+
+        .callout.warning {
+            background-color: var(--callout-warning);
+            border-color: var(--callout-warning-border);
+        }
+
+        .callout.danger {
+            background-color: var(--callout-danger);
+            border-color: var(--callout-danger-border);
+        }
+
+        .callout strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .visual-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .visual-item {
+            flex: 1 1 clamp(280px, 30vw, 350px);
+            min-width: min(280px, 100%);
+            padding: clamp(0.75rem, 2vw, 1rem);
+            border-radius: var(--border-radius);
+            background: #f8f9fa;
+            box-shadow: var(--box-shadow);
+            box-sizing: border-box;
+        }
+
+        .visual-item h4 {
+            color: var(--secondary-color);
+            margin-top: 0;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+
+            .visual-container {
+                flex-direction: column;
+            }
+
+            .visual-item {
+                flex: 1 1 100%;
+                min-width: 100%;
+            }
+
+            .problem-meta {
+                flex-direction: column;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+            main {
+                padding: 1rem;
+            }
+
+            pre {
+                padding: 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .tab-button {
+                padding: 0.6rem;
+                font-size: 0.9rem;
+            }
+
+            .code-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .code-copy {
+                margin-top: 0.5rem;
+            }
+
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        .table-wrap table {
+            margin: 0;
+        }
+
+        main p a,
+        main li a {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        code {
+            overflow-wrap: anywhere;
+        }
+
+        pre code {
+            overflow-wrap: normal;
+        }
+
+        .step-anim {
+            background-color: var(--light-bg);
+            text-align: left;
+        }
+
+        .anim-title {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.75rem 1rem;
+            font-weight: 600;
+        }
+
+        .anim-grid {
+            padding: 1rem;
+        }
+
+        .anim-row {
+            display: grid;
+            grid-template-columns: 8rem minmax(0, 1fr);
+            gap: 0.5rem;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .anim-label {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .anim-cells {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: minmax(0, 1fr);
+            gap: 0.5rem;
+        }
+
+        .anim-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 3rem;
+            padding: 0.25rem;
+            background-color: white;
+            border: 2px solid #b9c7d2;
+            border-radius: var(--border-radius);
+            color: var(--primary-color);
+            font-weight: 600;
+            line-height: 1.2;
+            text-align: center;
+            transition: background-color 0.4s, border-color 0.4s, box-shadow 0.4s, transform 0.4s;
+        }
+
+        .anim-cell span {
+            transition: opacity 0.4s, transform 0.4s;
+        }
+
+        .anim-cell.good.mark {
+            background-color: #d5f5ea;
+            border-color: #0e8a6d;
+        }
+
+        .anim-cell.bad.mark {
+            background-color: #ffe3e3;
+            border-color: #c62828;
+        }
+
+        .anim-cell.focus {
+            box-shadow: 0 0 0 3px #f39c12;
+            transform: translateY(-3px);
+        }
+
+        .anim-cell.wait {
+            border-style: dashed;
+        }
+
+        .anim-cell.wait span {
+            opacity: 0;
+            transform: scale(0.4);
+        }
+
+        .anim-steps {
+            margin: 0;
+            padding: 0 1rem 1rem 2.5rem;
+        }
+
+        .ready .anim-steps {
+            display: grid;
+            list-style: none;
+            padding-left: 1rem;
+        }
+
+        .ready .anim-steps li {
+            grid-area: 1 / 1;
+            margin: 0;
+            visibility: hidden;
+        }
+
+        .ready .anim-steps li.now {
+            visibility: visible;
+        }
+
+        .anim-controls {
+            display: none;
+        }
+
+        .ready .anim-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0 1rem 1rem;
+        }
+
+        .anim-controls button {
+            min-width: 4.5rem;
+            min-height: 2.5rem;
+            border: 2px solid var(--primary-color);
+            border-radius: var(--border-radius);
+            background-color: white;
+            color: var(--primary-color);
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .anim-controls .anim-play {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .anim-controls button:disabled {
+            opacity: 0.45;
+            cursor: default;
+        }
+
+        .anim-count {
+            font-size: 0.9rem;
+            color: #57606a;
+        }
+
+        @media (max-width: 600px) {
+            .anim-row {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 0.25rem;
+            }
+
+            .anim-cells {
+                gap: 0.3rem;
+            }
+
+            .anim-cell {
+                min-height: 2.75rem;
+                padding: 0.125rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .anim-cell {
+                font-size: 0.7rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .anim-cell,
+            .anim-cell span {
+                transition: none;
+            }
+        }
+
+        .code-copy {
+            min-height: 2rem;
+        }
+
+        .published {
+            font-size: 0.9rem;
+            color: #57606a;
+        }
+    </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main>
+
+        <h1>4026. Maximum Gap Between Stations</h1>
+        <div class="breadcrumb">
+            <a href="https://algopush.com">Home</a> &gt;
+            <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode</a> &gt;
+            <span>Maximum Gap Between Stations</span>
+        </div>
+
+        <div class="problem-meta">
+            <div class="meta-item">
+                <span class="label">Difficulty:</span>
+                <span class="value">Medium</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Topics:</span>
+                <span class="value">Greedy, Two Pointers, String</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Contest:</span>
+                <span class="value">Weekly Contest 515, Question 3</span>
+            </div>
+        </div>
+        <p class="published">Published <time datetime="2026-12-27">27 December 2026</time></p>
+
+        <div class="callout tip">
+            <strong>Short answer</strong>
+            Compute the earliest possible station <code>first[i]</code> with a greedy pass from the left and the latest possible one <code>last[i]</code> from the right. The answer is the maximum of <code>last[i] - first[i - 1]</code>.
+        </div>
+
+        <h2>The Problem in Brief</h2>
+        <p>Worker <code>i</code> must go to a station with the same letter, and later workers must go to stations further right. A valid assignment always exists.</p>
+        <p>The gap of an assignment is the largest distance between the stations of two neighbouring workers. Return the largest gap that any assignment can have.</p>
+        <p><strong>Limits:</strong> 1 ≤ n ≤ m ≤ 10<sup>5</sup>, lowercase letters.</p>
+
+        <div class="visual-container">
+            <div class="visual-item">
+                <h3>Example 1</h3>
+                <p><strong>Input:</strong> <code>skill = "ab", station = "aabb"</code></p>
+                <p><strong>Output:</strong> <code>3</code></p>
+                <p>Use the first a and the last b.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 2</h3>
+                <p><strong>Input:</strong> <code>skill = "a", station = "ba"</code></p>
+                <p><strong>Output:</strong> <code>0</code></p>
+                <p>With one worker there is no pair.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 3</h3>
+                <p><strong>Input:</strong> <code>skill = "abc", station = "abcabc"</code></p>
+                <p><strong>Output:</strong> <code>4</code></p>
+                <p>a at 0, then b at 4 and c at 5.</p>
+            </div>
+        </div>
+
+        <div class="callout note">
+            <strong>Original problem</strong>
+            <a href="https://leetcode.com/problems/maximum-gap-between-stations/" target="_blank" rel="noopener noreferrer">Read the full statement on LeetCode ↗</a>
+        </div>
+
+        <h2>Key Insight</h2>
+        <p>The gap of an assignment is decided by one pair of neighbours. So we can choose the pair first and make only its distance as large as possible.</p>
+        <p>For the pair <code>i - 1</code> and <code>i</code>, the workers before should be as far left as possible and the workers after as far right as possible. These two choices do not disturb each other.</p>
+
+        <div class="problem-visual step-anim">
+            <div class="anim-title">Watch it step by step</div>
+            <div class="anim-grid" role="img" aria-label="Worked example for Maximum Gap Between Stations. Station: x, x, y, z, y, x; Earliest: x, blank, y, blank, blank, x; Latest: blank, x, blank, blank, y, x; Best pair: x, blank, blank, blank, y, blank. For workers 1 and 2 the distance is only 5 – 2 = 3. The answer is 4.">
+                <div class="anim-row">
+                    <span class="anim-label">Station</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1"><span>x</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1"><span>x</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1"><span>y</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1"><span>z</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1"><span>y</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1"><span>x</span></div>
+                    </div>
+                </div>
+                <div class="anim-row">
+                    <span class="anim-label">Earliest</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell good mark" data-show="2" data-mark="2" data-focus="2 4"><span>x</span></div>
+                        <div class="anim-cell mark" data-show="2" data-mark="2" data-focus="2"><span></span></div>
+                        <div class="anim-cell good mark" data-show="2" data-mark="2" data-focus="2 5"><span>y</span></div>
+                        <div class="anim-cell mark" data-show="2" data-mark="2" data-focus="2"><span></span></div>
+                        <div class="anim-cell mark" data-show="2" data-mark="2" data-focus="2"><span></span></div>
+                        <div class="anim-cell good mark" data-show="2" data-mark="2" data-focus="2"><span>x</span></div>
+                    </div>
+                </div>
+                <div class="anim-row">
+                    <span class="anim-label">Latest</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell mark" data-show="3" data-mark="3" data-focus="3"><span></span></div>
+                        <div class="anim-cell good mark" data-show="3" data-mark="3" data-focus="3"><span>x</span></div>
+                        <div class="anim-cell mark" data-show="3" data-mark="3" data-focus="3"><span></span></div>
+                        <div class="anim-cell mark" data-show="3" data-mark="3" data-focus="3"><span></span></div>
+                        <div class="anim-cell good mark" data-show="3" data-mark="3" data-focus="3 4"><span>y</span></div>
+                        <div class="anim-cell good mark" data-show="3" data-mark="3" data-focus="3 5"><span>x</span></div>
+                    </div>
+                </div>
+                <div class="anim-row">
+                    <span class="anim-label">Best pair</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell good mark" data-show="4" data-mark="4" data-focus="4"><span>x</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="1" data-focus=""><span></span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="1" data-focus=""><span></span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="1" data-focus=""><span></span></div>
+                        <div class="anim-cell good mark" data-show="4" data-mark="4" data-focus="4"><span>y</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="1" data-focus=""><span></span></div>
+                    </div>
+                </div>
+            </div>
+            <ol class="anim-steps">
+                <li>The workers need x, y, x in this order.</li>
+                <li>From the left, the earliest stations are 0, 2 and 5.</li>
+                <li>From the right, the latest stations are 5, 4 and 1.</li>
+                <li>Worker 0 at station 0 and worker 1 at station 4 are 4 apart.</li>
+                <li>For workers 1 and 2 the distance is only 5 – 2 = 3. The answer is 4.</li>
+            </ol>
+            <div class="anim-controls">
+                <button type="button" class="anim-back">Back</button>
+                <button type="button" class="anim-play">Play</button>
+                <button type="button" class="anim-next">Next</button>
+                <span class="anim-count"></span>
+            </div>
+        </div>
+
+        <div class="callout warning">
+            <strong>Common mistake: comparing first[i] with last[i]</strong>
+            That is the freedom of a single worker, not the distance between two workers. Compare the latest station of worker <code>i</code> with the earliest station of worker <code>i - 1</code>.
+        </div>
+
+        <h2>Solution</h2>
+        <h3>Steps</h3>
+        <ol>
+            <li>From left to right, give each worker the first matching station that is still free. Store it in <code>first</code>.</li>
+            <li>From right to left, give each worker the last matching station. Store it in <code>last</code>.</li>
+            <li>For each <code>i</code> from 1 to <code>n - 1</code>, calculate <code>last[i] - first[i - 1]</code>.</li>
+            <li>Return the maximum, or 0 for a single worker.</li>
+        </ol>
+
+        <h3>Code</h3>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Solution</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="cpp-main">C++</button>
+                    <button type="button" class="tab-button" data-tab="java-main">Java</button>
+                    <button type="button" class="tab-button" data-tab="py-main">Python</button>
+                </div>
+
+                <div class="tab-content active" id="cpp-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+<span class="code-token-keyword">public</span>:
+    <span class="code-token-keyword">int</span> <span class="code-token-function">maximumGap</span>(<span class="code-token-keyword">string</span> skill, <span class="code-token-keyword">string</span> station) {
+        <span class="code-token-keyword">int</span> n = skill.<span class="code-token-function">size</span>();
+        <span class="code-token-keyword">vector</span>&lt;<span class="code-token-keyword">int</span>&gt; <span class="code-token-function">first</span>(n);
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> i = <span class="code-token-number">0</span>, j = <span class="code-token-number">0</span>; i &lt; n; j++) {
+            <span class="code-token-keyword">if</span> (station[j] == skill[i]) first[i++] = j;      <span class="code-token-comment">// earliest station</span>
+        }
+
+        <span class="code-token-keyword">int</span> best = <span class="code-token-number">0</span>;
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> i = n - <span class="code-token-number">1</span>, j = station.<span class="code-token-function">size</span>() - <span class="code-token-number">1</span>; i &gt; <span class="code-token-number">0</span>; j--) {
+            <span class="code-token-keyword">if</span> (station[j] != skill[i]) <span class="code-token-keyword">continue</span>;
+            best = <span class="code-token-function">max</span>(best, j - first[i - <span class="code-token-number">1</span>]);              <span class="code-token-comment">// j is the latest station</span>
+            i--;
+        }
+        <span class="code-token-keyword">return</span> best;
+    }
+};</code></pre>
+                </div>
+                <div class="tab-content" id="java-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+    <span class="code-token-keyword">public</span> <span class="code-token-keyword">int</span> <span class="code-token-function">maximumGap</span>(String skill, String station) {
+        <span class="code-token-keyword">int</span> n = skill.<span class="code-token-function">length</span>();
+        <span class="code-token-keyword">int</span>[] first = <span class="code-token-keyword">new</span> <span class="code-token-keyword">int</span>[n];
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> i = <span class="code-token-number">0</span>, j = <span class="code-token-number">0</span>; i &lt; n; j++) {
+            <span class="code-token-keyword">if</span> (station.<span class="code-token-function">charAt</span>(j) == skill.<span class="code-token-function">charAt</span>(i)) first[i++] = j;   <span class="code-token-comment">// earliest station</span>
+        }
+
+        <span class="code-token-keyword">int</span> best = <span class="code-token-number">0</span>;
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> i = n - <span class="code-token-number">1</span>, j = station.<span class="code-token-function">length</span>() - <span class="code-token-number">1</span>; i &gt; <span class="code-token-number">0</span>; j--) {
+            <span class="code-token-keyword">if</span> (station.<span class="code-token-function">charAt</span>(j) != skill.<span class="code-token-function">charAt</span>(i)) <span class="code-token-keyword">continue</span>;
+            best = Math.<span class="code-token-function">max</span>(best, j - first[i - <span class="code-token-number">1</span>]);                    <span class="code-token-comment">// j is the latest station</span>
+            i--;
+        }
+        <span class="code-token-keyword">return</span> best;
+    }
+}</code></pre>
+                </div>
+                <div class="tab-content" id="py-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">maximumGap</span>(self, skill: str, station: str) -&gt; int:
+        first, j = [], -<span class="code-token-number">1</span>
+        <span class="code-token-keyword">for</span> c <span class="code-token-keyword">in</span> skill:
+            j = station.<span class="code-token-function">index</span>(c, j + <span class="code-token-number">1</span>)              <span class="code-token-comment"># earliest station</span>
+            first.<span class="code-token-function">append</span>(j)
+
+        best, j = <span class="code-token-number">0</span>, <span class="code-token-function">len</span>(station)
+        <span class="code-token-keyword">for</span> i <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(<span class="code-token-function">len</span>(skill) - <span class="code-token-number">1</span>, <span class="code-token-number">0</span>, -<span class="code-token-number">1</span>):
+            j = station.<span class="code-token-function">rindex</span>(skill[i], <span class="code-token-number">0</span>, j)       <span class="code-token-comment"># latest station</span>
+            best = <span class="code-token-function">max</span>(best, j - first[i - <span class="code-token-number">1</span>])
+        <span class="code-token-keyword">return</span> best</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <h3>Why It Works</h3>
+        <p>No valid assignment puts worker <code>i - 1</code> before <code>first[i - 1]</code> or worker <code>i</code> after <code>last[i]</code>, so the distance cannot be larger. It can be reached: use <code>first</code> for workers up to <code>i - 1</code> and <code>last</code> from <code>i</code> on. Since <code>first[i - 1] &lt; first[i] ≤ last[i]</code>, the order is still correct.</p>
+
+        <h3>Complexity</h3>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Time</th><th scope="col">Space</th></tr></thead>
+                <tbody>
+                    <tr><td>O(n + m)</td><td>O(n)</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>Only the earliest positions must be stored. The latest ones can be found in the final loop.</p>
+
+        <h2>Step-by-Step Example</h2>
+        <p>Take <code>skill = "xyx"</code> and <code>station = "xxyzyx"</code>.</p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Worker</th><th scope="col">Skill</th><th scope="col">first</th><th scope="col">last</th><th scope="col">last[i] - first[i - 1]</th></tr></thead>
+                <tbody>
+                    <tr><td>0</td><td>x</td><td>0</td><td>1</td><td>-</td></tr>
+                    <tr><td>1</td><td>y</td><td>2</td><td>4</td><td>4 - 0 = 4</td></tr>
+                    <tr><td>2</td><td>x</td><td>5</td><td>5</td><td>5 - 2 = 3</td></tr>
+                    <tr><td>Answer</td><td></td><td></td><td></td><td>4</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Brute Force: Test All Assignments</h2>
+        <p>Choose every increasing set of stations and keep the valid ones.</p>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Python version</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="py-alt">Python</button>
+                </div>
+
+                <div class="tab-content active" id="py-alt-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">from</span> itertools <span class="code-token-keyword">import</span> combinations
+
+<span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">maximumGap</span>(self, skill: str, station: str) -&gt; int:
+        best = <span class="code-token-number">0</span>
+        <span class="code-token-keyword">for</span> chosen <span class="code-token-keyword">in</span> <span class="code-token-function">combinations</span>(<span class="code-token-function">range</span>(<span class="code-token-function">len</span>(station)), <span class="code-token-function">len</span>(skill)):
+            <span class="code-token-keyword">if</span> <span class="code-token-function">all</span>(station[j] == c <span class="code-token-keyword">for</span> j, c <span class="code-token-keyword">in</span> <span class="code-token-function">zip</span>(chosen, skill)):
+                gaps = [b - a <span class="code-token-keyword">for</span> a, b <span class="code-token-keyword">in</span> <span class="code-token-function">zip</span>(chosen, chosen[<span class="code-token-number">1</span>:])]
+                best = <span class="code-token-function">max</span>(best, <span class="code-token-function">max</span>(gaps, default=<span class="code-token-number">0</span>))
+        <span class="code-token-keyword">return</span> best</code></pre>
+                </div>
+            </div>
+        </div>
+        <p><strong>Time:</strong> O(C(m, n) × n). <strong>Space:</strong> O(n).</p>
+
+        <div class="callout note">
+            <strong>How this code was tested</strong>
+            The C++, Java and Python solutions on this page were run on 971 small inputs and checked against a separate brute-force solution. They were also run on 2 large inputs, where all three gave matching results.
+        </div>
+
+        <h2>Edge Cases</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Why it matters</th></tr></thead>
+                <tbody>
+                    <tr><td><code>skill = "abc", station = "abc"</code></td><td><code>1</code></td><td>Only one assignment exists</td></tr>
+                    <tr><td><code>skill = "zz", station = "zaaz"</code></td><td><code>3</code></td><td>The same letter twice</td></tr>
+                    <tr><td><code>skill = "q", station = "qqqq"</code></td><td><code>0</code></td><td>A single worker always gives 0</td></tr>
+                    <tr><td><code>skill = "ab", station = "ab"</code></td><td><code>1</code></td><td>Neighbouring stations have distance 1</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>FAQs</h2>
+        <div class="faq-section">
+            <details>
+                <summary>Is this the same as matching a subsequence?</summary>
+                <p>Yes. A valid assignment is a way to find <code>skill</code> as a subsequence of <code>station</code>. The first pass is the usual greedy subsequence test.</p>
+            </details>
+            <details>
+                <summary>Why is first[i] never larger than last[i]?</summary>
+                <p>A valid assignment exists. Every valid assignment uses a station between these two for worker i.</p>
+            </details>
+            <details>
+                <summary>Can both workers of the best pair move freely?</summary>
+                <p>They can move, but only outwards. That is exactly what the earliest and the latest positions describe.</p>
+            </details>
+            <details>
+                <summary>What does the answer mean in the walkthrough?</summary>
+                <p>Assign the stations 0, 4 and 5. The distances are 4 and 1, so the gap is 4.</p>
+            </details>
+        </div>
+
+        <h2>Related Problems</h2>
+        <ul>
+            <li><a href="https://algopush.com/Leetcode/3983-subsequence-after-one-replacement.html">3983. Subsequence After One Replacement</a>: matches a subsequence with one change.</li>
+            <li><a href="https://algopush.com/Leetcode/4025-minimize-the-maximum-waiting-time-at-synchronized-traffic-lights.html">4025. Minimize the Maximum Waiting Time at Synchronized Traffic Lights</a>: assigns cars to traffic lights.</li>
+            <li><a href="https://algopush.com/Leetcode/3979-maximum-valid-pair-sum.html">3979. Maximum Valid Pair Sum</a>: finds the best pair with a minimum distance.</li>
+        </ul>
+        <p>Browse all <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode solutions on Algopush</a>.</p>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../components/step-animation.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Tab functionality
+            document.querySelectorAll('.code-tabs').forEach(container => {
+                const tabButtons = container.querySelectorAll('.tab-button');
+                const tabContents = container.querySelectorAll('.tab-content');
+
+                // Initialize first tab
+                if (!container.querySelector('.tab-button.active')) {
+                    tabButtons[0]?.classList.add('active');
+                    tabContents[0]?.classList.add('active');
+                }
+
+                tabButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const tabName = button.getAttribute('data-tab');
+                        tabButtons.forEach(btn => btn.classList.remove('active'));
+                        tabContents.forEach(content => content.classList.remove('active'));
+                        button.classList.add('active');
+                        container.querySelector(`#${tabName}-tab`).classList.add('active');
+                    });
+                });
+            });
+
+            // Copy button functionality
+            document.querySelectorAll('.code-copy').forEach(button => {
+                button.addEventListener('click', () => {
+                    const activeTab = button.closest('.code-container').querySelector('.tab-content.active');
+                    const code = activeTab.querySelector('code').innerText;
+                    navigator.clipboard.writeText(code).then(() => {
+                        const originalText = button.textContent;
+                        button.textContent = 'Copied!';
+                        setTimeout(() => button.textContent = originalText, 2000);
+                    });
+                });
+            });
+
+            // Load header and footer
+            fetch("https://algopush.com/components/header.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("header").innerHTML = data;
+                });
+
+            fetch("https://algopush.com/components/footer.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("footer").innerHTML = data;
+                });
+        });
+    </script>
+</body>
+
+</html>

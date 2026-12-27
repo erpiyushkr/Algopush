@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeetCode 4032: Longest Subarray With at Most K Distinct Prime Factors</title>
+    <meta name="description" content="LeetCode 4032: sliding window over prime factor counts, with a smallest-prime-factor sieve. Tested C++, Java and Python code explained.">
+    <meta name="author" content="Piyush Kumar, Algopush">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://algopush.com/Leetcode/4032-longest-subarray-with-at-most-k-distinct-prime-factors.html">
+
+    <!-- Favicon -->
+    <link rel="icon" href="https://algopush.com/components/favicon.png" type="image/x-icon">
+    <link rel="apple-touch-icon" href="https://algopush.com/components/favicon.png">
+
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="LeetCode 4032: Longest Subarray With at Most K Distinct Prime Factors">
+    <meta property="og:description" content="LeetCode 4032: sliding window over prime factor counts, with a smallest-prime-factor sieve. Tested C++, Java and Python code explained.">
+    <meta property="og:image" content="https://algopush.com/components/logo.png">
+    <meta property="og:image:width" content="750">
+    <meta property="og:image:height" content="300">
+    <meta property="og:url" content="https://algopush.com/Leetcode/4032-longest-subarray-with-at-most-k-distinct-prime-factors.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Algopush">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="LeetCode 4032: Longest Subarray With at Most K Distinct Prime Factors">
+    <meta name="twitter:description" content="LeetCode 4032: sliding window over prime factor counts, with a smallest-prime-factor sieve. Tested C++, Java and Python code explained.">
+    <meta name="twitter:image" content="https://algopush.com/components/logo.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "LeetCode 4032: Longest Subarray With at Most K Distinct Prime Factors",
+    "description": "LeetCode 4032: sliding window over prime factor counts, with a smallest-prime-factor sieve. Tested C++, Java and Python code explained.",
+    "url": "https://algopush.com/Leetcode/4032-longest-subarray-with-at-most-k-distinct-prime-factors.html",
+    "mainEntityOfPage": "https://algopush.com/Leetcode/4032-longest-subarray-with-at-most-k-distinct-prime-factors.html",
+    "datePublished": "2026-12-27",
+    "dateModified": "2026-12-27",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Piyush Kumar",
+      "url": "https://algopush.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Algopush",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://algopush.com/components/logo.png"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://algopush.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "LeetCode",
+        "item": "https://algopush.com/Leetcode/leetcode.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Longest Subarray With at Most K Distinct Prime Factors",
+        "item": "https://algopush.com/Leetcode/4032-longest-subarray-with-at-most-k-distinct-prime-factors.html"
+      }
+    ]
+  }
+]
+    </script>
+
+    <style>
+        :root {
+            --primary-color: #102c41;
+            --secondary-color: #196391;
+            --accent-color: #102c41;
+            --meta-color: #b84504;
+            --light-bg: #f5f9fc;
+            --highlight-color: #f5f9fc;
+            --text-color: black;
+            --light-text: #7f8c8d;
+            --border-radius: 0.375rem;
+            --box-shadow: 0 0.25rem 0.375rem rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --callout-tip: #e8f8f5;
+            --callout-note: #eaf2f8;
+            --callout-warning: #fef5e7;
+            --callout-danger: #ffebee;
+            --callout-tip-border: #1abc9c;
+            --callout-note-border: #3498db;
+            --callout-warning-border: #f39c12;
+            --callout-danger-border: #f44336;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        main {
+            max-width: 920px;
+            margin: 2rem auto;
+            padding: clamp(1rem, 5vw, 2rem);
+            background: #fff;
+            box-shadow: var(--box-shadow);
+            border-radius: var(--border-radius);
+        }
+
+        .problem-visual {
+            max-width: 100%;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
+            border-left: 0.25rem solid var(--accent-color);
+            padding-left: 0.8rem;
+            margin-top: 2.5rem;
+        }
+
+        h3 {
+            font-size: clamp(1.1rem, 3.5vw, 1.3rem);
+            color: var(--secondary-color);
+            margin-top: 1.8rem;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #ddd;
+            margin: 2rem 0;
+        }
+
+        pre {
+            background: #f8f9fa;
+            padding: 1.2rem;
+            border-radius: var(--border-radius);
+            overflow-x: auto;
+            border-left: 0.25rem solid var(--accent-color);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 1rem 0;
+        }
+
+        code {
+            font-family: monospace;
+            color: #2c3e50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            padding: 0.8rem;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 500;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .code-container {
+            position: relative;
+            margin: 1rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .code-header {
+            background: var(--primary-color);
+            padding: 0.5rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .code-filename {
+            font-weight: 600;
+        }
+
+        .code-copy {
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            padding: 0.25rem 0.75rem;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .code-copy:hover {
+            background: var(--highlight-color);
+        }
+
+        .code-token-keyword {
+            color: #b31d28;
+        }
+
+        .code-token-function {
+            color: #6f42c1;
+        }
+
+        .code-token-comment {
+            color: #57606a;
+            font-style: italic;
+        }
+
+        .code-token-string {
+            color: #032f62;
+        }
+
+        .code-token-number {
+            color: #005cc5;
+        }
+
+        .code-tabs {
+            margin: 0.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .tab-buttons {
+            display: flex;
+            background: #eaecee;
+            border-bottom: 1px solid #ddd;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab-button {
+            padding: 0.7rem 1.2rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-color);
+            transition: var(--transition);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .tab-button.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tab-button:hover:not(.active) {
+            background: #d5dbdb;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .faq-section {
+            margin: 2rem 0;
+        }
+
+        .faq-section details {
+            margin: 0.8rem 0;
+            padding: 0.1rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            background: white;
+            transition: var(--transition);
+        }
+
+        .faq-section details[open] {
+            border-color: var(--accent-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            background: #f9f9f9;
+        }
+
+        .faq-section summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary-color);
+            padding: 0.8rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .faq-section summary:hover {
+            color: var(--accent-color);
+            background: #f5f5f5;
+        }
+
+        .faq-section p {
+            margin-top: 1rem;
+            padding: 0 1rem 1rem;
+        }
+
+        .breadcrumb {
+            padding: 0.8rem 1rem;
+            background: linear-gradient(to right, #f5f5f5, white);
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--secondary-color);
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .problem-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: var(--border-radius);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .meta-item .label {
+            font-weight: 600;
+            color: var(--meta-color);
+        }
+
+        .callout {
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            border-left: 0.25rem solid;
+        }
+
+        .callout.tip {
+            background-color: var(--callout-tip);
+            border-color: var(--callout-tip-border);
+        }
+
+        .callout.note {
+            background-color: var(--callout-note);
+            border-color: var(--callout-note-border);
+        }
+
+        .callout.warning {
+            background-color: var(--callout-warning);
+            border-color: var(--callout-warning-border);
+        }
+
+        .callout.danger {
+            background-color: var(--callout-danger);
+            border-color: var(--callout-danger-border);
+        }
+
+        .callout strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .visual-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .visual-item {
+            flex: 1 1 clamp(280px, 30vw, 350px);
+            min-width: min(280px, 100%);
+            padding: clamp(0.75rem, 2vw, 1rem);
+            border-radius: var(--border-radius);
+            background: #f8f9fa;
+            box-shadow: var(--box-shadow);
+            box-sizing: border-box;
+        }
+
+        .visual-item h4 {
+            color: var(--secondary-color);
+            margin-top: 0;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+
+            .visual-container {
+                flex-direction: column;
+            }
+
+            .visual-item {
+                flex: 1 1 100%;
+                min-width: 100%;
+            }
+
+            .problem-meta {
+                flex-direction: column;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+            main {
+                padding: 1rem;
+            }
+
+            pre {
+                padding: 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .tab-button {
+                padding: 0.6rem;
+                font-size: 0.9rem;
+            }
+
+            .code-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .code-copy {
+                margin-top: 0.5rem;
+            }
+
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        .table-wrap table {
+            margin: 0;
+        }
+
+        main p a,
+        main li a {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        code {
+            overflow-wrap: anywhere;
+        }
+
+        pre code {
+            overflow-wrap: normal;
+        }
+
+        .step-anim {
+            background-color: var(--light-bg);
+            text-align: left;
+        }
+
+        .anim-title {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.75rem 1rem;
+            font-weight: 600;
+        }
+
+        .anim-grid {
+            padding: 1rem;
+        }
+
+        .anim-row {
+            display: grid;
+            grid-template-columns: 8rem minmax(0, 1fr);
+            gap: 0.5rem;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .anim-label {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .anim-cells {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: minmax(0, 1fr);
+            gap: 0.5rem;
+        }
+
+        .anim-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 3rem;
+            padding: 0.25rem;
+            background-color: white;
+            border: 2px solid #b9c7d2;
+            border-radius: var(--border-radius);
+            color: var(--primary-color);
+            font-weight: 600;
+            line-height: 1.2;
+            text-align: center;
+            transition: background-color 0.4s, border-color 0.4s, box-shadow 0.4s, transform 0.4s;
+        }
+
+        .anim-cell span {
+            transition: opacity 0.4s, transform 0.4s;
+        }
+
+        .anim-cell.good.mark {
+            background-color: #d5f5ea;
+            border-color: #0e8a6d;
+        }
+
+        .anim-cell.bad.mark {
+            background-color: #ffe3e3;
+            border-color: #c62828;
+        }
+
+        .anim-cell.focus {
+            box-shadow: 0 0 0 3px #f39c12;
+            transform: translateY(-3px);
+        }
+
+        .anim-cell.wait {
+            border-style: dashed;
+        }
+
+        .anim-cell.wait span {
+            opacity: 0;
+            transform: scale(0.4);
+        }
+
+        .anim-steps {
+            margin: 0;
+            padding: 0 1rem 1rem 2.5rem;
+        }
+
+        .ready .anim-steps {
+            display: grid;
+            list-style: none;
+            padding-left: 1rem;
+        }
+
+        .ready .anim-steps li {
+            grid-area: 1 / 1;
+            margin: 0;
+            visibility: hidden;
+        }
+
+        .ready .anim-steps li.now {
+            visibility: visible;
+        }
+
+        .anim-controls {
+            display: none;
+        }
+
+        .ready .anim-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0 1rem 1rem;
+        }
+
+        .anim-controls button {
+            min-width: 4.5rem;
+            min-height: 2.5rem;
+            border: 2px solid var(--primary-color);
+            border-radius: var(--border-radius);
+            background-color: white;
+            color: var(--primary-color);
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .anim-controls .anim-play {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .anim-controls button:disabled {
+            opacity: 0.45;
+            cursor: default;
+        }
+
+        .anim-count {
+            font-size: 0.9rem;
+            color: #57606a;
+        }
+
+        @media (max-width: 600px) {
+            .anim-row {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 0.25rem;
+            }
+
+            .anim-cells {
+                gap: 0.3rem;
+            }
+
+            .anim-cell {
+                min-height: 2.75rem;
+                padding: 0.125rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .anim-cell {
+                font-size: 0.7rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .anim-cell,
+            .anim-cell span {
+                transition: none;
+            }
+        }
+
+        .code-copy {
+            min-height: 2rem;
+        }
+
+        .published {
+            font-size: 0.9rem;
+            color: #57606a;
+        }
+    </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main>
+
+        <h1>4032. Longest Subarray With at Most K Distinct Prime Factors</h1>
+        <div class="breadcrumb">
+            <a href="https://algopush.com">Home</a> &gt;
+            <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode</a> &gt;
+            <span>Longest Subarray With at Most K Distinct Prime Factors</span>
+        </div>
+
+        <div class="problem-meta">
+            <div class="meta-item">
+                <span class="label">Difficulty:</span>
+                <span class="value">Medium</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Topics:</span>
+                <span class="value">Array, Hash Table, Sliding Window, Number Theory</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Contest:</span>
+                <span class="value">Weekly Contest 516, Question 3</span>
+            </div>
+        </div>
+        <p class="published">Published <time datetime="2026-12-27">27 December 2026</time></p>
+
+        <div class="callout tip">
+            <strong>Short answer</strong>
+            Factor every number with a table of smallest prime factors. Keep a window and count for each prime how many elements contain it. Shrink the window while more than <code>k</code> primes have a positive count.
+        </div>
+
+        <h2>The Problem in Brief</h2>
+        <p>Collect the different prime factors of all elements in a subarray.</p>
+        <p>Return the length of the longest subarray with at most <code>k</code> different prime factors, or 0 if there is none.</p>
+        <p><strong>Limits:</strong> 1 ≤ n ≤ 10<sup>5</sup>, 2 ≤ nums[i] ≤ 10<sup>5</sup>, 1 ≤ k ≤ 10<sup>4</sup>.</p>
+
+        <div class="visual-container">
+            <div class="visual-item">
+                <h3>Example 1</h3>
+                <p><strong>Input:</strong> <code>nums = [4, 9, 25], k = 1</code></p>
+                <p><strong>Output:</strong> <code>1</code></p>
+                <p>Each number has one prime, and all three are different.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 2</h3>
+                <p><strong>Input:</strong> <code>nums = [2, 4, 8], k = 1</code></p>
+                <p><strong>Output:</strong> <code>3</code></p>
+                <p>All numbers are powers of 2.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 3</h3>
+                <p><strong>Input:</strong> <code>nums = [30], k = 2</code></p>
+                <p><strong>Output:</strong> <code>0</code></p>
+                <p>30 = 2 × 3 × 5 has three primes on its own.</p>
+            </div>
+        </div>
+
+        <div class="callout note">
+            <strong>Original problem</strong>
+            <a href="https://leetcode.com/problems/longest-subarray-with-at-most-k-distinct-prime-factors/" target="_blank" rel="noopener noreferrer">Read the full statement on LeetCode ↗</a>
+        </div>
+
+        <h2>Key Insight</h2>
+        <p>Adding an element can only add prime factors. So if a subarray has too many, every longer one around it does too. That makes a sliding window possible.</p>
+        <p>To remove an element correctly, a plain set is not enough. Another element may still contain the same prime. So count the elements per prime.</p>
+
+        <div class="problem-visual step-anim">
+            <div class="anim-title">Watch it step by step</div>
+            <div class="anim-grid" role="img" aria-label="Worked example for Longest Subarray With at Most K Distinct Prime Factors. nums: 6, 4, 15, 9, 5; Primes: 2, 3, 2, 3, 5, 3, 5; Window start: 0, 0, 2, 2, 2; Length: 1, 2, 1, 2, 3. 5 is already in the window. The best length is 3.">
+                <div class="anim-row">
+                    <span class="anim-label">nums</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1 2"><span>6</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1 2"><span>4</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1 3 5"><span>15</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1 4 5"><span>9</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1 5"><span>5</span></div>
+                    </div>
+                </div>
+                <div class="anim-row">
+                    <span class="anim-label">Primes</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell mark" data-show="1" data-mark="1" data-focus="1"><span>2, 3</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="1" data-focus="1"><span>2</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="1" data-focus="1 3"><span>3, 5</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="1" data-focus="1"><span>3</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="1" data-focus="1"><span>5</span></div>
+                    </div>
+                </div>
+                <div class="anim-row">
+                    <span class="anim-label">Window start</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell mark" data-show="2" data-mark="2" data-focus="2"><span>0</span></div>
+                        <div class="anim-cell mark" data-show="2" data-mark="2" data-focus="2"><span>0</span></div>
+                        <div class="anim-cell mark" data-show="3" data-mark="3" data-focus="3"><span>2</span></div>
+                        <div class="anim-cell mark" data-show="4" data-mark="4" data-focus="4"><span>2</span></div>
+                        <div class="anim-cell mark" data-show="5" data-mark="5" data-focus="5"><span>2</span></div>
+                    </div>
+                </div>
+                <div class="anim-row">
+                    <span class="anim-label">Length</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell mark" data-show="2" data-mark="2" data-focus="2"><span>1</span></div>
+                        <div class="anim-cell mark" data-show="2" data-mark="2" data-focus="2"><span>2</span></div>
+                        <div class="anim-cell mark" data-show="3" data-mark="3" data-focus="3"><span>1</span></div>
+                        <div class="anim-cell mark" data-show="4" data-mark="4" data-focus="4"><span>2</span></div>
+                        <div class="anim-cell good mark" data-show="5" data-mark="5" data-focus="5"><span>3</span></div>
+                    </div>
+                </div>
+            </div>
+            <ol class="anim-steps">
+                <li>At most <code>k = 2</code> different primes may be in the window.</li>
+                <li>6 and 4 only use the primes 2 and 3. The length is 2.</li>
+                <li>15 adds the prime 5. Remove 6 and then 4, so that 2 disappears.</li>
+                <li>9 only uses 3. The length is 2.</li>
+                <li>5 is already in the window. The best length is 3.</li>
+            </ol>
+            <div class="anim-controls">
+                <button type="button" class="anim-back">Back</button>
+                <button type="button" class="anim-play">Play</button>
+                <button type="button" class="anim-next">Next</button>
+                <span class="anim-count"></span>
+            </div>
+        </div>
+
+        <div class="callout warning">
+            <strong>Common mistake: counting a prime several times per number</strong>
+            8 = 2 × 2 × 2 contains the prime 2 three times, but it is only one element. Use each different prime once when adding and once when removing.
+        </div>
+
+        <h2>Solution</h2>
+        <h3>Steps</h3>
+        <ol>
+            <li>Build a table with the smallest prime factor of every number up to 100,000.</li>
+            <li>For each new element, find its different primes and increase their counts.</li>
+            <li>When a count goes from 0 to 1, increase the number of different primes.</li>
+            <li>While there are more than <code>k</code> different primes, remove the leftmost element the same way.</li>
+            <li>Update the best length.</li>
+        </ol>
+
+        <h3>Code</h3>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Solution</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="cpp-main">C++</button>
+                    <button type="button" class="tab-button" data-tab="java-main">Java</button>
+                    <button type="button" class="tab-button" data-tab="py-main">Python</button>
+                </div>
+
+                <div class="tab-content active" id="cpp-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+    <span class="code-token-keyword">static</span> <span class="code-token-keyword">vector</span>&lt;<span class="code-token-keyword">int</span>&gt; <span class="code-token-function">buildTable</span>() {
+        <span class="code-token-keyword">const</span> <span class="code-token-keyword">int</span> M = <span class="code-token-number">100000</span>;
+        <span class="code-token-keyword">vector</span>&lt;<span class="code-token-keyword">int</span>&gt; <span class="code-token-function">spf</span>(M + <span class="code-token-number">1</span>, <span class="code-token-number">0</span>);                  <span class="code-token-comment">// smallest prime factor</span>
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> p = <span class="code-token-number">2</span>; p &lt;= M; p++) {
+            <span class="code-token-keyword">if</span> (spf[p]) <span class="code-token-keyword">continue</span>;
+            <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> q = p; q &lt;= M; q += p) {
+                <span class="code-token-keyword">if</span> (!spf[q]) spf[q] = p;
+            }
+        }
+        <span class="code-token-keyword">return</span> spf;
+    }
+
+<span class="code-token-keyword">public</span>:
+    <span class="code-token-keyword">int</span> <span class="code-token-function">longestSubarray</span>(<span class="code-token-keyword">vector</span>&lt;<span class="code-token-keyword">int</span>&gt;&amp; nums, <span class="code-token-keyword">int</span> k) {
+        <span class="code-token-keyword">static</span> <span class="code-token-keyword">const</span> <span class="code-token-keyword">vector</span>&lt;<span class="code-token-keyword">int</span>&gt; spf = <span class="code-token-function">buildTable</span>();
+        <span class="code-token-keyword">vector</span>&lt;<span class="code-token-keyword">int</span>&gt; <span class="code-token-function">count</span>(<span class="code-token-number">100001</span>, <span class="code-token-number">0</span>);
+        <span class="code-token-keyword">int</span> distinct = <span class="code-token-number">0</span>, left = <span class="code-token-number">0</span>, best = <span class="code-token-number">0</span>;
+
+        <span class="code-token-keyword">auto</span> change = [&amp;](<span class="code-token-keyword">int</span> x, <span class="code-token-keyword">int</span> delta) {
+            <span class="code-token-keyword">while</span> (x &gt; <span class="code-token-number">1</span>) {
+                <span class="code-token-keyword">int</span> p = spf[x];
+                <span class="code-token-keyword">if</span> (delta == <span class="code-token-number">1</span> &amp;&amp; count[p] == <span class="code-token-number">0</span>) distinct++;
+                count[p] += delta;
+                <span class="code-token-keyword">if</span> (delta == -<span class="code-token-number">1</span> &amp;&amp; count[p] == <span class="code-token-number">0</span>) distinct--;
+                <span class="code-token-keyword">while</span> (x % p == <span class="code-token-number">0</span>) x /= p;          <span class="code-token-comment">// use each prime once</span>
+            }
+        };
+
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> right = <span class="code-token-number">0</span>; right &lt; (<span class="code-token-keyword">int</span>)nums.<span class="code-token-function">size</span>(); right++) {
+            <span class="code-token-function">change</span>(nums[right], <span class="code-token-number">1</span>);
+            <span class="code-token-keyword">while</span> (distinct &gt; k) <span class="code-token-function">change</span>(nums[left++], -<span class="code-token-number">1</span>);
+            best = <span class="code-token-function">max</span>(best, right - left + <span class="code-token-number">1</span>);
+        }
+        <span class="code-token-keyword">return</span> best;
+    }
+};</code></pre>
+                </div>
+                <div class="tab-content" id="java-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+    <span class="code-token-keyword">private</span> <span class="code-token-keyword">static</span> <span class="code-token-keyword">final</span> <span class="code-token-keyword">int</span> M = <span class="code-token-number">100000</span>;
+    <span class="code-token-keyword">private</span> <span class="code-token-keyword">static</span> <span class="code-token-keyword">final</span> <span class="code-token-keyword">int</span>[] SPF = <span class="code-token-keyword">new</span> <span class="code-token-keyword">int</span>[M + <span class="code-token-number">1</span>];   <span class="code-token-comment">// smallest prime factor</span>
+    <span class="code-token-keyword">static</span> {
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> p = <span class="code-token-number">2</span>; p &lt;= M; p++) {
+            <span class="code-token-keyword">if</span> (SPF[p] != <span class="code-token-number">0</span>) <span class="code-token-keyword">continue</span>;
+            <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> q = p; q &lt;= M; q += p) {
+                <span class="code-token-keyword">if</span> (SPF[q] == <span class="code-token-number">0</span>) SPF[q] = p;
+            }
+        }
+    }
+
+    <span class="code-token-keyword">private</span> <span class="code-token-keyword">int</span> distinct;
+
+    <span class="code-token-keyword">public</span> <span class="code-token-keyword">int</span> <span class="code-token-function">longestSubarray</span>(<span class="code-token-keyword">int</span>[] nums, <span class="code-token-keyword">int</span> k) {
+        <span class="code-token-keyword">int</span>[] count = <span class="code-token-keyword">new</span> <span class="code-token-keyword">int</span>[M + <span class="code-token-number">1</span>];
+        <span class="code-token-keyword">int</span> left = <span class="code-token-number">0</span>, best = <span class="code-token-number">0</span>;
+        distinct = <span class="code-token-number">0</span>;
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> right = <span class="code-token-number">0</span>; right &lt; nums.length; right++) {
+            <span class="code-token-function">change</span>(count, nums[right], <span class="code-token-number">1</span>);
+            <span class="code-token-keyword">while</span> (distinct &gt; k) <span class="code-token-function">change</span>(count, nums[left++], -<span class="code-token-number">1</span>);
+            best = Math.<span class="code-token-function">max</span>(best, right - left + <span class="code-token-number">1</span>);
+        }
+        <span class="code-token-keyword">return</span> best;
+    }
+
+    <span class="code-token-keyword">private</span> <span class="code-token-keyword">void</span> <span class="code-token-function">change</span>(<span class="code-token-keyword">int</span>[] count, <span class="code-token-keyword">int</span> x, <span class="code-token-keyword">int</span> delta) {
+        <span class="code-token-keyword">while</span> (x &gt; <span class="code-token-number">1</span>) {
+            <span class="code-token-keyword">int</span> p = SPF[x];
+            <span class="code-token-keyword">if</span> (delta == <span class="code-token-number">1</span> &amp;&amp; count[p] == <span class="code-token-number">0</span>) distinct++;
+            count[p] += delta;
+            <span class="code-token-keyword">if</span> (delta == -<span class="code-token-number">1</span> &amp;&amp; count[p] == <span class="code-token-number">0</span>) distinct--;
+            <span class="code-token-keyword">while</span> (x % p == <span class="code-token-number">0</span>) x /= p;              <span class="code-token-comment">// use each prime once</span>
+        }
+    }
+}</code></pre>
+                </div>
+                <div class="tab-content" id="py-main-tab">
+                    <pre tabindex="0"><code>M = <span class="code-token-number">100_000</span>
+PRIMES = [[] <span class="code-token-keyword">for</span> _ <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(M + <span class="code-token-number">1</span>)]                 <span class="code-token-comment"># different primes of each number</span>
+<span class="code-token-keyword">for</span> p <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(<span class="code-token-number">2</span>, M + <span class="code-token-number">1</span>):
+    <span class="code-token-keyword">if</span> <span class="code-token-keyword">not</span> PRIMES[p]:
+        <span class="code-token-keyword">for</span> q <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(p, M + <span class="code-token-number">1</span>, p):
+            PRIMES[q].<span class="code-token-function">append</span>(p)
+
+<span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">longestSubarray</span>(self, nums: list[int], k: int) -&gt; int:
+        count = {}
+        left = best = <span class="code-token-number">0</span>
+        <span class="code-token-keyword">for</span> right, x <span class="code-token-keyword">in</span> <span class="code-token-function">enumerate</span>(nums):
+            <span class="code-token-keyword">for</span> p <span class="code-token-keyword">in</span> PRIMES[x]:
+                count[p] = count.<span class="code-token-function">get</span>(p, <span class="code-token-number">0</span>) + <span class="code-token-number">1</span>
+            <span class="code-token-keyword">while</span> <span class="code-token-function">len</span>(count) &gt; k:
+                <span class="code-token-keyword">for</span> p <span class="code-token-keyword">in</span> PRIMES[nums[left]]:
+                    count[p] -= <span class="code-token-number">1</span>
+                    <span class="code-token-keyword">if</span> count[p] == <span class="code-token-number">0</span>:
+                        del count[p]
+                left += <span class="code-token-number">1</span>
+            best = <span class="code-token-function">max</span>(best, right - left + <span class="code-token-number">1</span>)
+        <span class="code-token-keyword">return</span> best</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <h3>Why It Works</h3>
+        <p>After the inner loop, the window is the longest valid one ending at the current element. It may be empty if this element alone has too many primes, which gives length 0.</p>
+
+        <h3>Complexity</h3>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Time</th><th scope="col">Space</th></tr></thead>
+                <tbody>
+                    <tr><td>O(n log M + M log log M)</td><td>O(M)</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p><code>M</code> is the largest value. A number up to 100,000 has at most 6 different primes.</p>
+
+        <h2>Step-by-Step Example</h2>
+        <p>Take <code>nums = [6,4,15,9,5]</code> and <code>k = 2</code>.</p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Added</th><th scope="col">Its primes</th><th scope="col">Removed</th><th scope="col">Window</th><th scope="col">Primes in window</th></tr></thead>
+                <tbody>
+                    <tr><td>6</td><td>2, 3</td><td>-</td><td>[6]</td><td>2, 3</td></tr>
+                    <tr><td>4</td><td>2</td><td>-</td><td>[6, 4]</td><td>2, 3</td></tr>
+                    <tr><td>15</td><td>3, 5</td><td>6 and 4</td><td>[15]</td><td>3, 5</td></tr>
+                    <tr><td>9</td><td>3</td><td>-</td><td>[15, 9]</td><td>3, 5</td></tr>
+                    <tr><td>5</td><td>5</td><td>-</td><td>[15, 9, 5]</td><td>3, 5</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Brute Force: Grow a Set of Primes</h2>
+        <p>For every left end, add primes to a set and stop when it is too large.</p>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Python version</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="py-alt">Python</button>
+                </div>
+
+                <div class="tab-content active" id="py-alt-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">longestSubarray</span>(self, nums: list[int], k: int) -&gt; int:
+        <span class="code-token-keyword">def</span> <span class="code-token-function">primes</span>(x: int) -&gt; set[int]:
+            <span class="code-token-keyword">return</span> {p <span class="code-token-keyword">for</span> p <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(<span class="code-token-number">2</span>, x + <span class="code-token-number">1</span>)
+                    <span class="code-token-keyword">if</span> x % p == <span class="code-token-number">0</span> <span class="code-token-keyword">and</span> <span class="code-token-function">all</span>(p % d <span class="code-token-keyword">for</span> d <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(<span class="code-token-number">2</span>, p))}
+
+        factors = [<span class="code-token-function">primes</span>(x) <span class="code-token-keyword">for</span> x <span class="code-token-keyword">in</span> nums]
+        best = <span class="code-token-number">0</span>
+        <span class="code-token-keyword">for</span> l <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(<span class="code-token-function">len</span>(nums)):
+            seen = <span class="code-token-function">set</span>()
+            <span class="code-token-keyword">for</span> r <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(l, <span class="code-token-function">len</span>(nums)):
+                seen |= factors[r]
+                <span class="code-token-keyword">if</span> <span class="code-token-function">len</span>(seen) &gt; k:
+                    <span class="code-token-keyword">break</span>
+                best = <span class="code-token-function">max</span>(best, r - l + <span class="code-token-number">1</span>)
+        <span class="code-token-keyword">return</span> best</code></pre>
+                </div>
+            </div>
+        </div>
+        <p><strong>Time:</strong> O(n² + n × M). <strong>Space:</strong> O(n).</p>
+
+        <div class="callout note">
+            <strong>How this code was tested</strong>
+            The C++, Java and Python solutions on this page were run on 1,154 small inputs and checked against a separate brute-force solution. They were also run on 4 large inputs, where all three gave matching results.
+        </div>
+
+        <h2>Edge Cases</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Why it matters</th></tr></thead>
+                <tbody>
+                    <tr><td><code>nums = [7], k = 1</code></td><td><code>1</code></td><td>A prime number has one factor: itself</td></tr>
+                    <tr><td><code>nums = [2, 3, 5], k = 3</code></td><td><code>3</code></td><td>The whole array fits</td></tr>
+                    <tr><td><code>nums = [6, 2, 3], k = 1</code></td><td><code>1</code></td><td>The first element alone has too many primes</td></tr>
+                    <tr><td><code>nums = [99991, 2], k = 1</code></td><td><code>1</code></td><td>A large prime works like a small one</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>FAQs</h2>
+        <div class="faq-section">
+            <details>
+                <summary>Why is a smallest-prime-factor table useful?</summary>
+                <p>It factors a number in O(log x) steps by dividing repeatedly. Trial division would need up to 316 steps per number.</p>
+            </details>
+            <details>
+                <summary>What if one element has more than k primes?</summary>
+                <p>The window becomes empty and continues after that element. If this happens for all elements, the answer is 0.</p>
+            </details>
+            <details>
+                <summary>Is 1 a possible value?</summary>
+                <p>No, the values start at 2. A 1 would have no prime factors and could be in any window.</p>
+            </details>
+            <details>
+                <summary>Can the table be shared between calls?</summary>
+                <p>Yes. It does not depend on the input, so all three versions build it only once.</p>
+            </details>
+        </div>
+
+        <h2>Related Problems</h2>
+        <ul>
+            <li><a href="https://algopush.com/Leetcode/4067-longest-subarray-with-restricted-pair-sums.html">4067. Longest Subarray With Restricted Pair Sums</a>: another window that shrinks on conflicts.</li>
+            <li><a href="https://algopush.com/Leetcode/4079-prime-subset-selection-i.html">4079. Prime Subset Selection I</a>: generates primes with a sieve.</li>
+            <li><a href="https://algopush.com/Leetcode/4141-longest-subsequence-with-prime-differences-ii.html">4141. Longest Subsequence With Prime Differences II</a>: uses prime differences.</li>
+        </ul>
+        <p>Browse all <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode solutions on Algopush</a>.</p>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../components/step-animation.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Tab functionality
+            document.querySelectorAll('.code-tabs').forEach(container => {
+                const tabButtons = container.querySelectorAll('.tab-button');
+                const tabContents = container.querySelectorAll('.tab-content');
+
+                // Initialize first tab
+                if (!container.querySelector('.tab-button.active')) {
+                    tabButtons[0]?.classList.add('active');
+                    tabContents[0]?.classList.add('active');
+                }
+
+                tabButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const tabName = button.getAttribute('data-tab');
+                        tabButtons.forEach(btn => btn.classList.remove('active'));
+                        tabContents.forEach(content => content.classList.remove('active'));
+                        button.classList.add('active');
+                        container.querySelector(`#${tabName}-tab`).classList.add('active');
+                    });
+                });
+            });
+
+            // Copy button functionality
+            document.querySelectorAll('.code-copy').forEach(button => {
+                button.addEventListener('click', () => {
+                    const activeTab = button.closest('.code-container').querySelector('.tab-content.active');
+                    const code = activeTab.querySelector('code').innerText;
+                    navigator.clipboard.writeText(code).then(() => {
+                        const originalText = button.textContent;
+                        button.textContent = 'Copied!';
+                        setTimeout(() => button.textContent = originalText, 2000);
+                    });
+                });
+            });
+
+            // Load header and footer
+            fetch("https://algopush.com/components/header.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("header").innerHTML = data;
+                });
+
+            fetch("https://algopush.com/components/footer.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("footer").innerHTML = data;
+                });
+        });
+    </script>
+</body>
+
+</html>

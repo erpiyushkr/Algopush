@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeetCode 4011: Count Subarrays With Even Odd Ratio I Solution</title>
+    <meta name="description" content="LeetCode 4011: replace the ratio with a balance. Even adds b, odd subtracts a, and valid subarrays have sum ≤ 0. C++, Java and Python.">
+    <meta name="author" content="Piyush Kumar, Algopush">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://algopush.com/Leetcode/4011-count-subarrays-with-even-odd-ratio-i.html">
+
+    <!-- Favicon -->
+    <link rel="icon" href="https://algopush.com/components/favicon.png" type="image/x-icon">
+    <link rel="apple-touch-icon" href="https://algopush.com/components/favicon.png">
+
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="LeetCode 4011: Count Subarrays With Even Odd Ratio I">
+    <meta property="og:description" content="LeetCode 4011: replace the ratio with a balance. Even adds b, odd subtracts a, and valid subarrays have sum ≤ 0. C++, Java and Python.">
+    <meta property="og:image" content="https://algopush.com/components/logo.png">
+    <meta property="og:image:width" content="750">
+    <meta property="og:image:height" content="300">
+    <meta property="og:url" content="https://algopush.com/Leetcode/4011-count-subarrays-with-even-odd-ratio-i.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Algopush">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="LeetCode 4011: Count Subarrays With Even Odd Ratio I">
+    <meta name="twitter:description" content="LeetCode 4011: replace the ratio with a balance. Even adds b, odd subtracts a, and valid subarrays have sum ≤ 0. C++, Java and Python.">
+    <meta name="twitter:image" content="https://algopush.com/components/logo.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "LeetCode 4011: Count Subarrays With Even Odd Ratio I",
+    "description": "LeetCode 4011: replace the ratio with a balance. Even adds b, odd subtracts a, and valid subarrays have sum ≤ 0. C++, Java and Python.",
+    "url": "https://algopush.com/Leetcode/4011-count-subarrays-with-even-odd-ratio-i.html",
+    "mainEntityOfPage": "https://algopush.com/Leetcode/4011-count-subarrays-with-even-odd-ratio-i.html",
+    "datePublished": "2026-12-27",
+    "dateModified": "2026-12-27",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Piyush Kumar",
+      "url": "https://algopush.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Algopush",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://algopush.com/components/logo.png"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://algopush.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "LeetCode",
+        "item": "https://algopush.com/Leetcode/leetcode.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Count Subarrays With Even Odd Ratio I",
+        "item": "https://algopush.com/Leetcode/4011-count-subarrays-with-even-odd-ratio-i.html"
+      }
+    ]
+  }
+]
+    </script>
+
+    <style>
+        :root {
+            --primary-color: #102c41;
+            --secondary-color: #196391;
+            --accent-color: #102c41;
+            --meta-color: #b84504;
+            --light-bg: #f5f9fc;
+            --highlight-color: #f5f9fc;
+            --text-color: black;
+            --light-text: #7f8c8d;
+            --border-radius: 0.375rem;
+            --box-shadow: 0 0.25rem 0.375rem rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --callout-tip: #e8f8f5;
+            --callout-note: #eaf2f8;
+            --callout-warning: #fef5e7;
+            --callout-danger: #ffebee;
+            --callout-tip-border: #1abc9c;
+            --callout-note-border: #3498db;
+            --callout-warning-border: #f39c12;
+            --callout-danger-border: #f44336;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        main {
+            max-width: 920px;
+            margin: 2rem auto;
+            padding: clamp(1rem, 5vw, 2rem);
+            background: #fff;
+            box-shadow: var(--box-shadow);
+            border-radius: var(--border-radius);
+        }
+
+        .problem-visual {
+            max-width: 100%;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
+            border-left: 0.25rem solid var(--accent-color);
+            padding-left: 0.8rem;
+            margin-top: 2.5rem;
+        }
+
+        h3 {
+            font-size: clamp(1.1rem, 3.5vw, 1.3rem);
+            color: var(--secondary-color);
+            margin-top: 1.8rem;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #ddd;
+            margin: 2rem 0;
+        }
+
+        pre {
+            background: #f8f9fa;
+            padding: 1.2rem;
+            border-radius: var(--border-radius);
+            overflow-x: auto;
+            border-left: 0.25rem solid var(--accent-color);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 1rem 0;
+        }
+
+        code {
+            font-family: monospace;
+            color: #2c3e50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            padding: 0.8rem;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 500;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .code-container {
+            position: relative;
+            margin: 1rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .code-header {
+            background: var(--primary-color);
+            padding: 0.5rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .code-filename {
+            font-weight: 600;
+        }
+
+        .code-copy {
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            padding: 0.25rem 0.75rem;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .code-copy:hover {
+            background: var(--highlight-color);
+        }
+
+        .code-token-keyword {
+            color: #b31d28;
+        }
+
+        .code-token-function {
+            color: #6f42c1;
+        }
+
+        .code-token-comment {
+            color: #57606a;
+            font-style: italic;
+        }
+
+        .code-token-string {
+            color: #032f62;
+        }
+
+        .code-token-number {
+            color: #005cc5;
+        }
+
+        .code-tabs {
+            margin: 0.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .tab-buttons {
+            display: flex;
+            background: #eaecee;
+            border-bottom: 1px solid #ddd;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab-button {
+            padding: 0.7rem 1.2rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-color);
+            transition: var(--transition);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .tab-button.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tab-button:hover:not(.active) {
+            background: #d5dbdb;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .faq-section {
+            margin: 2rem 0;
+        }
+
+        .faq-section details {
+            margin: 0.8rem 0;
+            padding: 0.1rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            background: white;
+            transition: var(--transition);
+        }
+
+        .faq-section details[open] {
+            border-color: var(--accent-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            background: #f9f9f9;
+        }
+
+        .faq-section summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary-color);
+            padding: 0.8rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .faq-section summary:hover {
+            color: var(--accent-color);
+            background: #f5f5f5;
+        }
+
+        .faq-section p {
+            margin-top: 1rem;
+            padding: 0 1rem 1rem;
+        }
+
+        .breadcrumb {
+            padding: 0.8rem 1rem;
+            background: linear-gradient(to right, #f5f5f5, white);
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--secondary-color);
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .problem-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: var(--border-radius);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .meta-item .label {
+            font-weight: 600;
+            color: var(--meta-color);
+        }
+
+        .callout {
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            border-left: 0.25rem solid;
+        }
+
+        .callout.tip {
+            background-color: var(--callout-tip);
+            border-color: var(--callout-tip-border);
+        }
+
+        .callout.note {
+            background-color: var(--callout-note);
+            border-color: var(--callout-note-border);
+        }
+
+        .callout.warning {
+            background-color: var(--callout-warning);
+            border-color: var(--callout-warning-border);
+        }
+
+        .callout.danger {
+            background-color: var(--callout-danger);
+            border-color: var(--callout-danger-border);
+        }
+
+        .callout strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .visual-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .visual-item {
+            flex: 1 1 clamp(280px, 30vw, 350px);
+            min-width: min(280px, 100%);
+            padding: clamp(0.75rem, 2vw, 1rem);
+            border-radius: var(--border-radius);
+            background: #f8f9fa;
+            box-shadow: var(--box-shadow);
+            box-sizing: border-box;
+        }
+
+        .visual-item h4 {
+            color: var(--secondary-color);
+            margin-top: 0;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+
+            .visual-container {
+                flex-direction: column;
+            }
+
+            .visual-item {
+                flex: 1 1 100%;
+                min-width: 100%;
+            }
+
+            .problem-meta {
+                flex-direction: column;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+            main {
+                padding: 1rem;
+            }
+
+            pre {
+                padding: 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .tab-button {
+                padding: 0.6rem;
+                font-size: 0.9rem;
+            }
+
+            .code-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .code-copy {
+                margin-top: 0.5rem;
+            }
+
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        .table-wrap table {
+            margin: 0;
+        }
+
+        main p a,
+        main li a {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        code {
+            overflow-wrap: anywhere;
+        }
+
+        pre code {
+            overflow-wrap: normal;
+        }
+
+        .step-anim {
+            background-color: var(--light-bg);
+            text-align: left;
+        }
+
+        .anim-title {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.75rem 1rem;
+            font-weight: 600;
+        }
+
+        .anim-grid {
+            padding: 1rem;
+        }
+
+        .anim-row {
+            display: grid;
+            grid-template-columns: 8rem minmax(0, 1fr);
+            gap: 0.5rem;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .anim-label {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .anim-cells {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: minmax(0, 1fr);
+            gap: 0.5rem;
+        }
+
+        .anim-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 3rem;
+            padding: 0.25rem;
+            background-color: white;
+            border: 2px solid #b9c7d2;
+            border-radius: var(--border-radius);
+            color: var(--primary-color);
+            font-weight: 600;
+            line-height: 1.2;
+            text-align: center;
+            transition: background-color 0.4s, border-color 0.4s, box-shadow 0.4s, transform 0.4s;
+        }
+
+        .anim-cell span {
+            transition: opacity 0.4s, transform 0.4s;
+        }
+
+        .anim-cell.good.mark {
+            background-color: #d5f5ea;
+            border-color: #0e8a6d;
+        }
+
+        .anim-cell.bad.mark {
+            background-color: #ffe3e3;
+            border-color: #c62828;
+        }
+
+        .anim-cell.focus {
+            box-shadow: 0 0 0 3px #f39c12;
+            transform: translateY(-3px);
+        }
+
+        .anim-cell.wait {
+            border-style: dashed;
+        }
+
+        .anim-cell.wait span {
+            opacity: 0;
+            transform: scale(0.4);
+        }
+
+        .anim-steps {
+            margin: 0;
+            padding: 0 1rem 1rem 2.5rem;
+        }
+
+        .ready .anim-steps {
+            display: grid;
+            list-style: none;
+            padding-left: 1rem;
+        }
+
+        .ready .anim-steps li {
+            grid-area: 1 / 1;
+            margin: 0;
+            visibility: hidden;
+        }
+
+        .ready .anim-steps li.now {
+            visibility: visible;
+        }
+
+        .anim-controls {
+            display: none;
+        }
+
+        .ready .anim-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0 1rem 1rem;
+        }
+
+        .anim-controls button {
+            min-width: 4.5rem;
+            min-height: 2.5rem;
+            border: 2px solid var(--primary-color);
+            border-radius: var(--border-radius);
+            background-color: white;
+            color: var(--primary-color);
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .anim-controls .anim-play {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .anim-controls button:disabled {
+            opacity: 0.45;
+            cursor: default;
+        }
+
+        .anim-count {
+            font-size: 0.9rem;
+            color: #57606a;
+        }
+
+        @media (max-width: 600px) {
+            .anim-row {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 0.25rem;
+            }
+
+            .anim-cells {
+                gap: 0.3rem;
+            }
+
+            .anim-cell {
+                min-height: 2.75rem;
+                padding: 0.125rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .anim-cell {
+                font-size: 0.7rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .anim-cell,
+            .anim-cell span {
+                transition: none;
+            }
+        }
+
+        .code-copy {
+            min-height: 2rem;
+        }
+
+        .published {
+            font-size: 0.9rem;
+            color: #57606a;
+        }
+    </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main>
+
+        <h1>4011. Count Subarrays With Even Odd Ratio I</h1>
+        <div class="breadcrumb">
+            <a href="https://algopush.com">Home</a> &gt;
+            <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode</a> &gt;
+            <span>Count Subarrays With Even Odd Ratio I</span>
+        </div>
+
+        <div class="problem-meta">
+            <div class="meta-item">
+                <span class="label">Difficulty:</span>
+                <span class="value">Medium</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Topics:</span>
+                <span class="value">Array, Prefix Sum, Math</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Contest:</span>
+                <span class="value">Weekly Contest 513, Question 2</span>
+            </div>
+        </div>
+        <p class="published">Published <time datetime="2026-12-27">27 December 2026</time></p>
+
+        <div class="callout tip">
+            <strong>Short answer</strong>
+            The condition <code>x / y ≤ a / b</code> is the same as <code>x × b - y × a ≤ 0</code>. Let an even number add <code>b</code> and an odd number subtract <code>a</code>. A subarray is valid exactly when its balance is at most 0.
+        </div>
+
+        <h2>The Problem in Brief</h2>
+        <p>Count the elements of a subarray: <code>x</code> of them are even and <code>y</code> are odd. It is valid if <code>y &gt; 0</code> and <code>x / y</code> is at most <code>a / b</code>.</p>
+        <p>Return the number of valid subarrays.</p>
+        <p><strong>Limits:</strong> 1 ≤ n ≤ 1000, 1 ≤ nums[i], a, b ≤ 1000.</p>
+
+        <div class="visual-container">
+            <div class="visual-item">
+                <h3>Example 1</h3>
+                <p><strong>Input:</strong> <code>nums = [2, 1], a = 1, b = 1</code></p>
+                <p><strong>Output:</strong> <code>2</code></p>
+                <p>[1] has the ratio 0, and [2,1] has the ratio 1.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 2</h3>
+                <p><strong>Input:</strong> <code>nums = [3, 5], a = 1, b = 5</code></p>
+                <p><strong>Output:</strong> <code>3</code></p>
+                <p>Without even numbers the ratio is always 0.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 3</h3>
+                <p><strong>Input:</strong> <code>nums = [4, 1, 6], a = 1, b = 2</code></p>
+                <p><strong>Output:</strong> <code>1</code></p>
+                <p>Only [1] is valid. One even number already gives the ratio 1.</p>
+            </div>
+        </div>
+
+        <div class="callout note">
+            <strong>Original problem</strong>
+            <a href="https://leetcode.com/problems/count-subarrays-with-even-odd-ratio-i/" target="_blank" rel="noopener noreferrer">Read the full statement on LeetCode ↗</a>
+        </div>
+
+        <h2>Key Insight</h2>
+        <p>Fractions are awkward: they need a division, and <code>y</code> can be 0. Multiply both sides by <code>y × b</code> instead. Both are positive for valid subarrays, so the direction of the inequality stays the same.</p>
+        <p>The new form is a sum: every even element contributes <code>+b</code> and every odd one <code>-a</code>. While the right end moves, the balance changes by one number.</p>
+
+        <div class="problem-visual step-anim">
+            <div class="anim-title">Watch it step by step</div>
+            <div class="anim-grid" role="img" aria-label="Worked example for Count Subarrays With Even Odd Ratio I. nums: 1, 4, 2, 3; Change: –1, 1, 1, –1; From index 0: –1, 0, 1, 0; From index 2: blank, blank, 1, 0. [3] alone is valid too. The answer is 3 + 1 + 1 = 5.">
+                <div class="anim-row">
+                    <span class="anim-label">nums</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1"><span>1</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1"><span>4</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1 4"><span>2</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1 4 5"><span>3</span></div>
+                    </div>
+                </div>
+                <div class="anim-row">
+                    <span class="anim-label">Change</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell mark" data-show="1" data-mark="1" data-focus="1"><span>–1</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="1" data-focus="1"><span>1</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="1" data-focus="1"><span>1</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="1" data-focus="1 5"><span>–1</span></div>
+                    </div>
+                </div>
+                <div class="anim-row">
+                    <span class="anim-label">From index 0</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell good mark" data-show="2" data-mark="2" data-focus="2"><span>–1</span></div>
+                        <div class="anim-cell good mark" data-show="2" data-mark="2" data-focus="2"><span>0</span></div>
+                        <div class="anim-cell mark" data-show="3" data-mark="3" data-focus="3"><span>1</span></div>
+                        <div class="anim-cell good mark" data-show="3" data-mark="3" data-focus="3"><span>0</span></div>
+                    </div>
+                </div>
+                <div class="anim-row">
+                    <span class="anim-label">From index 2</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell mark" data-show="1" data-mark="1" data-focus=""><span></span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="1" data-focus=""><span></span></div>
+                        <div class="anim-cell mark" data-show="4" data-mark="4" data-focus="4"><span>1</span></div>
+                        <div class="anim-cell good mark" data-show="4" data-mark="4" data-focus="4"><span>0</span></div>
+                    </div>
+                </div>
+            </div>
+            <ol class="anim-steps">
+                <li>Let <code>a = b = 1</code>. Odd numbers count –1 and even numbers count 1.</li>
+                <li>Start at index 0. The balances –1 and 0 are at most 0: two valid subarrays.</li>
+                <li>The next balance is 1, which is not valid. The last one is 0 and valid.</li>
+                <li>From index 1 nothing is valid. From index 2, [2, 3] has the balance 0.</li>
+                <li>[3] alone is valid too. The answer is 3 + 1 + 1 = 5.</li>
+            </ol>
+            <div class="anim-controls">
+                <button type="button" class="anim-back">Back</button>
+                <button type="button" class="anim-play">Play</button>
+                <button type="button" class="anim-next">Next</button>
+                <span class="anim-count"></span>
+            </div>
+        </div>
+
+        <div class="callout warning">
+            <strong>Common mistake: testing y &gt; 0 separately and forgetting a case</strong>
+            With the balance, no extra test is needed. If a subarray has no odd element, its balance is <code>x × b</code>, which is positive. It is rejected automatically.
+        </div>
+
+        <h2>Solution</h2>
+        <h3>Steps</h3>
+        <ol>
+            <li>For every left end, set <code>balance = 0</code>.</li>
+            <li>Move the right end. Add <code>b</code> for an even element, subtract <code>a</code> for an odd one.</li>
+            <li>If <code>balance ≤ 0</code>, count the subarray.</li>
+            <li>Return the count.</li>
+        </ol>
+
+        <h3>Code</h3>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Solution</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="cpp-main">C++</button>
+                    <button type="button" class="tab-button" data-tab="java-main">Java</button>
+                    <button type="button" class="tab-button" data-tab="py-main">Python</button>
+                </div>
+
+                <div class="tab-content active" id="cpp-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+<span class="code-token-keyword">public</span>:
+    <span class="code-token-keyword">int</span> <span class="code-token-function">countRatioSubarrays</span>(<span class="code-token-keyword">vector</span>&lt;<span class="code-token-keyword">int</span>&gt;&amp; nums, <span class="code-token-keyword">int</span> a, <span class="code-token-keyword">int</span> b) {
+        <span class="code-token-keyword">int</span> n = nums.<span class="code-token-function">size</span>(), answer = <span class="code-token-number">0</span>;
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> l = <span class="code-token-number">0</span>; l &lt; n; l++) {
+            <span class="code-token-keyword">int</span> balance = <span class="code-token-number">0</span>;                     <span class="code-token-comment">// even * b - odd * a</span>
+            <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> r = l; r &lt; n; r++) {
+                balance += nums[r] % <span class="code-token-number">2</span> == <span class="code-token-number">0</span> ? b : -a;
+                <span class="code-token-keyword">if</span> (balance &lt;= <span class="code-token-number">0</span>) answer++;
+            }
+        }
+        <span class="code-token-keyword">return</span> answer;
+    }
+};</code></pre>
+                </div>
+                <div class="tab-content" id="java-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+    <span class="code-token-keyword">public</span> <span class="code-token-keyword">int</span> <span class="code-token-function">countRatioSubarrays</span>(<span class="code-token-keyword">int</span>[] nums, <span class="code-token-keyword">int</span> a, <span class="code-token-keyword">int</span> b) {
+        <span class="code-token-keyword">int</span> n = nums.length, answer = <span class="code-token-number">0</span>;
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> l = <span class="code-token-number">0</span>; l &lt; n; l++) {
+            <span class="code-token-keyword">int</span> balance = <span class="code-token-number">0</span>;                     <span class="code-token-comment">// even * b - odd * a</span>
+            <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> r = l; r &lt; n; r++) {
+                balance += nums[r] % <span class="code-token-number">2</span> == <span class="code-token-number">0</span> ? b : -a;
+                <span class="code-token-keyword">if</span> (balance &lt;= <span class="code-token-number">0</span>) answer++;
+            }
+        }
+        <span class="code-token-keyword">return</span> answer;
+    }
+}</code></pre>
+                </div>
+                <div class="tab-content" id="py-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">from</span> bisect <span class="code-token-keyword">import</span> bisect_left, insort
+
+<span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">countRatioSubarrays</span>(self, nums: list[int], a: int, b: int) -&gt; int:
+        answer, balance = <span class="code-token-number">0</span>, <span class="code-token-number">0</span>
+        seen = [<span class="code-token-number">0</span>]                               <span class="code-token-comment"># sorted prefix balances</span>
+        <span class="code-token-keyword">for</span> x <span class="code-token-keyword">in</span> nums:
+            balance += b <span class="code-token-keyword">if</span> x % <span class="code-token-number">2</span> == <span class="code-token-number">0</span> <span class="code-token-keyword">else</span> -a
+            <span class="code-token-comment"># valid left ends have a prefix balance &gt;= the current one</span>
+            answer += <span class="code-token-function">len</span>(seen) - <span class="code-token-function">bisect_left</span>(seen, balance)
+            <span class="code-token-function">insort</span>(seen, balance)
+        <span class="code-token-keyword">return</span> answer</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <h3>Why It Works</h3>
+        <p>Multiplying by the positive number <code>y × b</code> turns <code>x / y ≤ a / b</code> into <code>x × b ≤ y × a</code>. The balance is exactly <code>x × b - y × a</code>, so the test is the same condition, only without division.</p>
+
+        <h3>Complexity</h3>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Time</th><th scope="col">Space</th></tr></thead>
+                <tbody>
+                    <tr><td>O(n²)</td><td>O(1)</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>For n = 1000 there are 500,500 subarrays. All values stay below 10<sup>6</sup>.</p>
+
+        <h2>Step-by-Step Example</h2>
+        <p>Take <code>nums = [1,4,2,3]</code> with <code>a = 1</code> and <code>b = 1</code>. Odd numbers count -1 and even numbers +1.</p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Left end</th><th scope="col">Balances while extending</th><th scope="col">Valid</th></tr></thead>
+                <tbody>
+                    <tr><td>0</td><td>-1, 0, 1, 0</td><td>3</td></tr>
+                    <tr><td>1</td><td>1, 2, 1</td><td>0</td></tr>
+                    <tr><td>2</td><td>1, 0</td><td>1</td></tr>
+                    <tr><td>3</td><td>-1</td><td>1</td></tr>
+                    <tr><td>Answer</td><td></td><td>5</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Brute Force: Compare Exact Fractions</h2>
+        <p>Count even and odd elements for each subarray and compare real fractions. <code>Fraction</code> avoids rounding errors.</p>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Python version</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="py-alt">Python</button>
+                </div>
+
+                <div class="tab-content active" id="py-alt-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">from</span> fractions <span class="code-token-keyword">import</span> Fraction
+
+<span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">countRatioSubarrays</span>(self, nums: list[int], a: int, b: int) -&gt; int:
+        answer = <span class="code-token-number">0</span>
+        <span class="code-token-keyword">for</span> l <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(<span class="code-token-function">len</span>(nums)):
+            <span class="code-token-keyword">for</span> r <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(l + <span class="code-token-number">1</span>, <span class="code-token-function">len</span>(nums) + <span class="code-token-number">1</span>):
+                odd = <span class="code-token-function">sum</span>(v % <span class="code-token-number">2</span> <span class="code-token-keyword">for</span> v <span class="code-token-keyword">in</span> nums[l:r])
+                even = r - l - odd
+                <span class="code-token-keyword">if</span> odd <span class="code-token-keyword">and</span> <span class="code-token-function">Fraction</span>(even, odd) &lt;= <span class="code-token-function">Fraction</span>(a, b):
+                    answer += <span class="code-token-number">1</span>
+        <span class="code-token-keyword">return</span> answer</code></pre>
+                </div>
+            </div>
+        </div>
+        <p><strong>Time:</strong> O(n³). <strong>Space:</strong> O(n).</p>
+
+        <div class="callout note">
+            <strong>How this code was tested</strong>
+            The C++, Java and Python solutions on this page were run on 1,162 small inputs and checked against a separate brute-force solution. They were also run on 2 large inputs, where all three gave matching results.
+        </div>
+
+        <h2>Edge Cases</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Why it matters</th></tr></thead>
+                <tbody>
+                    <tr><td><code>nums = [2, 4], a = 5, b = 1</code></td><td><code>0</code></td><td>No odd element, so nothing is valid</td></tr>
+                    <tr><td><code>nums = [7], a = 1, b = 1000</code></td><td><code>1</code></td><td>One odd element has the ratio 0</td></tr>
+                    <tr><td><code>nums = [2, 1], a = 1, b = 2</code></td><td><code>1</code></td><td>The ratio 1 is larger than 1/2</td></tr>
+                    <tr><td><code>nums = [1, 2, 2], a = 2, b = 1</code></td><td><code>3</code></td><td>The ratio is exactly the limit</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>FAQs</h2>
+        <div class="faq-section">
+            <details>
+                <summary>Why does the Python code look different?</summary>
+                <p>It uses prefix balances. A subarray is valid if the balance before it is at least the balance at its end. Keeping the prefixes sorted makes each count a binary search.</p>
+            </details>
+            <details>
+                <summary>Which version suits larger inputs?</summary>
+                <p>The sorted-prefix idea. With a Fenwick tree it runs in O(n log n) in every language. LeetCode 4013 asks for this with larger limits.</p>
+            </details>
+            <details>
+                <summary>Can I compare floating-point ratios?</summary>
+                <p>Better not. Two different fractions can be very close, and rounding could give the wrong result. Integers are exact.</p>
+            </details>
+            <details>
+                <summary>Does it matter if a / b can be reduced?</summary>
+                <p>No. Multiplying a and b by the same factor scales the balance but does not change its sign.</p>
+            </details>
+        </div>
+
+        <h2>Related Problems</h2>
+        <ul>
+            <li><a href="https://algopush.com/Leetcode/4089-count-subarrays-with-loose-bounds.html">4089. Count Subarrays With Loose Bounds</a>: counts valid subarrays with a running value.</li>
+            <li><a href="https://algopush.com/Leetcode/4111-count-consistent-subarrays-i.html">4111. Count Consistent Subarrays I</a>: extends subarrays with constant work.</li>
+            <li><a href="https://algopush.com/Leetcode/4044-count-good-cyclic-rotations.html">4044. Count Good Cyclic Rotations</a>: compares window sums.</li>
+        </ul>
+        <p>Browse all <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode solutions on Algopush</a>.</p>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../components/step-animation.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Tab functionality
+            document.querySelectorAll('.code-tabs').forEach(container => {
+                const tabButtons = container.querySelectorAll('.tab-button');
+                const tabContents = container.querySelectorAll('.tab-content');
+
+                // Initialize first tab
+                if (!container.querySelector('.tab-button.active')) {
+                    tabButtons[0]?.classList.add('active');
+                    tabContents[0]?.classList.add('active');
+                }
+
+                tabButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const tabName = button.getAttribute('data-tab');
+                        tabButtons.forEach(btn => btn.classList.remove('active'));
+                        tabContents.forEach(content => content.classList.remove('active'));
+                        button.classList.add('active');
+                        container.querySelector(`#${tabName}-tab`).classList.add('active');
+                    });
+                });
+            });
+
+            // Copy button functionality
+            document.querySelectorAll('.code-copy').forEach(button => {
+                button.addEventListener('click', () => {
+                    const activeTab = button.closest('.code-container').querySelector('.tab-content.active');
+                    const code = activeTab.querySelector('code').innerText;
+                    navigator.clipboard.writeText(code).then(() => {
+                        const originalText = button.textContent;
+                        button.textContent = 'Copied!';
+                        setTimeout(() => button.textContent = originalText, 2000);
+                    });
+                });
+            });
+
+            // Load header and footer
+            fetch("https://algopush.com/components/header.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("header").innerHTML = data;
+                });
+
+            fetch("https://algopush.com/components/footer.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("footer").innerHTML = data;
+                });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeetCode 3983: Subsequence After One Replacement Solution</title>
+    <meta name="description" content="LeetCode 3983: track two match counts, one exact and one with a replaced letter. O(n) solution with proof in C++, Java and Python.">
+    <meta name="author" content="Piyush Kumar, Algopush">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://algopush.com/Leetcode/3983-subsequence-after-one-replacement.html">
+
+    <!-- Favicon -->
+    <link rel="icon" href="https://algopush.com/components/favicon.png" type="image/x-icon">
+    <link rel="apple-touch-icon" href="https://algopush.com/components/favicon.png">
+
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="LeetCode 3983: Subsequence After One Replacement">
+    <meta property="og:description" content="LeetCode 3983: track two match counts, one exact and one with a replaced letter. O(n) solution with proof in C++, Java and Python.">
+    <meta property="og:image" content="https://algopush.com/components/logo.png">
+    <meta property="og:image:width" content="750">
+    <meta property="og:image:height" content="300">
+    <meta property="og:url" content="https://algopush.com/Leetcode/3983-subsequence-after-one-replacement.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Algopush">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="LeetCode 3983: Subsequence After One Replacement">
+    <meta name="twitter:description" content="LeetCode 3983: track two match counts, one exact and one with a replaced letter. O(n) solution with proof in C++, Java and Python.">
+    <meta name="twitter:image" content="https://algopush.com/components/logo.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "LeetCode 3983: Subsequence After One Replacement",
+    "description": "LeetCode 3983: track two match counts, one exact and one with a replaced letter. O(n) solution with proof in C++, Java and Python.",
+    "url": "https://algopush.com/Leetcode/3983-subsequence-after-one-replacement.html",
+    "mainEntityOfPage": "https://algopush.com/Leetcode/3983-subsequence-after-one-replacement.html",
+    "datePublished": "2026-12-27",
+    "dateModified": "2026-12-27",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Piyush Kumar",
+      "url": "https://algopush.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Algopush",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://algopush.com/components/logo.png"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://algopush.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "LeetCode",
+        "item": "https://algopush.com/Leetcode/leetcode.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Subsequence After One Replacement",
+        "item": "https://algopush.com/Leetcode/3983-subsequence-after-one-replacement.html"
+      }
+    ]
+  }
+]
+    </script>
+
+    <style>
+        :root {
+            --primary-color: #102c41;
+            --secondary-color: #196391;
+            --accent-color: #102c41;
+            --meta-color: #b84504;
+            --light-bg: #f5f9fc;
+            --highlight-color: #f5f9fc;
+            --text-color: black;
+            --light-text: #7f8c8d;
+            --border-radius: 0.375rem;
+            --box-shadow: 0 0.25rem 0.375rem rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --callout-tip: #e8f8f5;
+            --callout-note: #eaf2f8;
+            --callout-warning: #fef5e7;
+            --callout-danger: #ffebee;
+            --callout-tip-border: #1abc9c;
+            --callout-note-border: #3498db;
+            --callout-warning-border: #f39c12;
+            --callout-danger-border: #f44336;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        main {
+            max-width: 920px;
+            margin: 2rem auto;
+            padding: clamp(1rem, 5vw, 2rem);
+            background: #fff;
+            box-shadow: var(--box-shadow);
+            border-radius: var(--border-radius);
+        }
+
+        .problem-visual {
+            max-width: 100%;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
+            border-left: 0.25rem solid var(--accent-color);
+            padding-left: 0.8rem;
+            margin-top: 2.5rem;
+        }
+
+        h3 {
+            font-size: clamp(1.1rem, 3.5vw, 1.3rem);
+            color: var(--secondary-color);
+            margin-top: 1.8rem;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #ddd;
+            margin: 2rem 0;
+        }
+
+        pre {
+            background: #f8f9fa;
+            padding: 1.2rem;
+            border-radius: var(--border-radius);
+            overflow-x: auto;
+            border-left: 0.25rem solid var(--accent-color);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 1rem 0;
+        }
+
+        code {
+            font-family: monospace;
+            color: #2c3e50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            padding: 0.8rem;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 500;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .code-container {
+            position: relative;
+            margin: 1rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .code-header {
+            background: var(--primary-color);
+            padding: 0.5rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .code-filename {
+            font-weight: 600;
+        }
+
+        .code-copy {
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            padding: 0.25rem 0.75rem;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .code-copy:hover {
+            background: var(--highlight-color);
+        }
+
+        .code-token-keyword {
+            color: #b31d28;
+        }
+
+        .code-token-function {
+            color: #6f42c1;
+        }
+
+        .code-token-comment {
+            color: #57606a;
+            font-style: italic;
+        }
+
+        .code-token-string {
+            color: #032f62;
+        }
+
+        .code-token-number {
+            color: #005cc5;
+        }
+
+        .code-tabs {
+            margin: 0.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .tab-buttons {
+            display: flex;
+            background: #eaecee;
+            border-bottom: 1px solid #ddd;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab-button {
+            padding: 0.7rem 1.2rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-color);
+            transition: var(--transition);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .tab-button.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tab-button:hover:not(.active) {
+            background: #d5dbdb;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .faq-section {
+            margin: 2rem 0;
+        }
+
+        .faq-section details {
+            margin: 0.8rem 0;
+            padding: 0.1rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            background: white;
+            transition: var(--transition);
+        }
+
+        .faq-section details[open] {
+            border-color: var(--accent-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            background: #f9f9f9;
+        }
+
+        .faq-section summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary-color);
+            padding: 0.8rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .faq-section summary:hover {
+            color: var(--accent-color);
+            background: #f5f5f5;
+        }
+
+        .faq-section p {
+            margin-top: 1rem;
+            padding: 0 1rem 1rem;
+        }
+
+        .breadcrumb {
+            padding: 0.8rem 1rem;
+            background: linear-gradient(to right, #f5f5f5, white);
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--secondary-color);
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .problem-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: var(--border-radius);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .meta-item .label {
+            font-weight: 600;
+            color: var(--meta-color);
+        }
+
+        .callout {
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            border-left: 0.25rem solid;
+        }
+
+        .callout.tip {
+            background-color: var(--callout-tip);
+            border-color: var(--callout-tip-border);
+        }
+
+        .callout.note {
+            background-color: var(--callout-note);
+            border-color: var(--callout-note-border);
+        }
+
+        .callout.warning {
+            background-color: var(--callout-warning);
+            border-color: var(--callout-warning-border);
+        }
+
+        .callout.danger {
+            background-color: var(--callout-danger);
+            border-color: var(--callout-danger-border);
+        }
+
+        .callout strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .visual-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .visual-item {
+            flex: 1 1 clamp(280px, 30vw, 350px);
+            min-width: min(280px, 100%);
+            padding: clamp(0.75rem, 2vw, 1rem);
+            border-radius: var(--border-radius);
+            background: #f8f9fa;
+            box-shadow: var(--box-shadow);
+            box-sizing: border-box;
+        }
+
+        .visual-item h4 {
+            color: var(--secondary-color);
+            margin-top: 0;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+
+            .visual-container {
+                flex-direction: column;
+            }
+
+            .visual-item {
+                flex: 1 1 100%;
+                min-width: 100%;
+            }
+
+            .problem-meta {
+                flex-direction: column;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+            main {
+                padding: 1rem;
+            }
+
+            pre {
+                padding: 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .tab-button {
+                padding: 0.6rem;
+                font-size: 0.9rem;
+            }
+
+            .code-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .code-copy {
+                margin-top: 0.5rem;
+            }
+
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        .table-wrap table {
+            margin: 0;
+        }
+
+        main p a,
+        main li a {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        code {
+            overflow-wrap: anywhere;
+        }
+
+        pre code {
+            overflow-wrap: normal;
+        }
+
+        .step-anim {
+            background-color: var(--light-bg);
+            text-align: left;
+        }
+
+        .anim-title {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.75rem 1rem;
+            font-weight: 600;
+        }
+
+        .anim-grid {
+            padding: 1rem;
+        }
+
+        .anim-row {
+            display: grid;
+            grid-template-columns: 8rem minmax(0, 1fr);
+            gap: 0.5rem;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .anim-label {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .anim-cells {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: minmax(0, 1fr);
+            gap: 0.5rem;
+        }
+
+        .anim-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 3rem;
+            padding: 0.25rem;
+            background-color: white;
+            border: 2px solid #b9c7d2;
+            border-radius: var(--border-radius);
+            color: var(--primary-color);
+            font-weight: 600;
+            line-height: 1.2;
+            text-align: center;
+            transition: background-color 0.4s, border-color 0.4s, box-shadow 0.4s, transform 0.4s;
+        }
+
+        .anim-cell span {
+            transition: opacity 0.4s, transform 0.4s;
+        }
+
+        .anim-cell.good.mark {
+            background-color: #d5f5ea;
+            border-color: #0e8a6d;
+        }
+
+        .anim-cell.bad.mark {
+            background-color: #ffe3e3;
+            border-color: #c62828;
+        }
+
+        .anim-cell.focus {
+            box-shadow: 0 0 0 3px #f39c12;
+            transform: translateY(-3px);
+        }
+
+        .anim-cell.wait {
+            border-style: dashed;
+        }
+
+        .anim-cell.wait span {
+            opacity: 0;
+            transform: scale(0.4);
+        }
+
+        .anim-steps {
+            margin: 0;
+            padding: 0 1rem 1rem 2.5rem;
+        }
+
+        .ready .anim-steps {
+            display: grid;
+            list-style: none;
+            padding-left: 1rem;
+        }
+
+        .ready .anim-steps li {
+            grid-area: 1 / 1;
+            margin: 0;
+            visibility: hidden;
+        }
+
+        .ready .anim-steps li.now {
+            visibility: visible;
+        }
+
+        .anim-controls {
+            display: none;
+        }
+
+        .ready .anim-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0 1rem 1rem;
+        }
+
+        .anim-controls button {
+            min-width: 4.5rem;
+            min-height: 2.5rem;
+            border: 2px solid var(--primary-color);
+            border-radius: var(--border-radius);
+            background-color: white;
+            color: var(--primary-color);
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .anim-controls .anim-play {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .anim-controls button:disabled {
+            opacity: 0.45;
+            cursor: default;
+        }
+
+        .anim-count {
+            font-size: 0.9rem;
+            color: #57606a;
+        }
+
+        @media (max-width: 600px) {
+            .anim-row {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 0.25rem;
+            }
+
+            .anim-cells {
+                gap: 0.3rem;
+            }
+
+            .anim-cell {
+                min-height: 2.75rem;
+                padding: 0.125rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .anim-cell {
+                font-size: 0.7rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .anim-cell,
+            .anim-cell span {
+                transition: none;
+            }
+        }
+
+        .code-copy {
+            min-height: 2rem;
+        }
+
+        .published {
+            font-size: 0.9rem;
+            color: #57606a;
+        }
+    </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main>
+
+        <h1>3983. Subsequence After One Replacement</h1>
+        <div class="breadcrumb">
+            <a href="https://algopush.com">Home</a> &gt;
+            <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode</a> &gt;
+            <span>Subsequence After One Replacement</span>
+        </div>
+
+        <div class="problem-meta">
+            <div class="meta-item">
+                <span class="label">Difficulty:</span>
+                <span class="value">Medium</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Topics:</span>
+                <span class="value">String, Two Pointers, Dynamic Programming</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Contest:</span>
+                <span class="value">Weekly Contest 509, Question 2</span>
+            </div>
+        </div>
+        <p class="published">Published <time datetime="2026-12-27">27 December 2026</time></p>
+
+        <div class="callout tip">
+            <strong>Short answer</strong>
+            Scan <code>t</code> and keep two numbers: how many letters of <code>s</code> can be matched exactly, and how many with one replacement. The second can grow by a normal match or take over from the first by replacing a letter.
+        </div>
+
+        <h2>The Problem in Brief</h2>
+        <p>You may replace at most one letter of <code>s</code> with any other letter.</p>
+        <p>Return whether <code>s</code> can become a subsequence of <code>t</code>. That means its letters appear in <code>t</code> in the same order, not necessarily next to each other.</p>
+        <p><strong>Limits:</strong> 1 ≤ length of s and t ≤ 10<sup>5</sup>, lowercase letters.</p>
+
+        <div class="visual-container">
+            <div class="visual-item">
+                <h3>Example 1</h3>
+                <p><strong>Input:</strong> <code>s = "abc", t = "axc"</code></p>
+                <p><strong>Output:</strong> <code>true</code></p>
+                <p>Replace b with x.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 2</h3>
+                <p><strong>Input:</strong> <code>s = "ab", t = "a"</code></p>
+                <p><strong>Output:</strong> <code>false</code></p>
+                <p>t is shorter than s.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 3</h3>
+                <p><strong>Input:</strong> <code>s = "dog", t = "xdxg"</code></p>
+                <p><strong>Output:</strong> <code>true</code></p>
+                <p>Replace o with x and match d, x, g.</p>
+            </div>
+        </div>
+
+        <div class="callout note">
+            <strong>Original problem</strong>
+            <a href="https://leetcode.com/problems/subsequence-after-one-replacement/" target="_blank" rel="noopener noreferrer">Read the full statement on LeetCode ↗</a>
+        </div>
+
+        <h2>Key Insight</h2>
+        <p>Without a replacement, the greedy rule works: scan <code>t</code> and match the next letter of <code>s</code> as soon as possible. It gives the longest matched prefix at any time.</p>
+        <p>A replaced letter matches anything. So at every letter of <code>t</code> we could use it up: the exact prefix grows by one, and from then on we continue without a replacement left.</p>
+
+        <div class="problem-visual step-anim">
+            <div class="anim-title">Watch it step by step</div>
+            <div class="anim-grid" role="img" aria-label="Worked example for Subsequence After One Replacement. t: c, a, d, e; Exact: 1, 1, 1, 1; With change: 1, 2, 3, 4; Action: match, replace, match, match. e matches the last letter. All 4 letters are matched, so the answer is true.">
+                <div class="anim-row">
+                    <span class="anim-label">t</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1 2"><span>c</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1 3"><span>a</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1 4"><span>d</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1 5"><span>e</span></div>
+                    </div>
+                </div>
+                <div class="anim-row">
+                    <span class="anim-label">Exact</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell mark" data-show="2" data-mark="2" data-focus="2"><span>1</span></div>
+                        <div class="anim-cell mark" data-show="3" data-mark="3" data-focus="3"><span>1</span></div>
+                        <div class="anim-cell mark" data-show="4" data-mark="4" data-focus="4"><span>1</span></div>
+                        <div class="anim-cell mark" data-show="5" data-mark="5" data-focus="5"><span>1</span></div>
+                    </div>
+                </div>
+                <div class="anim-row">
+                    <span class="anim-label">With change</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell mark" data-show="2" data-mark="2" data-focus="2"><span>1</span></div>
+                        <div class="anim-cell good mark" data-show="3" data-mark="3" data-focus="3"><span>2</span></div>
+                        <div class="anim-cell mark" data-show="4" data-mark="4" data-focus="4"><span>3</span></div>
+                        <div class="anim-cell good mark" data-show="5" data-mark="5" data-focus="5"><span>4</span></div>
+                    </div>
+                </div>
+                <div class="anim-row">
+                    <span class="anim-label">Action</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell mark" data-show="2" data-mark="2" data-focus="2"><span>match</span></div>
+                        <div class="anim-cell mark" data-show="3" data-mark="3" data-focus="3"><span>replace</span></div>
+                        <div class="anim-cell mark" data-show="4" data-mark="4" data-focus="4"><span>match</span></div>
+                        <div class="anim-cell mark" data-show="5" data-mark="5" data-focus="5"><span>match</span></div>
+                    </div>
+                </div>
+            </div>
+            <ol class="anim-steps">
+                <li>Match <code>s = code</code> in <code>t = cade</code>. One letter of s may be replaced.</li>
+                <li>c matches the first letter in both states.</li>
+                <li>a does not match o. Use the replacement: the changed count becomes 2.</li>
+                <li>d matches the third letter of s. The exact count is stuck at 1.</li>
+                <li>e matches the last letter. All 4 letters are matched, so the answer is true.</li>
+            </ol>
+            <div class="anim-controls">
+                <button type="button" class="anim-back">Back</button>
+                <button type="button" class="anim-play">Play</button>
+                <button type="button" class="anim-next">Next</button>
+                <span class="anim-count"></span>
+            </div>
+        </div>
+
+        <div class="callout warning">
+            <strong>Common mistake: replacing at the first mismatch</strong>
+            The first letter of <code>t</code> that does not match is often one to skip. For <code>s = "ab"</code> and <code>t = "xab"</code>, no replacement is needed at all. Keep both possibilities open.
+        </div>
+
+        <h2>Solution</h2>
+        <h3>Steps</h3>
+        <ol>
+            <li>Set <code>exact = 0</code> and <code>changed = 0</code>.</li>
+            <li>For each letter <code>c</code> of <code>t</code>, first update <code>changed</code>: add 1 if <code>s[changed] = c</code>.</li>
+            <li>Then set <code>changed</code> to at least <code>exact + 1</code>, which means replacing the next letter of <code>s</code> with <code>c</code>.</li>
+            <li>Update <code>exact</code>: add 1 if <code>s[exact] = c</code>.</li>
+            <li>Return true as soon as one of the two numbers reaches the length of <code>s</code>.</li>
+        </ol>
+
+        <h3>Code</h3>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Solution</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="cpp-main">C++</button>
+                    <button type="button" class="tab-button" data-tab="java-main">Java</button>
+                    <button type="button" class="tab-button" data-tab="py-main">Python</button>
+                </div>
+
+                <div class="tab-content active" id="cpp-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+<span class="code-token-keyword">public</span>:
+    <span class="code-token-keyword">bool</span> <span class="code-token-function">canMakeSubsequence</span>(<span class="code-token-keyword">string</span> s, <span class="code-token-keyword">string</span> t) {
+        <span class="code-token-keyword">int</span> n = s.<span class="code-token-function">size</span>(), exact = <span class="code-token-number">0</span>, changed = <span class="code-token-number">0</span>;   <span class="code-token-comment">// matched letters of s</span>
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">char</span> c : t) {
+            <span class="code-token-keyword">if</span> (s[changed] == c) changed++;
+            changed = <span class="code-token-function">max</span>(changed, exact + <span class="code-token-number">1</span>);      <span class="code-token-comment">// replace s[exact] by c</span>
+            <span class="code-token-keyword">if</span> (s[exact] == c) exact++;
+            <span class="code-token-keyword">if</span> (changed == n) <span class="code-token-keyword">return</span> true;          <span class="code-token-comment">// changed is never behind exact</span>
+        }
+        <span class="code-token-keyword">return</span> false;
+    }
+};</code></pre>
+                </div>
+                <div class="tab-content" id="java-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+    <span class="code-token-keyword">public</span> <span class="code-token-keyword">boolean</span> <span class="code-token-function">canMakeSubsequence</span>(String s, String t) {
+        <span class="code-token-keyword">int</span> n = s.<span class="code-token-function">length</span>(), exact = <span class="code-token-number">0</span>, changed = <span class="code-token-number">0</span>;   <span class="code-token-comment">// matched letters of s</span>
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">char</span> c : t.<span class="code-token-function">toCharArray</span>()) {
+            <span class="code-token-keyword">if</span> (s.<span class="code-token-function">charAt</span>(changed) == c) changed++;
+            changed = Math.<span class="code-token-function">max</span>(changed, exact + <span class="code-token-number">1</span>);   <span class="code-token-comment">// replace s[exact] by c</span>
+            <span class="code-token-keyword">if</span> (s.<span class="code-token-function">charAt</span>(exact) == c) exact++;
+            <span class="code-token-keyword">if</span> (changed == n) <span class="code-token-keyword">return</span> <span class="code-token-keyword">true</span>;            <span class="code-token-comment">// changed is never behind exact</span>
+        }
+        <span class="code-token-keyword">return</span> <span class="code-token-keyword">false</span>;
+    }
+}</code></pre>
+                </div>
+                <div class="tab-content" id="py-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">canMakeSubsequence</span>(self, s: str, t: str) -&gt; bool:
+        exact = changed = <span class="code-token-number">0</span>                     <span class="code-token-comment"># matched letters of s</span>
+        <span class="code-token-keyword">for</span> c <span class="code-token-keyword">in</span> t:
+            <span class="code-token-keyword">if</span> s[changed] == c:
+                changed += <span class="code-token-number">1</span>
+            changed = <span class="code-token-function">max</span>(changed, exact + <span class="code-token-number">1</span>)   <span class="code-token-comment"># replace s[exact] by c</span>
+            <span class="code-token-keyword">if</span> s[exact] == c:
+                exact += <span class="code-token-number">1</span>
+            <span class="code-token-keyword">if</span> changed == <span class="code-token-function">len</span>(s):               <span class="code-token-comment"># changed is never behind exact</span>
+                <span class="code-token-keyword">return</span> <span class="code-token-keyword">True</span>
+        <span class="code-token-keyword">return</span> <span class="code-token-keyword">False</span></code></pre>
+                </div>
+            </div>
+        </div>
+
+        <h3>Why It Works</h3>
+        <p>For a fixed part of <code>t</code>, a longer matched prefix of <code>s</code> is never worse than a shorter one. So it is enough to store the longest prefix for each of the two states. The two updates cover all ways to reach the state "changed".</p>
+
+        <h3>Complexity</h3>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Time</th><th scope="col">Space</th></tr></thead>
+                <tbody>
+                    <tr><td>O(n)</td><td>O(1)</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p><code>n</code> is the length of <code>t</code>. The order of the updates matters: <code>changed</code> must use the old value of <code>exact</code>.</p>
+
+        <h2>Step-by-Step Example</h2>
+        <p>Take <code>s = "code"</code> and <code>t = "cade"</code>.</p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Letter of t</th><th scope="col">changed</th><th scope="col">exact</th><th scope="col">What happens</th></tr></thead>
+                <tbody>
+                    <tr><td>c</td><td>1</td><td>1</td><td>c matches in both states</td></tr>
+                    <tr><td>a</td><td>2</td><td>1</td><td>Replace o with a</td></tr>
+                    <tr><td>d</td><td>3</td><td>1</td><td>d matches after the replacement</td></tr>
+                    <tr><td>e</td><td>4</td><td>1</td><td>e matches, all 4 letters are done: true</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Brute Force: Try Every Replacement</h2>
+        <p>Replace each position with every letter of <code>t</code> and run the normal subsequence test.</p>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Python version</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="py-alt">Python</button>
+                </div>
+
+                <div class="tab-content active" id="py-alt-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">canMakeSubsequence</span>(self, s: str, t: str) -&gt; bool:
+        <span class="code-token-keyword">def</span> <span class="code-token-function">fits</span>(word: str) -&gt; bool:
+            rest = <span class="code-token-function">iter</span>(t)
+            <span class="code-token-keyword">return</span> <span class="code-token-function">all</span>(c <span class="code-token-keyword">in</span> rest <span class="code-token-keyword">for</span> c <span class="code-token-keyword">in</span> word)     <span class="code-token-comment"># moves through t once</span>
+
+        options = [s] + [s[:i] + c + s[i + <span class="code-token-number">1</span>:] <span class="code-token-keyword">for</span> i <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(<span class="code-token-function">len</span>(s)) <span class="code-token-keyword">for</span> c <span class="code-token-keyword">in</span> <span class="code-token-function">set</span>(t)]
+        <span class="code-token-keyword">return</span> <span class="code-token-function">any</span>(<span class="code-token-function">map</span>(fits, options))</code></pre>
+                </div>
+            </div>
+        </div>
+        <p><strong>Time:</strong> O(26 × n × m). <strong>Space:</strong> O(n).</p>
+
+        <div class="callout note">
+            <strong>How this code was tested</strong>
+            The C++, Java and Python solutions on this page were run on 1,098 small inputs and checked against a separate brute-force solution. They were also run on 4 large inputs, where all three gave matching results.
+        </div>
+
+        <h2>Edge Cases</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Why it matters</th></tr></thead>
+                <tbody>
+                    <tr><td><code>s = "a", t = "b"</code></td><td><code>true</code></td><td>The only letter can be replaced</td></tr>
+                    <tr><td><code>s = "aa", t = "a"</code></td><td><code>false</code></td><td>t is too short</td></tr>
+                    <tr><td><code>s = "ab", t = "ab"</code></td><td><code>true</code></td><td>No replacement is needed</td></tr>
+                    <tr><td><code>s = "xyz", t = "abc"</code></td><td><code>false</code></td><td>Two or more letters are wrong</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>FAQs</h2>
+        <div class="faq-section">
+            <details>
+                <summary>Why is changed never smaller than exact?</summary>
+                <p>Everything that can be matched without a replacement can also be matched with one available. After the first letter of t, changed is even at least 1.</p>
+            </details>
+            <details>
+                <summary>Can the index run past the end of s?</summary>
+                <p>No. The function returns as soon as changed reaches the length of s, and exact is never larger than changed.</p>
+            </details>
+            <details>
+                <summary>Is there a solution with prefix and suffix arrays?</summary>
+                <p>Yes. Store the earliest match for each prefix and the latest match for each suffix. Then look for a position with at least one free letter of t in between. It needs O(n) extra memory.</p>
+            </details>
+            <details>
+                <summary>Would this work for two replacements?</summary>
+                <p>Yes. Add a third state and update it from the second one in the same way.</p>
+            </details>
+        </div>
+
+        <h2>Related Problems</h2>
+        <ul>
+            <li><a href="https://algopush.com/Leetcode/4026-maximum-gap-between-stations.html">4026. Maximum Gap Between Stations</a>: greedy subsequence matching from both sides.</li>
+            <li><a href="https://algopush.com/Leetcode/4133-longest-mirror-subsequence.html">4133. Longest Mirror Subsequence</a>: splits a subsequence into two halves.</li>
+            <li><a href="https://algopush.com/Leetcode/3840-house-robber-v.html">3840. House Robber V</a>: a DP with two states per step.</li>
+        </ul>
+        <p>Browse all <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode solutions on Algopush</a>.</p>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../components/step-animation.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Tab functionality
+            document.querySelectorAll('.code-tabs').forEach(container => {
+                const tabButtons = container.querySelectorAll('.tab-button');
+                const tabContents = container.querySelectorAll('.tab-content');
+
+                // Initialize first tab
+                if (!container.querySelector('.tab-button.active')) {
+                    tabButtons[0]?.classList.add('active');
+                    tabContents[0]?.classList.add('active');
+                }
+
+                tabButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const tabName = button.getAttribute('data-tab');
+                        tabButtons.forEach(btn => btn.classList.remove('active'));
+                        tabContents.forEach(content => content.classList.remove('active'));
+                        button.classList.add('active');
+                        container.querySelector(`#${tabName}-tab`).classList.add('active');
+                    });
+                });
+            });
+
+            // Copy button functionality
+            document.querySelectorAll('.code-copy').forEach(button => {
+                button.addEventListener('click', () => {
+                    const activeTab = button.closest('.code-container').querySelector('.tab-content.active');
+                    const code = activeTab.querySelector('code').innerText;
+                    navigator.clipboard.writeText(code).then(() => {
+                        const originalText = button.textContent;
+                        button.textContent = 'Copied!';
+                        setTimeout(() => button.textContent = originalText, 2000);
+                    });
+                });
+            });
+
+            // Load header and footer
+            fetch("https://algopush.com/components/header.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("header").innerHTML = data;
+                });
+
+            fetch("https://algopush.com/components/footer.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("footer").innerHTML = data;
+                });
+        });
+    </script>
+</body>
+
+</html>

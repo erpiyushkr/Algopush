@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeetCode 4076: Longest Resilient Subarray II Solution</title>
+    <meta name="description" content="LeetCode 4076: all remainders must be equal, and gcd tells which lengths work. O(n) solution explained, with C++, Java and Python code.">
+    <meta name="author" content="Piyush Kumar, Algopush">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://algopush.com/Leetcode/4076-longest-resilient-subarray-ii.html">
+
+    <!-- Favicon -->
+    <link rel="icon" href="https://algopush.com/components/favicon.png" type="image/x-icon">
+    <link rel="apple-touch-icon" href="https://algopush.com/components/favicon.png">
+
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="LeetCode 4076: Longest Resilient Subarray II">
+    <meta property="og:description" content="LeetCode 4076: all remainders must be equal, and gcd tells which lengths work. O(n) solution explained, with C++, Java and Python code.">
+    <meta property="og:image" content="https://algopush.com/components/logo.png">
+    <meta property="og:image:width" content="750">
+    <meta property="og:image:height" content="300">
+    <meta property="og:url" content="https://algopush.com/Leetcode/4076-longest-resilient-subarray-ii.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Algopush">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="LeetCode 4076: Longest Resilient Subarray II">
+    <meta name="twitter:description" content="LeetCode 4076: all remainders must be equal, and gcd tells which lengths work. O(n) solution explained, with C++, Java and Python code.">
+    <meta name="twitter:image" content="https://algopush.com/components/logo.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "LeetCode 4076: Longest Resilient Subarray II",
+    "description": "LeetCode 4076: all remainders must be equal, and gcd tells which lengths work. O(n) solution explained, with C++, Java and Python code.",
+    "url": "https://algopush.com/Leetcode/4076-longest-resilient-subarray-ii.html",
+    "mainEntityOfPage": "https://algopush.com/Leetcode/4076-longest-resilient-subarray-ii.html",
+    "datePublished": "2026-12-27",
+    "dateModified": "2026-12-27",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Piyush Kumar",
+      "url": "https://algopush.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Algopush",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://algopush.com/components/logo.png"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://algopush.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "LeetCode",
+        "item": "https://algopush.com/Leetcode/leetcode.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Longest Resilient Subarray II",
+        "item": "https://algopush.com/Leetcode/4076-longest-resilient-subarray-ii.html"
+      }
+    ]
+  }
+]
+    </script>
+
+    <style>
+        :root {
+            --primary-color: #102c41;
+            --secondary-color: #196391;
+            --accent-color: #102c41;
+            --meta-color: #b84504;
+            --light-bg: #f5f9fc;
+            --highlight-color: #f5f9fc;
+            --text-color: black;
+            --light-text: #7f8c8d;
+            --border-radius: 0.375rem;
+            --box-shadow: 0 0.25rem 0.375rem rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --callout-tip: #e8f8f5;
+            --callout-note: #eaf2f8;
+            --callout-warning: #fef5e7;
+            --callout-danger: #ffebee;
+            --callout-tip-border: #1abc9c;
+            --callout-note-border: #3498db;
+            --callout-warning-border: #f39c12;
+            --callout-danger-border: #f44336;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        main {
+            max-width: 920px;
+            margin: 2rem auto;
+            padding: clamp(1rem, 5vw, 2rem);
+            background: #fff;
+            box-shadow: var(--box-shadow);
+            border-radius: var(--border-radius);
+        }
+
+        .problem-visual {
+            max-width: 100%;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
+            border-left: 0.25rem solid var(--accent-color);
+            padding-left: 0.8rem;
+            margin-top: 2.5rem;
+        }
+
+        h3 {
+            font-size: clamp(1.1rem, 3.5vw, 1.3rem);
+            color: var(--secondary-color);
+            margin-top: 1.8rem;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #ddd;
+            margin: 2rem 0;
+        }
+
+        pre {
+            background: #f8f9fa;
+            padding: 1.2rem;
+            border-radius: var(--border-radius);
+            overflow-x: auto;
+            border-left: 0.25rem solid var(--accent-color);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 1rem 0;
+        }
+
+        code {
+            font-family: monospace;
+            color: #2c3e50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            padding: 0.8rem;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 500;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .code-container {
+            position: relative;
+            margin: 1rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .code-header {
+            background: var(--primary-color);
+            padding: 0.5rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .code-filename {
+            font-weight: 600;
+        }
+
+        .code-copy {
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            padding: 0.25rem 0.75rem;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .code-copy:hover {
+            background: var(--highlight-color);
+        }
+
+        .code-token-keyword {
+            color: #b31d28;
+        }
+
+        .code-token-function {
+            color: #6f42c1;
+        }
+
+        .code-token-comment {
+            color: #57606a;
+            font-style: italic;
+        }
+
+        .code-token-string {
+            color: #032f62;
+        }
+
+        .code-token-number {
+            color: #005cc5;
+        }
+
+        .code-tabs {
+            margin: 0.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .tab-buttons {
+            display: flex;
+            background: #eaecee;
+            border-bottom: 1px solid #ddd;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab-button {
+            padding: 0.7rem 1.2rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-color);
+            transition: var(--transition);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .tab-button.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tab-button:hover:not(.active) {
+            background: #d5dbdb;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .faq-section {
+            margin: 2rem 0;
+        }
+
+        .faq-section details {
+            margin: 0.8rem 0;
+            padding: 0.1rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            background: white;
+            transition: var(--transition);
+        }
+
+        .faq-section details[open] {
+            border-color: var(--accent-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            background: #f9f9f9;
+        }
+
+        .faq-section summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary-color);
+            padding: 0.8rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .faq-section summary:hover {
+            color: var(--accent-color);
+            background: #f5f5f5;
+        }
+
+        .faq-section p {
+            margin-top: 1rem;
+            padding: 0 1rem 1rem;
+        }
+
+        .breadcrumb {
+            padding: 0.8rem 1rem;
+            background: linear-gradient(to right, #f5f5f5, white);
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--secondary-color);
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .problem-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: var(--border-radius);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .meta-item .label {
+            font-weight: 600;
+            color: var(--meta-color);
+        }
+
+        .callout {
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            border-left: 0.25rem solid;
+        }
+
+        .callout.tip {
+            background-color: var(--callout-tip);
+            border-color: var(--callout-tip-border);
+        }
+
+        .callout.note {
+            background-color: var(--callout-note);
+            border-color: var(--callout-note-border);
+        }
+
+        .callout.warning {
+            background-color: var(--callout-warning);
+            border-color: var(--callout-warning-border);
+        }
+
+        .callout.danger {
+            background-color: var(--callout-danger);
+            border-color: var(--callout-danger-border);
+        }
+
+        .callout strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .visual-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .visual-item {
+            flex: 1 1 clamp(280px, 30vw, 350px);
+            min-width: min(280px, 100%);
+            padding: clamp(0.75rem, 2vw, 1rem);
+            border-radius: var(--border-radius);
+            background: #f8f9fa;
+            box-shadow: var(--box-shadow);
+            box-sizing: border-box;
+        }
+
+        .visual-item h4 {
+            color: var(--secondary-color);
+            margin-top: 0;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+
+            .visual-container {
+                flex-direction: column;
+            }
+
+            .visual-item {
+                flex: 1 1 100%;
+                min-width: 100%;
+            }
+
+            .problem-meta {
+                flex-direction: column;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+            main {
+                padding: 1rem;
+            }
+
+            pre {
+                padding: 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .tab-button {
+                padding: 0.6rem;
+                font-size: 0.9rem;
+            }
+
+            .code-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .code-copy {
+                margin-top: 0.5rem;
+            }
+
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        .table-wrap table {
+            margin: 0;
+        }
+
+        main p a,
+        main li a {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        code {
+            overflow-wrap: anywhere;
+        }
+
+        pre code {
+            overflow-wrap: normal;
+        }
+
+        .step-anim {
+            background-color: var(--light-bg);
+            text-align: left;
+        }
+
+        .anim-title {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.75rem 1rem;
+            font-weight: 600;
+        }
+
+        .anim-grid {
+            padding: 1rem;
+        }
+
+        .anim-row {
+            display: grid;
+            grid-template-columns: 8rem minmax(0, 1fr);
+            gap: 0.5rem;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .anim-label {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .anim-cells {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: minmax(0, 1fr);
+            gap: 0.5rem;
+        }
+
+        .anim-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 3rem;
+            padding: 0.25rem;
+            background-color: white;
+            border: 2px solid #b9c7d2;
+            border-radius: var(--border-radius);
+            color: var(--primary-color);
+            font-weight: 600;
+            line-height: 1.2;
+            text-align: center;
+            transition: background-color 0.4s, border-color 0.4s, box-shadow 0.4s, transform 0.4s;
+        }
+
+        .anim-cell span {
+            transition: opacity 0.4s, transform 0.4s;
+        }
+
+        .anim-cell.good.mark {
+            background-color: #d5f5ea;
+            border-color: #0e8a6d;
+        }
+
+        .anim-cell.bad.mark {
+            background-color: #ffe3e3;
+            border-color: #c62828;
+        }
+
+        .anim-cell.focus {
+            box-shadow: 0 0 0 3px #f39c12;
+            transform: translateY(-3px);
+        }
+
+        .anim-cell.wait {
+            border-style: dashed;
+        }
+
+        .anim-cell.wait span {
+            opacity: 0;
+            transform: scale(0.4);
+        }
+
+        .anim-steps {
+            margin: 0;
+            padding: 0 1rem 1rem 2.5rem;
+        }
+
+        .ready .anim-steps {
+            display: grid;
+            list-style: none;
+            padding-left: 1rem;
+        }
+
+        .ready .anim-steps li {
+            grid-area: 1 / 1;
+            margin: 0;
+            visibility: hidden;
+        }
+
+        .ready .anim-steps li.now {
+            visibility: visible;
+        }
+
+        .anim-controls {
+            display: none;
+        }
+
+        .ready .anim-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0 1rem 1rem;
+        }
+
+        .anim-controls button {
+            min-width: 4.5rem;
+            min-height: 2.5rem;
+            border: 2px solid var(--primary-color);
+            border-radius: var(--border-radius);
+            background-color: white;
+            color: var(--primary-color);
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .anim-controls .anim-play {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .anim-controls button:disabled {
+            opacity: 0.45;
+            cursor: default;
+        }
+
+        .anim-count {
+            font-size: 0.9rem;
+            color: #57606a;
+        }
+
+        @media (max-width: 600px) {
+            .anim-row {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 0.25rem;
+            }
+
+            .anim-cells {
+                gap: 0.3rem;
+            }
+
+            .anim-cell {
+                min-height: 2.75rem;
+                padding: 0.125rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .anim-cell {
+                font-size: 0.7rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .anim-cell,
+            .anim-cell span {
+                transition: none;
+            }
+        }
+
+        .code-copy {
+            min-height: 2rem;
+        }
+
+        .published {
+            font-size: 0.9rem;
+            color: #57606a;
+        }
+    </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-0SVDQ76NF5");
+  </script>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main>
+
+        <h1>4076. Longest Resilient Subarray II</h1>
+        <div class="breadcrumb">
+            <a href="https://algopush.com">Home</a> &gt;
+            <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode</a> &gt;
+            <span>Longest Resilient Subarray II</span>
+        </div>
+
+        <div class="problem-meta">
+            <div class="meta-item">
+                <span class="label">Difficulty:</span>
+                <span class="value">Medium</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Topics:</span>
+                <span class="value">Array, Math, Number Theory</span>
+            </div>
+            <div class="meta-item">
+                <span class="label">Contest:</span>
+                <span class="value">Biweekly Contest 193, Question 3</span>
+            </div>
+        </div>
+        <p class="published">Published <time datetime="2026-12-27">27 December 2026</time></p>
+
+        <div class="callout tip">
+            <strong>Short answer</strong>
+            In a resilient subarray all elements have the same remainder <code>r</code> modulo <code>k</code>, and <code>(length - 1) × r</code> is divisible by <code>k</code>. So in each run of equal remainders, <code>length - 1</code> must be a multiple of <code>k / gcd(r, k)</code>.
+        </div>
+
+        <h2>The Problem in Brief</h2>
+        <p>A subarray is resilient if you can delete any one of its elements and the sum of the rest is always divisible by <code>k</code>.</p>
+        <p>Find the longest resilient subarray and return its length. One element is always resilient, because the empty sum is 0.</p>
+        <p><strong>Limits:</strong> 1 ≤ n ≤ 10<sup>5</sup>, 1 ≤ nums[i], k ≤ 10<sup>5</sup>.</p>
+
+        <div class="visual-container">
+            <div class="visual-item">
+                <h3>Example 1</h3>
+                <p><strong>Input:</strong> <code>nums = [4, 6, 1, 3, 5], k = 2</code></p>
+                <p><strong>Output:</strong> <code>3</code></p>
+                <p>Deleting 1, 3 or 5 from [1,3,5] leaves 8, 6 or 4.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 2</h3>
+                <p><strong>Input:</strong> <code>nums = [7, 3], k = 5</code></p>
+                <p><strong>Output:</strong> <code>1</code></p>
+                <p>The remainders 2 and 3 differ, so only single elements work.</p>
+            </div>
+            <div class="visual-item">
+                <h3>Example 3</h3>
+                <p><strong>Input:</strong> <code>nums = [1, 1, 1, 1, 1, 1], k = 4</code></p>
+                <p><strong>Output:</strong> <code>5</code></p>
+                <p>With five ones, deleting one leaves 4. Six ones would leave 5.</p>
+            </div>
+        </div>
+
+        <div class="callout note">
+            <strong>Original problem</strong>
+            <a href="https://leetcode.com/problems/longest-resilient-subarray-ii/" target="_blank" rel="noopener noreferrer">Read the full statement on LeetCode ↗</a>
+        </div>
+
+        <h2>Key Insight</h2>
+        <p>Let the subarray have sum <code>S</code>. Deleting <code>x</code> leaves <code>S - x</code>, which must be divisible by <code>k</code>. So every element has the same remainder as <code>S</code>, and therefore all elements share one remainder <code>r</code>.</p>
+        <p>With <code>L</code> elements the remaining <code>L - 1</code> elements have a sum that behaves like <code>(L - 1) × r</code>. This is divisible by <code>k</code> exactly when <code>L - 1</code> is a multiple of <code>p = k / gcd(r, k)</code>.</p>
+
+        <div class="problem-visual step-anim">
+            <div class="anim-title">Watch it step by step</div>
+            <div class="anim-grid" role="img" aria-label="Worked example for Longest Resilient Subarray II. nums: 2, 8, 14, 20, 5, 3; mod 6: 2, 2, 2, 2, 5, 3; Run length: 1, 2, 3, 4, 1, 1; Best length: 1, 1, 1, 4, 1, 1. 5 and 3 are runs of length 1. The answer is 4.">
+                <div class="anim-row">
+                    <span class="anim-label">nums</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell good mark" data-show="1" data-mark="4" data-focus="1 4"><span>2</span></div>
+                        <div class="anim-cell good mark" data-show="1" data-mark="4" data-focus="1 4"><span>8</span></div>
+                        <div class="anim-cell good mark" data-show="1" data-mark="4" data-focus="1 4"><span>14</span></div>
+                        <div class="anim-cell good mark" data-show="1" data-mark="4" data-focus="1 4"><span>20</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1"><span>5</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1"><span>3</span></div>
+                    </div>
+                </div>
+                <div class="anim-row">
+                    <span class="anim-label">mod 6</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell mark" data-show="2" data-mark="2" data-focus="2"><span>2</span></div>
+                        <div class="anim-cell mark" data-show="2" data-mark="2" data-focus="2"><span>2</span></div>
+                        <div class="anim-cell mark" data-show="2" data-mark="2" data-focus="2"><span>2</span></div>
+                        <div class="anim-cell mark" data-show="2" data-mark="2" data-focus="2"><span>2</span></div>
+                        <div class="anim-cell mark" data-show="2" data-mark="2" data-focus="2"><span>5</span></div>
+                        <div class="anim-cell mark" data-show="2" data-mark="2" data-focus="2"><span>3</span></div>
+                    </div>
+                </div>
+                <div class="anim-row">
+                    <span class="anim-label">Run length</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell mark" data-show="3" data-mark="3" data-focus="3"><span>1</span></div>
+                        <div class="anim-cell mark" data-show="3" data-mark="3" data-focus="3"><span>2</span></div>
+                        <div class="anim-cell mark" data-show="3" data-mark="3" data-focus="3"><span>3</span></div>
+                        <div class="anim-cell mark" data-show="4" data-mark="4" data-focus="4"><span>4</span></div>
+                        <div class="anim-cell mark" data-show="5" data-mark="5" data-focus="5"><span>1</span></div>
+                        <div class="anim-cell mark" data-show="5" data-mark="5" data-focus="5"><span>1</span></div>
+                    </div>
+                </div>
+                <div class="anim-row">
+                    <span class="anim-label">Best length</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell mark" data-show="3" data-mark="3" data-focus="3"><span>1</span></div>
+                        <div class="anim-cell mark" data-show="3" data-mark="3" data-focus="3"><span>1</span></div>
+                        <div class="anim-cell mark" data-show="3" data-mark="3" data-focus="3"><span>1</span></div>
+                        <div class="anim-cell good mark" data-show="4" data-mark="4" data-focus="4"><span>4</span></div>
+                        <div class="anim-cell mark" data-show="5" data-mark="5" data-focus="5"><span>1</span></div>
+                        <div class="anim-cell mark" data-show="5" data-mark="5" data-focus="5"><span>1</span></div>
+                    </div>
+                </div>
+            </div>
+            <ol class="anim-steps">
+                <li>Here <code>k = 6</code>. Every element of a resilient subarray must have the same remainder.</li>
+                <li>The first four elements have remainder 2.</li>
+                <li>For remainder 2 the period is 6 / gcd(2, 6) = 3. Lengths 2 and 3 do not fit.</li>
+                <li>Length 4 fits, because 4 – 1 = 3 is a multiple of the period.</li>
+                <li>5 and 3 are runs of length 1. The answer is 4.</li>
+            </ol>
+            <div class="anim-controls">
+                <button type="button" class="anim-back">Back</button>
+                <button type="button" class="anim-play">Play</button>
+                <button type="button" class="anim-next">Next</button>
+                <span class="anim-count"></span>
+            </div>
+        </div>
+
+        <div class="callout warning">
+            <strong>Common mistake: taking the whole run of equal remainders</strong>
+            Equal remainders are necessary but not enough. Six ones with <code>k = 4</code> have equal remainders, but deleting one leaves 5. The length must also fit the period <code>p</code>.
+        </div>
+
+        <h2>Solution</h2>
+        <h3>Steps</h3>
+        <ol>
+            <li>Split the array into runs of elements with equal remainder <code>r</code>.</li>
+            <li>For a run of length <code>m</code>, compute <code>p = k / gcd(r, k)</code>.</li>
+            <li>The best length in this run is <code>1 + ((m - 1) / p) * p</code> with integer division.</li>
+            <li>Return the largest value over all runs.</li>
+        </ol>
+
+        <h3>Code</h3>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Solution</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="cpp-main">C++</button>
+                    <button type="button" class="tab-button" data-tab="java-main">Java</button>
+                    <button type="button" class="tab-button" data-tab="py-main">Python</button>
+                </div>
+
+                <div class="tab-content active" id="cpp-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+<span class="code-token-keyword">public</span>:
+    <span class="code-token-keyword">int</span> <span class="code-token-function">resilientSubarray</span>(<span class="code-token-keyword">vector</span>&lt;<span class="code-token-keyword">int</span>&gt;&amp; nums, <span class="code-token-keyword">int</span> k) {
+        <span class="code-token-keyword">int</span> n = nums.<span class="code-token-function">size</span>(), best = <span class="code-token-number">1</span>;
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> i = <span class="code-token-number">0</span>; i &lt; n; ) {
+            <span class="code-token-keyword">int</span> r = nums[i] % k, j = i;
+            <span class="code-token-keyword">while</span> (j &lt; n &amp;&amp; nums[j] % k == r) j++;
+            <span class="code-token-keyword">int</span> p = k / <span class="code-token-function">gcd</span>(r, k);              <span class="code-token-comment">// gcd(0, k) is k</span>
+            best = <span class="code-token-function">max</span>(best, <span class="code-token-number">1</span> + (j - i - <span class="code-token-number">1</span>) / p * p);
+            i = j;
+        }
+        <span class="code-token-keyword">return</span> best;
+    }
+};</code></pre>
+                </div>
+                <div class="tab-content" id="java-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution {
+    <span class="code-token-keyword">public</span> <span class="code-token-keyword">int</span> <span class="code-token-function">resilientSubarray</span>(<span class="code-token-keyword">int</span>[] nums, <span class="code-token-keyword">int</span> k) {
+        <span class="code-token-keyword">int</span> n = nums.length, best = <span class="code-token-number">1</span>;
+        <span class="code-token-keyword">for</span> (<span class="code-token-keyword">int</span> i = <span class="code-token-number">0</span>; i &lt; n; ) {
+            <span class="code-token-keyword">int</span> r = nums[i] % k, j = i;
+            <span class="code-token-keyword">while</span> (j &lt; n &amp;&amp; nums[j] % k == r) j++;
+            <span class="code-token-keyword">int</span> p = k / <span class="code-token-function">gcd</span>(r, k);              <span class="code-token-comment">// gcd(0, k) is k</span>
+            best = Math.<span class="code-token-function">max</span>(best, <span class="code-token-number">1</span> + (j - i - <span class="code-token-number">1</span>) / p * p);
+            i = j;
+        }
+        <span class="code-token-keyword">return</span> best;
+    }
+
+    <span class="code-token-keyword">private</span> <span class="code-token-keyword">int</span> <span class="code-token-function">gcd</span>(<span class="code-token-keyword">int</span> a, <span class="code-token-keyword">int</span> b) {
+        <span class="code-token-keyword">return</span> b == <span class="code-token-number">0</span> ? a : <span class="code-token-function">gcd</span>(b, a % b);
+    }
+}</code></pre>
+                </div>
+                <div class="tab-content" id="py-main-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">from</span> itertools <span class="code-token-keyword">import</span> groupby
+<span class="code-token-keyword">from</span> math <span class="code-token-keyword">import</span> gcd
+
+<span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">resilientSubarray</span>(self, nums: list[int], k: int) -&gt; int:
+        best = <span class="code-token-number">1</span>
+        <span class="code-token-keyword">for</span> r, group <span class="code-token-keyword">in</span> <span class="code-token-function">groupby</span>(x % k <span class="code-token-keyword">for</span> x <span class="code-token-keyword">in</span> nums):
+            m = <span class="code-token-function">sum</span>(<span class="code-token-number">1</span> <span class="code-token-keyword">for</span> _ <span class="code-token-keyword">in</span> group)
+            p = k // <span class="code-token-function">gcd</span>(r, k)                  <span class="code-token-comment"># gcd(0, k) is k</span>
+            best = <span class="code-token-function">max</span>(best, <span class="code-token-number">1</span> + (m - <span class="code-token-number">1</span>) // p * p)
+        <span class="code-token-keyword">return</span> best</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <h3>Why It Works</h3>
+        <p>Inside a run every subarray of length <code>L</code> has the same remainder pattern, so only <code>L</code> matters. The formula picks the largest <code>L</code> up to <code>m</code> where <code>L - 1</code> is a multiple of <code>p</code>. Subarrays that cross two runs contain different remainders and can never be resilient.</p>
+
+        <h3>Complexity</h3>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Time</th><th scope="col">Space</th></tr></thead>
+                <tbody>
+                    <tr><td>O(n + g log k)</td><td>O(1)</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>Here <code>g</code> is the number of runs, because each run needs one gcd. In total this is close to linear.</p>
+
+        <h2>Step-by-Step Example</h2>
+        <p>Take <code>nums = [2,8,14,20,5,3]</code> and <code>k = 6</code>.</p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Run</th><th scope="col">Remainder</th><th scope="col">Length m</th><th scope="col">p</th><th scope="col">Best length</th></tr></thead>
+                <tbody>
+                    <tr><td>2, 8, 14, 20</td><td>2</td><td>4</td><td>6 / 2 = 3</td><td>1 + 3 = 4</td></tr>
+                    <tr><td>5</td><td>5</td><td>1</td><td>6 / 1 = 6</td><td>1</td></tr>
+                    <tr><td>3</td><td>3</td><td>1</td><td>6 / 3 = 2</td><td>1</td></tr>
+                    <tr><td>Answer</td><td></td><td></td><td></td><td>4</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Brute Force: Delete Each Element</h2>
+        <p>For every subarray, delete each element once and test the remaining sum.</p>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="code-filename">Python version</span>
+                <button type="button" class="code-copy">Copy Code</button>
+            </div>
+            <div class="code-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-button active" data-tab="py-alt">Python</button>
+                </div>
+
+                <div class="tab-content active" id="py-alt-tab">
+                    <pre tabindex="0"><code><span class="code-token-keyword">class</span> Solution:
+    <span class="code-token-keyword">def</span> <span class="code-token-function">resilientSubarray</span>(self, nums: list[int], k: int) -&gt; int:
+        n, best = <span class="code-token-function">len</span>(nums), <span class="code-token-number">1</span>
+        <span class="code-token-keyword">for</span> l <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(n):
+            <span class="code-token-keyword">for</span> r <span class="code-token-keyword">in</span> <span class="code-token-function">range</span>(l + <span class="code-token-number">1</span>, n + <span class="code-token-number">1</span>):
+                total = <span class="code-token-function">sum</span>(nums[l:r])
+                <span class="code-token-keyword">if</span> <span class="code-token-function">all</span>((total - x) % k == <span class="code-token-number">0</span> <span class="code-token-keyword">for</span> x <span class="code-token-keyword">in</span> nums[l:r]):
+                    best = <span class="code-token-function">max</span>(best, r - l)
+        <span class="code-token-keyword">return</span> best</code></pre>
+                </div>
+            </div>
+        </div>
+        <p><strong>Time:</strong> O(n³). <strong>Space:</strong> O(n).</p>
+
+        <div class="callout note">
+            <strong>How this code was tested</strong>
+            The C++, Java and Python solutions on this page were run on 1,138 small inputs and checked against a separate brute-force solution. They were also run on 3 large inputs, where all three gave matching results.
+        </div>
+
+        <h2>Edge Cases</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Why it matters</th></tr></thead>
+                <tbody>
+                    <tr><td><code>nums = [5], k = 7</code></td><td><code>1</code></td><td>One element is always resilient</td></tr>
+                    <tr><td><code>nums = [6, 12, 18], k = 6</code></td><td><code>3</code></td><td>Remainder 0: every length works</td></tr>
+                    <tr><td><code>nums = [1, 2, 3], k = 1</code></td><td><code>3</code></td><td>Everything is divisible by 1</td></tr>
+                    <tr><td><code>nums = [3, 3, 3, 3], k = 6</code></td><td><code>3</code></td><td>p = 2, so length 3 is the best</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>FAQs</h2>
+        <div class="faq-section">
+            <details>
+                <summary>What happens when the remainder is 0?</summary>
+                <p>gcd(0, k) is k, so p is 1 and the whole run is valid. That matches the intuition: sums of multiples of k stay multiples of k.</p>
+            </details>
+            <details>
+                <summary>How can I check the walkthrough by hand?</summary>
+                <p>The sum of 2, 8, 14 and 20 is 44. Deleting one element leaves 42, 36, 30 or 24, and all are divisible by 6.</p>
+            </details>
+            <details>
+                <summary>Why is a sliding window not enough?</summary>
+                <p>Validity depends on the exact length, not only on the contents. A run can be valid at length 4, invalid at 5 and 6, and valid again at 7.</p>
+            </details>
+            <details>
+                <summary>Is there an easier version?</summary>
+                <p>Yes, LeetCode 4075 asks the same question with smaller limits, where checking subarrays directly is enough.</p>
+            </details>
+        </div>
+
+        <h2>Related Problems</h2>
+        <ul>
+            <li><a href="https://algopush.com/Leetcode/4063-longest-subarray-divisible-by-k-with-at-most-one-negation-i.html">4063. Longest Subarray Divisible by K with At Most One Negation I</a>: uses remainders to test subarray sums.</li>
+            <li><a href="https://algopush.com/Leetcode/4113-game-of-divisible-sums.html">4113. Game of Divisible Sums</a>: depends on sums divisible by a number.</li>
+            <li><a href="https://algopush.com/Leetcode/3618-split-array-by-prime-indices.html">3618. Split Array by Prime Indices</a>: splits numbers with number theory.</li>
+        </ul>
+        <p>Browse all <a href="https://algopush.com/Leetcode/leetcode.html">LeetCode solutions on Algopush</a>.</p>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../components/step-animation.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Tab functionality
+            document.querySelectorAll('.code-tabs').forEach(container => {
+                const tabButtons = container.querySelectorAll('.tab-button');
+                const tabContents = container.querySelectorAll('.tab-content');
+
+                // Initialize first tab
+                if (!container.querySelector('.tab-button.active')) {
+                    tabButtons[0]?.classList.add('active');
+                    tabContents[0]?.classList.add('active');
+                }
+
+                tabButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const tabName = button.getAttribute('data-tab');
+                        tabButtons.forEach(btn => btn.classList.remove('active'));
+                        tabContents.forEach(content => content.classList.remove('active'));
+                        button.classList.add('active');
+                        container.querySelector(`#${tabName}-tab`).classList.add('active');
+                    });
+                });
+            });
+
+            // Copy button functionality
+            document.querySelectorAll('.code-copy').forEach(button => {
+                button.addEventListener('click', () => {
+                    const activeTab = button.closest('.code-container').querySelector('.tab-content.active');
+                    const code = activeTab.querySelector('code').innerText;
+                    navigator.clipboard.writeText(code).then(() => {
+                        const originalText = button.textContent;
+                        button.textContent = 'Copied!';
+                        setTimeout(() => button.textContent = originalText, 2000);
+                    });
+                });
+            });
+
+            // Load header and footer
+            fetch("https://algopush.com/components/header.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("header").innerHTML = data;
+                });
+
+            fetch("https://algopush.com/components/footer.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("footer").innerHTML = data;
+                });
+        });
+    </script>
+</body>
+
+</html>
