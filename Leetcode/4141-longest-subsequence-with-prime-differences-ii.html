@@ -19,18 +19,18 @@
     <!-- Open Graph / Social Media Meta Tags -->
     <meta property="og:title" content="LeetCode 4141: Longest Subsequence With Prime Differences II">
     <meta property="og:description" content="LeetCode 4141: a prime sieve plus an O(n²) DP finds the longest subsequence with prime gaps. Tested C++, Java and Python code with a trace.">
-    <meta property="og:image" content="https://algopush.com/Leetcode/Images/4141.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
+    <meta property="og:image" content="https://algopush.com/components/logo.png">
+    <meta property="og:image:width" content="750">
+    <meta property="og:image:height" content="300">
     <meta property="og:url" content="https://algopush.com/Leetcode/4141-longest-subsequence-with-prime-differences-ii.html">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Algopush">
 
     <!-- Twitter Card Meta Tags -->
-    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="LeetCode 4141: Longest Subsequence With Prime Differences II">
     <meta name="twitter:description" content="LeetCode 4141: a prime sieve plus an O(n²) DP finds the longest subsequence with prime gaps. Tested C++, Java and Python code with a trace.">
-    <meta name="twitter:image" content="https://algopush.com/Leetcode/Images/4141.png">
+    <meta name="twitter:image" content="https://algopush.com/components/logo.png">
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -42,7 +42,6 @@
     "description": "LeetCode 4141: a prime sieve plus an O(n²) DP finds the longest subsequence with prime gaps. Tested C++, Java and Python code with a trace.",
     "url": "https://algopush.com/Leetcode/4141-longest-subsequence-with-prime-differences-ii.html",
     "mainEntityOfPage": "https://algopush.com/Leetcode/4141-longest-subsequence-with-prime-differences-ii.html",
-    "image": "https://algopush.com/Leetcode/Images/4141.png",
     "datePublished": "2026-12-27",
     "dateModified": "2026-12-27",
     "inLanguage": "en",
@@ -136,12 +135,6 @@
             overflow: hidden;
             box-shadow: var(--box-shadow);
             text-align: center;
-        }
-
-        .problem-visual img {
-            max-width: 100%;
-            height: auto;
-            display: block;
         }
 
         h1,
@@ -548,6 +541,175 @@
             overflow-wrap: normal;
         }
 
+        .step-anim {
+            background-color: var(--light-bg);
+            text-align: left;
+        }
+
+        .anim-title {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.75rem 1rem;
+            font-weight: 600;
+        }
+
+        .anim-grid {
+            padding: 1rem;
+        }
+
+        .anim-row {
+            display: grid;
+            grid-template-columns: 8rem minmax(0, 1fr);
+            gap: 0.5rem;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .anim-label {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .anim-cells {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: minmax(0, 1fr);
+            gap: 0.5rem;
+        }
+
+        .anim-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 3rem;
+            padding: 0.25rem;
+            background-color: white;
+            border: 2px solid #b9c7d2;
+            border-radius: var(--border-radius);
+            color: var(--primary-color);
+            font-weight: 600;
+            line-height: 1.2;
+            text-align: center;
+            transition: background-color 0.4s, border-color 0.4s, box-shadow 0.4s, transform 0.4s;
+        }
+
+        .anim-cell span {
+            transition: opacity 0.4s, transform 0.4s;
+        }
+
+        .anim-cell.good.mark {
+            background-color: #d5f5ea;
+            border-color: #0e8a6d;
+        }
+
+        .anim-cell.bad.mark {
+            background-color: #ffe3e3;
+            border-color: #c62828;
+        }
+
+        .anim-cell.focus {
+            box-shadow: 0 0 0 3px #f39c12;
+            transform: translateY(-3px);
+        }
+
+        .anim-cell.wait {
+            border-style: dashed;
+        }
+
+        .anim-cell.wait span {
+            opacity: 0;
+            transform: scale(0.4);
+        }
+
+        .anim-steps {
+            margin: 0;
+            padding: 0 1rem 1rem 2.5rem;
+        }
+
+        .ready .anim-steps {
+            display: grid;
+            list-style: none;
+            padding-left: 1rem;
+        }
+
+        .ready .anim-steps li {
+            grid-area: 1 / 1;
+            margin: 0;
+            visibility: hidden;
+        }
+
+        .ready .anim-steps li.now {
+            visibility: visible;
+        }
+
+        .anim-controls {
+            display: none;
+        }
+
+        .ready .anim-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0 1rem 1rem;
+        }
+
+        .anim-controls button {
+            min-width: 4.5rem;
+            min-height: 2.5rem;
+            border: 2px solid var(--primary-color);
+            border-radius: var(--border-radius);
+            background-color: white;
+            color: var(--primary-color);
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .anim-controls .anim-play {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .anim-controls button:disabled {
+            opacity: 0.45;
+            cursor: default;
+        }
+
+        .anim-count {
+            font-size: 0.9rem;
+            color: #57606a;
+        }
+
+        @media (max-width: 600px) {
+            .anim-row {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 0.25rem;
+            }
+
+            .anim-cells {
+                gap: 0.3rem;
+            }
+
+            .anim-cell {
+                min-height: 2.75rem;
+                padding: 0.125rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .anim-cell {
+                font-size: 0.7rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .anim-cell,
+            .anim-cell span {
+                transition: none;
+            }
+        }
+
         .code-copy {
             min-height: 2rem;
         }
@@ -634,8 +796,54 @@
         <p>This has the same shape as the longest increasing subsequence. Only the test between two elements is different: a prime difference instead of a larger value.</p>
         <p>With 1,000 elements there are about 500,000 pairs. Trial division on each could need hundreds of steps, so it pays to prepare all primes once with a sieve. After that, each test is a lookup.</p>
 
-        <div class="problem-visual">
-            <img src="https://algopush.com/Leetcode/Images/4141.png" alt="Worked example for Longest Subsequence With Prime Differences II. nums: 3, 8, 6, 7, 1; Difference: –, 5, 2, skip, 5; best: 1, 2, 3, 1, 4. 3, 8, 6, 1 has the prime differences 5, 2 and 5" width="1200" height="630" loading="lazy" decoding="async">
+        <div class="problem-visual step-anim">
+            <div class="anim-title">Watch it step by step</div>
+            <div class="anim-grid" role="img" aria-label="Worked example for Longest Subsequence With Prime Differences II. nums: 3, 8, 6, 7, 1; Difference: –, 5, 2, skip, 5; best: 1, 2, 3, 1, 4. 3, 8, 6, 1 has the prime differences 5, 2 and 5">
+                <div class="anim-row">
+                    <span class="anim-label">nums</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell good mark" data-show="1" data-mark="6" data-focus="1 2 3"><span>3</span></div>
+                        <div class="anim-cell good mark" data-show="1" data-mark="6" data-focus="1 3 4"><span>8</span></div>
+                        <div class="anim-cell good mark" data-show="1" data-mark="6" data-focus="1 4 6"><span>6</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="6" data-focus="1 5"><span>7</span></div>
+                        <div class="anim-cell good mark" data-show="1" data-mark="6" data-focus="1 6"><span>1</span></div>
+                    </div>
+                </div>
+                <div class="anim-row">
+                    <span class="anim-label">Difference</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell mark" data-show="2" data-mark="2" data-focus="2"><span>–</span></div>
+                        <div class="anim-cell mark" data-show="3" data-mark="3" data-focus="3"><span>5</span></div>
+                        <div class="anim-cell mark" data-show="4" data-mark="4" data-focus="4"><span>2</span></div>
+                        <div class="anim-cell mark" data-show="5" data-mark="5" data-focus="5"><span>skip</span></div>
+                        <div class="anim-cell mark" data-show="6" data-mark="6" data-focus="6"><span>5</span></div>
+                    </div>
+                </div>
+                <div class="anim-row">
+                    <span class="anim-label">best</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell mark" data-show="2" data-mark="2" data-focus="2"><span>1</span></div>
+                        <div class="anim-cell mark" data-show="3" data-mark="3" data-focus="3"><span>2</span></div>
+                        <div class="anim-cell mark" data-show="4" data-mark="4" data-focus="4"><span>3</span></div>
+                        <div class="anim-cell mark" data-show="5" data-mark="5" data-focus="5"><span>1</span></div>
+                        <div class="anim-cell good mark" data-show="6" data-mark="6" data-focus="6"><span>4</span></div>
+                    </div>
+                </div>
+            </div>
+            <ol class="anim-steps">
+                <li>An element can follow an earlier one if their difference is prime.</li>
+                <li>3 comes first, so its best length is 1.</li>
+                <li>8 – 3 = 5 is prime. The best length is 2.</li>
+                <li>8 – 6 = 2 is prime. The best length is 3.</li>
+                <li>7 differs from 3, 8 and 6 by 4, 1 and 1. None is prime, so its length is 1.</li>
+                <li>6 – 1 = 5 is prime. The sequence 3, 8, 6, 1 has length 4, which is the answer.</li>
+            </ol>
+            <div class="anim-controls">
+                <button type="button" class="anim-back">Back</button>
+                <button type="button" class="anim-play">Play</button>
+                <button type="button" class="anim-next">Next</button>
+                <span class="anim-count"></span>
+            </div>
         </div>
 
         <div class="callout warning">
@@ -855,6 +1063,7 @@
 
     <div id="footer"></div>
 
+    <script src="../components/step-animation.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             // Tab functionality

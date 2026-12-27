@@ -19,18 +19,18 @@
     <!-- Open Graph / Social Media Meta Tags -->
     <meta property="og:title" content="LeetCode 4136: Minimum Operations to Make Array Palindromic">
     <meta property="og:description" content="LeetCode 4136 with union-find: link the two values of each mirrored pair and count successful merges. Proof with tested C++, Java and Python code.">
-    <meta property="og:image" content="https://algopush.com/Leetcode/Images/4136.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
+    <meta property="og:image" content="https://algopush.com/components/logo.png">
+    <meta property="og:image:width" content="750">
+    <meta property="og:image:height" content="300">
     <meta property="og:url" content="https://algopush.com/Leetcode/4136-minimum-operations-to-make-array-palindromic.html">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Algopush">
 
     <!-- Twitter Card Meta Tags -->
-    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="LeetCode 4136: Minimum Operations to Make Array Palindromic">
     <meta name="twitter:description" content="LeetCode 4136 with union-find: link the two values of each mirrored pair and count successful merges. Proof with tested C++, Java and Python code.">
-    <meta name="twitter:image" content="https://algopush.com/Leetcode/Images/4136.png">
+    <meta name="twitter:image" content="https://algopush.com/components/logo.png">
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -42,7 +42,6 @@
     "description": "LeetCode 4136 with union-find: link the two values of each mirrored pair and count successful merges. Proof with tested C++, Java and Python code.",
     "url": "https://algopush.com/Leetcode/4136-minimum-operations-to-make-array-palindromic.html",
     "mainEntityOfPage": "https://algopush.com/Leetcode/4136-minimum-operations-to-make-array-palindromic.html",
-    "image": "https://algopush.com/Leetcode/Images/4136.png",
     "datePublished": "2026-12-27",
     "dateModified": "2026-12-27",
     "inLanguage": "en",
@@ -136,12 +135,6 @@
             overflow: hidden;
             box-shadow: var(--box-shadow);
             text-align: center;
-        }
-
-        .problem-visual img {
-            max-width: 100%;
-            height: auto;
-            display: block;
         }
 
         h1,
@@ -548,6 +541,175 @@
             overflow-wrap: normal;
         }
 
+        .step-anim {
+            background-color: var(--light-bg);
+            text-align: left;
+        }
+
+        .anim-title {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.75rem 1rem;
+            font-weight: 600;
+        }
+
+        .anim-grid {
+            padding: 1rem;
+        }
+
+        .anim-row {
+            display: grid;
+            grid-template-columns: 8rem minmax(0, 1fr);
+            gap: 0.5rem;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .anim-label {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .anim-cells {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: minmax(0, 1fr);
+            gap: 0.5rem;
+        }
+
+        .anim-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 3rem;
+            padding: 0.25rem;
+            background-color: white;
+            border: 2px solid #b9c7d2;
+            border-radius: var(--border-radius);
+            color: var(--primary-color);
+            font-weight: 600;
+            line-height: 1.2;
+            text-align: center;
+            transition: background-color 0.4s, border-color 0.4s, box-shadow 0.4s, transform 0.4s;
+        }
+
+        .anim-cell span {
+            transition: opacity 0.4s, transform 0.4s;
+        }
+
+        .anim-cell.good.mark {
+            background-color: #d5f5ea;
+            border-color: #0e8a6d;
+        }
+
+        .anim-cell.bad.mark {
+            background-color: #ffe3e3;
+            border-color: #c62828;
+        }
+
+        .anim-cell.focus {
+            box-shadow: 0 0 0 3px #f39c12;
+            transform: translateY(-3px);
+        }
+
+        .anim-cell.wait {
+            border-style: dashed;
+        }
+
+        .anim-cell.wait span {
+            opacity: 0;
+            transform: scale(0.4);
+        }
+
+        .anim-steps {
+            margin: 0;
+            padding: 0 1rem 1rem 2.5rem;
+        }
+
+        .ready .anim-steps {
+            display: grid;
+            list-style: none;
+            padding-left: 1rem;
+        }
+
+        .ready .anim-steps li {
+            grid-area: 1 / 1;
+            margin: 0;
+            visibility: hidden;
+        }
+
+        .ready .anim-steps li.now {
+            visibility: visible;
+        }
+
+        .anim-controls {
+            display: none;
+        }
+
+        .ready .anim-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0 1rem 1rem;
+        }
+
+        .anim-controls button {
+            min-width: 4.5rem;
+            min-height: 2.5rem;
+            border: 2px solid var(--primary-color);
+            border-radius: var(--border-radius);
+            background-color: white;
+            color: var(--primary-color);
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .anim-controls .anim-play {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .anim-controls button:disabled {
+            opacity: 0.45;
+            cursor: default;
+        }
+
+        .anim-count {
+            font-size: 0.9rem;
+            color: #57606a;
+        }
+
+        @media (max-width: 600px) {
+            .anim-row {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 0.25rem;
+            }
+
+            .anim-cells {
+                gap: 0.3rem;
+            }
+
+            .anim-cell {
+                min-height: 2.75rem;
+                padding: 0.125rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .anim-cell {
+                font-size: 0.7rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .anim-cell,
+            .anim-cell span {
+                transition: none;
+            }
+        }
+
         .code-copy {
             min-height: 2rem;
         }
@@ -634,8 +796,55 @@
         <p>For each mirrored pair, the two values must be equal at the end. Draw an edge between them. Values joined by a chain of edges must all become the same.</p>
         <p>A group of <code>g</code> linked values needs exactly <code>g - 1</code> operations. Each operation can remove at most one distinct value, and changing all of them to one chosen value takes exactly that many.</p>
 
-        <div class="problem-visual">
-            <img src="https://algopush.com/Leetcode/Images/4136.png" alt="Worked example for Minimum Operations to Make Array Palindromic. nums: 5, 1, 7, 7, 3, 1; Pair: A, B, C, C, B, A; Group: 1, 1, 2, 2, 1, 1. 5–1 and 1–3 form one group of three values: 2 operations" width="1200" height="630" loading="lazy" decoding="async">
+        <div class="problem-visual step-anim">
+            <div class="anim-title">Watch it step by step</div>
+            <div class="anim-grid" role="img" aria-label="Worked example for Minimum Operations to Make Array Palindromic. nums: 5, 1, 7, 7, 3, 1; Pair: A, B, C, C, B, A; Group: 1, 1, 2, 2, 1, 1. 5–1 and 1–3 form one group of three values: 2 operations">
+                <div class="anim-row">
+                    <span class="anim-label">nums</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell mark" data-show="1" data-mark="4" data-focus="1 2"><span>5</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="4" data-focus="1 3"><span>1</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="4" data-focus="1 4"><span>7</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="4" data-focus="1 4"><span>7</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="4" data-focus="1 3"><span>3</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="4" data-focus="1 2"><span>1</span></div>
+                    </div>
+                </div>
+                <div class="anim-row">
+                    <span class="anim-label">Pair</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell mark" data-show="2" data-mark="2" data-focus="2"><span>A</span></div>
+                        <div class="anim-cell mark" data-show="3" data-mark="3" data-focus="3"><span>B</span></div>
+                        <div class="anim-cell mark" data-show="4" data-mark="4" data-focus="4"><span>C</span></div>
+                        <div class="anim-cell mark" data-show="4" data-mark="4" data-focus="4"><span>C</span></div>
+                        <div class="anim-cell mark" data-show="3" data-mark="3" data-focus="3"><span>B</span></div>
+                        <div class="anim-cell mark" data-show="2" data-mark="2" data-focus="2"><span>A</span></div>
+                    </div>
+                </div>
+                <div class="anim-row">
+                    <span class="anim-label">Group</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell good mark" data-show="2" data-mark="2" data-focus="2"><span>1</span></div>
+                        <div class="anim-cell good mark" data-show="3" data-mark="3" data-focus="3"><span>1</span></div>
+                        <div class="anim-cell mark" data-show="4" data-mark="4" data-focus="4"><span>2</span></div>
+                        <div class="anim-cell mark" data-show="4" data-mark="4" data-focus="4"><span>2</span></div>
+                        <div class="anim-cell good mark" data-show="3" data-mark="3" data-focus="3"><span>1</span></div>
+                        <div class="anim-cell good mark" data-show="2" data-mark="2" data-focus="2"><span>1</span></div>
+                    </div>
+                </div>
+            </div>
+            <ol class="anim-steps">
+                <li>Values at mirrored positions must become equal.</li>
+                <li>Pair A holds 5 and 1. Join them into one group: 1 operation.</li>
+                <li>Pair B holds 1 and 3. 1 already belongs to group 1, so 3 joins it: 2 operations.</li>
+                <li>Pair C holds 7 and 7. They are already equal, so the answer stays 2.</li>
+            </ol>
+            <div class="anim-controls">
+                <button type="button" class="anim-back">Back</button>
+                <button type="button" class="anim-play">Play</button>
+                <button type="button" class="anim-next">Next</button>
+                <span class="anim-count"></span>
+            </div>
         </div>
 
         <div class="callout warning">
@@ -855,6 +1064,7 @@
 
     <div id="footer"></div>
 
+    <script src="../components/step-animation.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             // Tab functionality

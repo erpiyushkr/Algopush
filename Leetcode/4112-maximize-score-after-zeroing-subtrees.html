@@ -19,18 +19,18 @@
     <!-- Open Graph / Social Media Meta Tags -->
     <meta property="og:title" content="LeetCode 4112: Maximize Score After Zeroing Subtrees">
     <meta property="og:description" content="LeetCode 4112 explained: a bottom-up tree DP that removes the weakest child subtree only when it must or when it helps. Tested C++, Java, Python.">
-    <meta property="og:image" content="https://algopush.com/Leetcode/Images/4112.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
+    <meta property="og:image" content="https://algopush.com/components/logo.png">
+    <meta property="og:image:width" content="750">
+    <meta property="og:image:height" content="300">
     <meta property="og:url" content="https://algopush.com/Leetcode/4112-maximize-score-after-zeroing-subtrees.html">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Algopush">
 
     <!-- Twitter Card Meta Tags -->
-    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="LeetCode 4112: Maximize Score After Zeroing Subtrees">
     <meta name="twitter:description" content="LeetCode 4112 explained: a bottom-up tree DP that removes the weakest child subtree only when it must or when it helps. Tested C++, Java, Python.">
-    <meta name="twitter:image" content="https://algopush.com/Leetcode/Images/4112.png">
+    <meta name="twitter:image" content="https://algopush.com/components/logo.png">
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -42,7 +42,6 @@
     "description": "LeetCode 4112 explained: a bottom-up tree DP that removes the weakest child subtree only when it must or when it helps. Tested C++, Java, Python.",
     "url": "https://algopush.com/Leetcode/4112-maximize-score-after-zeroing-subtrees.html",
     "mainEntityOfPage": "https://algopush.com/Leetcode/4112-maximize-score-after-zeroing-subtrees.html",
-    "image": "https://algopush.com/Leetcode/Images/4112.png",
     "datePublished": "2026-12-27",
     "dateModified": "2026-12-27",
     "inLanguage": "en",
@@ -136,12 +135,6 @@
             overflow: hidden;
             box-shadow: var(--box-shadow);
             text-align: center;
-        }
-
-        .problem-visual img {
-            max-width: 100%;
-            height: auto;
-            display: block;
         }
 
         h1,
@@ -548,6 +541,175 @@
             overflow-wrap: normal;
         }
 
+        .step-anim {
+            background-color: var(--light-bg);
+            text-align: left;
+        }
+
+        .anim-title {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.75rem 1rem;
+            font-weight: 600;
+        }
+
+        .anim-grid {
+            padding: 1rem;
+        }
+
+        .anim-row {
+            display: grid;
+            grid-template-columns: 8rem minmax(0, 1fr);
+            gap: 0.5rem;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .anim-label {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .anim-cells {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: minmax(0, 1fr);
+            gap: 0.5rem;
+        }
+
+        .anim-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 3rem;
+            padding: 0.25rem;
+            background-color: white;
+            border: 2px solid #b9c7d2;
+            border-radius: var(--border-radius);
+            color: var(--primary-color);
+            font-weight: 600;
+            line-height: 1.2;
+            text-align: center;
+            transition: background-color 0.4s, border-color 0.4s, box-shadow 0.4s, transform 0.4s;
+        }
+
+        .anim-cell span {
+            transition: opacity 0.4s, transform 0.4s;
+        }
+
+        .anim-cell.good.mark {
+            background-color: #d5f5ea;
+            border-color: #0e8a6d;
+        }
+
+        .anim-cell.bad.mark {
+            background-color: #ffe3e3;
+            border-color: #c62828;
+        }
+
+        .anim-cell.focus {
+            box-shadow: 0 0 0 3px #f39c12;
+            transform: translateY(-3px);
+        }
+
+        .anim-cell.wait {
+            border-style: dashed;
+        }
+
+        .anim-cell.wait span {
+            opacity: 0;
+            transform: scale(0.4);
+        }
+
+        .anim-steps {
+            margin: 0;
+            padding: 0 1rem 1rem 2.5rem;
+        }
+
+        .ready .anim-steps {
+            display: grid;
+            list-style: none;
+            padding-left: 1rem;
+        }
+
+        .ready .anim-steps li {
+            grid-area: 1 / 1;
+            margin: 0;
+            visibility: hidden;
+        }
+
+        .ready .anim-steps li.now {
+            visibility: visible;
+        }
+
+        .anim-controls {
+            display: none;
+        }
+
+        .ready .anim-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0 1rem 1rem;
+        }
+
+        .anim-controls button {
+            min-width: 4.5rem;
+            min-height: 2.5rem;
+            border: 2px solid var(--primary-color);
+            border-radius: var(--border-radius);
+            background-color: white;
+            color: var(--primary-color);
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .anim-controls .anim-play {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .anim-controls button:disabled {
+            opacity: 0.45;
+            cursor: default;
+        }
+
+        .anim-count {
+            font-size: 0.9rem;
+            color: #57606a;
+        }
+
+        @media (max-width: 600px) {
+            .anim-row {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 0.25rem;
+            }
+
+            .anim-cells {
+                gap: 0.3rem;
+            }
+
+            .anim-cell {
+                min-height: 2.75rem;
+                padding: 0.125rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .anim-cell {
+                font-size: 0.7rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .anim-cell,
+            .anim-cell span {
+                transition: none;
+            }
+        }
+
         .code-copy {
             min-height: 2rem;
         }
@@ -635,8 +797,53 @@
         <p>Let <code>best[i]</code> be the largest total inside the subtree of <code>i</code>, assuming nobody above clears it. Clearing a child changes that child’s contribution from <code>best[child]</code> to 0.</p>
         <p>So the best choice is always the child with the smallest <code>best</code>. With <code>op = 1</code>, we subtract it whatever its sign. With <code>op = 0</code>, we subtract it only if it is negative.</p>
 
-        <div class="problem-visual">
-            <img src="https://algopush.com/Leetcode/Images/4112.png" alt="Worked example for Maximize Score After Zeroing Subtrees. Node: 0, 1, 2, 3, 4; Score: 1, 2, 6, 5, –4; Kept?: yes, yes, no, yes, no. Node 1 drops node 4, the root drops node 2: total 8" width="1200" height="630" loading="lazy" decoding="async">
+        <div class="problem-visual step-anim">
+            <div class="anim-title">Watch it step by step</div>
+            <div class="anim-grid" role="img" aria-label="Worked example for Maximize Score After Zeroing Subtrees. Node: 0, 1, 2, 3, 4; Score: 1, 2, 6, 5, –4; Kept?: yes, yes, no, yes, no. Node 1 drops node 4, the root drops node 2: total 8">
+                <div class="anim-row">
+                    <span class="anim-label">Node</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1"><span>0</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1"><span>1</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1"><span>2</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1"><span>3</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="5" data-focus="1"><span>4</span></div>
+                    </div>
+                </div>
+                <div class="anim-row">
+                    <span class="anim-label">Score</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell mark" data-show="1" data-mark="1" data-focus="1 5"><span>1</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="1" data-focus="1 3"><span>2</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="1" data-focus="1 4"><span>6</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="1" data-focus="1 3"><span>5</span></div>
+                        <div class="anim-cell mark" data-show="1" data-mark="1" data-focus="1 2"><span>–4</span></div>
+                    </div>
+                </div>
+                <div class="anim-row">
+                    <span class="anim-label">Kept?</span>
+                    <div class="anim-cells">
+                        <div class="anim-cell good mark" data-show="5" data-mark="5" data-focus="5"><span>yes</span></div>
+                        <div class="anim-cell good mark" data-show="3" data-mark="3" data-focus="3"><span>yes</span></div>
+                        <div class="anim-cell bad mark" data-show="4" data-mark="4" data-focus="4"><span>no</span></div>
+                        <div class="anim-cell good mark" data-show="3" data-mark="3" data-focus="3"><span>yes</span></div>
+                        <div class="anim-cell bad mark" data-show="2" data-mark="2" data-focus="2"><span>no</span></div>
+                    </div>
+                </div>
+            </div>
+            <ol class="anim-steps">
+                <li>Nodes 1 and 2 are children of node 0. Nodes 3 and 4 are children of node 1.</li>
+                <li>Node 1 may clear a child but does not have to. Node 4 is worth –4, so clearing it helps.</li>
+                <li>Node 1 keeps node 3. Its best value is 2 + 5 = 7.</li>
+                <li>The root must clear one child. Node 2 is worth 6 and node 1 is worth 7, so node 2 goes.</li>
+                <li>The answer is 1 + 7 = 8.</li>
+            </ol>
+            <div class="anim-controls">
+                <button type="button" class="anim-back">Back</button>
+                <button type="button" class="anim-play">Play</button>
+                <button type="button" class="anim-next">Next</button>
+                <span class="anim-count"></span>
+            </div>
         </div>
 
         <div class="callout warning">
@@ -874,6 +1081,7 @@
 
     <div id="footer"></div>
 
+    <script src="../components/step-animation.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             // Tab functionality
