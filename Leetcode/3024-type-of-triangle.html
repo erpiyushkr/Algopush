@@ -44,6 +44,7 @@
       "url": "https://algopush.com"
     },
     "datePublished": "2025-05-20",
+    "dateModified": "2026-12-27",
     "publisher": {
       "@type": "Organization",
       "name": "Algopush",
@@ -849,6 +850,27 @@
 
         <hr>
 
+    <h2>Walkthrough: Two Similar Triangles</h2>
+    <p>Compare <code>[7,4,4]</code> with <code>[9,4,4]</code>. Both have two equal sides, but only one is a triangle.</p>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Input</th><th>Sorted</th><th>Two short sides</th><th>Longest side</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>[7,4,4]</td><td>4, 4, 7</td><td>4 + 4 = 8</td><td>7</td><td>isosceles</td></tr>
+          <tr><td>[9,4,4]</td><td>4, 4, 9</td><td>4 + 4 = 8</td><td>9</td><td>none</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>In the second case the short sides cannot reach each other.</p>
+
+    <h2>Why This Works</h2>
+    <p>After sorting, the longest side alone is at least as long as each of the others. So adding any side to it always gives more than the remaining one. Only the sum of the two short sides can fail, and one comparison is enough.</p>
+
+    <h2>Common Mistake: Classifying before checking validity</h2>
+    <p>The sides <code>[1,1,5]</code> contain two equal values, but they do not form a triangle. Return "none" first and only then compare the sides.</p>
+
+    <hr />
+
         <h2>Edge Cases</h2>
         <h3>1. Invalid Triangle</h3>
         <pre><code>Input: [1,2,3] → Output: "none"</code></pre>
@@ -941,6 +963,15 @@
             <strong>Final Recommendation:</strong> The sorting approach provides the best combination of efficiency,
             readability, and maintainability for this problem.
         </div>
+
+    <h2>Related Problems</h2>
+    <ul>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/2094-finding-3-digit-even-numbers.html" style="text-decoration:underline">2094. Finding 3-Digit Even Numbers</a>: test all even three-digit numbers with digit counts.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3732-maximum-product-of-three-elements-after-one-replacement.html" style="text-decoration:underline">3732. Maximum Product of Three Elements After One Replacement</a>: pick extreme values for a product.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3136-valid-word.html" style="text-decoration:underline">3136. Valid Word</a>: check several rules in one pass.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3536-maximum-product-of-two-digits.html" style="text-decoration:underline">3536. Maximum Product of Two Digits</a>: find the two largest digits.</li>
+    </ul>
+    <p>Browse all <a href="https://algopush.com/Leetcode/leetcode.html" style="text-decoration:underline">LeetCode solutions on Algopush</a>.</p>
     </main>
 
     <div id="footer"></div>

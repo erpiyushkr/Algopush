@@ -45,7 +45,7 @@
         "url": "https://algopush.com"
       },
       "datePublished": "2025-05-05",
-      "dateModified": "2026-12-26",
+      "dateModified": "2026-12-27",
       "publisher": {
         "@type": "Organization",
         "name": "Algopush",
@@ -816,6 +816,27 @@ Explanation: Each quadrant maintains required ordering recursively</code></pre>
 
     <hr />
 
+    <h2>Walkthrough: One Cell for N = 2</h2>
+    <p>Calculate the cell in row 2 and column 1 with the second method. In binary, the row is 10 and the column is 01.</p>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Level</th><th>Row bit</th><th>Column bit</th><th>Quadrant</th><th>Digit</th><th>Value so far</th></tr></thead>
+        <tbody>
+          <tr><td>Outer 4 × 4</td><td>1</td><td>0</td><td>Bottom left</td><td>2</td><td>2</td></tr>
+          <tr><td>Inner 2 × 2</td><td>0</td><td>1</td><td>Top right</td><td>0</td><td>2 × 4 + 0 = 8</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The grid in Example 2 has an 8 at this position.</p>
+
+    <h2>Why This Works</h2>
+    <p>The four quadrants get the numbers 0 to 3 in the order top right, bottom right, bottom left, top left. Each level adds one digit in base 4. The outer quadrant is the most important digit, so all numbers of one quadrant are smaller than all numbers of the next one.</p>
+
+    <h2>Common Mistake: Using the side length as the offset</h2>
+    <p>A quadrant with side length <code>half</code> holds <code>half × half</code> numbers. The next quadrant has to start that much higher. Adding only <code>half</code> creates duplicates as soon as N is 2 or more.</p>
+
+    <hr />
+
     <h2>Edge Cases and Special Considerations</h2>
     <p>Key edge cases to consider when implementing your solution:</p>
 
@@ -875,6 +896,15 @@ Explanation: Each quadrant maintains required ordering recursively</code></pre>
       relationships in grid construction. The recursive approach is more intuitive, while the mathematical solution
       offers deeper insights into bit manipulation patterns.
     </div>
+
+    <h2>Related Problems</h2>
+    <ul>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/73-set-matrix-zeroes.html" style="text-decoration:underline">73. Set Matrix Zeroes</a>: mark rows and columns inside the matrix.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3546-equal-sum-grid-partition-i.html" style="text-decoration:underline">3546. Equal Sum Grid Partition I</a>: cut a grid with row and column sums.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/4022-k-th-digit-in-infinite-string.html" style="text-decoration:underline">4022. K-th Digit in Infinite String</a>: locate a digit in an endless string.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/4084-last-visited-cell-in-a-directional-grid.html" style="text-decoration:underline">4084. Last Visited Cell in a Directional Grid</a>: follow directions through a grid.</li>
+    </ul>
+    <p>Browse all <a href="https://algopush.com/Leetcode/leetcode.html" style="text-decoration:underline">LeetCode solutions on Algopush</a>.</p>
   </main>
 
   <div id="footer"></div>

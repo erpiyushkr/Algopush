@@ -46,7 +46,7 @@
         "url": "https://algopush.com"
       },
       "datePublished": "2025-05-11",
-      "dateModified": "2025-05-11",
+      "dateModified": "2026-12-27",
       "publisher": {
         "@type": "Organization",
         "name": "Algopush",
@@ -579,9 +579,9 @@ Explanation: Impossible to balance sums</code></pre>
       <li>Calculate sum2 (sum of non-zero elements in nums2) + count of zeros</li>
       <li>Determine valid minimal sum based on relationships:
         <ul>
-          <li>sum1 < sum2 → Check if sum2 ≤ sum1 + zeros1*inf</li>
-          <li>sum2 < sum1 → Check if sum1 ≤ sum2 + zeros2*inf</li>
-          <li>If both have zeros → max(base_sum1 + 1, base_sum2 + 1)</li>
+          <li>sum1 &lt; sum2 → nums1 needs at least one zero to grow, otherwise return -1</li>
+          <li>sum2 &lt; sum1 → nums2 needs at least one zero to grow, otherwise return -1</li>
+          <li>In all other cases return max(sum1, sum2)</li>
         </ul>
       </li>
     </ol>
@@ -736,7 +736,7 @@ Explanation: Impossible to balance sums</code></pre>
         <tr>
           <td>One array has zeros</td>
           <td>Check feasibility</td>
-          <td>Non-zero array's sum must ≤ potential sum</td>
+          <td>The fixed sum must be at least the other array's smallest sum</td>
         </tr>
         <tr>
           <td>No zeros</td>
@@ -747,21 +747,41 @@ Explanation: Impossible to balance sums</code></pre>
     </table>
 
     <div class="callout warning">
-      <strong>Critical Edge Case:</strong> When one array has no zeros, its sum must be ≤ the other array's potential
-      minimal sum.
+      <strong>Critical Edge Case:</strong> When one array has no zeros, its sum must be at least the smallest sum the other array can have.
     </div>
+
+    <hr />
+
+    <h2>Walkthrough: nums1 = [4,0,1], nums2 = [2,0,0,3]</h2>
+    <p>Replace every zero with 1 first. This gives the smallest possible sum of each array.</p>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Array</th><th>Fixed part</th><th>Zeros</th><th>Smallest sum</th></tr></thead>
+        <tbody>
+          <tr><td>nums1</td><td>5</td><td>1</td><td>6</td></tr>
+          <tr><td>nums2</td><td>5</td><td>2</td><td>7</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Both arrays contain a zero, so both can grow. The smaller sum is raised to 7 by replacing the zero in nums1 with 2. The answer is 7.</p>
+
+    <h2>Why This Works</h2>
+    <p>Every sum from the smallest one upwards can be reached if there is at least one zero, because a zero can become any positive number. Without a zero the sum is fixed. So the only impossible case is a fixed sum that is smaller than the minimum of the other array, or two fixed sums that differ.</p>
+
+    <h2>Common Mistake: Forgetting that zeros count as at least 1</h2>
+    <p>The numbers must be positive. Comparing the plain sums 5 and 5 suggests the answer 5, but the zeros raise the minimum to 6 and 7.</p>
 
     <hr />
 
     <h2>Edge Case Analysis</h2>
     <h3>1. All Zeros</h3>
-    <pre><code>nums1 = [0,0], nums2 = [0] → min sum = 3</code></pre>
+    <pre><code>nums1 = [0,0], nums2 = [0] → min sum = 2</code></pre>
 
     <h3>2. No Zeros</h3>
     <pre><code>nums1 = [5,5], nums2 = [10] → sum = 10</code></pre>
 
     <h3>3. One Array Dominant</h3>
-    <pre><code>nums1 = [10,0], nums2 = [5,5] → min sum = 11</code></pre>
+    <pre><code>nums1 = [10,0], nums2 = [5,5] → -1 (nums2 is fixed at 10, but nums1 needs at least 11)</code></pre>
 
     <div class="callout danger">
       <strong>Pitfall Alert:</strong> Always check if arrays without zeros have matching sums before other calculations.
@@ -828,6 +848,15 @@ Explanation: Impossible to balance sums</code></pre>
       optimization for array manipulation. The solution demonstrates how careful mathematical reasoning can lead to O(n)
       time algorithms even for seemingly complex problems.
     </div>
+
+    <h2>Related Problems</h2>
+    <ul>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3432-count-partitions-with-even-sum-difference.html" style="text-decoration:underline">3432. Count Partitions with Even Sum Difference</a>: split an array with prefix sums and parity.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3566-partition-array-into-two-equal-product-subsets.html" style="text-decoration:underline">3566. Partition Array into Two Equal Product Subsets</a>: split numbers into two equal products.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/4007-widest-possible-fence.html" style="text-decoration:underline">4007. Widest Possible Fence</a>: pair planks of equal total height.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3546-equal-sum-grid-partition-i.html" style="text-decoration:underline">3546. Equal Sum Grid Partition I</a>: cut a grid with row and column sums.</li>
+    </ul>
+    <p>Browse all <a href="https://algopush.com/Leetcode/leetcode.html" style="text-decoration:underline">LeetCode solutions on Algopush</a>.</p>
   </main>
 
   <div id="footer"></div>

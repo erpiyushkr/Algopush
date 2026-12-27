@@ -46,6 +46,7 @@
       "url": "https://algopush.com"
     },
     "datePublished": "2025-05-19",
+    "dateModified": "2026-12-27",
     "publisher": {
       "@type": "Organization",
       "name": "Algopush",
@@ -871,6 +872,29 @@ public:
 
     <hr>
 
+    <h2>Walkthrough: nums = [4,12,11,30]</h2>
+    <p>Go from left to right and compare the digit sum with the index.</p>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Index</th><th>Value</th><th>Digit sum</th><th>Match?</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>4</td><td>4</td><td>No</td></tr>
+          <tr><td>1</td><td>12</td><td>3</td><td>No</td></tr>
+          <tr><td>2</td><td>11</td><td>2</td><td>Yes, return 2</td></tr>
+          <tr><td>3</td><td>30</td><td>3</td><td>Not checked any more</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Index 3 would match as well. The search stops at index 2, which is the smallest one.</p>
+
+    <h2>Why This Works</h2>
+    <p>The largest value is 1000, so no digit sum can be above 27. An index of 28 or more can never match. This means that only the first 28 elements have to be checked, even if the array is longer.</p>
+
+    <h2>Common Mistake: Returning the value instead of the index</h2>
+    <p>The digit sum and the index are equal at the answer, but the value usually is not. In this example the value is 11 and the answer is 2.</p>
+
+    <hr />
+
     <h2>Edge Cases</h2>
     <h3>1. Zero Handling</h3>
     <pre><code>Input: [0] → Output: 0 (sum 0 == index 0)</code></pre>
@@ -944,6 +968,15 @@ public:
       <strong>Final Analysis:</strong> The modulo-based brute force method provides the optimal balance of efficiency
       and readability for this problem, suitable for both small and maximum-sized inputs.
     </div>
+
+    <h2>Related Problems</h2>
+    <ul>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3551-minimum-swaps-to-sort-by-digit-sum.html" style="text-decoration:underline">3551. Minimum Swaps to Sort by Digit Sum</a>: count swaps with permutation cycles.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3622-check-divisibility-by-digit-sum-and-product.html" style="text-decoration:underline">3622. Check Divisibility by Digit Sum and Product</a>: use digit sums and digit products.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/1295-find-numbers-with-even-number-of-digits.html" style="text-decoration:underline">1295. Find Numbers with Even Number of Digits</a>: count digits in several ways.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3536-maximum-product-of-two-digits.html" style="text-decoration:underline">3536. Maximum Product of Two Digits</a>: find the two largest digits.</li>
+    </ul>
+    <p>Browse all <a href="https://algopush.com/Leetcode/leetcode.html" style="text-decoration:underline">LeetCode solutions on Algopush</a>.</p>
   </main>
 
   <div id="footer"></div>

@@ -45,7 +45,7 @@
         "url": "https://algopush.com"
       },
       "datePublished": "2025-05-15",
-      "dateModified": "2025-05-15",
+      "dateModified": "2026-12-27",
       "publisher": {
         "@type": "Organization",
         "name": "Algopush",
@@ -587,7 +587,7 @@ Output: [222,228,282,288,822,828,882]</code></pre>
       </thead>
       <tbody>
         <tr>
-          <td>O(450 * n)</td>
+          <td>O(n + 450)</td>
           <td>O(n)</td>
         </tr>
       </tbody>
@@ -836,7 +836,7 @@ Output: [222,228,282,288,822,828,882]</code></pre>
       <tbody>
         <tr>
           <td>Brute-force Check</td>
-          <td>O(450n)</td>
+          <td>O(n + 450)</td>
           <td>O(n)</td>
           <td>Large input sizes</td>
         </tr>
@@ -850,9 +850,32 @@ Output: [222,228,282,288,822,828,882]</code></pre>
     </table>
 
     <div class="callout warning">
-      <strong>Performance Note:</strong> The permutation approach becomes impractical for n > 20 (4000+ operations vs
-      450*20=9000 for brute-force).
+      <strong>Performance Note:</strong> For n = 100 the permutation approach needs 1,000,000 steps. The brute-force check counts the digits once and then tests only 450 numbers.
     </div>
+
+    <hr />
+
+    <h2>Walkthrough: digits = [0,4,1,4]</h2>
+    <p>There is one 0, one 1 and two 4s. Test a few of the even candidates.</p>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Candidate</th><th>Needed digits</th><th>Available?</th></tr></thead>
+        <tbody>
+          <tr><td>104</td><td>one 1, one 0, one 4</td><td>Yes</td></tr>
+          <tr><td>114</td><td>two 1s, one 4</td><td>No, there is only one 1</td></tr>
+          <tr><td>144</td><td>one 1, two 4s</td><td>Yes</td></tr>
+          <tr><td>400</td><td>one 4, two 0s</td><td>No, there is only one 0</td></tr>
+          <tr><td>444</td><td>three 4s</td><td>No, there are only two</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The complete answer is [104, 140, 144, 404, 410, 414, 440].</p>
+
+    <h2>Why This Works</h2>
+    <p>There are only 450 even numbers with three digits, however long the input is. Testing them in increasing order gives a sorted result without duplicates, so no set and no sorting step are needed.</p>
+
+    <h2>Common Mistake: Only checking whether a digit exists</h2>
+    <p>Both 1 and 4 appear in the input, but 114 is still impossible. Each digit of the input can be used once, so compare counts and not just membership.</p>
 
     <hr />
 
@@ -932,6 +955,15 @@ Output: [222,228,282,288,822,828,882]</code></pre>
       on input constraints. While combinatorial solutions seem natural, mathematical insights often provide more
       efficient answers.
     </div>
+
+    <h2>Related Problems</h2>
+    <ul>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/869-reordered-power-of-2.html" style="text-decoration:underline">869. Reordered Power of 2</a>: compare numbers by their digit counts.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3536-maximum-product-of-two-digits.html" style="text-decoration:underline">3536. Maximum Product of Two Digits</a>: find the two largest digits.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/4093-maximize-sum-after-at-most-k-digit-rearrangements.html" style="text-decoration:underline">4093. Maximize Sum After At Most K Digit Rearrangements</a>: rearrange digits for the largest gain.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3024-type-of-triangle.html" style="text-decoration:underline">3024. Type of Triangle</a>: classify three sides after sorting.</li>
+    </ul>
+    <p>Browse all <a href="https://algopush.com/Leetcode/leetcode.html" style="text-decoration:underline">LeetCode solutions on Algopush</a>.</p>
   </main>
 
   <div id="footer"></div>

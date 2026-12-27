@@ -44,6 +44,7 @@
       "url": "https://algopush.com"
     },
     "datePublished": "2025-05-19",
+    "dateModified": "2026-12-27",
     "publisher": {
       "@type": "Organization",
       "name": "Algopush",
@@ -925,6 +926,29 @@ Explanation: Already in correct order</code></pre>
 
     <hr>
 
+    <h2>Walkthrough: nums = [52,3,20,111]</h2>
+    <p>The digit sums are 7, 3, 2 and 3. The sorted order is 20, 3, 111, 52. The numbers 3 and 111 have the same digit sum, so the smaller one comes first.</p>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Number</th><th>Index now</th><th>Target index</th></tr></thead>
+        <tbody>
+          <tr><td>52</td><td>0</td><td>3</td></tr>
+          <tr><td>3</td><td>1</td><td>1</td></tr>
+          <tr><td>20</td><td>2</td><td>0</td></tr>
+          <tr><td>111</td><td>3</td><td>2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Follow the targets: 0 goes to 3, 3 goes to 2, and 2 goes back to 0. This is one cycle of length 3 and needs 2 swaps. The number 3 is already in place. The answer is 2.</p>
+
+    <h2>Why This Works</h2>
+    <p>One swap can put at least one element of a cycle into its final place. The last swap of a cycle fixes two elements at once, so a cycle of length k needs k − 1 swaps. Swapping between two cycles only joins them and never helps.</p>
+
+    <h2>Common Mistake: Counting adjacent swaps</h2>
+    <p>Any two elements may be swapped here, not only neighbours. Bubble sort or counting inversions gives 4 for this example instead of 2.</p>
+
+    <hr />
+
     <h2>Edge Cases</h2>
     <h3>1. Single Element</h3>
     <pre><code>Input: [5] → Output: 0</code></pre>
@@ -1000,6 +1024,15 @@ Digit sums are 18, 9 and 1, so swapping the first and last elements sorts the ar
       <strong>Final Analysis:</strong> The cycle detection method provides the most efficient and elegant solution,
       leveraging sorting and graph theory concepts to achieve optimal performance.
     </div>
+
+    <h2>Related Problems</h2>
+    <ul>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3550-smallest-index-with-digit-sum-equal-to-index.html" style="text-decoration:underline">3550. Smallest Index With Digit Sum Equal to Index</a>: compare digit sums with indices.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/1920-build-array-from-permutation.html" style="text-decoration:underline">1920. Build Array from Permutation</a>: store two values in one array cell.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3587-minimum-adjacent-swaps-to-alternate-parity.html" style="text-decoration:underline">3587. Minimum Adjacent Swaps to Alternate Parity</a>: move odd and even numbers with few swaps.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/4099-minimum-operations-to-sort-with-locked-indices.html" style="text-decoration:underline">4099. Minimum Operations to Sort With Locked Indices</a>: sort with positions that cannot move.</li>
+    </ul>
+    <p>Browse all <a href="https://algopush.com/Leetcode/leetcode.html" style="text-decoration:underline">LeetCode solutions on Algopush</a>.</p>
   </main>
 
   <div id="footer"></div>

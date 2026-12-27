@@ -44,6 +44,7 @@
             "url": "https://algopush.com"
         },
         "datePublished": "2025-05-22",
+        "dateModified": "2026-12-27",
         "publisher": {
             "@type": "Organization",
             "name": "Algopush",
@@ -965,6 +966,30 @@
 
         <hr>
 
+    <h2>Walkthrough of the Constant Space Method</h2>
+    <p>Take <code>[[1,2,0],[4,0,6],[7,8,9]]</code>. It has a zero in the first row and one in the middle.</p>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Phase</th><th>Row 0</th><th>Row 1</th><th>Row 2</th></tr></thead>
+        <tbody>
+          <tr><td>Start</td><td>1 2 0</td><td>4 0 6</td><td>7 8 9</td></tr>
+          <tr><td>Set the markers</td><td>1 0 0</td><td>0 0 6</td><td>7 8 9</td></tr>
+          <tr><td>Clear the inner cells</td><td>1 0 0</td><td>0 0 0</td><td>7 0 0</td></tr>
+          <tr><td>First column: nothing to do</td><td>1 0 0</td><td>0 0 0</td><td>7 0 0</td></tr>
+          <tr><td>First row had a zero: clear it</td><td>0 0 0</td><td>0 0 0</td><td>7 0 0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The value 7 survives, because neither row 2 nor column 0 contained a zero.</p>
+
+    <h2>Why This Works</h2>
+    <p>A marker is only written into a row or column that has to become zero anyway. So the markers never destroy a value that is still needed. The corner cell belongs to the first row and the first column at the same time, which is why one extra variable is necessary.</p>
+
+    <h2>Common Mistake: Clearing the first row too early</h2>
+    <p>The first row stores the column markers. If you fill it with zeros before the inner cells are done, every column looks marked and the whole matrix becomes zero.</p>
+
+    <hr />
+
         <h2>Edge Cases</h2>
         <h3>1. Zero in First Row/Column</h3>
         <pre><code>Input: [[0,1],[1,1]] → Output: [[0,0],[0,1]]</code></pre>
@@ -1029,7 +1054,7 @@
 
             <details>
                 <summary>What's the time complexity?</summary>
-                <p>O(mn) for all approaches, as we need to scan entire matrix at least once.</p>
+                <p>O(mn) for the linear space and constant space approaches. The brute force approach needs up to O(mn(m + n)), because it marks a full row and column for every zero.</p>
             </details>
 
             <details>
@@ -1053,6 +1078,15 @@
             <strong>Final Recommendation:</strong> The optimal in-place approach provides the best space efficiency
             while maintaining O(mn) time complexity.
         </div>
+
+    <h2>Related Problems</h2>
+    <ul>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3546-equal-sum-grid-partition-i.html" style="text-decoration:underline">3546. Equal Sum Grid Partition I</a>: cut a grid with row and column sums.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3537-fill-a-special-grid.html" style="text-decoration:underline">3537. Fill a Special Grid</a>: fill a grid quadrant by quadrant.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3619-count-islands-with-total-value-divisible-by-k.html" style="text-decoration:underline">3619. Count Islands With Total Value Divisible by K</a>: sum up islands with a grid search.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3882-minimum-xor-path-in-a-grid.html" style="text-decoration:underline">3882. Minimum XOR Path in a Grid</a>: track every reachable XOR value in a grid.</li>
+    </ul>
+    <p>Browse all <a href="https://algopush.com/Leetcode/leetcode.html" style="text-decoration:underline">LeetCode solutions on Algopush</a>.</p>
     </main>
 
     <div id="footer"></div>

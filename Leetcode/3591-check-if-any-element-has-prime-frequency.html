@@ -44,6 +44,7 @@
             "url": "https://algopush.com"
         },
         "datePublished": "2025-06-22",
+        "dateModified": "2026-12-27",
         "publisher": {
             "@type": "Organization",
             "name": "Algopush",
@@ -941,6 +942,28 @@ Explanation: 2 appears three times (prime), 4 appears twice (prime).</code></pre
 
         <hr>
 
+    <h2>Walkthrough: nums = [5,5,5,5,8,8,8,9]</h2>
+    <p>Count each value and test only the counts.</p>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Value</th><th>Frequency</th><th>Prime?</th></tr></thead>
+        <tbody>
+          <tr><td>5</td><td>4</td><td>No, 4 = 2 × 2</td></tr>
+          <tr><td>8</td><td>3</td><td>Yes, return true</td></tr>
+          <tr><td>9</td><td>1</td><td>Not checked any more</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Without the 8s, the frequencies would be 4 and 1, and the answer would be false.</p>
+
+    <h2>Why This Works</h2>
+    <p>The question asks for at least one suitable element, so the search may stop at the first prime frequency. The frequency can only be judged after all elements have been counted, because a count of 3 may still become 4.</p>
+
+    <h2>Common Mistake: Testing the value instead of its frequency</h2>
+    <p>For <code>nums = [7]</code> the value 7 is prime, but it occurs only once. The number 1 is not prime, so the answer is false.</p>
+
+    <hr />
+
         <h2>Edge Cases</h2>
         <h3>1. Single element array</h3>
         <pre><code>Input: [5] → Output: false (frequency=1, not prime)</code></pre>
@@ -1033,6 +1056,15 @@ Explanation: 2 appears three times (prime), 4 appears twice (prime).</code></pre
             <strong>Final Recommendation:</strong> The precomputation approach (Approach 2) provides the best balance of
             efficiency and readability for this problem's constraints.
         </div>
+
+    <h2>Related Problems</h2>
+    <ul>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3618-split-array-by-prime-indices.html" style="text-decoration:underline">3618. Split Array by Prime Indices</a>: split an array with a prime sieve.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3765-complete-prime-number.html" style="text-decoration:underline">3765. Complete Prime Number</a>: test prefixes and suffixes for primes.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3442-maximum-difference-even-odd-frequency.html" style="text-decoration:underline">3442. Maximum Difference Between Even and Odd Frequency I</a>: compare odd and even letter counts.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/4094-count-frequency-staircase-subarrays-i.html" style="text-decoration:underline">4094. Count Frequency Staircase Subarrays I</a>: count subarrays with a frequency pattern.</li>
+    </ul>
+    <p>Browse all <a href="https://algopush.com/Leetcode/leetcode.html" style="text-decoration:underline">LeetCode solutions on Algopush</a>.</p>
     </main>
 
     <div id="footer"></div>

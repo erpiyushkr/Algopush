@@ -47,7 +47,7 @@
         "url": "https://algopush.com"
       },
       "datePublished": "2025-05-11",
-      "dateModified": "2026-12-26",
+      "dateModified": "2026-12-27",
       "publisher": {
         "@type": "Organization",
         "name": "Algopush",
@@ -723,6 +723,29 @@ Explanation: Requires three targeted operations</code></pre>
 
     <hr />
 
+    <h2>Walkthrough: nums = [2,3,2,1,2,0,2]</h2>
+    <p>Follow the stack of open values.</p>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Number</th><th>Popped</th><th>Stack after</th><th>Operations</th></tr></thead>
+        <tbody>
+          <tr><td>2</td><td>-</td><td>2</td><td>1</td></tr>
+          <tr><td>3</td><td>-</td><td>2, 3</td><td>2</td></tr>
+          <tr><td>2</td><td>3</td><td>2</td><td>2, shared with the first 2</td></tr>
+          <tr><td>1</td><td>2</td><td>1</td><td>3</td></tr>
+          <tr><td>2</td><td>-</td><td>1, 2</td><td>4</td></tr>
+          <tr><td>0</td><td>2, 1</td><td>empty</td><td>4</td></tr>
+          <tr><td>2</td><td>-</td><td>2</td><td>5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The first two 2s share an operation because only a larger value lies between them. The other 2s are separated by 1 and by 0. The answer is 5.</p>
+
+    <h2>Common Mistake: Counting distinct values</h2>
+    <p>The array contains only three different non-zero values, but 5 operations are needed. Equal values cannot be combined across a smaller number or a zero.</p>
+
+    <hr />
+
     <h2>Edge Case Analysis</h2>
     <h3>1. All Elements Zero</h3>
     <pre><code>Input: [0,0,0] → Output: 0</code></pre>
@@ -797,6 +820,15 @@ Both 1s share one operation, but the 1 between the 2s forces two more</code></pr
     <div class="callout">
       <strong>Final Insight:</strong> When equal values interact only if nothing smaller lies between them, a monotonic stack is usually the right tool.
     </div>
+
+    <h2>Related Problems</h2>
+    <ul>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3638-maximum-balanced-shipments.html" style="text-decoration:underline">3638. Maximum Balanced Shipments</a>: cut an array greedily.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/2348-number-of-zero-filled-subarrays.html" style="text-decoration:underline">2348. Number of Zero-Filled Subarrays</a>: count subarrays that contain only zeros.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3914-minimum-operations-to-make-array-non-decreasing.html" style="text-decoration:underline">3914. Minimum Operations to Make Array Non Decreasing</a>: add up the drops between neighbours.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3587-minimum-adjacent-swaps-to-alternate-parity.html" style="text-decoration:underline">3587. Minimum Adjacent Swaps to Alternate Parity</a>: move odd and even numbers with few swaps.</li>
+    </ul>
+    <p>Browse all <a href="https://algopush.com/Leetcode/leetcode.html" style="text-decoration:underline">LeetCode solutions on Algopush</a>.</p>
   </main>
 
   <div id="footer"></div>

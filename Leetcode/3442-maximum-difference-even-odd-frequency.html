@@ -44,6 +44,7 @@
             "url": "https://algopush.com"
         },
         "datePublished": "2025-06-11",
+        "dateModified": "2026-12-27",
         "publisher": {
             "@type": "Organization",
             "name": "Algopush",
@@ -853,6 +854,31 @@ Explanation:
 
         <hr>
 
+    <h2>Walkthrough: s = "bookkeeper"</h2>
+    <p>Split the letters by the parity of their counts.</p>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Letter</th><th>Count</th><th>Parity</th></tr></thead>
+        <tbody>
+          <tr><td>b</td><td>1</td><td>Odd</td></tr>
+          <tr><td>o</td><td>2</td><td>Even</td></tr>
+          <tr><td>k</td><td>2</td><td>Even</td></tr>
+          <tr><td>e</td><td>3</td><td>Odd</td></tr>
+          <tr><td>p</td><td>1</td><td>Odd</td></tr>
+          <tr><td>r</td><td>1</td><td>Odd</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The largest odd count is 3 and the smallest even count is 2. The answer is 3 − 2 = 1.</p>
+
+    <h2>Why This Works</h2>
+    <p>The two letters are chosen from separate groups, so the choices do not affect each other. The difference is largest when the first number is as large as possible and the second one as small as possible.</p>
+
+    <h2>Common Mistake: Treating missing letters as even</h2>
+    <p>A letter that does not occur has the count 0, and 0 is even. But it is not part of the string. If you include it, the smallest even count is always 0 and the result is too large.</p>
+
+    <hr />
+
         <h2>Edge Cases</h2>
         <h3>1. Minimum String Length (n=3)</h3>
         <pre><code>Input: "aab" → Output: -1
@@ -934,6 +960,15 @@ a:2 (even), b:2 (even), c:1 (odd) → maxOdd=1, minEven=2 → 1-2=-1</code></pre
             <strong>Final Recommendation:</strong> The optimized single-pass approach provides the best combination of
             efficiency and readability for this problem.
         </div>
+
+    <h2>Related Problems</h2>
+    <ul>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3541-find-most-frequent-vowel-and-consonant.html" style="text-decoration:underline">3541. Find Most Frequent Vowel and Consonant</a>: count vowels and consonants separately.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3591-check-if-any-element-has-prime-frequency.html" style="text-decoration:underline">3591. Check if Any Element Has Prime Frequency</a>: combine counting with a prime test.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3223-minimum-length-of-string-after-operations.html" style="text-decoration:underline">3223. Minimum Length of String After Operations</a>: reduce letter counts by their parity.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3960-frequency-balance-subarray.html" style="text-decoration:underline">3960. Frequency Balance Subarray</a>: compare value counts inside subarrays.</li>
+    </ul>
+    <p>Browse all <a href="https://algopush.com/Leetcode/leetcode.html" style="text-decoration:underline">LeetCode solutions on Algopush</a>.</p>
     </main>
 
     <div id="footer"></div>

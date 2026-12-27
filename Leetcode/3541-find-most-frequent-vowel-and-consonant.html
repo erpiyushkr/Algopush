@@ -45,7 +45,7 @@
         "url": "https://algopush.com"
       },
       "datePublished": "2025-05-11",
-      "dateModified": "2025-05-11",
+      "dateModified": "2026-12-27",
       "publisher": {
         "@type": "Organization",
         "name": "Algopush",
@@ -816,6 +816,30 @@ Explanation: Max vowel (a) = 3, No consonants</code></pre>
 
     <hr />
 
+    <h2>Walkthrough: s = "balloon"</h2>
+    <p>Count the letters and keep one maximum for each group.</p>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Letter</th><th>Count</th><th>Group</th><th>Best vowel</th><th>Best consonant</th></tr></thead>
+        <tbody>
+          <tr><td>b</td><td>1</td><td>Consonant</td><td>0</td><td>1</td></tr>
+          <tr><td>a</td><td>1</td><td>Vowel</td><td>1</td><td>1</td></tr>
+          <tr><td>l</td><td>2</td><td>Consonant</td><td>1</td><td>2</td></tr>
+          <tr><td>o</td><td>2</td><td>Vowel</td><td>2</td><td>2</td></tr>
+          <tr><td>n</td><td>1</td><td>Consonant</td><td>2</td><td>2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The answer is 2 + 2 = 4.</p>
+
+    <h2>Why This Works</h2>
+    <p>The vowel and the consonant are chosen independently. A letter cannot be in both groups, so the best sum is simply the best vowel count plus the best consonant count.</p>
+
+    <h2>Common Mistake: Adding the two largest counts of the whole string</h2>
+    <p>The two most frequent letters may belong to the same group. In <code>"ssttta"</code> they are t and s, but only one consonant counts. The correct answer is 3 + 1 = 4, not 5.</p>
+
+    <hr />
+
     <h2>Edge Case Analysis</h2>
     <h3>1. All Vowels</h3>
     <pre><code>Input: "aeiou" → Output: 1 + 0 = 1</code></pre>
@@ -891,6 +915,15 @@ Explanation: Max vowel (a) = 3, No consonants</code></pre>
       <strong>Final Insight:</strong> This problem demonstrates fundamental frequency counting techniques crucial for
       string manipulation problems. While simple, it teaches important concepts in efficient data organization.
     </div>
+
+    <h2>Related Problems</h2>
+    <ul>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3442-maximum-difference-even-odd-frequency.html" style="text-decoration:underline">3442. Maximum Difference Between Even and Odd Frequency I</a>: compare odd and even letter counts.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3545-minimum-deletions-for-at-most-k-distinct-characters.html" style="text-decoration:underline">3545. Minimum Deletions for At Most K Distinct Characters</a>: keep the most frequent letters.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3136-valid-word.html" style="text-decoration:underline">3136. Valid Word</a>: check several rules in one pass.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3775-reverse-words-same-vowel-count.html" style="text-decoration:underline">3775. Reverse Words With Same Vowel Count</a>: reverse words that match a vowel count.</li>
+    </ul>
+    <p>Browse all <a href="https://algopush.com/Leetcode/leetcode.html" style="text-decoration:underline">LeetCode solutions on Algopush</a>.</p>
   </main>
 
   <div id="footer"></div>

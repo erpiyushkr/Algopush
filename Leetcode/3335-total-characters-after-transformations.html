@@ -45,7 +45,7 @@
         "url": "https://algopush.com"
       },
       "datePublished": "2025-05-15",
-      "dateModified": "2026-12-26",
+      "dateModified": "2026-12-27",
       "publisher": {
         "@type": "Organization",
         "name": "Algopush",
@@ -729,6 +729,29 @@ Explanation: After 1 transform: "babcl"</code></pre>
 
     <hr>
 
+    <h2>Walkthrough: s = "yz", t = 3</h2>
+    <p>This short string shows when the length really grows. Only the number of z matters for the next step.</p>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>After step</th><th>String</th><th>Copies of z</th><th>Length</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>yz</td><td>1</td><td>2</td></tr>
+          <tr><td>1</td><td>zab</td><td>1</td><td>3</td></tr>
+          <tr><td>2</td><td>abbc</td><td>0</td><td>4</td></tr>
+          <tr><td>3</td><td>bccd</td><td>0</td><td>4</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The new length is always the old length plus the number of z before the step. After step 2 there is no z left, so the length stays at 4.</p>
+
+    <h2>Why This Works</h2>
+    <p>Every letter changes on its own, and its neighbours have no influence. So the order of the letters is irrelevant, and 26 counts describe the string completely. One step moves each count to the next letter, and the count of z is added to both a and b.</p>
+
+    <h2>Common Mistake: Updating the counts in place from a to z</h2>
+    <p>If you move the count of a into b first and then move b into c, the letters from a travel two places in one step. Write into a second array, or save the count of z and move the counts from right to left.</p>
+
+    <hr />
+
     <h2>Edge Cases</h2>
     <h3>1. All 'z's</h3>
     <pre><code>Input: s = "zzz", t = 1 → Output: 6 ("ababab")</code></pre>
@@ -778,6 +801,15 @@ Explanation: After 1 transform: "babcl"</code></pre>
       for this problem, efficiently handling the maximum constraints through careful state
       management and modulo operations.
     </div>
+
+    <h2>Related Problems</h2>
+    <ul>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3541-find-most-frequent-vowel-and-consonant.html" style="text-decoration:underline">3541. Find Most Frequent Vowel and Consonant</a>: count vowels and consonants separately.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3223-minimum-length-of-string-after-operations.html" style="text-decoration:underline">3223. Minimum Length of String After Operations</a>: reduce letter counts by their parity.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/838-push-dominoes.html" style="text-decoration:underline">838. Push Dominoes</a>: follow forces from both sides of a string.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/4021-minimum-operations-to-make-a-rotated-palindrome-i.html" style="text-decoration:underline">4021. Minimum Operations to Make a Rotated Palindrome I</a>: rotate a string and repair pairs.</li>
+    </ul>
+    <p>Browse all <a href="https://algopush.com/Leetcode/leetcode.html" style="text-decoration:underline">LeetCode solutions on Algopush</a>.</p>
   </main>
 
   <div id="footer"></div>

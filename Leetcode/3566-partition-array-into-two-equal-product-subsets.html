@@ -45,6 +45,7 @@
             "url": "https://algopush.com"
         },
         "datePublished": "2025-06-02",
+        "dateModified": "2026-12-27",
         "publisher": {
             "@type": "Organization",
             "name": "Algopush",
@@ -997,6 +998,30 @@ Explanation: No possible partition exists where both subsets have product 15.</c
 
         <hr>
 
+    <h2>Walkthrough: nums = [2,3,4,6,1], target = 12</h2>
+    <p>The product of all numbers is 144 = 12 × 12, so a solution is possible. Write each number as powers of 2 and 3. The target 12 has two 2s and one 3.</p>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Number</th><th>Factors 2</th><th>Factors 3</th></tr></thead>
+        <tbody>
+          <tr><td>2</td><td>1</td><td>0</td></tr>
+          <tr><td>3</td><td>0</td><td>1</td></tr>
+          <tr><td>4</td><td>2</td><td>0</td></tr>
+          <tr><td>6</td><td>1</td><td>1</td></tr>
+          <tr><td>1</td><td>0</td><td>0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The numbers 2 and 6 together have two 2s and one 3, exactly like the target. The other numbers 3, 4 and 1 also multiply to 12. The answer is true.</p>
+
+    <h2>Why This Works</h2>
+    <p>It is enough to find one subset with the product <code>target</code>. The total product is <code>target × target</code>, so the numbers that are left must have the same product automatically.</p>
+
+    <h2>Common Mistake: Stopping after the total product test</h2>
+    <p>The test is necessary but not sufficient. For <code>[2,18]</code> and the target 6 the total is 36 = 6 × 6, yet no split works.</p>
+
+    <hr />
+
         <h2>Edge Cases</h2>
         <h3>1. Single Element Array</h3>
         <pre><code>Input: nums = [5], target = 5 → Output: false (Need two non-empty subsets)</code></pre>
@@ -1075,6 +1100,15 @@ The whole array multiplies to 3628800, so two subsets cannot each reach it</code
             <strong>Final Recommendation:</strong> The prime factorization with bitmasking approach provides the best
             balance between efficiency and correctness for this problem.
         </div>
+
+    <h2>Related Problems</h2>
+    <ul>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3618-split-array-by-prime-indices.html" style="text-decoration:underline">3618. Split Array by Prime Indices</a>: split an array with a prime sieve.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/2918-minimum-equal-sum-of-two-arrays-after-replacing-zeros.html" style="text-decoration:underline">2918. Minimum Equal Sum of Two Arrays After Replacing Zeros</a>: balance two sums by replacing zeros.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3432-count-partitions-with-even-sum-difference.html" style="text-decoration:underline">3432. Count Partitions with Even Sum Difference</a>: split an array with prefix sums and parity.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/4039-sum-of-decoded-numbers.html" style="text-decoration:underline">4039. Sum of Decoded Numbers</a>: split numbers into base and exponent.</li>
+    </ul>
+    <p>Browse all <a href="https://algopush.com/Leetcode/leetcode.html" style="text-decoration:underline">LeetCode solutions on Algopush</a>.</p>
     </main>
 
     <div id="footer"></div>

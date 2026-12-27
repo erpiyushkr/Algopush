@@ -44,7 +44,7 @@
         "url": "https://algopush.com"
       },
       "datePublished": "2025-05-04",
-      "dateModified": "2026-12-26",
+      "dateModified": "2026-12-27",
       "publisher": {
         "@type": "Organization",
         "name": "Algopush",
@@ -660,6 +660,40 @@ Explanation: Possible product is 2 × 4 = 8</code></pre>
 
     <hr />
 
+    <h2>Walkthrough: n = 5829 in a Single Pass</h2>
+    <p>Sorting is not required. Keep the largest digit seen so far in <code>first</code> and the second largest in <code>second</code>.</p>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Digit</th><th>first</th><th>second</th></tr></thead>
+        <tbody>
+          <tr><td>5</td><td>5</td><td>0</td></tr>
+          <tr><td>8</td><td>8</td><td>5</td></tr>
+          <tr><td>2</td><td>8</td><td>5</td></tr>
+          <tr><td>9</td><td>9</td><td>8</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The answer is 9 × 8 = 72. This version needs O(d) time and no array.</p>
+    <pre><code>class Solution:
+    def maxProduct(self, n: int) -&gt; int:
+        first = second = 0
+        while n &gt; 0:
+            n, digit = divmod(n, 10)
+            if digit &gt; first:
+                first, second = digit, first
+            elif digit &gt; second:
+                second = digit
+        return first * second</code></pre>
+    <p>It returns the same result as the sorting solution.</p>
+
+    <h2>Why This Works</h2>
+    <p>Replacing either factor by a larger digit never makes the product smaller, because digits are not negative. So the two largest digits always give the best product.</p>
+
+    <h2>Common Mistake: Comparing a digit only with the largest one</h2>
+    <p>For <code>n = 95</code>, the 5 is not larger than 9, but it must still become the second digit. Without the second comparison the result would be 9 × 0 = 0 instead of 45.</p>
+
+    <hr />
+
     <h2>Edge Cases and Special Considerations</h2>
     <p>Key edge cases to consider when implementing your solution:</p>
 
@@ -721,6 +755,15 @@ Explanation: Possible product is 2 × 4 = 8</code></pre>
       create an elegant O(d log d) solution. Always consider edge cases with zeros and single-digit inputs during
       implementation.
     </div>
+
+    <h2>Related Problems</h2>
+    <ul>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3550-smallest-index-with-digit-sum-equal-to-index.html" style="text-decoration:underline">3550. Smallest Index With Digit Sum Equal to Index</a>: compare digit sums with indices.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3732-maximum-product-of-three-elements-after-one-replacement.html" style="text-decoration:underline">3732. Maximum Product of Three Elements After One Replacement</a>: pick extreme values for a product.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/1432-max-difference-you-can-get-from-changing-an-integer.html" style="text-decoration:underline">1432. Max Difference You Can Get From Changing an Integer</a>: replace digits greedily.</li>
+      <li style="margin-bottom:0.6rem"><a href="https://algopush.com/Leetcode/3622-check-divisibility-by-digit-sum-and-product.html" style="text-decoration:underline">3622. Check Divisibility by Digit Sum and Product</a>: use digit sums and digit products.</li>
+    </ul>
+    <p>Browse all <a href="https://algopush.com/Leetcode/leetcode.html" style="text-decoration:underline">LeetCode solutions on Algopush</a>.</p>
   </main>
 
   <div id="footer"></div>
