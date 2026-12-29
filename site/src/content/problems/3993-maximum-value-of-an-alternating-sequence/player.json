@@ -1,0 +1,155 @@
+{
+ "engine": "table",
+ "label": "Worked example for Maximum Value of an Alternating Sequence. Index: 0, 1, 2, 3, 4; Step: start, up 4, down 1, up 4, down 1; Value: 1, 5, 4, 8, 7. One more step down follows, so the maximum stays 8.",
+ "rows": [
+  {
+   "label": "Index",
+   "cells": [
+    {
+     "v": "0",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1,
+      2
+     ]
+    },
+    {
+     "v": "1",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1,
+      3
+     ]
+    },
+    {
+     "v": "2",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1,
+      4
+     ]
+    },
+    {
+     "v": "3",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1,
+      5
+     ]
+    },
+    {
+     "v": "4",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Step",
+   "cells": [
+    {
+     "v": "start",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "up 4",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "down 1",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "up 4",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    },
+    {
+     "v": "down 1",
+     "show": 6,
+     "mark": 6,
+     "focus": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Value",
+   "cells": [
+    {
+     "v": "1",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "5",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "4",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "8",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5,
+      6
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "7",
+     "show": 6,
+     "mark": 6,
+     "focus": [
+      6
+     ]
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Take `n = 5`, `s = 1` and `m = 4`.",
+  "The first value is given: 1.",
+  "Climb by the full 4. The value is 5.",
+  "Going down is required. Lose only 1.",
+  "Climb by 4 again. The value is 8.",
+  "One more step down follows, so the maximum stays 8."
+ ]
+}

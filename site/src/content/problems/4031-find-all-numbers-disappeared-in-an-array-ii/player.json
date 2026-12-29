@@ -1,0 +1,250 @@
+{
+ "engine": "table",
+ "label": "Worked example for Find All Numbers Disappeared in an Array II. Number: 1, 2, 3, 4, 5, 6, 7, 8, 9; Present?: no, yes, no, no, yes, no, no, yes, no; Range: 1, blank, 3, 4, blank, 6, 7, blank, 9. 9 is the last number and is missing. The range is [9, 9].",
+ "rows": [
+  {
+   "label": "Number",
+   "cells": [
+    {
+     "v": "1",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      2
+     ]
+    },
+    {
+     "v": "2",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "3",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      3
+     ]
+    },
+    {
+     "v": "4",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      3
+     ]
+    },
+    {
+     "v": "5",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "6",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      4
+     ]
+    },
+    {
+     "v": "7",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      4
+     ]
+    },
+    {
+     "v": "8",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "9",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Present?",
+   "cells": [
+    {
+     "v": "no",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "yes",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "no",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "no",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "yes",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "no",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "no",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "yes",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "no",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Range",
+   "cells": [
+    {
+     "v": "1",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "",
+     "show": 1,
+     "mark": 1,
+     "focus": []
+    },
+    {
+     "v": "3",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "4",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "",
+     "show": 1,
+     "mark": 1,
+     "focus": []
+    },
+    {
+     "v": "6",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "7",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "",
+     "show": 1,
+     "mark": 1,
+     "focus": []
+    },
+    {
+     "v": "9",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ],
+     "tone": "good"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "The array is `[5, 2, 8, 5]`. Mark which numbers from 1 to 9 appear.",
+  "1 is missing and 2 is present. The first range is \\[1, 1\\].",
+  "3 and 4 are missing. The range is \\[3, 4\\].",
+  "6 and 7 are missing. The range is \\[6, 7\\].",
+  "9 is the last number and is missing. The range is \\[9, 9\\]."
+ ]
+}

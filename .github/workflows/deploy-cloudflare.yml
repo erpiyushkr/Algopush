@@ -1,0 +1,41 @@
+# Builds the new site and sends it to Cloudflare. It runs only when started by hand
+# and needs two repository secrets: CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
+name: Deploy new site to Cloudflare
+on:
+  workflow_dispatch:
+    inputs:
+      production:
+        description: Allow search engines, analytics and ads (only for the real domain)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency: deploy-cloudflare
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - uses: actions/cache@v4
+        with:
+          path: site/.cache
+          key: pdf-${{ hashFiles('site/src/**', 'site/tools/pdf.mjs') }}
+          restore-keys: pdf-
+      - run: npm ci
+      - run: npm run build
+        env:
+          PUBLIC_SITE_ENV: ${{ inputs.production && 'production' || 'preview' }}
+      - run: npm test
+      - run: npx wrangler@4 deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

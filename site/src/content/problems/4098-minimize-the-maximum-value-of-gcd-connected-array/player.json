@@ -1,0 +1,147 @@
+{
+ "engine": "table",
+ "label": "Worked example for Minimize the Maximum Value of GCD-Connected Array. Position: 0, 1, 2, 3, 4; Best list: 10, 12, 15, 18, 20; Gap: blank, 2, 3, 3, 2. value = 15, smallest prime factor = 3",
+ "rows": [
+  {
+   "label": "Position",
+   "cells": [
+    {
+     "v": "0",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "1",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "2",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "3",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "4",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Best list",
+   "cells": [
+    {
+     "v": "10",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "12",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "15",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "18",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "20",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Gap",
+   "cells": [
+    {
+     "v": "",
+     "show": 1,
+     "mark": 1,
+     "focus": []
+    },
+    {
+     "v": "2",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "3",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "3",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "2",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "`value = 15` is fixed at index 2. Its smallest prime factor is 3.",
+  "On the left, the closest number that shares a factor is 15 – 3 = 12.",
+  "12 is even, so the next step costs only 2. That gives 10.",
+  "On the right, the closest number that shares a factor is 15 + 3 = 18.",
+  "One more even step gives 20. That is the smallest possible maximum."
+ ]
+}

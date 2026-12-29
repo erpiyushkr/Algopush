@@ -1,0 +1,13 @@
+---
+import Base from './Base.astro'; import Crumbs from '../components/Crumbs.astro'; import { toHtml } from '../lib/markdown'; import { fmtDate } from '../lib/site';
+const { entry, path, crumbs, current, article } = Astro.props, d = entry.data, html = toHtml(entry.body);
+---
+<Base title={d.title} description={d.description} path={path} image={d.image} type={article ? 'article' : 'website'} published={d.published} updated={d.updated} crumbs={crumbs} current={current} noindex={/noindex/.test(d.robots ?? '')}>
+<article class="wrap"><Crumbs items={crumbs} /><header class="ah"><h1>{d.heading}</h1>{d.meta && <p class="am">{d.meta.join(' · ')}</p>}</header>
+<div class="prose page" set:html={html} />{d.updated && <p class="dates">Updated <time datetime={d.updated}>{fmtDate(d.updated)}</time></p>}</article>
+</Base>
+<style is:global>
+.ah{padding:10px 0 34px;max-width:56rem}.am{margin-top:14px;color:var(--ink2)}.page{padding-bottom:20px}.page>h2{margin-top:2.8rem}.page img{border-radius:var(--r)}.page .dates,.dates{color:var(--ink2);font-size:15px;margin-top:2rem}
+.page form{display:grid;gap:18px;max-width:34rem;margin-top:1.4rem}.page label{display:block;font-weight:650;margin-bottom:6px}.page :is(input:not([type=hidden],[type=checkbox],[type=radio]),select,textarea){width:100%;min-height:48px;padding:10px 14px;border:1.5px solid #7e97a6;border-radius:10px;background:#fff}.page textarea{min-height:150px;resize:vertical}.page button{min-height:50px;padding:10px 24px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:700}.page button:hover{background:#0f4c71}
+.page .array-element,.page .neuron{display:inline-grid;place-items:center;min-width:46px;min-height:46px;padding:6px 12px;margin:3px;border-radius:11px;background:var(--mint);font-weight:700}.page .window-frame{display:none}.page .ladder-item{padding:10px 0;border-bottom:1px solid var(--line)}.page .ladder-level{margin-right:12px;font-weight:700}.page .connection{display:inline-block;width:34px;height:3px;background:var(--blue);vertical-align:middle}
+</style>

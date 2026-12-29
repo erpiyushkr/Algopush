@@ -1,0 +1,199 @@
+{
+ "engine": "table",
+ "label": "Worked example for Weighted Sum of a Tree. Level: 1, 2, 3, 4; Nodes: 0, 1, 2, 3, 4, 5; Level sum: 4, 6, 5, 6; Running: 4, 10, 15, 21; Answer: 4, 14, 29, 50. Level 4 adds 6. The answer is 4 + 10 + 15 + 21 = 50.",
+ "rows": [
+  {
+   "label": "Level",
+   "cells": [
+    {
+     "v": "1",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "2",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "3",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "4",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Nodes",
+   "cells": [
+    {
+     "v": "0",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "1, 2",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "3, 4",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "5",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Level sum",
+   "cells": [
+    {
+     "v": "4",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "6",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "5",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "6",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Running",
+   "cells": [
+    {
+     "v": "4",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "10",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "15",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "21",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Answer",
+   "cells": [
+    {
+     "v": "4",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "14",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "29",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "50",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ],
+     "tone": "good"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Sort the nodes by level. Higher nodes must count more often.",
+  "Level 1 holds the value 4.",
+  "Level 2 adds 1 + 5. The running sum is 10, and the 4 is counted a second time.",
+  "Level 3 adds 2 + 3. The running sum is 15.",
+  "Level 4 adds 6. The answer is 4 + 10 + 15 + 21 = 50."
+ ]
+}

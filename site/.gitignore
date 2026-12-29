@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.cache/
+__pycache__/
+.DS_Store
+
+# The folder above ignores every "scripts/"; this one is source code
+!src/scripts/

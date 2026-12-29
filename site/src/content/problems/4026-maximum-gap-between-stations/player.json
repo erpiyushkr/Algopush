@@ -1,0 +1,229 @@
+{
+ "engine": "table",
+ "label": "Worked example for Maximum Gap Between Stations. Station: x, x, y, z, y, x; Earliest: x, blank, y, blank, blank, x; Latest: blank, x, blank, blank, y, x; Best pair: x, blank, blank, blank, y, blank. For workers 1 and 2 the distance is only 5 – 2 = 3. The answer is 4.",
+ "rows": [
+  {
+   "label": "Station",
+   "cells": [
+    {
+     "v": "x",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "x",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "y",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "z",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "y",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "x",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Earliest",
+   "cells": [
+    {
+     "v": "x",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2,
+      4
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "y",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2,
+      5
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "x",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ],
+     "tone": "good"
+    }
+   ]
+  },
+  {
+   "label": "Latest",
+   "cells": [
+    {
+     "v": "",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "x",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "y",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3,
+      4
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "x",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3,
+      5
+     ],
+     "tone": "good"
+    }
+   ]
+  },
+  {
+   "label": "Best pair",
+   "cells": [
+    {
+     "v": "x",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "",
+     "show": 1,
+     "mark": 1,
+     "focus": []
+    },
+    {
+     "v": "",
+     "show": 1,
+     "mark": 1,
+     "focus": []
+    },
+    {
+     "v": "",
+     "show": 1,
+     "mark": 1,
+     "focus": []
+    },
+    {
+     "v": "y",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "",
+     "show": 1,
+     "mark": 1,
+     "focus": []
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "The workers need x, y, x in this order.",
+  "From the left, the earliest stations are 0, 2 and 5.",
+  "From the right, the latest stations are 5, 4 and 1.",
+  "Worker 0 at station 0 and worker 1 at station 4 are 4 apart.",
+  "For workers 1 and 2 the distance is only 5 – 2 = 3. The answer is 4."
+ ]
+}

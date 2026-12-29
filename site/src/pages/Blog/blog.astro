@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content'; import Base from '../../layouts/Base.astro'; import Crumbs from '../../components/Crumbs.astro'; import { fmtDate } from '../../lib/site';
+import posts from '../../../../Blog/json/posts.json';
+const crumbs: [string, string][] = [['Home', '/'], ['Guides', '/Blog/blog.html']]; const all = await getCollection('guides');
+const list = posts.map((p) => ({ ...p, url: new URL(p.url).pathname })).sort((a, b) => b.date.localeCompare(a.date)); for (const g of all) if (!list.some((p) => p.url === `/Blog/${g.id}.html`)) throw new Error('Guide missing from the list: ' + g.id);
+---
+<Base title="Algopush Blog | Engineering Insights" description="Explore technical deep dives, product updates, and engineering stories from the Algopush team. Learn about algorithms, system design, and scalable architectures." path="/Blog/blog.html" crumbs={crumbs} current="Guides">
+<div class="wrap"><Crumbs items={crumbs} /><h1 style="margin:10px 0 26px">Guides</h1>
+<ul class="gl">{list.map((p) => <li><h2><a href={p.url}>{p.title}</a></h2><p>{p.description}</p><p class="m">{p.category} · <time datetime={p.date}>{fmtDate(p.date)}</time></p></li>)}</ul></div>
+</Base>
+<style>.gl{list-style:none;max-width:52rem}.gl li{padding:24px 0;border-top:1px solid var(--line)}h2{font-size:25px;margin-bottom:8px}h2 a{color:inherit;text-decoration:none}h2 a:hover{color:var(--blue);text-decoration:underline}.m{margin-top:6px;color:var(--ink2);font-size:15px}</style>

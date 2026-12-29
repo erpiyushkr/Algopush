@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro'; import Footer from '../components/Footer.astro';
+import { SITE, LIVE, abs } from '../lib/site';
+import sans from '@fontsource-variable/onest/files/onest-latin-wght-normal.woff2?url';
+interface Props { title: string; description: string; path: string; image?: string; type?: 'website' | 'article'; published?: string; updated?: string; crumbs?: [string, string][]; current?: string; noindex?: boolean; ld?: object[] }
+const { title, description, path, image = '/components/logo.png', type = 'website', published, updated, crumbs = [], current, noindex, ld = [] } = Astro.props;
+const url = SITE + path, org = { '@type': 'Organization', name: 'Algopush', url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/components/logo.png' } };
+const graph: object[] = type === 'article' ? [{ '@type': 'TechArticle', headline: title, description, url, mainEntityOfPage: url, image: abs(image), ...(published && { datePublished: published }), ...(updated && { dateModified: updated }), inLanguage: 'en', author: { '@type': 'Organization', name: 'Algopush', url: SITE + '/' }, publisher: org }] : path === '/' ? [{ '@type': 'WebSite', name: 'Algopush', url: SITE + '/' }, org] : [];
+if (crumbs.length) graph.push({ '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + p })) });
+graph.push(...ld);
+const big = image !== '/components/logo.png';
+---
+<!doctype html>
+<html lang="en" data-lang="cpp">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={url} />
+{(noindex || !LIVE) && <meta name="robots" content="noindex" />}
+<script is:inline>(function(d){d.classList.add('js');try{var l=localStorage.getItem('algopush:lang');if(/^(c|cpp|java|py|js)$/.test(l))d.dataset.lang=l}catch(e){}var q=/[?&]lang=(c|cpp|java|py|js)\b/.exec(location.search);if(q)d.dataset.lang=q[1]})(document.documentElement)</script>
+<link rel="preload" href={sans} as="font" type="font/woff2" crossorigin />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="apple-touch-icon" href="/components/favicon.png" />
+<meta name="theme-color" content="#ffffff" />
+<meta property="og:site_name" content="Algopush" /><meta property="og:type" content={type} /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={url} /><meta property="og:image" content={abs(image)} />
+<meta name="twitter:card" content={big ? 'summary_large_image' : 'summary'} /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={abs(image)} />
+{published && <meta property="article:published_time" content={published} />}{updated && <meta property="article:modified_time" content={updated} />}
+{graph.length > 0 && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')} />}
+{LIVE && <script is:inline>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-0SVDQ76NF5');addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-0SVDQ76NF5';document.head.append(s)})</script>}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<Header current={current} />
+<main id="main" tabindex="-1"><slot /></main>
+<Footer />
+<script>import { badge } from '../scripts/store'; badge();</script>
+</body>
+</html>

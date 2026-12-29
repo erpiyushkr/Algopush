@@ -1,0 +1,170 @@
+{
+ "engine": "table",
+ "label": "Worked example for Shortest Path With At Most K Consecutive Identical Characters. Node: 0, 1, 2, 3; Letter: a, a, a, b; Streak: 1, 2, 2, 1; Distance: 0, 1, 5, 6. Node 3 has the letter b. The streak resets to 1, and the answer is 6.",
+ "rows": [
+  {
+   "label": "Node",
+   "cells": [
+    {
+     "v": "0",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1,
+      2
+     ]
+    },
+    {
+     "v": "1",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "v": "2",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1,
+      4,
+      5
+     ]
+    },
+    {
+     "v": "3",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Letter",
+   "cells": [
+    {
+     "v": "a",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "a",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "a",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "b",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Streak",
+   "cells": [
+    {
+     "v": "1",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "2",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "2",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    },
+    {
+     "v": "1",
+     "show": 6,
+     "mark": 6,
+     "focus": [
+      6
+     ],
+     "tone": "good"
+    }
+   ]
+  },
+  {
+   "label": "Distance",
+   "cells": [
+    {
+     "v": "0",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "1",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "5",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    },
+    {
+     "v": "6",
+     "show": 6,
+     "mark": 6,
+     "focus": [
+      6
+     ],
+     "tone": "good"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "The edges are 0→1 (1), 1→2 (1), 0→2 (5) and 2→3 (1). At most `k = 2` equal letters in a row.",
+  "Start at node 0 with the streak 1.",
+  "Node 1 has the same letter. The streak is 2.",
+  "From node 1, node 2 would make three a in a row. This is not allowed.",
+  "The direct edge from 0 reaches node 2 with the distance 5 and the streak 2.",
+  "Node 3 has the letter b. The streak resets to 1, and the answer is 6."
+ ]
+}

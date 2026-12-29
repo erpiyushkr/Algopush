@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro'; import Crumbs from '../../components/Crumbs.astro'; import Level from '../../components/Level.astro';
+import { allProblems, pathOf } from '../../lib/problems'; import { LIST } from '../../lib/site'; import about from '../../content/list.json';
+const all = await allProblems(), count: Record<string, number> = {}; all.forEach((p) => p.data.topics.forEach((t) => (count[t] = (count[t] ?? 0) + 1)));
+const topics = Object.entries(count).sort((a, b) => b[1] - a[1]), crumbs: [string, string][] = [['Home', '/'], ['Problems', LIST]];
+---
+<Base title="LeetCode | Algorithm Problem Solving Guide - Algopush" description="Comprehensive LeetCode solutions with detailed explanations, time complexity analysis, and multiple approaches. Master coding interview questions." path={LIST} image="/components/MainImage1.png" crumbs={crumbs} current="Problems">
+<div class="wrap"><Crumbs items={crumbs} /><h1>LeetCode solutions</h1>
+<form class="find" role="search"><div class="s"><label for="q">Search by number, title or topic</label><input id="q" type="search" autocomplete="off" placeholder="73, two sum, graphs" /></div>
+<div><label for="lv">Difficulty</label><select id="lv"><option value="">All</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></div>
+<div><label for="tp">Topic</label><select id="tp"><option value="">All topics</option>{topics.map(([t, n]) => <option value={t}>{t} ({n})</option>)}</select></div></form>
+<p class="n" role="status">{all.length} problems</p>
+<ul class="list">{all.map((p) => <li data-k={`${p.data.number} ${p.data.name} ${p.data.topics.join(' ')}`.toLowerCase()} data-l={p.data.level} data-t={p.data.topics.join('|')}><a href={pathOf(p)}><span class="no">{p.data.number}</span><span class="ti"><b>{p.data.name}</b><span>{(about as Record<string, string>)[p.id]}</span></span><Level level={p.data.level} /></a></li>)}</ul>
+<p class="none" hidden>No problem matches. Try a number, a shorter word or another topic. <button type="button" class="act">Show all problems</button></p></div>
+</Base>
+<script>
+const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!, q = $<HTMLInputElement>('#q'), lv = $<HTMLSelectElement>('#lv'), tp = $<HTMLSelectElement>('#tp'), items = [...document.querySelectorAll<HTMLElement>('.list li')];
+const u = new URLSearchParams(location.search); q.value = u.get('q') ?? ''; lv.value = u.get('level') ?? ''; tp.value = u.get('topic') ?? ''; if (tp.selectedIndex < 0) tp.value = ''; if (lv.selectedIndex < 0) lv.value = '';
+function run() {
+  const w = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean), only = w.length === 1 && /^\d+$/.test(w[0]); let n = 0;
+  for (const i of items) { const k = i.dataset.k!, ok = (only ? k.startsWith(w[0]) : w.every((x) => k.includes(x))) && (!lv.value || i.dataset.l === lv.value) && (!tp.value || i.dataset.t!.split('|').includes(tp.value)); i.hidden = !ok; if (ok) n++; }
+  $('.n').textContent = n === 1 ? '1 problem' : n + ' problems'; $('.none').hidden = n > 0;
+  const s = new URLSearchParams(); if (q.value) s.set('q', q.value); if (lv.value) s.set('level', lv.value); if (tp.value) s.set('topic', tp.value); history.replaceState(null, '', s.size ? '?' + s : location.pathname);
+}
+[q, lv, tp].forEach((e) => e.addEventListener('input', run)); $('.find').addEventListener('submit', (e) => e.preventDefault()); $('.none button').onclick = () => { q.value = lv.value = tp.value = ''; run(); q.focus(); };
+if (u.size) run();
+</script>
+<style>
+h1{margin:10px 0 24px}.find{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:16px;padding:22px;border-radius:18px;background:var(--sky)}label{display:block;margin-bottom:6px;font-weight:650;font-size:16px}input,select{width:100%;min-height:52px;padding:10px 16px;border:1.5px solid #6f8a9a;border-radius:12px;background:#fff}.n{margin:22px 0 8px;font-weight:650}
+.list{list-style:none}.list a{display:grid;grid-template-columns:4.2em minmax(0,1fr) 6.4em;gap:4px 18px;align-items:baseline;padding:14px 4px;border-top:1px solid var(--line);color:inherit;text-decoration:none}.list a:hover b{color:var(--blue);text-decoration:underline}.no{font:600 16px var(--mono);color:var(--ink2)}.ti span{display:block;color:var(--ink2);font-size:16px;line-height:1.45}.none{padding:26px 0}.none button{margin-left:8px}li[hidden]{display:none}
+@media(max-width:760px){.find{grid-template-columns:1fr 1fr;padding:18px;margin-inline:calc(var(--gut)*-1);border-radius:0}.s{grid-column:1/-1}.list a{grid-template-columns:3.6em minmax(0,1fr)}.list :global(.level){grid-column:2}}
+</style>

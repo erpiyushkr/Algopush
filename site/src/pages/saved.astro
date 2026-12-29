@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro'; import { LIST } from '../lib/site';
+---
+<Base title="Saved problems | Algopush" description="The problems you saved in this browser, ready to continue." path="/saved.html" current="Saved" noindex>
+<div class="wrap"><h1>Saved problems</h1><p class="w">Saved problems stay in this browser on this device. You do not need an account.</p>
+<ul class="sl"></ul><p class="e" hidden>Nothing saved yet. Open a problem and choose Save. <a href={LIST}>Browse all problems</a></p><noscript><p>Saving needs JavaScript.</p></noscript></div>
+</Base>
+<script>
+import { read, write } from '../scripts/store';
+const ul = document.querySelector('.sl')!, e = document.querySelector<HTMLElement>('.e')!;
+function draw() { const a = read(); e.hidden = a.length > 0; ul.replaceChildren(...a.map((s) => { const li = document.createElement('li'), l = document.createElement('a'), b = document.createElement('button'); l.href = s.url.startsWith('/Leetcode/') ? s.url : '/'; l.textContent = s.title; b.type = 'button'; b.className = 'act'; b.textContent = 'Remove'; b.setAttribute('aria-label', 'Remove ' + s.title); b.onclick = () => { write(read().filter((x) => x.id !== s.id)); draw(); }; li.append(l, b); return li; })); }
+draw(); addEventListener('storage', draw);
+</script>
+<style is:global>.sl{list-style:none;margin-top:26px;max-width:52rem}.sl li{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}.sl a{display:inline-flex;align-items:center;min-height:44px;font-weight:650;font-size:18px}.w{margin-top:14px}h1{padding-top:44px}.e{margin-top:26px}</style>

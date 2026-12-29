@@ -1,0 +1,107 @@
+{
+ "engine": "table",
+ "label": "Worked example for Minimum Range After Sum Operations. Start: 5, 30, 9; Replace 30: 5, 14, 9; Range: 25, →, 9. After one operation the range equals the larger number kept",
+ "rows": [
+  {
+   "label": "Start",
+   "cells": [
+    {
+     "v": "5",
+     "show": 1,
+     "mark": 4,
+     "focus": [
+      1,
+      2
+     ]
+    },
+    {
+     "v": "30",
+     "show": 1,
+     "mark": 3,
+     "focus": [
+      1,
+      2,
+      3
+     ],
+     "tone": "bad"
+    },
+    {
+     "v": "9",
+     "show": 1,
+     "mark": 4,
+     "focus": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Replace 30",
+   "cells": [
+    {
+     "v": "5",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3,
+      4
+     ]
+    },
+    {
+     "v": "14",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3,
+      4
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "9",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Range",
+   "cells": [
+    {
+     "v": "25",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "→",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "9",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Start with 5, 30 and 9.",
+  "With no operation, the range is 30 – 5 = 25.",
+  "Replace the largest number, 30, with the sum of the other two: 5 + 9 = 14.",
+  "The range is now 14 – 5 = 9. That is the middle value and the answer."
+ ]
+}

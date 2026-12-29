@@ -1,0 +1,19 @@
+---
+// The first step is drawn at build time, so the page never jumps when the player wakes up.
+import Icon from './Icon.astro'; import * as grid from '../scripts/engines/grid'; import * as table from '../scripts/engines/table'; import { inline } from '../lib/markdown';
+const { data } = Astro.props; const isGrid = data.engine === 'grid';
+const says: string[] = isGrid ? data.frames.map((f: any) => f.say) : data.steps.map((s: string) => inline(s));
+const long = Math.max(...says.map((s) => s.replace(/<[^>]+>/g, '').length));
+const json = JSON.stringify(isGrid ? data : { ...data, says }).replace(/</g, '\\u003c');
+---
+<div class="player" role="group" aria-label="Step-by-step example">
+<div class="board" set:html={isGrid ? grid.draw(data.frames[0]) : table.draw(data, 1)} />
+<p class:list={['cap', long > 130 && 'long']} aria-live="polite" set:html={says[0]} />
+{isGrid && <p class="nowline" aria-hidden="true"><code class="now"></code></p>}
+<div class="ctl"><button type="button" class="reset" aria-label="Back to the first step"><Icon n="reset" /></button><button type="button" class="back" aria-label="Previous step"><Icon n="back" /></button><button type="button" class="play"><i aria-hidden="true"></i><span>Play</span></button><button type="button" class="next" aria-label="Next step"><Icon n="next" /></button></div>
+<div class="prog"><input class="bar" type="range" min="0" max={says.length - 1} value="0" aria-label="Step of the example" /><span class="count">Step 1 of {says.length}</span></div>
+{isGrid && <ul class="leg">{grid.legend.map(([k, t]) => <li><i class={k}></i>{t}</li>)}</ul>}
+<details class:list={['all', says.length > 10 && 'many']}><summary>Read all steps as text</summary><ol>{says.map((s) => <li set:html={s} />)}</ol></details>
+<script is:inline type="application/json" set:html={json} />
+</div>
+<script>import '../scripts/player';</script>

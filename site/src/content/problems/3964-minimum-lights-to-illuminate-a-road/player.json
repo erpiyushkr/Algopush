@@ -1,0 +1,195 @@
+{
+ "engine": "table",
+ "label": "Worked example for Minimum Lights to Illuminate a Road. Position: 0, 1, 2, 3, 4, 5, 6; Working: blank, blank, blank, blank, lit, 1, lit; New bulb: lit, bulb, lit, lit, bulb, lit, blank. 6 is lit already. Two new bulbs are enough.",
+ "rows": [
+  {
+   "label": "Position",
+   "cells": [
+    {
+     "v": "0",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      3
+     ]
+    },
+    {
+     "v": "1",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "2",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "3",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      4
+     ]
+    },
+    {
+     "v": "4",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "5",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "6",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Working",
+   "cells": [
+    {
+     "v": "",
+     "show": 1,
+     "mark": 1,
+     "focus": []
+    },
+    {
+     "v": "",
+     "show": 1,
+     "mark": 1,
+     "focus": []
+    },
+    {
+     "v": "",
+     "show": 1,
+     "mark": 1,
+     "focus": []
+    },
+    {
+     "v": "",
+     "show": 1,
+     "mark": 1,
+     "focus": []
+    },
+    {
+     "v": "lit",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "1",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "lit",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "New bulb",
+   "cells": [
+    {
+     "v": "lit",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "bulb",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "lit",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "lit",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "bulb",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "lit",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "",
+     "show": 1,
+     "mark": 1,
+     "focus": []
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "The road has 7 positions. Which ones are dark?",
+  "The bulb at 5 has the value 1. It lights 4, 5 and 6.",
+  "0 is the first dark position. A bulb at 1 lights 0, 1 and 2.",
+  "3 is the next dark position. A bulb at 4 lights it.",
+  "6 is lit already. Two new bulbs are enough."
+ ]
+}

@@ -1,0 +1,5 @@
+---
+import Logo from './Logo.astro'; import { LIST } from '../lib/site';
+const L = [['All problems', LIST], ['Guides', '/Blog/blog.html'], ['About', '/components/about.html'], ['Careers', '/components/career.html'], ['Contact', '/components/contacts.html'], ['Privacy', '/components/privacy-policy.html'], ['Terms', '/components/terms-conditions.html'], ['Disclaimer', '/components/disclaimer.html']];
+---
+<footer class="foot"><div class="wrap"><Logo /><nav aria-label="Footer">{L.map(([n, h]) => <a href={h}>{n}</a>)}</nav><p>LeetCode is a trademark of its owner. Algopush is an independent site.</p></div></footer>

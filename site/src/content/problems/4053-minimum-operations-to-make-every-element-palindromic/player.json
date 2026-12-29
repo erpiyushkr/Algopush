@@ -1,0 +1,138 @@
+{
+ "engine": "table",
+ "label": "Worked example for Minimum Operations to Make Every Element Palindromic. nums: 13, 30, 98; Below: 11, 22, 88; Above: 33, 44, 202; Operations: 1, 4, 5. The answer is 1 + 4 + 5 = 10.",
+ "rows": [
+  {
+   "label": "nums",
+   "cells": [
+    {
+     "v": "13",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      2
+     ]
+    },
+    {
+     "v": "30",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      3
+     ]
+    },
+    {
+     "v": "98",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Below",
+   "cells": [
+    {
+     "v": "11",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "22",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "88",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    }
+   ]
+  },
+  {
+   "label": "Above",
+   "cells": [
+    {
+     "v": "33",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "44",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "202",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Operations",
+   "cells": [
+    {
+     "v": "1",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2,
+      5
+     ]
+    },
+    {
+     "v": "4",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3,
+      5
+     ]
+    },
+    {
+     "v": "5",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4,
+      5
+     ]
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "A step of 2 keeps odd numbers odd and even numbers even.",
+  "The nearest odd palindromes are 11 and 33. 11 is one step away.",
+  "The nearest even palindromes are 22 and 44. 22 is four steps away.",
+  "88 is five steps away. The next even palindrome, 202, is much further.",
+  "The answer is 1 + 4 + 5 = 10."
+ ]
+}

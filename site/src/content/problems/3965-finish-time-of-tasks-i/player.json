@@ -1,0 +1,197 @@
+{
+ "engine": "table",
+ "label": "Worked example for Finish Time of Tasks I. Task: 4, 3, 2, 1, 0; Base time: 6, 4, 10, 3, 2; Children: leaf, leaf, leaf, 4 and 6, 11 and 10; Finish: 6, 4, 10, 11, 14. Task 0 waits until 11. The difference is 1, so it ends at 11 + 1 + 2 = 14.",
+ "rows": [
+  {
+   "label": "Task",
+   "cells": [
+    {
+     "v": "4",
+     "show": 1,
+     "mark": 4,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "3",
+     "show": 1,
+     "mark": 4,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "2",
+     "show": 1,
+     "mark": 4,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "1",
+     "show": 1,
+     "mark": 4,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "0",
+     "show": 1,
+     "mark": 4,
+     "focus": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Base time",
+   "cells": [
+    {
+     "v": "6",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "4",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "10",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "3",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "2",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Children",
+   "cells": [
+    {
+     "v": "leaf",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "leaf",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "leaf",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "4 and 6",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "11 and 10",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Finish",
+   "cells": [
+    {
+     "v": "6",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2,
+      3
+     ]
+    },
+    {
+     "v": "4",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2,
+      3
+     ]
+    },
+    {
+     "v": "10",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2,
+      4
+     ]
+    },
+    {
+     "v": "11",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3,
+      4
+     ]
+    },
+    {
+     "v": "14",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Task 0 has the children 1 and 2. Task 1 has the children 3 and 4. Start with the leaves.",
+  "A leaf finishes after its base time.",
+  "Task 1 waits until 6. The children differ by 2, so it ends at 6 + 2 + 3 = 11.",
+  "Task 0 waits until 11. The difference is 1, so it ends at 11 + 1 + 2 = 14."
+ ]
+}

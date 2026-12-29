@@ -1,0 +1,204 @@
+{
+ "engine": "table",
+ "label": "Worked example for Minimum Operations to Make Array Non Decreasing. nums: 6, 4, 7, 3, 5; Drop: –, 2, 0, 4, 0; Raise by 2: 6, 6, 9, 5, 7; Raise by 4: 6, 6, 9, 9, 11. The answer is the sum of the drops: 2 + 4 = 6.",
+ "rows": [
+  {
+   "label": "nums",
+   "cells": [
+    {
+     "v": "6",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "4",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      3
+     ]
+    },
+    {
+     "v": "7",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "3",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      4
+     ]
+    },
+    {
+     "v": "5",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Drop",
+   "cells": [
+    {
+     "v": "–",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "2",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2,
+      5
+     ],
+     "tone": "bad"
+    },
+    {
+     "v": "0",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "4",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2,
+      5
+     ],
+     "tone": "bad"
+    },
+    {
+     "v": "0",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Raise by 2",
+   "cells": [
+    {
+     "v": "6",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "6",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "9",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "5",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "7",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Raise by 4",
+   "cells": [
+    {
+     "v": "6",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "6",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "9",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "9",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "11",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "The array must not go down between neighbours.",
+  "There are two drops: 6 to 4 and 7 to 3.",
+  "Raise everything from index 1 by 2. The first drop is gone.",
+  "Raise everything from index 3 by 4. The second drop is gone.",
+  "The answer is the sum of the drops: 2 + 4 = 6."
+ ]
+}

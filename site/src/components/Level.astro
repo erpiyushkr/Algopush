@@ -1,0 +1,4 @@
+---
+const { level } = Astro.props;
+---
+<span class={`level ${level}`}>{level[0].toUpperCase() + level.slice(1)}</span>

@@ -1,0 +1,143 @@
+{
+ "engine": "table",
+ "label": "Worked example for Count Consistent Subarrays I. nums: 6, 5, 4; Binary: 110, 101, 100; AND from 6: 6, 4, 4; Min from 6: 6, 5, 4. The subarray fails at 5, then works again at 4",
+ "rows": [
+  {
+   "label": "nums",
+   "cells": [
+    {
+     "v": "6",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "v": "5",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "v": "4",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Binary",
+   "cells": [
+    {
+     "v": "110",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "101",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "100",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "label": "AND from 6",
+   "cells": [
+    {
+     "v": "6",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "4",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ],
+     "tone": "bad"
+    },
+    {
+     "v": "4",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    }
+   ]
+  },
+  {
+   "label": "Min from 6",
+   "cells": [
+    {
+     "v": "6",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "5",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ],
+     "tone": "bad"
+    },
+    {
+     "v": "4",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Fix the left end at 6 and move the right end. AND works on the binary form.",
+  "`[6]`: the AND and the minimum are both 6. Consistent.",
+  "`[6, 5]`: 110 AND 101 is 100, which is 4. The minimum is 5. Not consistent.",
+  "`[6, 5, 4]`: both are 4. It is consistent again, so we must not stop early.",
+  "Starting at 5 or at 4 adds three more subarrays. The answer is 5."
+ ]
+}

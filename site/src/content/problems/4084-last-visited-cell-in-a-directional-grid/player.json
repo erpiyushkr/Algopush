@@ -1,0 +1,138 @@
+{
+ "engine": "table",
+ "label": "Worked example for Last Visited Cell in a Directional Grid. Row 0: D, R, D; Row 1: R, U, D; Visit, row 0: 1, 4, 5; Visit, row 1: 2, 3, 6. Move down. The next move would leave the grid, so the answer is [1, 2].",
+ "rows": [
+  {
+   "label": "Row 0",
+   "cells": [
+    {
+     "v": "D",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1,
+      2
+     ]
+    },
+    {
+     "v": "R",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1,
+      4
+     ]
+    },
+    {
+     "v": "D",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Row 1",
+   "cells": [
+    {
+     "v": "R",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1,
+      2
+     ]
+    },
+    {
+     "v": "U",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1,
+      3
+     ]
+    },
+    {
+     "v": "D",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1,
+      6
+     ],
+     "tone": "good"
+    }
+   ]
+  },
+  {
+   "label": "Visit, row 0",
+   "cells": [
+    {
+     "v": "1",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "4",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "5",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Visit, row 1",
+   "cells": [
+    {
+     "v": "2",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "3",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "6",
+     "show": 6,
+     "mark": 6,
+     "focus": [
+      6
+     ],
+     "tone": "good"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Start in the top left cell. Its letter is D.",
+  "Move down. This is the second cell, and its letter is R.",
+  "Move right. The letter is U.",
+  "Move up. The letter is R.",
+  "Move right. The letter is D.",
+  "Move down. The next move would leave the grid, so the answer is \\[1, 2\\]."
+ ]
+}

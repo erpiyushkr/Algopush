@@ -1,0 +1,13 @@
+{
+  // Static files only: there is no Worker script, so requests are free and unlimited (Cloudflare docs, December 2026).
+  "name": "algopush",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "none", // keeps /Leetcode/73-set-matrix-zeroes.html at exactly that address
+    "not_found_handling": "404-page"
+  }
+  // The domain is added here only at launch, after the DNS records are exported:
+  // "routes": [{ "pattern": "algopush.com", "custom_domain": true }, { "pattern": "www.algopush.com", "custom_domain": true }]
+}

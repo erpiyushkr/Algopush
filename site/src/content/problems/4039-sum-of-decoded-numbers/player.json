@@ -1,0 +1,125 @@
+{
+ "engine": "table",
+ "label": "Worked example for Sum of Decoded Numbers. Number: 3522, 451; Width: 2, 1; x: 35, 4; y: 2, 5; Power: 1225, 1024. 4 to the power of 5 is 1024. The answer is 1225 + 1024 = 2249.",
+ "rows": [
+  {
+   "label": "Number",
+   "cells": [
+    {
+     "v": "3522",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      2
+     ]
+    },
+    {
+     "v": "451",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Width",
+   "cells": [
+    {
+     "v": "2",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "1",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "x",
+   "cells": [
+    {
+     "v": "35",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2,
+      3
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "4",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    }
+   ]
+  },
+  {
+   "label": "y",
+   "cells": [
+    {
+     "v": "2",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2,
+      3
+     ]
+    },
+    {
+     "v": "5",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Power",
+   "cells": [
+    {
+     "v": "1225",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3,
+      5
+     ]
+    },
+    {
+     "v": "1024",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "The last digit of each number tells how many digits belong to x.",
+  "3522: the width is 2. The digits 352 split into x = 35 and y = 2.",
+  "35 to the power of 2 is 1225.",
+  "451: the width is 1. The digits 45 split into x = 4 and y = 5.",
+  "4 to the power of 5 is 1024. The answer is 1225 + 1024 = 2249."
+ ]
+}

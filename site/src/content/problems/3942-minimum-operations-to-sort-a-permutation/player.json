@@ -1,0 +1,231 @@
+{
+ "engine": "table",
+ "label": "Worked example for Minimum Operations to Sort a Permutation. Start: 1, 2, 3, 4, 5, 0; Reverse: 0, 5, 4, 3, 2, 1; Rotate: 5, 4, 3, 2, 1, 0; Reverse: 0, 1, 2, 3, 4, 5. Reverse again. The array is sorted after 3 operations.",
+ "rows": [
+  {
+   "label": "Start",
+   "cells": [
+    {
+     "v": "1",
+     "show": 1,
+     "mark": 4,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "2",
+     "show": 1,
+     "mark": 4,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "3",
+     "show": 1,
+     "mark": 4,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "4",
+     "show": 1,
+     "mark": 4,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "5",
+     "show": 1,
+     "mark": 4,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "0",
+     "show": 1,
+     "mark": 4,
+     "focus": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Reverse",
+   "cells": [
+    {
+     "v": "0",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2,
+      3
+     ]
+    },
+    {
+     "v": "5",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "4",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "3",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "2",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "1",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Rotate",
+   "cells": [
+    {
+     "v": "5",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "4",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "3",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "2",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "1",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "0",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Reverse",
+   "cells": [
+    {
+     "v": "0",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "1",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "2",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "3",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "4",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "5",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "The circle is in rising order. Rotating left would take 5 operations.",
+  "Reverse the array instead. Now 0 is in front.",
+  "Rotate left once. 0 moves to the end.",
+  "Reverse again. The array is sorted after 3 operations."
+ ]
+}

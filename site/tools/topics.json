@@ -1,0 +1,127 @@
+{
+ "Arrays": [
+  "Array",
+  "Arrays",
+  "Array Manipulation",
+  "Array Traversal",
+  "In-place Operations",
+  "In-place Algorithms"
+ ],
+ "Strings": [
+  "String",
+  "Strings",
+  "String Manipulation",
+  "String Validation",
+  "Character Classification"
+ ],
+ "Hashing": [
+  "Hash tables",
+  "Hash Table",
+  "Hash Map",
+  "Hash Set",
+  "Hashing",
+  "Counting",
+  "Frequency Counting"
+ ],
+ "Sliding Window": [
+  "Sliding window",
+  "Sliding Window"
+ ],
+ "Two Pointers": [
+  "Two Pointers"
+ ],
+ "Prefix Sum": [
+  "Prefix sums",
+  "Prefix Sum",
+  "Prefix Maximum",
+  "Prefix Counting"
+ ],
+ "Binary Search": [
+  "Binary Search"
+ ],
+ "Sorting": [
+  "Sorting",
+  "Quickselect"
+ ],
+ "Dynamic Programming": [
+  "Dynamic programming",
+  "Dynamic Programming",
+  "Kadane"
+ ],
+ "Greedy": [
+  "Greedy",
+  "Greedy Algorithm",
+  "Greedy Algorithms"
+ ],
+ "Graphs": [
+  "Graph",
+  "Graph Theory",
+  "BFS",
+  "DFS",
+  "Breadth-First Search",
+  "Depth-First Search",
+  "Shortest Path",
+  "Floyd-Warshall",
+  "Flood Fill",
+  "Cycle Detection"
+ ],
+ "Trees": [
+  "Tree",
+  "Fenwick Tree"
+ ],
+ "Bit Manipulation": [
+  "Bit Manipulation",
+  "XOR",
+  "Bitmask",
+  "Bitmasking",
+  "Bitwise Operations"
+ ],
+ "Mathematics": [
+  "Math",
+  "Mathematics",
+  "Number Theory",
+  "Prime Numbers",
+  "Prime Factorization",
+  "Prime Sieve",
+  "Primality Test",
+  "Sieve of Eratosthenes",
+  "Combinatorics",
+  "Geometry",
+  "Game Theory",
+  "Digit Manipulation",
+  "Digit Counting",
+  "Number Manipulation",
+  "Mathematical Modeling",
+  "Brainteaser"
+ ],
+ "Matrix": [
+  "Matrices",
+  "Matrix",
+  "Matrix Manipulation"
+ ],
+ "Heap": [
+  "Heap"
+ ],
+ "Queue": [
+  "Queue"
+ ],
+ "Linked List": [
+  "Linked List"
+ ],
+ "Recursion": [
+  "Recursion"
+ ],
+ "Monotonic Stack": [
+  "Monotonic Stack"
+ ],
+ "Disjoint Set Union": [
+  "Union Find"
+ ],
+ "Simulation": [
+  "Simulation",
+  "Enumeration",
+  "Pattern Recognition",
+  "Precomputation",
+  "Intervals"
+ ]
+}

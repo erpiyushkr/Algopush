@@ -1,0 +1,147 @@
+{
+ "engine": "table",
+ "label": "Worked example for Filter Occupied Intervals. Input: 6–9, 1–4, 3–5, 12–13; Sorted: 1–4, 3–5, 6–9, 12–13; Merged: 1–9, 12–13; Cut 5–7: 1–4, 8–9, 12–13. 12–13 is not affected. The answer has three intervals.",
+ "rows": [
+  {
+   "label": "Input",
+   "cells": [
+    {
+     "v": "6–9",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "1–4",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "3–5",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "12–13",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Sorted",
+   "cells": [
+    {
+     "v": "1–4",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2,
+      3
+     ]
+    },
+    {
+     "v": "3–5",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2,
+      3
+     ]
+    },
+    {
+     "v": "6–9",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2,
+      3
+     ]
+    },
+    {
+     "v": "12–13",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Merged",
+   "cells": [
+    {
+     "v": "1–9",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3,
+      5
+     ]
+    },
+    {
+     "v": "12–13",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Cut 5–7",
+   "cells": [
+    {
+     "v": "1–4",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "8–9",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "12–13",
+     "show": 6,
+     "mark": 6,
+     "focus": [
+      6
+     ],
+     "tone": "good"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Merge the intervals first, then remove the numbers 5 to 7.",
+  "Sort by start.",
+  "1–4 and 3–5 overlap. 3–5 and 6–9 touch. They form 1–9.",
+  "12–13 is too far away and stays alone.",
+  "Cut 5 to 7 out of 1–9. The parts 1–4 and 8–9 are left.",
+  "12–13 is not affected. The answer has three intervals."
+ ]
+}

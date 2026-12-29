@@ -1,0 +1,207 @@
+{
+ "engine": "table",
+ "label": "Worked example for Count Subarrays With Loose Bounds. nums: 2, 6, 3, 8, 5, 4, 7; run: 0, 1, 2, 0, 1, 2, 3; Total: 0, 1, 3, 3, 4, 6, 9. 7 makes a run of 3: [7], [4,7] and [5,4,7]. The total is 9.",
+ "rows": [
+  {
+   "label": "nums",
+   "cells": [
+    {
+     "v": "2",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1,
+      2
+     ],
+     "tone": "bad"
+    },
+    {
+     "v": "6",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1,
+      3
+     ]
+    },
+    {
+     "v": "3",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1,
+      3
+     ]
+    },
+    {
+     "v": "8",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1,
+      4
+     ],
+     "tone": "bad"
+    },
+    {
+     "v": "5",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1,
+      5
+     ]
+    },
+    {
+     "v": "4",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1,
+      5
+     ]
+    },
+    {
+     "v": "7",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "run",
+   "cells": [
+    {
+     "v": "0",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "1",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "2",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "0",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "1",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    },
+    {
+     "v": "2",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    },
+    {
+     "v": "3",
+     "show": 6,
+     "mark": 6,
+     "focus": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Total",
+   "cells": [
+    {
+     "v": "0",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "1",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "3",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "3",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "4",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    },
+    {
+     "v": "6",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    },
+    {
+     "v": "9",
+     "show": 6,
+     "mark": 6,
+     "focus": [
+      6
+     ],
+     "tone": "good"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Only values from 3 to 7 are allowed. 2 and 8 break the array into runs.",
+  "2 is not allowed, so the run is 0.",
+  "6 and 3 are allowed. The run grows to 2 and adds 1 + 2 subarrays.",
+  "8 is not allowed. The run starts again.",
+  "5 and 4 add 1 + 2 more.",
+  "7 makes a run of 3: \\[7\\], \\[4,7\\] and \\[5,4,7\\]. The total is 9."
+ ]
+}

@@ -1,0 +1,5 @@
+---
+// Imported text. Extra code blocks inside it become the same code viewer.
+import Code from './Code.astro'; const { html, b } = Astro.props; const parts = (html as string).split(/<!--CODE:(\S+)-->/);
+---
+{parts.map((x, i) => (i % 2 ? <Code block={b.block(x)} langs={b.langs} /> : <Fragment set:html={x} />))}

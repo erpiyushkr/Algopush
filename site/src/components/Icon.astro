@@ -1,0 +1,4 @@
+---
+const P = { pdf: 'M12 3v12m0 0l-4-4m4 4l4-4M5 20h14', save: 'M6 3h12v18l-6-5-6 5z', print: 'M7 8V3h10v5M7 17H4v-7h16v7h-3M7 14h10v7H7z', copy: 'M9 9h11v11H9zM5 15H4V4h11v1', text: 'M5 6h14M5 11h14M5 16h9', back: 'M15 5l-7 7 7 7', next: 'M9 5l7 7-7 7', reset: 'M4 5v5h5M5 10a8 8 0 1 1-1 5' };
+---
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={P[Astro.props.n as keyof typeof P]} /></svg>

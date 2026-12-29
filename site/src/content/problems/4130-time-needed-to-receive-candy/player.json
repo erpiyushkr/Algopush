@@ -1,0 +1,129 @@
+{
+ "engine": "table",
+ "label": "Worked example for Time Needed to Receive Candy. Time: 0, 5, 10; To adults: 4, 2, 0; To children: 8, 10, 12; Children left: 13, 3, done. 6 adults, 20 children: Bob waits 10 minutes",
+ "rows": [
+  {
+   "label": "Time",
+   "cells": [
+    {
+     "v": "0",
+     "show": 1,
+     "mark": 3,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "5",
+     "show": 2,
+     "mark": 3,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "10",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "To adults",
+   "cells": [
+    {
+     "v": "4",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "2",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "0",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "To children",
+   "cells": [
+    {
+     "v": "8",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "10",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "12",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ],
+     "tone": "good"
+    }
+   ]
+  },
+  {
+   "label": "Children left",
+   "cells": [
+    {
+     "v": "13",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "3",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "done",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ],
+     "tone": "good"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "There are 6 adults, and Bob is child number 21. At time 0, 4 candies go to adults and 8 to children. 13 children are left.",
+  "At time 5 only 2 adults are waiting, so children get 10 candies. 3 children are left.",
+  "At time 10 no adults are waiting. Children get all 12 candies and Bob is served. The answer is 10."
+ ]
+}

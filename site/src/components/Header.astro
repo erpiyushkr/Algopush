@@ -1,0 +1,6 @@
+---
+import Logo from './Logo.astro'; import { LIST } from '../lib/site';
+const { current } = Astro.props; const L = [['Problems', LIST], ['Guides', '/Blog/blog.html'], ['About', '/components/about.html']];
+---
+<header class="top"><div class="wrap"><Logo />
+<nav aria-label="Main">{L.map(([n, h]) => <a href={h} aria-current={current === n ? 'page' : undefined}>{n}</a>)}<a href="/saved.html" aria-current={current === 'Saved' ? 'page' : undefined}>Saved&nbsp;<span class="savedn"></span></a></nav></div></header>

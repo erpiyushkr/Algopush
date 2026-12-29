@@ -1,0 +1,194 @@
+{
+ "engine": "table",
+ "label": "Worked example for Count Values With Equally Spaced Occurrences II. nums: 7, 4, 7, 4, 7, 4, 4; Gap of 7: –, blank, 2, blank, 2, blank, blank; Gap of 4: blank, –, blank, 2, blank, 2, 1. 4 appears once more with gap 1, so it is out. Only 7 is special: the answer is 1.",
+ "rows": [
+  {
+   "label": "nums",
+   "cells": [
+    {
+     "v": "7",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      2
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "4",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      2
+     ]
+    },
+    {
+     "v": "7",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      3
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "4",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      3
+     ]
+    },
+    {
+     "v": "7",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      4
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "4",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      4
+     ]
+    },
+    {
+     "v": "4",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Gap of 7",
+   "cells": [
+    {
+     "v": "–",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "",
+     "show": 1,
+     "mark": 1,
+     "focus": []
+    },
+    {
+     "v": "2",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "",
+     "show": 1,
+     "mark": 1,
+     "focus": []
+    },
+    {
+     "v": "2",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "",
+     "show": 1,
+     "mark": 1,
+     "focus": []
+    },
+    {
+     "v": "",
+     "show": 1,
+     "mark": 1,
+     "focus": []
+    }
+   ]
+  },
+  {
+   "label": "Gap of 4",
+   "cells": [
+    {
+     "v": "",
+     "show": 1,
+     "mark": 1,
+     "focus": []
+    },
+    {
+     "v": "–",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "",
+     "show": 1,
+     "mark": 1,
+     "focus": []
+    },
+    {
+     "v": "2",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "",
+     "show": 1,
+     "mark": 1,
+     "focus": []
+    },
+    {
+     "v": "2",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "1",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ],
+     "tone": "bad"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Each value must keep the same distance between its occurrences.",
+  "The first 7 and the first 4 have no gap yet.",
+  "Both values return after 2 positions. Store the gap 2.",
+  "Both appear a third time, again with gap 2.",
+  "4 appears once more with gap 1, so it is out. Only 7 is special: the answer is 1."
+ ]
+}

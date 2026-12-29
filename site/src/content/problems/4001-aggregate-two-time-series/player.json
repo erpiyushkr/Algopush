@@ -1,0 +1,138 @@
+{
+ "engine": "table",
+ "label": "Worked example for Aggregate Two Time Series. Time: 1, 3, 6; Series 1: 4, 2, 2; Series 2: 5, 5, 1; Sum: 9, 7, 3. At time 6 both have an entry. The sum is 3.",
+ "rows": [
+  {
+   "label": "Time",
+   "cells": [
+    {
+     "v": "1",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      2
+     ]
+    },
+    {
+     "v": "3",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      4
+     ]
+    },
+    {
+     "v": "6",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Series 1",
+   "cells": [
+    {
+     "v": "4",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2,
+      3
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "2",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "2",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ],
+     "tone": "good"
+    }
+   ]
+  },
+  {
+   "label": "Series 2",
+   "cells": [
+    {
+     "v": "5",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2,
+      3
+     ]
+    },
+    {
+     "v": "5",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "1",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ],
+     "tone": "good"
+    }
+   ]
+  },
+  {
+   "label": "Sum",
+   "cells": [
+    {
+     "v": "9",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "7",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "3",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Series 1 has entries at 1 and 6. Series 2 has entries at 3 and 6.",
+  "At time 1 series 2 has no entry. It uses its next value, 5.",
+  "The sum is 4 + 5 = 9.",
+  "At time 3 series 1 uses its next value, 2. The sum is 7.",
+  "At time 6 both have an entry. The sum is 3."
+ ]
+}

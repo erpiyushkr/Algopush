@@ -1,0 +1,158 @@
+{
+ "engine": "table",
+ "label": "Worked example for Maximize Score After Zeroing Subtrees. Node: 0, 1, 2, 3, 4; Score: 1, 2, 6, 5, –4; Kept?: yes, yes, no, yes, no. Node 1 drops node 4, the root drops node 2: total 8",
+ "rows": [
+  {
+   "label": "Node",
+   "cells": [
+    {
+     "v": "0",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "1",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "2",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "3",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "4",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Score",
+   "cells": [
+    {
+     "v": "1",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1,
+      5
+     ]
+    },
+    {
+     "v": "2",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1,
+      3
+     ]
+    },
+    {
+     "v": "6",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1,
+      4
+     ]
+    },
+    {
+     "v": "5",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1,
+      3
+     ]
+    },
+    {
+     "v": "–4",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Kept?",
+   "cells": [
+    {
+     "v": "yes",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "yes",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "no",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "bad"
+    },
+    {
+     "v": "yes",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "no",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ],
+     "tone": "bad"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Nodes 1 and 2 are children of node 0. Nodes 3 and 4 are children of node 1.",
+  "Node 1 may clear a child but does not have to. Node 4 is worth –4, so clearing it helps.",
+  "Node 1 keeps node 3. Its best value is 2 + 5 = 7.",
+  "The root must clear one child. Node 2 is worth 6 and node 1 is worth 7, so node 2 goes.",
+  "The answer is 1 + 7 = 8."
+ ]
+}

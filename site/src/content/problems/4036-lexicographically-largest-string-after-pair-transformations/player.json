@@ -1,0 +1,168 @@
+{
+ "engine": "table",
+ "label": "Worked example for Lexicographically Largest String After Pair Transformations. Letter: d, c, b, a; Value: 8, 4, 2, 1; Fits?: yes, no, yes, yes; Rest: 3, 3, 1, 0. a is worth 1 and fits. The largest string is dba.",
+ "rows": [
+  {
+   "label": "Letter",
+   "cells": [
+    {
+     "v": "d",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      2
+     ]
+    },
+    {
+     "v": "c",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      3
+     ]
+    },
+    {
+     "v": "b",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      4
+     ]
+    },
+    {
+     "v": "a",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Value",
+   "cells": [
+    {
+     "v": "8",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "4",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "2",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "1",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Fits?",
+   "cells": [
+    {
+     "v": "yes",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "no",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "yes",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "yes",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ],
+     "tone": "good"
+    }
+   ]
+  },
+  {
+   "label": "Rest",
+   "cells": [
+    {
+     "v": "3",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "3",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "1",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "0",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Start with 11 letters a. Every letter is worth twice the one before it.",
+  "d is worth 8 and fits into 11. The rest is 3.",
+  "c is worth 4. That is too much for 3.",
+  "b is worth 2 and fits. The rest is 1.",
+  "a is worth 1 and fits. The largest string is dba."
+ ]
+}

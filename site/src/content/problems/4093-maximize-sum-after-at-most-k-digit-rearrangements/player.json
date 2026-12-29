@@ -1,0 +1,137 @@
+{
+ "engine": "table",
+ "label": "Worked example for Maximize Sum After At Most K Digit Rearrangements. nums: 34, 109, 81, 27; Largest form: 43, 910, 81, 72; Gain: 9, 801, 0, 45. The two largest gains are 801 and 45. The answer is 251 + 846 = 1097.",
+ "rows": [
+  {
+   "label": "nums",
+   "cells": [
+    {
+     "v": "34",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1,
+      2
+     ]
+    },
+    {
+     "v": "109",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1,
+      3,
+      6
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "81",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1,
+      4
+     ]
+    },
+    {
+     "v": "27",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1,
+      5,
+      6
+     ],
+     "tone": "good"
+    }
+   ]
+  },
+  {
+   "label": "Largest form",
+   "cells": [
+    {
+     "v": "43",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "910",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "81",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "72",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Gain",
+   "cells": [
+    {
+     "v": "9",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "801",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3,
+      6
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "0",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "45",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5,
+      6
+     ],
+     "tone": "good"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "We may improve `k = 2` of these numbers. Their sum is 251.",
+  "34 becomes 43. The gain is 9.",
+  "109 becomes 910. The gain is 801.",
+  "81 is already sorted, so the gain is 0.",
+  "27 becomes 72. The gain is 45.",
+  "The two largest gains are 801 and 45. The answer is 251 + 846 = 1097."
+ ]
+}

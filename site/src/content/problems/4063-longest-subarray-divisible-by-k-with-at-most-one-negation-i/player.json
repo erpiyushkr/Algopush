@@ -1,0 +1,171 @@
+{
+ "engine": "table",
+ "label": "Worked example for Longest Subarray Divisible by K with At Most One Negation I. nums: 5, 1, 3, 4; Sum mod 7: 5, 6, 2, 6; Double mod 7: 3, 2, 6, 1; Valid?: no, no, flip 1, flip 3. The remainder is 6, stored for the element 3. The whole array is valid: length 4.",
+ "rows": [
+  {
+   "label": "nums",
+   "cells": [
+    {
+     "v": "5",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      2
+     ]
+    },
+    {
+     "v": "1",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      3
+     ]
+    },
+    {
+     "v": "3",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      4
+     ]
+    },
+    {
+     "v": "4",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Sum mod 7",
+   "cells": [
+    {
+     "v": "5",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "6",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "2",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "6",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ],
+     "tone": "good"
+    }
+   ]
+  },
+  {
+   "label": "Double mod 7",
+   "cells": [
+    {
+     "v": "3",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "2",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3,
+      4
+     ]
+    },
+    {
+     "v": "6",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4,
+      5
+     ]
+    },
+    {
+     "v": "1",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Valid?",
+   "cells": [
+    {
+     "v": "no",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "no",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "flip 1",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "flip 3",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ],
+     "tone": "good"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Here `k = 7`. Flipping x changes the sum by 2x, so we compare remainders.",
+  "The sum remainder is 5. The only doubled remainder is 3. Not valid.",
+  "The remainder is 6. Doubled remainders are 3 and 2. Not valid.",
+  "The remainder is 2, which was stored for the element 1. Flip it: 5 – 1 + 3 = 7.",
+  "The remainder is 6, stored for the element 3. The whole array is valid: length 4."
+ ]
+}

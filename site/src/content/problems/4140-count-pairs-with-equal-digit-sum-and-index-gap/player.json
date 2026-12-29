@@ -1,0 +1,166 @@
+{
+ "engine": "table",
+ "label": "Worked example for Count Pairs With Equal Digit Sum and Index Gap. nums: 21, 40, 3, 13, 12; Digit sum: 3, 4, 3, 4, 3; j = 4: in, in, in, wait, j. d = 2: at j = 4 the counter holds indices 0, 1 and 2",
+ "rows": [
+  {
+   "label": "nums",
+   "cells": [
+    {
+     "v": "21",
+     "show": 1,
+     "mark": 4,
+     "focus": [
+      1,
+      2
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "40",
+     "show": 1,
+     "mark": 4,
+     "focus": [
+      1,
+      3
+     ]
+    },
+    {
+     "v": "3",
+     "show": 1,
+     "mark": 4,
+     "focus": [
+      1,
+      2
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "13",
+     "show": 1,
+     "mark": 4,
+     "focus": [
+      1,
+      3
+     ]
+    },
+    {
+     "v": "12",
+     "show": 1,
+     "mark": 4,
+     "focus": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Digit sum",
+   "cells": [
+    {
+     "v": "3",
+     "show": 1,
+     "mark": 4,
+     "focus": [
+      1,
+      2,
+      4
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "4",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1,
+      3
+     ]
+    },
+    {
+     "v": "3",
+     "show": 1,
+     "mark": 4,
+     "focus": [
+      1,
+      2,
+      4
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "4",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1,
+      3
+     ]
+    },
+    {
+     "v": "3",
+     "show": 1,
+     "mark": 4,
+     "focus": [
+      1,
+      4
+     ],
+     "tone": "bad"
+    }
+   ]
+  },
+  {
+   "label": "j = 4",
+   "cells": [
+    {
+     "v": "in",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "in",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "in",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "wait",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "j",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "bad"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Count pairs with equal digit sums that are at least `d = 2` places apart.",
+  "`j = 2`: index 0 enters the counter. Both digit sums are 3, so we have 1 pair.",
+  "`j = 3`: index 1 enters the counter. Both digit sums are 4, so we have 2 pairs.",
+  "`j = 4`: index 2 enters the counter. The digit sum 3 is stored twice, so 2 more pairs make 4."
+ ]
+}

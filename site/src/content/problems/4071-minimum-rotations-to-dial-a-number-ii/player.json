@@ -1,0 +1,165 @@
+{
+ "engine": "table",
+ "label": "Worked example for Minimum Rotations to Dial a Number II. Digit: 3, 7, 0, 8; Normal step: 3, 4, 3, 2; Step to 8: 2, 5, 1, 2; Saving: 1, –1, 2, 0. The best saving is 2, so the answer is 12 – 2 = 10.",
+ "rows": [
+  {
+   "label": "Digit",
+   "cells": [
+    {
+     "v": "3",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "7",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "0",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "8",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Normal step",
+   "cells": [
+    {
+     "v": "3",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "4",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "3",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "2",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Step to 8",
+   "cells": [
+    {
+     "v": "2",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "5",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "1",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "2",
+     "show": 6,
+     "mark": 6,
+     "focus": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Saving",
+   "cells": [
+    {
+     "v": "1",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "–1",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "2",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5,
+      6
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "0",
+     "show": 6,
+     "mark": 6,
+     "focus": [
+      6
+     ]
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Dial `3708`, starting from 0. The last digit is 8.",
+  "The normal steps are 3, 4, 3 and 2. The total is 12.",
+  "Reversing everything means going from 0 to 8 first. That saves 1.",
+  "From 3 to 8 costs 5 instead of 4, so this is worse.",
+  "From 7 to 8 costs 1 instead of 3. That saves 2.",
+  "The best saving is 2, so the answer is 12 – 2 = 10."
+ ]
+}

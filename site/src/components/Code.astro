@@ -1,0 +1,11 @@
+---
+// One approach's code in every language that has a tested file. Only those languages get a button.
+import Icon from './Icon.astro'; import { LANGS, type Block } from '../lib/problems';
+const { block, langs } = Astro.props as { block: Block; langs: (typeof LANGS)[number][] };
+const has = block.files.map((f) => f.lang), miss = langs.filter(([l]) => !has.includes(l));
+---
+<figure class="code" data-has={has.join(' ')}>
+<div class="bar2"><div class="langs" role="group" aria-label="Programming language">{(langs.length > 1 ? langs : []).map(([l, n]) => <button type="button" data-lang={l} aria-pressed={l === 'cpp' ? 'true' : 'false'}>{n}</button>)}</div><button type="button" class="act copycode"><Icon n="copy" /><span>Copy</span></button></div>
+{miss.map(([l, n]) => <p class={`only only-${l}`}>There is no {n} version of this approach yet, so you see {block.files[0].name}.</p>)}
+{block.files.map((f, i) => <pre data-lang={f.lang} class={i ? '' : 'first'} tabindex="0" aria-label={`${f.name} code`}><code set:html={f.lines.map((l) => `<span class="l">${l || '\n'}</span>`).join('')} /></pre>)}
+</figure>

@@ -1,0 +1,32 @@
+{
+  "name": "algopush",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "astro dev --port 4321",
+    "build": "astro build && node tools/pdf.mjs && node tools/finish.mjs",
+    "build:fast": "astro build && node tools/finish.mjs",
+    "preview": "node tools/serve.mjs",
+    "test": "node tools/verify-import.mjs && node tools/check-site.mjs static && node tools/check-site.mjs chromium",
+    "traces": "node tools/traces.mjs",
+    "test:browsers": "node tools/check-site.mjs firefox && node tools/check-site.mjs webkit"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@fontsource-variable/onest": "^6.0.1",
+    "astro": "^7.5.4",
+    "marked": "^18.4.5",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@fontsource/jetbrains-mono": "^6.0.1",
+    "@fontsource/onest": "^6.0.1",
+    "axe-core": "^4.14.1",
+    "cheerio": "^1.2.0",
+    "playwright-core": "^1.66.1"
+  }
+}

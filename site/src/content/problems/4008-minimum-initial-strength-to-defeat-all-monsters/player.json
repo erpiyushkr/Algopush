@@ -1,0 +1,167 @@
+{
+ "engine": "table",
+ "label": "Worked example for Minimum Initial Strength to Defeat All Monsters. Monster: 6, 9, 5, 8; Bonus: 0, 4, 0, 10; Needed after: 14, 5, 0, 0; Needed before: 20, 14, 5, 0. Keep 14 and lose 6. The smallest starting strength is 20.",
+ "rows": [
+  {
+   "label": "Monster",
+   "cells": [
+    {
+     "v": "6",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      5
+     ]
+    },
+    {
+     "v": "9",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      4
+     ]
+    },
+    {
+     "v": "5",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      3
+     ]
+    },
+    {
+     "v": "8",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Bonus",
+   "cells": [
+    {
+     "v": "0",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "4",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "0",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "10",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Needed after",
+   "cells": [
+    {
+     "v": "14",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    },
+    {
+     "v": "5",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "0",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "0",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Needed before",
+   "cells": [
+    {
+     "v": "20",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "14",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "5",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "0",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Start at the last monster and ask how much strength is needed.",
+  "The bonus 10 beats the monster 8. Strength 0 is enough.",
+  "The monster 5 has no bonus. You need 5.",
+  "You must keep 5, and the monster 9 takes 9. You need 14.",
+  "Keep 14 and lose 6. The smallest starting strength is 20."
+ ]
+}

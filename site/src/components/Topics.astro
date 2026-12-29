@@ -1,0 +1,4 @@
+---
+import { LIST } from '../lib/site'; const { topics } = Astro.props as { topics: string[] };
+---
+<ul class="tags" aria-label="Topics">{topics.map((t) => <li><a href={`${LIST}?topic=${encodeURIComponent(t)}`}>{t}</a></li>)}</ul>

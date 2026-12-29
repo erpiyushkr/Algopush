@@ -1,0 +1,208 @@
+{
+ "engine": "table",
+ "label": "Worked example for Widest Possible Fence. Planks: 2, 6, 4, 4, 1, 7, 8; Group: A, A, B, B, C, C, D; Height: 8, blank, 8, blank, 8, blank, 8. 1 and 7 fit as well. The fence has the width 4.",
+ "rows": [
+  {
+   "label": "Planks",
+   "cells": [
+    {
+     "v": "2",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      3
+     ]
+    },
+    {
+     "v": "6",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      3
+     ]
+    },
+    {
+     "v": "4",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      4
+     ]
+    },
+    {
+     "v": "4",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      4
+     ]
+    },
+    {
+     "v": "1",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      5
+     ]
+    },
+    {
+     "v": "7",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      5
+     ]
+    },
+    {
+     "v": "8",
+     "show": 1,
+     "mark": 2,
+     "focus": [
+      1,
+      2
+     ],
+     "tone": "good"
+    }
+   ]
+  },
+  {
+   "label": "Group",
+   "cells": [
+    {
+     "v": "A",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "A",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "B",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "B",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "C",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    },
+    {
+     "v": "C",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    },
+    {
+     "v": "D",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Height",
+   "cells": [
+    {
+     "v": "8",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "8",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "8",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    },
+    {
+     "v": "8",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ],
+     "tone": "good"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Try the target height 8. Each plank has only one possible partner height.",
+  "The plank 8 can be used as it is.",
+  "2 and 6 make a plank of height 8.",
+  "The two planks of height 4 make another one.",
+  "1 and 7 fit as well. The fence has the width 4."
+ ]
+}

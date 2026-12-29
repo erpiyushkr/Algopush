@@ -1,0 +1,159 @@
+{
+ "engine": "table",
+ "label": "Worked example for Maximum Subarray Sum After Multiplier. nums: 3, –4, 6, –1, 2; cur: 3, –1, 6, 5, 7; best: 3, 3, 6, 6, 7. Multiply it by k = 2. The answer is 14.",
+ "rows": [
+  {
+   "label": "nums",
+   "cells": [
+    {
+     "v": "3",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1,
+      2
+     ]
+    },
+    {
+     "v": "–4",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1,
+      3
+     ]
+    },
+    {
+     "v": "6",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1,
+      4
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "–1",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1,
+      5
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "2",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1,
+      5
+     ],
+     "tone": "good"
+    }
+   ]
+  },
+  {
+   "label": "cur",
+   "cells": [
+    {
+     "v": "3",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "–1",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "6",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "5",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    },
+    {
+     "v": "7",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "best",
+   "cells": [
+    {
+     "v": "3",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "3",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "6",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "6",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    },
+    {
+     "v": "7",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5,
+      6
+     ],
+     "tone": "good"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "There is a positive number, so find the best subarray first.",
+  "Start with 3.",
+  "3 – 4 = –1. A negative sum is not worth keeping.",
+  "Start again at 6.",
+  "Adding –1 and 2 gives 7. The best subarray is \\[6, –1, 2\\].",
+  "Multiply it by `k = 2`. The answer is 14."
+ ]
+}

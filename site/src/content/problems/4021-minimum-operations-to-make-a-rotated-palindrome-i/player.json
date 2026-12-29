@@ -1,0 +1,136 @@
+{
+ "engine": "table",
+ "label": "Worked example for Minimum Operations to Make a Rotated Palindrome I. Rotation 0: a, a, m, m; Rotation 1: a, m, m, a; Pair cost: 0, 0, –, –. Now a faces a and m faces m. No changes are needed, so the answer is 1.",
+ "rows": [
+  {
+   "label": "Rotation 0",
+   "cells": [
+    {
+     "v": "a",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      2
+     ]
+    },
+    {
+     "v": "a",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      3
+     ]
+    },
+    {
+     "v": "m",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      3
+     ]
+    },
+    {
+     "v": "m",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Rotation 1",
+   "cells": [
+    {
+     "v": "a",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4,
+      5
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "m",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4,
+      5
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "m",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4,
+      5
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "a",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4,
+      5
+     ],
+     "tone": "good"
+    }
+   ]
+  },
+  {
+   "label": "Pair cost",
+   "cells": [
+    {
+     "v": "0",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    },
+    {
+     "v": "0",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    },
+    {
+     "v": "–",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    },
+    {
+     "v": "–",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "The string is `aamm`. We want a palindrome.",
+  "Without a rotation, a faces m. That pair needs 12 changes.",
+  "The inner pair needs 12 as well. The total would be 24.",
+  "Move the first letter to the end. This costs 1.",
+  "Now a faces a and m faces m. No changes are needed, so the answer is 1."
+ ]
+}

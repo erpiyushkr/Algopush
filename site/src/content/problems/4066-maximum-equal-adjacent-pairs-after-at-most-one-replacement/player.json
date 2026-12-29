@@ -1,0 +1,160 @@
+{
+ "engine": "table",
+ "label": "Worked example for Maximum Equal Adjacent Pairs After at Most One Replacement. Neighbours: 3, 8, 8, 3, 3, 3, 3, 5, 5, 8; Kind: pair A, pair A, equal, pair B, pair C; Count: 1, 2, –, 1, 1. Merge 3 and 8. The answer is 1 + 2 = 3.",
+ "rows": [
+  {
+   "label": "Neighbours",
+   "cells": [
+    {
+     "v": "3, 8",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1,
+      2
+     ]
+    },
+    {
+     "v": "8, 3",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1,
+      3
+     ]
+    },
+    {
+     "v": "3, 3",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1,
+      4
+     ]
+    },
+    {
+     "v": "3, 5",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1,
+      5
+     ]
+    },
+    {
+     "v": "5, 8",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Kind",
+   "cells": [
+    {
+     "v": "pair A",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2,
+      6
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "pair A",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3,
+      6
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "equal",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4,
+      6
+     ]
+    },
+    {
+     "v": "pair B",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    },
+    {
+     "v": "pair C",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Count",
+   "cells": [
+    {
+     "v": "1",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "2",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "–",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "1",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    },
+    {
+     "v": "1",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "These are the neighbours in `[3, 8, 3, 3, 5, 8]`.",
+  "3 and 8 are different. Count this pair.",
+  "8 and 3 is the same pair in the other order. Its count is 2.",
+  "3 and 3 are equal already. They stay equal.",
+  "The pairs 3, 5 and 5, 8 occur once each.",
+  "Merge 3 and 8. The answer is 1 + 2 = 3."
+ ]
+}

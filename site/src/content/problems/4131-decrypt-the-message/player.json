@@ -1,0 +1,166 @@
+{
+ "engine": "table",
+ "label": "Worked example for Decrypt the Message. Encoded: f, c, v, #2; Letter no.: 5, 2, 21, –; Minus 2: 3, 0, 19, –; Decoded: d, a, t, –. Shift each letter back by key % 26",
+ "rows": [
+  {
+   "label": "Encoded",
+   "cells": [
+    {
+     "v": "f",
+     "show": 1,
+     "mark": 4,
+     "focus": [
+      1,
+      2
+     ]
+    },
+    {
+     "v": "c",
+     "show": 1,
+     "mark": 4,
+     "focus": [
+      1,
+      3
+     ]
+    },
+    {
+     "v": "v",
+     "show": 1,
+     "mark": 4,
+     "focus": [
+      1,
+      4
+     ]
+    },
+    {
+     "v": "#2",
+     "show": 1,
+     "mark": 4,
+     "focus": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Letter no.",
+   "cells": [
+    {
+     "v": "5",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "2",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "21",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "–",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Minus 2",
+   "cells": [
+    {
+     "v": "3",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "0",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "19",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "–",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Decoded",
+   "cells": [
+    {
+     "v": "d",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "a",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "t",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "–",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "The token is `fcv#2`. The key 2 moves each letter back 2 places.",
+  "f is letter 5, counting from a = 0. 5 – 2 = 3, which is d.",
+  "c is letter 2. 2 – 2 = 0, which is a.",
+  "v is letter 21. 21 – 2 = 19, which is t. The word is dat."
+ ]
+}

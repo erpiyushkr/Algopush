@@ -1,0 +1,181 @@
+{
+ "engine": "table",
+ "label": "Worked example for Minimum Operations to Make Array Palindromic. nums: 5, 1, 7, 7, 3, 1; Pair: A, B, C, C, B, A; Group: 1, 1, 2, 2, 1, 1. 5–1 and 1–3 form one group of three values: 2 operations",
+ "rows": [
+  {
+   "label": "nums",
+   "cells": [
+    {
+     "v": "5",
+     "show": 1,
+     "mark": 4,
+     "focus": [
+      1,
+      2
+     ]
+    },
+    {
+     "v": "1",
+     "show": 1,
+     "mark": 4,
+     "focus": [
+      1,
+      3
+     ]
+    },
+    {
+     "v": "7",
+     "show": 1,
+     "mark": 4,
+     "focus": [
+      1,
+      4
+     ]
+    },
+    {
+     "v": "7",
+     "show": 1,
+     "mark": 4,
+     "focus": [
+      1,
+      4
+     ]
+    },
+    {
+     "v": "3",
+     "show": 1,
+     "mark": 4,
+     "focus": [
+      1,
+      3
+     ]
+    },
+    {
+     "v": "1",
+     "show": 1,
+     "mark": 4,
+     "focus": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Pair",
+   "cells": [
+    {
+     "v": "A",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "B",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "C",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "C",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "B",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "A",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Group",
+   "cells": [
+    {
+     "v": "1",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "1",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "2",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "2",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "1",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "1",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ],
+     "tone": "good"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Values at mirrored positions must become equal.",
+  "Pair A holds 5 and 1. Join them into one group: 1 operation.",
+  "Pair B holds 1 and 3. 1 already belongs to group 1, so 3 joins it: 2 operations.",
+  "Pair C holds 7 and 7. They are already equal, so the answer stays 2."
+ ]
+}

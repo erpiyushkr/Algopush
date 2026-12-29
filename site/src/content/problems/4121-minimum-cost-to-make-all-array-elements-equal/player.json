@@ -1,0 +1,183 @@
+{
+ "engine": "table",
+ "label": "Worked example for Minimum Cost to Make All Array Elements Equal. nums: 1, 6, 3, 3, 8, 2; Copy: ←, ←, l, r, →, →; Paid: 3, 3, 0, 0, 3, 3. Four positions outside the run × 3 = 12",
+ "rows": [
+  {
+   "label": "nums",
+   "cells": [
+    {
+     "v": "1",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "6",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "3",
+     "show": 1,
+     "mark": 2,
+     "focus": [
+      1,
+      2
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "3",
+     "show": 1,
+     "mark": 2,
+     "focus": [
+      1,
+      2
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "8",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "2",
+     "show": 1,
+     "mark": 6,
+     "focus": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Copy",
+   "cells": [
+    {
+     "v": "←",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "←",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "l",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "r",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "→",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    },
+    {
+     "v": "→",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Paid",
+   "cells": [
+    {
+     "v": "3",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4,
+      6
+     ]
+    },
+    {
+     "v": "3",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3,
+      6
+     ]
+    },
+    {
+     "v": "0",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "0",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ]
+    },
+    {
+     "v": "3",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5,
+      6
+     ]
+    },
+    {
+     "v": "3",
+     "show": 5,
+     "mark": 5,
+     "focus": [
+      5,
+      6
+     ]
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Any run of equal values can be the source. Here the run 3, 3 is the cheapest.",
+  "The run already holds the right value, so it costs 0.",
+  "Copy one place to the left. This costs 3.",
+  "Copy to the left again for another 3.",
+  "Copy to the right twice. Each copy costs 3.",
+  "Four positions were changed: 4 × 3 = 12."
+ ]
+}

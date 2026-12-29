@@ -1,0 +1,165 @@
+{
+ "engine": "table",
+ "label": "Worked example for Count Subarrays With Even Odd Ratio I. nums: 1, 4, 2, 3; Change: –1, 1, 1, –1; From index 0: –1, 0, 1, 0; From index 2: blank, blank, 1, 0. [3] alone is valid too. The answer is 3 + 1 + 1 = 5.",
+ "rows": [
+  {
+   "label": "nums",
+   "cells": [
+    {
+     "v": "1",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "4",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "2",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      4
+     ]
+    },
+    {
+     "v": "3",
+     "show": 1,
+     "mark": 5,
+     "focus": [
+      1,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Change",
+   "cells": [
+    {
+     "v": "–1",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "1",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "1",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1
+     ]
+    },
+    {
+     "v": "–1",
+     "show": 1,
+     "mark": 1,
+     "focus": [
+      1,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "From index 0",
+   "cells": [
+    {
+     "v": "–1",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "0",
+     "show": 2,
+     "mark": 2,
+     "focus": [
+      2
+     ],
+     "tone": "good"
+    },
+    {
+     "v": "1",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ]
+    },
+    {
+     "v": "0",
+     "show": 3,
+     "mark": 3,
+     "focus": [
+      3
+     ],
+     "tone": "good"
+    }
+   ]
+  },
+  {
+   "label": "From index 2",
+   "cells": [
+    {
+     "v": "",
+     "show": 1,
+     "mark": 1,
+     "focus": []
+    },
+    {
+     "v": "",
+     "show": 1,
+     "mark": 1,
+     "focus": []
+    },
+    {
+     "v": "1",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ]
+    },
+    {
+     "v": "0",
+     "show": 4,
+     "mark": 4,
+     "focus": [
+      4
+     ],
+     "tone": "good"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Let `a = b = 1`. Odd numbers count –1 and even numbers count 1.",
+  "Start at index 0. The balances –1 and 0 are at most 0: two valid subarrays.",
+  "The next balance is 1, which is not valid. The last one is 0 and valid.",
+  "From index 1 nothing is valid. From index 2, \\[2, 3\\] has the balance 0.",
+  "\\[3\\] alone is valid too. The answer is 3 + 1 + 1 = 5."
+ ]
+}
