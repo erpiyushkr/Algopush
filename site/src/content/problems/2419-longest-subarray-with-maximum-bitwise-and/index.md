@@ -10,16 +10,16 @@ companies: ["Google", "Amazon", "Microsoft"]
 leetcode: "https://leetcode.com/problems/longest-subarray-with-maximum-bitwise-and/"
 published: "2025-07-31"
 updated: "2026-12-26"
-image: "/Leetcode/Images/2419.png"
-imageAlt: "Bitwise AND visualization"
-quick: {"ask": "Given an integer array `nums`, find the length of the longest contiguous subarray where the bitwise AND of the subarray equals the maximum possible bitwise AND of any subarray.", "answer": "This approach finds the longest contiguous segment of the maximum value in the original array.", "insight": "The maximum possible bitwise AND of any subarray is equal to the maximum element in the array (`max_val`)"}
+image: "/img/problems/2419.png"
+quick: {"ask": "Given an integer array `nums`, find the length of the longest contiguous subarray where the bitwise AND of the subarray equals the maximum possible bitwise AND of any subarray.", "answer": "Find the maximum. The answer is the length of the longest run of that value.", "insight": "An AND is never larger than its smallest number, so only the maximum itself can keep the best value."}
 recommended: 1
+player: "table"
 approaches: [{"heading": "Optimal Approach: Find Longest Contiguous Segment", "name": "Find Longest Contiguous Segment", "note": "Optimal", "time": "O(n)", "space": "O(1)"}, {"heading": "Alternative Approach: Single Pass with Max Tracking", "name": "Single Pass with Max Tracking", "note": "Alternative", "time": "O(n)", "space": "O(1)"}]
 ---
 
 <aside class="tip">
 
-**Pro Tip:** The maximum bitwise AND of any subarray is always equal to the maximum element in the array. The longest subarray with this value is the longest contiguous segment of the maximum element.
+**Tip:** Do not compute any AND. The answer is the longest run of the maximum value.
 
 </aside>
 
@@ -65,7 +65,7 @@ The bitwise AND of a subarray is the bitwise AND of all integers in that contigu
 
 ## Key Insight
 
-The solution relies on two crucial observations:
+Two facts turn this into a counting problem:
 
 1. The maximum possible bitwise AND of any subarray is equal to the maximum element in the array (`max_val`)
 2. The longest subarray with bitwise AND equal to `max_val` is the longest contiguous segment of `max_val` in the original array
@@ -92,7 +92,7 @@ The longest contiguous segment of max value (3) has length 2. We cannot connect 
 
 ## Optimal Approach: Find Longest Contiguous Segment
 
-This approach finds the longest contiguous segment of the maximum value in the original array.
+Find the maximum. The answer is the length of the longest run of that value.
 
 ### Algorithm Steps
 
@@ -116,7 +116,7 @@ Where `n` is the length of the array. We traverse the array once to find the max
 
 <aside class="note">
 
-**Implementation Note:** This approach efficiently finds the solution in O(n) time with O(1) space by leveraging a single pass after finding the maximum value.
+The code first finds the maximum, then reads the array once more to measure its longest run.
 
 </aside>
 
@@ -223,7 +223,7 @@ The code is short, but you first have to see that the maximum AND is simply the 
 
 <aside class="note">
 
-**Final Insight:** This problem teaches an important lesson in bitwise operations and array manipulation. By recognizing that the maximum AND equals the maximum element, we arrive at an elegant O(n) solution that's both efficient and intuitive.
+The word AND in the title is a distraction. Once you see that only the maximum can survive, no bit work is left.
 
 </aside>
 

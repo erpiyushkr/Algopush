@@ -10,7 +10,7 @@ contest: "Biweekly Contest 194, Question 2"
 leetcode: "https://leetcode.com/problems/count-subarrays-with-loose-bounds/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4089.png"
 quick: {"ask": "A subarray is valid when every element is at least `minK` and at most `maxK`. Return the number of valid subarrays.", "answer": "Keep the number of allowed elements in a row ending at the current index. That number is also the count of valid subarrays ending there. Add it up.", "insight": "A single forbidden element spoils every subarray that contains it."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n)", "space": "O(1)"}, {"heading": "Brute Force: Track Minimum and Maximum", "name": "Brute Force: Track Minimum and Maximum", "time": "O(n²)", "space": "O(n)"}]

@@ -8,3 +8,4 @@ __pycache__/
 
 # The folder above ignores every "scripts/"; this one is source code
 !src/scripts/
+.dev.vars

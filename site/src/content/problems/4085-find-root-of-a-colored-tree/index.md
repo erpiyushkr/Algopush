@@ -10,7 +10,7 @@ contest: "Weekly Contest 524, Question 3"
 leetcode: "https://leetcode.com/problems/find-root-of-a-colored-tree/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4085.png"
 quick: {"ask": "You get an undirected tree whose nodes are coloured red, blue or white. Return such a root, or -1 if there is none.", "answer": "The colour cycle R → B → W → R gives every edge a direction. The root must be the only node with no incoming edge, no node may have two parents, and the root may have at most two neighbours.", "insight": "Trying every root and checking the whole tree takes quadratic time."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n)", "space": "O(n)"}, {"heading": "Brute Force: Test Every Root", "name": "Brute Force: Test Every Root", "time": "O(n²)", "space": "O(n)"}]

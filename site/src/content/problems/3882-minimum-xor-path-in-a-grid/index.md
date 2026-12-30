@@ -10,7 +10,7 @@ contest: "Biweekly Contest 179, Question 3"
 leetcode: "https://leetcode.com/problems/minimum-xor-path-in-a-grid/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/3882.png"
 quick: {"ask": "Move from the top left to the bottom right cell, taking one step right or down each time. Return the smallest possible cost.", "answer": "Values are below 1024, so a cell can have at most 1024 different XOR results. For each cell, combine the results of the upper and left cell and XOR them with the cell value. Return the smallest result in the last cell.", "insight": "For normal sums, a smaller cost at one cell is always better later on."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(m × n × 1024)", "space": "O(n × 1024)"}, {"heading": "Brute Force: Walk All Paths", "name": "Brute Force: Walk All Paths", "time": "O(2^(m + n))", "space": "O(m + n)"}]

@@ -10,16 +10,16 @@ companies: ["Amazon", "Google", "Microsoft"]
 leetcode: "https://leetcode.com/problems/build-array-from-permutation/"
 published: "2025-05-06"
 updated: "2026-12-27"
-image: "/Leetcode/Images/1920.png"
-imageAlt: "Array permutation visualization"
-quick: {"ask": "Given a zero-based permutation array `nums`, return an array `ans` where `ans[i] = nums[nums[i]]` for each index `i`.", "answer": "Encode two values in each position using mathematical manipulation."}
+image: "/img/problems/1920.png"
+quick: {"ask": "Given a zero-based permutation array `nums`, return an array `ans` where `ans[i] = nums[nums[i]]` for each index `i`.", "answer": "Store the old and the new value in the same cell: old + n × new. When all cells are done, divide each one by n to keep only the new value.", "insight": "All values are smaller than n, so the two parts never mix."}
 recommended: 2
+player: "table"
 approaches: [{"heading": "Approach 1: Straightforward Solution (O(n) Space)", "name": "Straightforward Solution", "note": "O(n) Space", "time": "O(n)", "space": "O(n)"}, {"heading": "Approach 2: In-place O(1) Space Solution", "name": "In-place O(1) Space Solution", "time": "O(n)", "space": "O(1)"}]
 ---
 
 <aside class="tip">
 
-**Pro Tip:** The optimal solution requires understanding of modular arithmetic for in-place array transformations. Focus on encoding two values in one position.
+**Tip:** Every value is smaller than n. That leaves room to store a second value in the same cell.
 
 </aside>
 
@@ -75,7 +75,7 @@ Create a new array and fill it with transformed values.
 
 ## Approach 2: In-place O(1) Space Solution
 
-Encode two values in each position using mathematical manipulation.
+Store the old and the new value in the same cell: old + n × new. When all cells are done, divide each one by n to keep only the new value.
 
 ### Algorithm Steps
 
@@ -224,13 +224,13 @@ Check ans\[i\] = nums\[nums\[i\]\] for all i. Test with cyclic permutations and 
 <details>
 <summary>10. Why is this problem important?</summary>
 
-Teaches advanced array manipulation techniques crucial for memory-constrained environments and low-level programming.
+It saves memory: the array is changed in place, so no second array is needed.
 
 </details>
 
 <aside class="note">
 
-**Final Insight:** This problem beautifully demonstrates how mathematical number theory can optimize space complexity in array transformations. The in-place solution is a perfect example of thinking "outside the box" while respecting constraints.
+The same trick, old value plus n times new value, works whenever all values are below n.
 
 </aside>
 

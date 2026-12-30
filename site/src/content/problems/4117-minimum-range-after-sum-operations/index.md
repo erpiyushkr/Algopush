@@ -10,7 +10,7 @@ contest: "Biweekly Contest 196, Question 2"
 leetcode: "https://leetcode.com/problems/minimum-range-after-sum-operations/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4117.png"
 quick: {"ask": "You have three positive integers. Return the smallest range you can reach.", "answer": "Sort the three numbers as `low ≤ mid ≤ high`. The answer is the smaller of `high - low` (do nothing) and `mid` (replace the largest number once).", "insight": "After any operation, the three numbers are `x`, `y` and `x + y`."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(1)", "space": "O(1)"}, {"heading": "Brute Force: Explore Reachable Triples", "name": "Brute Force: Explore Reachable Triples", "time": "", "space": ""}]

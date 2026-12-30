@@ -10,7 +10,7 @@ contest: "Weekly Contest 502, Question 2"
 leetcode: "https://leetcode.com/problems/count-k-th-roots-in-a-range/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/3932.png"
 quick: {"ask": "A number is a perfect `k`-th power if it equals `x^k` for some integer `x`. Return how many numbers from `l` to `r` are perfect `k`-th powers.", "answer": "For `k = 1` every number counts, so return `r - l + 1`. For `k ≥ 2` there are at most 31,623 bases, because their square must not exceed 10<sup>9</sup>. Try them in order and count the powers from `l` to `r`.", "insight": "The powers `0^k, 1^k, 2^k, ...` are strictly increasing."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(√r × k)", "space": "O(1)"}, {"heading": "Brute Force: Test Every Number", "name": "Brute Force: Test Every Number", "time": "O((r - l) × r)", "space": "O(1)"}]

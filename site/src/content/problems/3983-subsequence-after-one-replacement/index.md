@@ -10,7 +10,7 @@ contest: "Weekly Contest 509, Question 2"
 leetcode: "https://leetcode.com/problems/subsequence-after-one-replacement/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/3983.png"
 quick: {"ask": "You may replace at most one letter of `s` with any other letter. Return whether `s` can become a subsequence of `t`.", "answer": "Scan `t` and keep two numbers: how many letters of `s` can be matched exactly, and how many with one replacement. The second can grow by a normal match or take over from the first by replacing a letter.", "insight": "Without a replacement, the greedy rule works: scan `t` and match the next letter of `s` as soon as possible."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n)", "space": "O(1)"}, {"heading": "Brute Force: Try Every Replacement", "name": "Brute Force: Try Every Replacement", "time": "O(26 × n × m)", "space": "O(n)"}]

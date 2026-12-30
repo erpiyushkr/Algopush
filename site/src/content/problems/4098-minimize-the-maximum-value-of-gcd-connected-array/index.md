@@ -10,7 +10,7 @@ contest: "Weekly Contest 526, Question 2"
 leetcode: "https://leetcode.com/problems/minimize-the-maximum-value-of-gcd-connected-array/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4098.png"
 quick: {"ask": "You need a strictly increasing list of `n` positive integers. The number at position `index` is already fixed to `value`, and every two neighbours must have a common divisor greater than 1.", "answer": "Let `p` be the smallest prime factor of `value`. The nearest numbers that share a factor with it are `value - p` and `value + p`, and after that first step every further step costs exactly 2.", "insight": "Two consecutive integers never share a factor, so neighbours in the list always differ by at least 2."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(√value)", "space": "O(1)"}, {"heading": "Brute Force: Try Every Reachable Number", "name": "Brute Force: Try Every Reachable Number", "time": "O(n × limit²)", "space": "O(limit)"}]

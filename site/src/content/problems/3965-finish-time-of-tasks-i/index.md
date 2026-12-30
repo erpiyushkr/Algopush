@@ -10,7 +10,7 @@ contest: "Biweekly Contest 185, Question 3"
 leetcode: "https://leetcode.com/problems/finish-time-of-tasks-i/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/3965.png"
 quick: {"ask": "Tasks form a tree. A leaf finishes after its own time. Any other task waits for its last child, then works for its base time plus the gap between its latest and earliest child. Return when task 0 finishes.", "answer": "Order the tasks from the root downwards and process them backwards. For each task keep the smallest and largest finish time of its children. Its own finish time is `2 × latest - earliest + baseTime`.", "insight": "The finish time of a task depends only on its children."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n)", "space": "O(n)"}, {"heading": "Alternative: Direct Recursion", "name": "Direct Recursion", "note": "Alternative", "time": "O(n²)", "space": "O(n)"}]

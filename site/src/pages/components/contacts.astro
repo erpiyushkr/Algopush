@@ -1,0 +1,19 @@
+---
+import '../../styles/info.css'; import Base from '../../layouts/Base.astro'; import Crumbs from '../../components/Crumbs.astro';
+const crumbs: [string, string][] = [['Home', '/'], ['Contact', '/components/contacts.html']];
+---
+<Base title="Contact Algopush | Report a Mistake or Ask a Question" description="Write to Algopush: report a mistake in a solution, ask a question or suggest a problem. Use the form or email contact@algopush.com." path="/components/contacts.html" image="/img/share.png" updated="2026-12-31" crumbs={crumbs}>
+<div class="wrap"><Crumbs items={crumbs} /><header class="i-top"><h1>Write to us</h1><p class="lead">A wrong answer, a step that makes no sense, a problem you would like to see here: all of it is useful. We reply within 7 working days.</p></header></div>
+<div class="i-band"><div class="wrap i-two">
+<form class="i-form" id="contactForm" action="/api/contact" method="POST">
+<div><label for="topic">What is it about?</label><select id="topic" name="topic"><option>A mistake in a solution</option><option>A question</option><option>A problem to add</option><option>Something else</option></select></div>
+<div><label for="page">Problem number or page <small>(optional)</small></label><input id="page" name="page" type="text" maxlength="300" placeholder="For example, 73" /></div>
+<div><label for="message">Your message</label><textarea id="message" name="message" required maxlength="5000"></textarea></div>
+<div class="f2"><div><label for="name">Your name</label><input id="name" name="name" type="text" required maxlength="100" autocomplete="name" /></div><div><label for="email">Email for our reply</label><input id="email" name="email" type="email" required maxlength="200" autocomplete="email" /></div></div>
+<div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+<button type="submit">Send message</button><p class="note">We use your name and email only to answer you. The <a href="/components/privacy-policy.html">privacy policy</a> has the details.</p>
+</form>
+<div class="i-side"><h2>Prefer email?</h2><a class="i-mail" href="mailto:contact@algopush.com">contact@algopush.com</a><h2>Reporting a mistake</h2><p>Please send the problem number, the language, and an input that gives the wrong result. With those three we can usually find it quickly.</p><h2>Applying for an internship</h2><p>Use the form on the <a href="/components/career.html#apply">careers page</a>, so that your resume link and role arrive together.</p></div>
+</div></div>
+</Base>
+<script>const p = new URLSearchParams(location.search).get('problem'), i = document.querySelector<HTMLInputElement>('#page'); if (i && p && /^\d{1,6}$/.test(p)) i.value = p;</script>

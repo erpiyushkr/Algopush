@@ -10,16 +10,16 @@ companies: ["Google", "Amazon", "Microsoft"]
 leetcode: "https://leetcode.com/problems/delete-characters-to-make-fancy-string/"
 published: "2025-07-20"
 updated: "2025-07-20"
-image: "/Leetcode/Images/1957.png"
-imageAlt: "Fancy string transformation visualization"
-quick: {"ask": "A fancy string is defined as a string where no three consecutive characters are identical. Given a string `s`, your task is to delete the minimum number of characters to make it fancy.", "answer": "Build the result string by iterating through each character while tracking consecutive counts.", "insight": "The problem requires removing the minimum characters to ensure no three identical characters appear consecutively."}
+image: "/img/problems/1957.png"
+quick: {"ask": "A fancy string is defined as a string where no three consecutive characters are identical. Given a string `s`, your task is to delete the minimum number of characters to make it fancy.", "answer": "Build a new string letter by letter. Skip a letter when the last two you kept are the same as it."}
 recommended: 1
+player: "table"
 approaches: [{"heading": "Optimal Approach: Single Pass Filtering", "name": "Single Pass Filtering", "note": "Optimal", "time": "O(n)", "space": "O(n)"}, {"heading": "Alternative Approach: Two Pointers", "name": "Two Pointers", "note": "Alternative", "time": "O(n)", "space": "O(1) extra space (in-place modification)"}]
 ---
 
 <aside class="tip">
 
-**Pro Tip:** For string modification problems, always consider using a two-pointer approach or building a new string through iteration to avoid O(n²) complexity.
+**Tip:** Build a new string and add letters to it. Deleting from the middle of a string again and again costs O(n²).
 
 </aside>
 
@@ -77,7 +77,7 @@ The problem requires removing the minimum characters to ensure no three identica
 
 ## Optimal Approach: Single Pass Filtering
 
-Build the result string by iterating through each character while tracking consecutive counts.
+Build a new string letter by letter. Skip a letter when the last two you kept are the same as it.
 
 ### Algorithm Steps
 
@@ -100,7 +100,7 @@ Where n is the length of the string. We traverse the string once and store the r
 
 <aside class="note">
 
-**Implementation Note:** This approach efficiently builds the result by checking only the last two characters, maintaining optimal O(n) performance.
+**Note:** Only the last two kept characters are checked, so each character takes constant time.
 
 </aside>
 
@@ -245,7 +245,7 @@ Because the optimal solution requires only a single pass with simple condition c
 
 <aside class="note">
 
-**Final Insight:** This problem demonstrates how careful iteration with state tracking can efficiently solve string modification tasks. The two-pointer approach optimizes space while maintaining clarity.
+You only ever need to look at the last two letters you kept.
 
 </aside>
 

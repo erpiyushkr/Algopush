@@ -10,16 +10,16 @@ companies: ["Amazon", "Google", "Microsoft"]
 leetcode: "https://leetcode.com/problems/count-islands-with-total-value-divisible-by-k/"
 published: "2025-07-20"
 updated: "2025-07-20"
-image: "/Leetcode/Images/3619.png"
-imageAlt: "Count Islands With Total Value Divisible by K visualization"
-quick: {"ask": "Given an m x n `grid` and a positive integer `k`, count the islands whose total value is divisible by `k`.", "answer": "Recursively explore each island starting from unvisited land cells.", "insight": "Identifying connected components (islands) in a grid"}
+image: "/img/problems/3619.png"
+quick: {"ask": "Given an m x n `grid` and a positive integer `k`, count the islands whose total value is divisible by `k`.", "answer": "Start a search at every land cell you have not visited. Add up the values of its island and mark the cells as visited. Count the island if `k` divides the sum."}
 recommended: 1
+player: "table"
 approaches: [{"heading": "Approach 1: Depth-First Search (DFS)", "name": "Depth-First Search", "note": "DFS", "time": "O(mn)", "space": "O(mn)"}, {"heading": "Approach 2: Breadth-First Search (BFS)", "name": "Breadth-First Search", "note": "BFS", "time": "O(mn)", "space": "O(mn)"}, {"heading": "Approach 3: Iterative DFS with Stack", "name": "Iterative DFS with Stack", "time": "O(mn)", "space": "O(mn)"}]
 ---
 
 <aside class="tip">
 
-**Pro Tip:** For grid problems with connectivity, always consider using DFS, BFS, or Union-Find. DFS is simpler for small grids, but BFS is safer for large grids to avoid stack overflow.
+**Tip:** DFS is short to write. On a very large island the recursion can become too deep, so use BFS or your own stack there.
 
 </aside>
 
@@ -41,7 +41,7 @@ Given an m x n matrix `grid` and a positive integer `k`, count the number of isl
 
 **Output:** 2
 
-Island sums: 1+5+1+1+4+7+2 = 21 (not divisible by 5), 5 = 5 (divisible), 8 = 8 (not divisible)
+There are four islands: 2+1+5 = 8 (not divisible by 5), 5 (divisible), 1+4+1+7+2 = 15 (divisible) and 8 (not divisible)
 
 </div>
 
@@ -69,7 +69,7 @@ The problem requires:
 
 ## Approach 1: Depth-First Search (DFS)
 
-Recursively explore each island starting from unvisited land cells.
+Start a search at every land cell you have not visited. Add up the values of its island and mark the cells as visited. Count the island if `k` divides the sum.
 
 ### Algorithm Steps
 
@@ -292,7 +292,7 @@ Using a directions array makes code cleaner and easier to modify if 8-directiona
 
 <aside class="note">
 
-**Final Insight:** This problem combines grid traversal with mathematical checks. Understanding flood fill algorithms is crucial for solving similar matrix connectivity problems efficiently.
+It is the usual island counting with one extra step: add up the values while you fill, then check the sum.
 
 </aside>
 

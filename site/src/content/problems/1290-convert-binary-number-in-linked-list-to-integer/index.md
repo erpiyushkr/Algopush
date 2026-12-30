@@ -9,10 +9,10 @@ sourceTopics: ["Linked List", "Bit Manipulation", "Math"]
 companies: ["Amazon", "Microsoft", "Google"]
 leetcode: "https://leetcode.com/problems/convert-binary-number-in-a-linked-list-to-integer/"
 published: "2025-06-22"
-image: "/Leetcode/Images/1290.png"
-imageAlt: "Binary Linked List to Integer Visualization"
-quick: {"ask": "Given `head` which is a reference node to a singly-linked list. Return the decimal value of the number in the linked list.", "answer": "This approach directly converts the binary linked list to decimal by traversing the list once.", "insight": "Start with result = 0"}
+image: "/img/problems/1290.png"
+quick: {"ask": "Given `head` which is a reference node to a singly-linked list. Return the decimal value of the number in the linked list.", "answer": "Start with 0. At each node, double the result and add the bit."}
 recommended: 1
+player: "table"
 approaches: [{"heading": "Approach 1: Linear Traversal with Bit Shifting", "name": "Linear Traversal with Bit Shifting", "time": "O(n)", "space": "O(1)"}, {"heading": "Approach 2: String Conversion", "name": "String Conversion", "time": "O(n)", "space": "O(n)"}]
 updated: "2025-07-15"
 ---
@@ -46,7 +46,7 @@ Output: 0
 
 ## Key Insight
 
-The solution leverages the fact that binary numbers can be converted to decimal by traversing the linked list and accumulating the result:
+Read the list from the front and build the number as you go. Each new bit doubles the value so far:
 
 1. Start with result = 0
 2. For each node in the linked list:
@@ -62,7 +62,7 @@ The solution leverages the fact that binary numbers can be converted to decimal 
 
 ## Approach 1: Linear Traversal with Bit Shifting
 
-This approach directly converts the binary linked list to decimal by traversing the list once.
+Start with 0. At each node, double the result and add the bit.
 
 ### Algorithm Steps
 

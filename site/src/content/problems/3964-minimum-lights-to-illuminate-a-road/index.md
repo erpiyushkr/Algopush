@@ -10,7 +10,7 @@ contest: "Biweekly Contest 185, Question 2"
 leetcode: "https://leetcode.com/problems/minimum-lights-to-illuminate-a-road/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/3964.png"
 quick: {"ask": "A bulb with the value `v > 0` lights all positions up to `v` steps away on both sides. Return the smallest number of new bulbs needed to light the whole road.", "answer": "Mark the ranges of all working bulbs with a difference array. Then scan from the left. At the first dark position `i`, place a bulb at `i + 1`, which lights `i` to `i + 2`, and continue at `i + 3`.", "insight": "First find out which positions are dark."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n)", "space": "O(n)"}, {"heading": "Brute Force: Try Every Placement", "name": "Brute Force: Try Every Placement", "time": "O(2ⁿ × n)", "space": "O(n)"}]

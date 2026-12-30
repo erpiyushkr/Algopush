@@ -10,7 +10,7 @@ contest: "Weekly Contest 532, Question 3"
 leetcode: "https://leetcode.com/problems/longest-subsequence-with-prime-differences-ii/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4141.png"
 quick: {"ask": "Pick elements of `nums` in their original order so that the absolute difference between each two consecutive picks is a prime number. Return the length of the longest such pick.", "answer": "Build a sieve up to the largest possible difference. Then let `best[i]` be the longest good subsequence ending at `i` and extend it from every earlier `j` whose difference is prime.", "insight": "This has the same shape as the longest increasing subsequence."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n² + M log log M)", "space": "O(n + M)"}, {"heading": "Brute Force: Build Every Subsequence", "name": "Brute Force: Build Every Subsequence", "time": "O(2ⁿ)", "space": "O(n)"}]

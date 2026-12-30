@@ -10,7 +10,7 @@ contest: "Biweekly Contest 189, Question 2"
 leetcode: "https://leetcode.com/problems/minimum-operations-to-make-a-rotated-palindrome-i/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4021.png"
 quick: {"ask": "One operation either moves the first letter to the end or changes one letter to the next one in the alphabet, with z going to a. Return the smallest number of operations that makes the string a palindrome.", "answer": "Rotating by `r` costs `r`. For a fixed rotation, each mirrored pair of letters costs `min(d, 26 - d)`, where `d` is their distance in the alphabet. Try all rotations and keep the best total.", "insight": "The order of the operations does not matter: a letter change moves along with its letter."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n²)", "space": "O(1)"}, {"heading": "Brute Force: Breadth-First Search", "name": "Brute Force: Breadth-First Search", "time": "", "space": ""}]

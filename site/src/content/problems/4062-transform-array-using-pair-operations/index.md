@@ -10,7 +10,7 @@ contest: "Biweekly Contest 192, Question 2"
 leetcode: "https://leetcode.com/problems/transform-array-using-pair-operations/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4062.png"
 quick: {"ask": "An operation picks two positions `i` and `j` and any integer `delta`. Return whether `source` can be turned into `target` with any number of operations.", "answer": "An operation only moves value between two positions, so the total never changes. With the same total, every target can be reached. Compare the two sums.", "insight": "Before the operation the two positions hold `a + b`."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n)", "space": "O(1)"}, {"heading": "Alternative: Perform the Operations", "name": "Perform the Operations", "note": "Alternative", "time": "O(n)", "space": "O(n)"}]
@@ -79,7 +79,7 @@ Because `delta` can be any integer, one operation can set a position to exactly 
 
 <aside class="warning">
 
-**Common mistake: comparing sorted arrays or single values** The operation is much more powerful than a swap. `[4,1]` and `[2,3]` share no value, but one operation is enough. Only the totals decide.
+**Common mistake: comparing sorted arrays or single values** The operation can do much more than a swap. `[4,1]` and `[2,3]` share no value, but one operation is enough. Only the totals decide.
 
 </aside>
 

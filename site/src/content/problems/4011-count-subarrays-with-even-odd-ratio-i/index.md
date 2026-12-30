@@ -10,7 +10,7 @@ contest: "Weekly Contest 513, Question 2"
 leetcode: "https://leetcode.com/problems/count-subarrays-with-even-odd-ratio-i/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4011.png"
 quick: {"ask": "Count the elements of a subarray: `x` of them are even and `y` are odd.", "answer": "The condition `x / y ≤ a / b` is the same as `x × b - y × a ≤ 0`. Let an even number add `b` and an odd number subtract `a`. A subarray is valid exactly when its balance is at most 0.", "insight": "Fractions are awkward: they need a division, and `y` can be 0."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n²)", "space": "O(1)"}, {"heading": "Brute Force: Compare Exact Fractions", "name": "Brute Force: Compare Exact Fractions", "time": "O(n³)", "space": "O(n)"}]

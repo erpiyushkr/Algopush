@@ -10,7 +10,7 @@ contest: "Biweekly Contest 197, Question 4"
 leetcode: "https://leetcode.com/problems/longest-mirror-subsequence/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4133.png"
 quick: {"ask": "Choose a subsequence and cut it into two halves of equal size. Return the length of the longest mirror subsequence.", "answer": "For every split point and every size `c`, find which sums can be made with `c` elements on the left and with `c` on the right. A shared sum gives length `2c`, or `2c + 1` if one element is left between them.", "insight": "The first half always lies completely before the second half."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n² × S)", "space": "O(n² × S)"}, {"heading": "Brute Force: Check Every Subsequence", "name": "Brute Force: Check Every Subsequence", "time": "O(2ⁿ × n)", "space": "O(n)"}]

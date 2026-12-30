@@ -10,7 +10,7 @@ contest: "Weekly Contest 521, Question 3"
 leetcode: "https://leetcode.com/problems/longest-subarray-with-restricted-pair-sums/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4067.png"
 quick: {"ask": "A subarray is valid if no two of its elements add up to a third element. The three elements must be at different positions, but equal values are allowed.", "answer": "Keep a window with a count for each value. Before adding `x`, check whether two elements in the window sum to `x`, or whether `x` plus one element equals another. Shrink the window from the left until neither happens.", "insight": "If a subarray is valid, every shorter subarray inside it is valid too, because removing elements cannot create a conflict."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n × V)", "space": "O(V)"}, {"heading": "Brute Force: Test All Triples", "name": "Brute Force: Test All Triples", "time": "O(n⁵)", "space": "O(n)"}]

@@ -10,7 +10,7 @@ contest: "Weekly Contest 507, Question 3"
 leetcode: "https://leetcode.com/problems/shortest-path-with-at-most-k-consecutive-identical-characters/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/3970.png"
 quick: {"ask": "Every node of a directed weighted graph has a letter. Return the smallest total weight of a valid path from node 0 to node `n - 1`, or -1.", "answer": "Add the current streak length to the state: `(distance, node, streak)`. Run Dijkstra. When a node is taken from the heap again with a streak that is not shorter than before, skip it.", "insight": "Normal Dijkstra stores one distance per node."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(m k log(m k))", "space": "O(n + m k)"}, {"heading": "Alternative: Relax All States Repeatedly", "name": "Relax All States Repeatedly", "note": "Alternative", "time": "O((n k)² × m)", "space": "O(n k)"}]

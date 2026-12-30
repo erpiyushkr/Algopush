@@ -10,10 +10,10 @@ companies: ["Google", "Amazon", "Microsoft"]
 leetcode: "https://leetcode.com/problems/type-of-triangle/"
 published: "2025-05-20"
 updated: "2026-12-27"
-image: "/Leetcode/Images/3024.png"
-imageAlt: "Triangle Type Classification"
-quick: {"ask": "Given three positive integers representing triangle sides, classify the triangle type (equilateral, isosceles, scalene) or return \"none\" if invalid.", "answer": "Check all three triangle inequalities directly and compare side lengths."}
+image: "/img/problems/3024.png"
+quick: {"ask": "Given three positive integers representing triangle sides, classify the triangle type (equilateral, isosceles, scalene) or return \"none\" if invalid.", "answer": "Check that any two sides together are longer than the third. If not, return \"none\". Otherwise count how many different lengths there are: 1, 2 or 3."}
 recommended: 1
+player: "table"
 approaches: [{"heading": "Approach 1: Direct Comparison", "name": "Direct Comparison", "time": "O(1)", "space": "O(1)"}, {"heading": "Approach 2: Sorting Optimization", "name": "Sorting Optimization", "time": "O(1)\\*", "space": "O(1)"}, {"heading": "Approach 3: Set-Based Detection", "name": "Set-Based Detection", "time": "O(1)", "space": "O(1)"}]
 ---
 
@@ -41,7 +41,7 @@ Input: [3,4,5] → Output: "scalene"
 
 ## Approach 1: Direct Comparison
 
-Check all three triangle inequalities directly and compare side lengths.
+Check that any two sides together are longer than the third. If not, return "none". Otherwise count how many different lengths there are: 1, 2 or 3.
 
 ### Algorithm Steps
 

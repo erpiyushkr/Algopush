@@ -10,7 +10,7 @@ contest: "Biweekly Contest 189, Question 3"
 leetcode: "https://leetcode.com/problems/k-th-digit-in-infinite-string/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4022.png"
 quick: {"ask": "Write the positive integers one after another in blocks of ten: 1 to 9, 10 to 19, 20 to 29 and so on. Return the `k`-th digit of this endless string, counting from 1.", "answer": "Skip whole groups of 1-digit, 2-digit, 3-digit numbers and so on. Inside the right group, find the number by division. If its block of ten is odd, mirror the last digit: `d` becomes `9 - d`.", "insight": "Reversing a block only changes the order of ten numbers."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(log k)", "space": "O(log k)"}, {"heading": "Brute Force: Build the String", "name": "Brute Force: Build the String", "time": "O(k)", "space": "O(k)"}]

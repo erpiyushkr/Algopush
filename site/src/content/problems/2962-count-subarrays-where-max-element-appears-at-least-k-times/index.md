@@ -10,16 +10,16 @@ companies: ["Google", "Amazon", "Meta"]
 leetcode: "https://leetcode.com/problems/count-subarrays-where-max-element-appears-at-least-k-times/"
 published: "2025-05-03"
 updated: "2026-12-26"
-image: "/Leetcode/Images/2962.png"
-imageAlt: "Count Subarrays Where Max Element Appears at Least K Times"
-quick: {"ask": "Given an integer array `nums` and a positive integer `k`, return the number of subarrays where the maximum element of `nums` appears at least `k` times in that subarray.", "answer": "The optimal solution uses a sliding window technique combined with a frequency map to track occurrences of the maximum element. This approach works by maintaining a window where the count of the maximum element is at least `k`."}
+image: "/img/problems/2962.png"
+quick: {"ask": "Given an integer array `nums` and a positive integer `k`, return the number of subarrays where the maximum element of `nums` appears at least `k` times in that subarray.", "answer": "Slide a window and count how often the maximum appears in it. As soon as it holds `k` copies, every longer subarray with the same start works too, so count them all at once. Then move the start.", "insight": "Only the maximum of the whole array matters. All other numbers are the same to us."}
 recommended: 2
+player: "table"
 approaches: [{"heading": "Approach 1: Brute Force (TLE)", "name": "Brute Force", "note": "TLE", "time": "O(n²)", "space": "O(1)"}, {"heading": "Approach 2: Sliding Window with Frequency Map (Optimal)", "name": "Sliding Window with Frequency Map", "note": "Optimal", "time": "O(n)", "space": "O(1)"}, {"heading": "Approach 3: Sliding Window with Map (Alternative Solution)", "name": "Sliding Window with Map", "note": "Alternative Solution", "time": "O(n)", "space": "O(1) or O(m)"}, {"heading": "Approach 4: Optimized Sliding Window (Without Map)", "name": "Optimized Sliding Window", "note": "Without Map", "time": "O(n)", "space": "O(1)"}, {"heading": "Approach 5: Index Tracking (Optimal Space)", "name": "Index Tracking", "note": "Optimal Space", "time": "O(n)", "space": "O(m) where m is count of max elements"}]
 ---
 
 <aside class="tip">
 
-**Pro Tip:** This problem combines sliding window technique with frequency counting, making it an excellent problem to master for coding interviews. The optimal solution runs in O(n) time with O(1) space.
+**Tip:** Only the maximum matters. Treat the array as "maximum" and "not maximum".
 
 </aside>
 
@@ -101,7 +101,7 @@ The brute force approach checks every possible subarray and counts how many time
 
 ## Approach 2: Sliding Window with Frequency Map (Optimal)
 
-The optimal solution uses a sliding window technique combined with a frequency map to track occurrences of the maximum element. This approach works by maintaining a window where the count of the maximum element is at least `k`.
+Slide a window and count how often the maximum appears in it. As soon as it holds `k` copies, every longer subarray with the same start works too, so count them all at once. Then move the start.
 
 ### Key Insights
 
@@ -239,7 +239,7 @@ This is the most efficient implementation of the sliding window approach that do
 
 ## Approach 5: Index Tracking (Optimal Space)
 
-This approach tracks the indices of all occurrences of the maximum element, then calculates valid subarrays by leveraging these indices. It provides an alternative way to solve the problem with O(n) time and O(m) space (where m is the count of max elements).
+Save the index of every maximum. For each right end, the k-th last index tells you how many starts are possible. It takes O(n) time and O(m) space, where m is how often the maximum appears.
 
 ### Key Insights
 
@@ -345,14 +345,14 @@ The count-based solution is more efficient in practice since it only tracks the 
 </details>
 
 <details>
-<summary>7. How does this problem relate to real-world applications?</summary>
+<summary>7. Where is this used outside of practice problems?</summary>
 
 Similar algorithms are used in data analysis for finding patterns in time-series data, such as identifying periods where a certain threshold is exceeded. It's also useful in quality control for detecting runs of maximum values in manufacturing processes.
 
 </details>
 
 <details>
-<summary>8. What similar problems should I practice to master this pattern?</summary>
+<summary>8. What similar problems should I practice next?</summary>
 
 Recommended problems: 713 (Subarray Product Less Than K), 904 (Fruit Into Baskets), 1004 (Max Consecutive Ones III), 1358 (Number of Substrings Containing All Three Characters), and 2302 (Count Subarrays With Score Less Than K). These all use variations of the sliding window technique.
 
@@ -360,7 +360,7 @@ Recommended problems: 713 (Subarray Product Less Than K), 904 (Fruit Into Basket
 
 <aside class="note">
 
-**Final Thoughts:** This problem demonstrates the power of the sliding window technique for counting subarrays that meet specific conditions. The key insight is recognizing that we only need to track the count of the maximum element and can efficiently count valid subarrays when the condition is met. Mastering this pattern will help you solve many array manipulation problems efficiently.
+Both versions count the same thing: for each right end, how many left ends give at least k copies of the maximum.
 
 </aside>
 

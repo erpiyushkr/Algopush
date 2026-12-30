@@ -10,10 +10,10 @@ companies: ["Google", "Amazon", "Goldman Sachs"]
 leetcode: "https://leetcode.com/problems/minimum-swaps-to-sort-by-digit-sum/"
 published: "2025-05-19"
 updated: "2026-12-27"
-image: "/Leetcode/Images/3551.png"
-imageAlt: "Minimum Swaps to Sort by Digit Sum"
-quick: {"ask": "Given an array of distinct positive integers, sort them based on digit sums (ascending). Return minimum swaps needed.", "answer": "Identify cycles in element positions after sorting to calculate minimum swaps."}
+image: "/img/problems/3551.png"
+quick: {"ask": "Given an array of distinct positive integers, sort them based on digit sums (ascending). Return minimum swaps needed.", "answer": "Sort the numbers by digit sum, and by value when the sums are equal. Then follow where each number has to go. A cycle of length L needs L − 1 swaps."}
 recommended: 1
+player: "table"
 approaches: [{"heading": "Approach 1: Cycle Detection (Optimal)", "name": "Cycle Detection", "note": "Optimal", "time": "O(n log n)", "space": "O(n)"}, {"heading": "Approach 2: Position Mapping with Hash Table", "name": "Position Mapping with Hash Table", "time": "O(n log n)", "space": "O(n)"}]
 ---
 
@@ -43,7 +43,7 @@ Explanation: Already in correct order
 
 ## Approach 1: Cycle Detection (Optimal)
 
-Identify cycles in element positions after sorting to calculate minimum swaps.
+Sort the numbers by digit sum, and by value when the sums are equal. Then follow where each number has to go. A cycle of length L needs L − 1 swaps.
 
 ### Algorithm Steps
 
@@ -226,7 +226,7 @@ Problem requires smaller numbers to appear first when sums are equal.
 
 <aside class="note">
 
-**Final Analysis:** The cycle detection method provides the most efficient and elegant solution, leveraging sorting and graph theory concepts to achieve optimal performance.
+Count the cycles and you have the answer: a cycle of length L needs L − 1 swaps.
 
 </aside>
 

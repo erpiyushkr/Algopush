@@ -10,7 +10,7 @@ contest: "Weekly Contest 512, Question 2"
 leetcode: "https://leetcode.com/problems/aggregate-two-time-series/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4001.png"
 quick: {"ask": "Two series list pairs of timestamp and value in increasing order of time. For every timestamp that occurs in at least one series, return the sum of both values.", "answer": "Keep one pointer in each series at the first element that has not been passed. Its value is exactly the \"next available\" value. At each step take the smaller timestamp, add both values, and advance the pointers that match it.", "insight": "Missing values are taken from the future, not from the past."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n + m)", "space": "O(1)"}, {"heading": "Brute Force: Look Up Each Timestamp", "name": "Brute Force: Look Up Each Timestamp", "time": "O((n + m)²)", "space": "O(n + m)"}]

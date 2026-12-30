@@ -10,7 +10,7 @@ contest: "Weekly Contest 521, Question 2"
 leetcode: "https://leetcode.com/problems/maximum-equal-adjacent-pairs-after-at-most-one-replacement/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4066.png"
 quick: {"ask": "You may choose two values `x` and `y` once and replace every `x` in the array with `y`. Return the largest possible number of neighbouring positions that hold equal values.", "answer": "Replacing all `x` with `y` keeps every equal neighbour pair and makes each neighbouring `x`, `y` pair equal. So the answer is the number of equal pairs plus the most frequent unequal pair, ignoring order.", "insight": "The replacement never destroys an equal pair."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n)", "space": "O(n)"}, {"heading": "Brute Force: Try Every Replacement", "name": "Brute Force: Try Every Replacement", "time": "", "space": ""}]

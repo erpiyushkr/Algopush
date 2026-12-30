@@ -10,7 +10,7 @@ contest: "Weekly Contest 508, Question 2"
 leetcode: "https://leetcode.com/problems/filter-occupied-intervals/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/3975.png"
 quick: {"ask": "You get occupied intervals of whole numbers with both ends included. Return the remaining intervals in sorted order.", "answer": "Sort the intervals by start and merge those that overlap or touch. Then cut each merged interval: keep the part before `freeStart` and the part after `freeEnd`, if they exist.", "insight": "The task is two simple steps in a row: a standard interval merge and one cut."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n log n)", "space": "O(n)"}, {"heading": "Brute Force: Mark Every Number", "name": "Brute Force: Mark Every Number", "time": "", "space": ""}]

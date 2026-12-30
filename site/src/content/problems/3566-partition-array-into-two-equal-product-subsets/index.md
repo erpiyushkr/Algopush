@@ -10,10 +10,10 @@ companies: ["Google", "Amazon", "Microsoft"]
 leetcode: "https://leetcode.com/problems/partition-array-into-two-equal-product-subsets/"
 published: "2025-06-02"
 updated: "2026-12-27"
-image: "/Leetcode/Images/3566.png"
-imageAlt: "Partition Array Visualization"
-quick: {"ask": "Given an integer array nums containing distinct positive integers and an integer target, determine if you can partition nums into two non-empty disjoint subsets such that the product of the elements in each subset equals the target.", "answer": "This approach uses prime factorization to handle large products efficiently and bitmasking to explore all possible subsets."}
+image: "/img/problems/3566.png"
+quick: {"ask": "Given an integer array nums containing distinct positive integers and an integer target, determine if you can partition nums into two non-empty disjoint subsets such that the product of the elements in each subset equals the target.", "answer": "Try every way to split the numbers into two groups with a bitmask. Compare the prime factors of each product with those of the target, so that no product gets too large."}
 recommended: 1
+player: "table"
 approaches: [{"heading": "Approach 1: Prime Factorization with Bitmasking", "name": "Prime Factorization with Bitmasking", "time": "O(n \\* 2^n)", "space": "O(n)"}, {"heading": "Approach 2: Backtracking with Pruning", "name": "Backtracking with Pruning", "time": "O(2^n)", "space": "O(n)"}]
 ---
 
@@ -45,7 +45,7 @@ Explanation: No possible partition exists where both subsets have product 15.
 
 ## Approach 1: Prime Factorization with Bitmasking
 
-This approach uses prime factorization to handle large products efficiently and bitmasking to explore all possible subsets.
+Try every way to split the numbers into two groups with a bitmask. Compare the prime factors of each product with those of the target, so that no product gets too large.
 
 ### Algorithm Steps
 
@@ -81,8 +81,8 @@ This approach uses backtracking with pruning to find a subset with product equal
 
 | Approach | Time | Space | Readability | Optimal |
 | --- | --- | --- | --- | --- |
-| Prime Factorization | O(n \* 2^n) | O(n) | Moderate | ✅ |
-| Backtracking | O(2^n) | O(n) | Simple | ❌ |
+| Prime Factorization | O(n \* 2^n) | O(n) | Moderate | Yes |
+| Backtracking | O(2^n) | O(n) | Simple | No |
 
 <aside class="tip">
 

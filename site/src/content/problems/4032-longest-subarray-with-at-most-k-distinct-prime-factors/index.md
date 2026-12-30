@@ -10,7 +10,7 @@ contest: "Weekly Contest 516, Question 3"
 leetcode: "https://leetcode.com/problems/longest-subarray-with-at-most-k-distinct-prime-factors/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4032.png"
 quick: {"ask": "Collect the different prime factors of all elements in a subarray. Return the length of the longest subarray with at most `k` different prime factors, or 0 if there is none.", "answer": "Factor every number with a table of smallest prime factors. Keep a window and count for each prime how many elements contain it. Shrink the window while more than `k` primes have a positive count.", "insight": "Adding an element can only add prime factors."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n log M + M log log M)", "space": "O(M)"}, {"heading": "Brute Force: Grow a Set of Primes", "name": "Brute Force: Grow a Set of Primes", "time": "O(n² + n × M)", "space": "O(n)"}]

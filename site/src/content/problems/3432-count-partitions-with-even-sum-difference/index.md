@@ -10,16 +10,16 @@ companies: ["Google", "Amazon", "Microsoft"]
 leetcode: "https://leetcode.com/problems/count-partitions-with-even-sum-difference/"
 published: "2025-05-03"
 updated: "2025-05-03"
-image: "/Leetcode/Images/3432.png"
-imageAlt: "Count Partitions with Even Sum Difference"
-quick: {"ask": "Given an integer array `nums` of length `n`, count the number of partitions where the difference between the sum of the left and right subarrays is even.", "answer": "Further optimize by recognizing that (leftSum - rightSum) is even when (leftSum + rightSum) and (leftSum - rightSum) have the same parity."}
+image: "/img/problems/3432.png"
+quick: {"ask": "Given an integer array `nums` of length `n`, count the number of partitions where the difference between the sum of the left and right subarrays is even.", "answer": "Go through every cut and keep the sum of the left part. The right part is the total minus that. Count the cut if the difference between the two parts is even.", "insight": "Left minus right is the total minus twice the right part, so it is even exactly when the total is even."}
 recommended: 3
+player: "table"
 approaches: [{"heading": "Approach 1: Brute Force", "name": "Brute Force", "time": "O(n²)", "space": "O(1)"}, {"heading": "Approach 2: Prefix Sum", "name": "Prefix Sum", "time": "O(n)", "space": "O(n)"}, {"heading": "Approach 3: Optimized Space (Mathematical Insight)", "name": "Optimized Space", "note": "Mathematical Insight", "time": "O(n)", "space": "O(1)"}]
 ---
 
 <aside class="tip">
 
-**Pro Tip:** The optimal solution for this problem runs in O(n) time with O(1) space by leveraging prefix sums and mathematical properties of even numbers.
+**Tip:** You do not need the difference at all. Look at the total: if it is even, every cut works. If it is odd, none does.
 
 </aside>
 
@@ -118,7 +118,7 @@ Optimize by precomputing prefix sums to calculate subarray sums in constant time
 
 ## Approach 3: Optimized Space (Mathematical Insight)
 
-Further optimize by recognizing that (leftSum - rightSum) is even when (leftSum + rightSum) and (leftSum - rightSum) have the same parity.
+Go through every cut and keep the sum of the left part. The right part is the total minus that. Count the cut if the difference between the two parts is even.
 
 ### Algorithm Steps
 
@@ -194,7 +194,7 @@ The optimized approach works by maintaining a running left sum:
 3. **Check:** Verify if (leftSum - rightSum) is even
 4. **Result:** Count of valid partitions where the condition holds
 
-This approach efficiently tracks the necessary sums with minimal space usage.
+Only the total, the left sum and the count are stored.
 
 </aside>
 
@@ -272,7 +272,7 @@ Similar partitioning problems appear in load balancing, database sharding, and p
 
 <aside class="note">
 
-**Final Thoughts:** This problem demonstrates how mathematical insights can lead to significant optimizations in algorithm design. The progression from brute force to optimized solution shows the importance of analyzing problem constraints and properties.
+The left part minus the right part equals the total minus twice the right part. Taking away an even number never changes whether a number is even.
 
 </aside>
 

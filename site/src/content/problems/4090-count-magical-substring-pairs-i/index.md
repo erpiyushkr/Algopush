@@ -10,7 +10,7 @@ contest: "Biweekly Contest 194, Question 3"
 leetcode: "https://leetcode.com/problems/count-magical-substring-pairs-i/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4090.png"
 quick: {"ask": "Choose two substrings that touch: the second starts right after the first ends. Return the number of magical pairs.", "answer": "For each cut, count substrings that end just before it and substrings that start just after it, grouped by number of distinct letters. Multiply equal groups and add the products.", "insight": "Trying all start, middle and end positions gives about 1.3 billion triples for n = 2000."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n² + 26n)", "space": "O(26n)"}, {"heading": "Brute Force: Try All Triples", "name": "Brute Force: Try All Triples", "time": "O(n⁴)", "space": "O(1)"}]

@@ -10,16 +10,16 @@ companies: ["Google", "Amazon", "Microsoft", "Meta"]
 leetcode: "https://leetcode.com/problems/maximum-product-of-three-elements-after-one-replacement/"
 published: "2025-11-01"
 updated: "2026-12-26"
-image: "/Leetcode/Images/3732.png"
-imageAlt: "Maximum Product of Three Elements After One Replacement visualization"
-quick: {"ask": "Given an integer array `nums`, you must replace exactly one element with any integer in the range \\[-10^5, 10^5\\]. After this replacement, find the maximum possible product of any three elements at distinct indices from the modified array.", "answer": "Find the required elements in a single pass without fully sorting the array.", "insight": "We can replace exactly one element with either the maximum (10^5) or minimum (-10^5) possible value"}
+image: "/img/problems/3732.png"
+quick: {"ask": "Given an integer array `nums`, you must replace exactly one element with any integer in the range \\[-10^5, 10^5\\]. After this replacement, find the maximum possible product of any three elements at distinct indices from the modified array.", "answer": "Find the two largest and the two smallest numbers in one pass. Multiply each useful pair by 10<sup>5</sup> or by −10<sup>5</sup>, whichever makes the product positive, and keep the best result.", "insight": "You choose the sign of the new number, so the product can always be made positive."}
 recommended: 2
+player: "table"
 approaches: [{"heading": "Approach 1: Sorting with Multiple Cases", "name": "Sorting with Multiple Cases", "time": "O(n log n)", "space": "O(1)"}, {"heading": "Approach 2: Optimized Single Pass", "name": "Optimized Single Pass", "time": "O(n)", "space": "O(1)"}, {"heading": "Approach 3: Comprehensive Case Analysis", "name": "Comprehensive Case Analysis", "time": "O(n log n)", "space": "O(1)"}]
 ---
 
 <aside class="tip">
 
-**Pro Tip:** We choose the sign of the replacement, so the answer is always 10^5 times the product of the two largest absolute values left in the array.
+**Tip:** We choose the sign of the replacement, so the answer is always 10^5 times the two largest absolute values left in the array.
 
 </aside>
 
@@ -75,7 +75,7 @@ Given an integer array `nums`, you must replace exactly one element with any int
 
 ## Key Insight
 
-The solution relies on these crucial observations:
+What to notice first:
 
 1. We can replace exactly one element with either the maximum (10^5) or minimum (-10^5) possible value
 2. The maximum product can come from either:
@@ -125,7 +125,7 @@ Dominant factor is sorting, with constant space for calculations.
 
 ## Approach 2: Optimized Single Pass
 
-Find the required elements in a single pass without fully sorting the array.
+Find the two largest and the two smallest numbers in one pass. Multiply each useful pair by 10<sup>5</sup> or by −10<sup>5</sup>, whichever makes the product positive, and keep the best result.
 
 ### Algorithm Steps
 
@@ -152,14 +152,14 @@ Linear time since we find required elements in one pass, constant space for trac
 
 ## Approach 3: Comprehensive Case Analysis
 
-A more comprehensive approach that considers all possible replacement strategies systematically.
+This version writes out every kind of replacement as its own case.
 
 ### Algorithm Steps
 
 1. Sort the array to easily access smallest and largest elements
 2. Consider four main strategies:
    - Replace with maximum value to create positive product
-   - Replace with minimum value to leverage negative multiplication
+   - Replace with −10^5 when the other two numbers have a negative product
    - Replace middle elements to optimize combinations
    - Consider original maximum product without replacement
 3. Calculate all possible triple products
@@ -175,7 +175,7 @@ A more comprehensive approach that considers all possible replacement strategies
 
 <aside class="note">
 
-**Completeness:** This approach systematically considers all possible replacement strategies, ensuring we don't miss any potential maximum product scenario.
+**Completeness:** Every replacement falls into one of these cases, so no product is missed.
 
 </aside>
 
@@ -262,7 +262,7 @@ By considering all these cases, we ensure we find the maximum possible product.
 
 <aside class="tip">
 
-**Why it works:** The solution systematically explores all possible ways to maximize the triple product by leveraging the replacement operation strategically.
+**Why it works:** The replacement is always ±10^5. Only the other two numbers are left to choose, and larger absolute values are always better.
 
 </aside>
 

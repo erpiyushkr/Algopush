@@ -10,16 +10,16 @@ companies: ["Google", "Amazon", "Microsoft"]
 leetcode: "https://leetcode.com/problems/maximum-xor-for-each-query/"
 published: "2025-04-29"
 updated: "2026-12-26"
-image: "/Leetcode/Images/1829.png"
-imageAlt: "Maximum XOR for Each Query"
-quick: {"ask": "You are given a sorted array and a number `maximumBit`. For each query, find the `k` below 2<sup>maximumBit</sup> that makes the XOR of all remaining numbers and `k` as large as possible, then remove the last number.", "answer": "The optimal solution uses cumulative XOR and bit manipulation to find the maximum XOR result efficiently. By recognizing that the optimal k is always (1 \\<\\< maximumBit) - 1 XOR cumulative\\_xor, we can avoid the nested loops of the brute force approach."}
+image: "/img/problems/1829.png"
+quick: {"ask": "You are given a sorted array and a number `maximumBit`. For each query, find the `k` below 2<sup>maximumBit</sup> that makes the XOR of all remaining numbers and `k` as large as possible, then remove the last number.", "answer": "Keep the XOR of all remaining numbers. The best k is that XOR with its lowest `maximumBit` bits flipped, which is (2<sup>maximumBit</sup> − 1) XOR the running value. Then remove the last number with one more XOR."}
 recommended: 2
+player: "table"
 approaches: [{"heading": "Approach 1: Brute Force (TLE)", "name": "Brute Force", "note": "TLE", "time": "O(n² + n × 2<sup>maximumBit</sup>)", "space": "O(n)"}, {"heading": "Approach 2: Cumulative XOR with Bit Manipulation (Optimal)", "name": "Cumulative XOR with Bit Manipulation", "note": "Optimal", "time": "O(n)", "space": "O(n)"}, {"heading": "Approach 3: Prefix XOR (Alternative Optimal Solution)", "name": "Prefix XOR", "note": "Alternative Optimal Solution", "time": "O(n)", "space": "O(n)"}]
 ---
 
 <aside class="tip">
 
-**Pro Tip:** This problem combines XOR bit manipulation with cumulative operations, making it an excellent problem to master for coding interviews. The optimal solution runs in O(n) time with O(1) space.
+**Tip:** Keep one running XOR. Removing the last number is just one more XOR with that number.
 
 </aside>
 
@@ -93,7 +93,7 @@ The brute force approach checks every possible value of k for each query and cal
 
 ## Approach 2: Cumulative XOR with Bit Manipulation (Optimal)
 
-The optimal solution uses cumulative XOR and bit manipulation to find the maximum XOR result efficiently. By recognizing that the optimal k is always (1 \<\< maximumBit) - 1 XOR cumulative\_xor, we can avoid the nested loops of the brute force approach.
+Keep the XOR of all remaining numbers. The best k is that XOR with its lowest `maximumBit` bits flipped, which is (2<sup>maximumBit</sup> − 1) XOR the running value. Then remove the last number with one more XOR.
 
 ### Key Insights
 
@@ -140,7 +140,7 @@ This alternative solution computes the prefix XOR array first, then calculates t
 
 <aside class="note">
 
-**Note:** This approach uses O(n) extra space for the prefix array, while the previous optimal solution uses only O(1) extra space beyond the result array.
+**Note:** This approach uses O(n) extra space for the prefix array, while the solution above uses only O(1) extra space beyond the result array.
 
 </aside>
 
@@ -237,14 +237,14 @@ Both have O(n) time complexity. The prefix XOR approach uses slightly more space
 </details>
 
 <details>
-<summary>7. How does this problem relate to real-world applications?</summary>
+<summary>7. Where is this used outside of practice problems?</summary>
 
-XOR operations are fundamental in cryptography, error detection, and data compression. This problem demonstrates how to maximize XOR results efficiently, which is useful in encryption algorithms and checksum calculations.
+XOR is used in checksums, simple encryption and RAID storage, because applying the same value twice gives back the original.
 
 </details>
 
 <details>
-<summary>8. What similar problems should I practice to master this pattern?</summary>
+<summary>8. What similar problems should I practice next?</summary>
 
 Recommended problems: 421 (Maximum XOR of Two Numbers in an Array), 1318 (Minimum Flips to Make a OR b Equal to c), 1442 (Count Triplets That Can Form Two Arrays of Equal XOR), and 1734 (Decode XORed Permutation).
 
@@ -252,7 +252,7 @@ Recommended problems: 421 (Maximum XOR of Two Numbers in an Array), 1318 (Minimu
 
 <aside class="note">
 
-**Final Thoughts:** This problem demonstrates the power of XOR bit manipulation and cumulative operations. The key insight is recognizing that the optimal k can be computed directly without exhaustive search. Mastering this pattern will help you solve many bit manipulation problems efficiently.
+There is no need to try every k. The best k is the running XOR with all of its bits flipped, inside the allowed number of bits.
 
 </aside>
 

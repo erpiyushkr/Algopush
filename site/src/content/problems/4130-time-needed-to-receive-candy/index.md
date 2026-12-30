@@ -10,7 +10,7 @@ contest: "Biweekly Contest 197, Question 1"
 leetcode: "https://leetcode.com/problems/time-needed-to-receive-candy/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4130.png"
 quick: {"ask": "A shop opens a bag of 12 candies at time 0 and again every 5 minutes. Return the time at which he gets his candy.", "answer": "Bob is child number `numChildren + 1`. He is served in round `min(ceil((c + 1) / 8), ceil((a + c + 1) / 12))`, and the first round starts at time 0.", "insight": "As long as Bob is waiting behind at least 8 children, the children use all of their candies."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(1)", "space": "O(1)"}, {"heading": "Simulation: Follow the Queues", "name": "Simulation: Follow the Queues", "time": "O(c)", "space": "O(1)"}]

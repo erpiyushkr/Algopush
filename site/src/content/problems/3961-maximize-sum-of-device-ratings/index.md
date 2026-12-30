@@ -10,7 +10,7 @@ contest: "Weekly Contest 506, Question 3"
 leetcode: "https://leetcode.com/problems/maximize-sum-of-device-ratings/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/3961.png"
 quick: {"ask": "The rating of a device is its smallest unit. Return the largest possible sum of all ratings.", "answer": "Let one device collect the smallest units of all others. Every other device is then rated by its second smallest unit, and the collector by the smallest unit of all. Choose the device with the smallest second value as collector.", "insight": "Giving away the smallest unit raises the rating of a device to its second smallest value."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(m × n)", "space": "O(1)"}, {"heading": "Brute Force: Explore All Moves", "name": "Brute Force: Explore All Moves", "time": "", "space": ""}]

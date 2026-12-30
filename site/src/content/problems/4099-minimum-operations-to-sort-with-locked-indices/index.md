@@ -10,7 +10,7 @@ contest: "Weekly Contest 526, Question 3"
 leetcode: "https://leetcode.com/problems/minimum-operations-to-sort-with-locked-indices/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4099.png"
 quick: {"ask": "You are given a permutation of the numbers 1 to `n`. Return the smallest number of operations that sorts the permutation, or -1 if it cannot be done.", "answer": "The answer is the number of inversions plus the number of locked positions inside blocks that need sorting. If there are more than `k` such locks, the answer is -1.", "insight": "Scan from the left and remember the largest value so far."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n log n)", "space": "O(n)"}, {"heading": "Brute Force: Search All States", "name": "Brute Force: Search All States", "time": "", "space": ""}]

@@ -10,7 +10,7 @@ contest: "Biweekly Contest 190, Question 2"
 leetcode: "https://leetcode.com/problems/maximum-valid-split-positions-i/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4035.png"
 quick: {"ask": "You may remove one element from the array. Then count the split positions where the left part and the right part have the same greatest common divisor.", "answer": "If both sides of a split have the same gcd, it must be the gcd `g` of the whole array. Find the first index where the prefix gcd is `g` and the last index where the suffix gcd is `g`. The distance is the score.", "insight": "The gcd of the whole array is the gcd of the two side gcds."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n² + n log M)", "space": "O(n)"}, {"heading": "Brute Force: Compute Both Gcds", "name": "Brute Force: Compute Both Gcds", "time": "O(n³)", "space": "O(n²)"}]

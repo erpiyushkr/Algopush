@@ -2,7 +2,7 @@
 number: 838
 name: "Push Dominoes"
 title: "LeetCode 838 | Push Dominoes | Algopush"
-description: "Master LeetCode 838 Push Dominoes with two efficient approaches: Force Propagation and BFS Simulation. Complete solutions in C++, Java, and Python."
+description: "LeetCode 838 Push Dominoes explained two ways: comparing the forces from both sides, and BFS simulation. Code in C++, Java and Python."
 level: "medium"
 topics: ["Two Pointers", "Simulation", "Graphs"]
 sourceTopics: ["Two Pointers", "Simulation", "BFS"]
@@ -10,16 +10,16 @@ companies: ["Google", "Amazon", "Microsoft"]
 leetcode: "https://leetcode.com/problems/push-dominoes/"
 published: "2025-05-02"
 updated: "2025-05-02"
-image: "/Leetcode/Images/838.png"
-imageAlt: "Push Dominoes"
-quick: {"ask": "There are n dominoes in a line, and we place each domino vertically upright. Return the final state after all forces propagate.", "answer": "Calculate net forces acting on each domino by traversing left-to-right (for 'R' forces) and right-to-left (for 'L' forces)."}
+image: "/img/problems/838.png"
+quick: {"ask": "There are n dominoes in a line, and we place each domino vertically upright. Return the final state after all forces propagate.", "answer": "Measure two forces for each domino: the push from the nearest R on its left and the push from the nearest L on its right. Each push loses strength with distance. The stronger one wins, and equal forces leave the domino standing."}
 recommended: 1
+player: "table"
 approaches: [{"heading": "Approach 1: Force Propagation (Optimal)", "name": "Force Propagation", "note": "Optimal", "time": "O(n)", "space": "O(n)"}, {"heading": "Approach 2: BFS Simulation", "name": "BFS Simulation", "time": "O(n)", "space": "O(n)"}]
 ---
 
 <aside class="tip">
 
-**Pro Tip:** This problem requires understanding force propagation in both directions. The optimal solution runs in O(n) time with O(n) space.
+**Tip:** Every domino feels at most two pushes, one from each side. Measure both, then compare them.
 
 </aside>
 
@@ -50,7 +50,7 @@ Output: "LL.RR.LLRRLL.."
 
 ## Approach 1: Force Propagation (Optimal)
 
-Calculate net forces acting on each domino by traversing left-to-right (for 'R' forces) and right-to-left (for 'L' forces).
+Measure two forces for each domino: the push from the nearest R on its left and the push from the nearest L on its right. Each push loses strength with distance. The stronger one wins, and equal forces leave the domino standing.
 
 ### Algorithm Steps
 
@@ -69,7 +69,7 @@ Calculate net forces acting on each domino by traversing left-to-right (for 'R' 
 
 <aside class="note">
 
-**Implementation Note:** The force propagation approach is elegant because it processes the dominoes in two passes (left-to-right and right-to-left), then combines the results. This avoids the need for complex simulation while maintaining optimal time complexity.
+The code makes two passes, left to right and then right to left, and adds the two forces. No step-by-step simulation is needed.
 
 </aside>
 
@@ -102,7 +102,7 @@ Simulate the domino effect using BFS to process forces level by level (second by
 
 | Approach | Time Complexity | Space Complexity | When to Use | Pros | Cons |
 | --- | --- | --- | --- | --- | --- |
-| Force Propagation | O(n) | O(n) | Optimal solution, clean implementation | Elegant two-pass solution, easy to understand | Less intuitive than simulation |
+| Force Propagation | O(n) | O(n) | Optimal solution, clean implementation | Two short passes, easy to follow | Less intuitive than simulation |
 | BFS Simulation | O(n) | O(n) | When simulation is preferred | More intuitive, models physical process | Slightly more complex implementation |
 
 <aside class="note">
@@ -113,7 +113,7 @@ Simulate the domino effect using BFS to process forces level by level (second by
 
 ## Edge Cases and Special Considerations
 
-When implementing solutions for this problem, it's crucial to consider various edge cases that might affect the correctness of your code:
+These inputs are worth testing by hand:
 
 ### 1. All Dominoes Standing
 
@@ -143,7 +143,7 @@ When implementing solutions for this problem, it's crucial to consider various e
 
 <pre><code><b>Input:</b> ".L.R...LR..L.."
 <b>Output:</b> "LL.RR.LLRRLL.."
-<b>Explanation:</b> Demonstrates multiple force interactions.</code></pre>
+<b>Explanation:</b> Several pushes meet in the same row.</code></pre>
 
 <aside class="warning">
 
@@ -155,7 +155,7 @@ When implementing solutions for this problem, it's crucial to consider various e
 
 <aside class="note">
 
-The steps below demonstrates how forces propagate through the dominoes:
+Follow the forces through the dominoes:
 
 1. **Initial state:** .L.R...LR..L..
 2. **After 1 second:** LL.RR.LLRRLL..
@@ -239,7 +239,7 @@ Forces can be calculated independently then combined, avoiding simulation. By se
 
 <aside class="note">
 
-**Final Thoughts:** This problem beautifully demonstrates how physical systems can be modeled algorithmically. The force propagation approach is particularly elegant, showing how careful analysis can lead to optimal solutions that avoid unnecessary simulation.
+If you only remember one thing: turn "which push arrives first" into "which push is stronger", and the problem becomes two simple passes.
 
 </aside>
 

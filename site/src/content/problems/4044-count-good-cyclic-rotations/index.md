@@ -10,7 +10,7 @@ contest: "Weekly Contest 518, Question 2"
 leetcode: "https://leetcode.com/problems/count-good-cyclic-rotations/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4044.png"
 quick: {"ask": "Rotate an array of even length by moving a prefix to the end. Return the number of good rotations among the `n` possible ones.", "answer": "The first half of a rotation is a circular window of length `n / 2`. Slide it over all starts and count windows whose doubled sum is larger than the total.", "insight": "Rotating the array only changes where the first half begins."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n)", "space": "O(1)"}, {"heading": "Brute Force: Build Each Rotation", "name": "Brute Force: Build Each Rotation", "time": "O(n²)", "space": "O(n)"}]

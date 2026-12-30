@@ -11,16 +11,16 @@ acceptance: "86.7%"
 leetcode: "https://leetcode.com/problems/mirror-distance-of-an-integer/"
 published: "2025-12-25"
 updated: "2026-12-26"
-image: "/Leetcode/Images/3783.png"
-imageAlt: "Mirror Distance visualization"
-quick: {"ask": "You are given an integer `n`. Return an integer denoting the mirror distance of `n`.", "answer": "Reverse the integer mathematically using modulo and division operations. This approach is efficient and avoids string conversion overhead.", "insight": "We need to reverse the digits of the integer `n`"}
+image: "/img/problems/3783.png"
+quick: {"ask": "You are given an integer `n`. Return an integer denoting the mirror distance of `n`.", "answer": "Take the last digit with % 10 and add it to 10 times the reversed number. Repeat until nothing is left. The answer is the absolute difference to `n`."}
 recommended: 1
+player: "table"
 approaches: [{"heading": "Approach 1: Mathematical Reversal (Optimal)", "name": "Mathematical Reversal", "note": "Optimal", "time": "O(d)", "space": "O(1)"}, {"heading": "Approach 2: String Reversal", "name": "String Reversal", "time": "O(d)", "space": "O(d)"}, {"heading": "Approach 3: Recursive Reversal", "name": "Recursive Reversal", "time": "O(d)", "space": "O(d)"}, {"heading": "Approach 4: Two-Pointer String Reversal", "name": "Two-Pointer String Reversal", "time": "O(d)", "space": "O(d)"}]
 ---
 
 <aside class="tip">
 
-**Pro Tip:** This is a straightforward problem that tests basic number manipulation skills. The key is to reverse the digits of the integer correctly, handling potential edge cases like numbers ending with zeros. The mathematical approach using modulo and division is optimal with O(d) time where d is the number of digits.
+**Tip:** Zeros at the end disappear when you reverse: 10 becomes 01, which is 1.
 
 </aside>
 
@@ -94,7 +94,7 @@ Thus, the answer is abs(7 - 7) = 0.
 
 ## Key Insight
 
-The solution requires understanding these crucial observations:
+What to notice first:
 
 1. We need to reverse the digits of the integer `n`
 2. The reversal should ignore leading zeros in the result (e.g., reverse(10) = 1, not 01)
@@ -112,7 +112,7 @@ Alternative approach: Convert to string, reverse the string, convert back to int
 
 ## Approach 1: Mathematical Reversal (Optimal)
 
-Reverse the integer mathematically using modulo and division operations. This approach is efficient and avoids string conversion overhead.
+Take the last digit with % 10 and add it to 10 times the reversed number. Repeat until nothing is left. The answer is the absolute difference to `n`.
 
 ### Algorithm Steps
 
@@ -162,7 +162,7 @@ Convert the integer to string, reverse the string, convert back to integer, and 
 
 ### How It Works
 
-This approach leverages built-in string reversal functions. For n = 123:
+This version uses the built-in string reversal. For n = 123:
 
 - String: "123"
 - Reversed: "321"
@@ -187,7 +187,7 @@ Where d is the number of digits. We need O(d) space for the string representatio
 
 ## Approach 3: Recursive Reversal
 
-Reverse the integer recursively by processing one digit at a time. This demonstrates recursive thinking for number manipulation problems.
+Reverse the integer with recursion, one digit per call.
 
 ### Algorithm Steps
 
@@ -217,7 +217,7 @@ Where d is the number of digits. The recursion depth is d, so O(d) space for the
 
 <aside class="note">
 
-**Recursive Insight:** This approach demonstrates recursive thinking but is less efficient in space due to recursion depth. It's useful for understanding recursion but not optimal for production code.
+The recursion needs one stack frame per digit, so it uses more memory than the loop.
 
 </aside>
 
@@ -244,7 +244,7 @@ This is similar to Approach 2 but manually implements string reversal using two 
 | --- | --- |
 | O(d) | O(d) |
 
-Same as string reversal approach but demonstrates manual string manipulation.
+The same idea, but the string is reversed by hand.
 
 <!-- code: 4-two-pointer-string-reversal -->
 
@@ -351,7 +351,7 @@ Step 1: digit = 7, reversed = 7
 
 <aside class="tip">
 
-**Recommendation:** For interviews and practical use, the Mathematical Reversal approach (Approach 1) is optimal in both time and space complexity. It's efficient and demonstrates strong number manipulation skills. The String approach is acceptable for most cases and can be easier to explain.
+**Recommendation:** Use the arithmetic version (Approach 1). It needs no extra memory. The string version is fine too and quicker to explain.
 
 </aside>
 
@@ -498,8 +498,6 @@ Yes, we could push digits onto a stack and pop them to reverse, but that's essen
 </details>
 
 <aside class="note">
-
-**About Algopush:** Algopush provides comprehensive algorithm solutions and explanations for coding interview preparation. Visit [algopush.com](/) for more problem solutions and coding resources.
 
 </aside>
 

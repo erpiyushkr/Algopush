@@ -10,16 +10,16 @@ companies: ["Amazon", "Google", "Microsoft"]
 leetcode: "https://leetcode.com/problems/split-array-by-prime-indices/"
 published: "2025-07-20"
 updated: "2025-07-20"
-image: "/Leetcode/Images/3618.png"
-imageAlt: "Split Array by Prime Indices visualization"
-quick: {"ask": "Put the numbers at prime indices into array A and all others into array B. Return the absolute difference between the two sums.", "answer": "Precompute prime indices using the Sieve algorithm for O(1) prime checks during iteration."}
+image: "/img/problems/3618.png"
+quick: {"ask": "Put the numbers at prime indices into array A and all others into array B. Return the absolute difference between the two sums.", "answer": "Use a sieve to mark all prime indexes. Add the numbers at those indexes to one sum and all others to a second sum, then take the absolute difference."}
 recommended: 2
+player: "table"
 approaches: [{"heading": "Approach 1: Brute-force Prime Checking", "name": "Brute-force Prime Checking", "time": "O(n√n)", "space": "O(1)"}, {"heading": "Approach 2: Optimized with Sieve of Eratosthenes", "name": "Optimized with Sieve of Eratosthenes", "time": "O(n log log n)", "space": "O(n)"}, {"heading": "Approach 3: Single Pass with Precomputed Primes", "name": "Single Pass with Precomputed Primes", "time": "O(n) per call", "space": "O(max\\_n)"}]
 ---
 
 <aside class="tip">
 
-**Pro Tip:** For large inputs, always use the Sieve of Eratosthenes for prime identification - it reduces the time complexity from O(n√n) to O(n log log n).
+**Tip:** Run the sieve once for all indexes. Testing each index on its own costs O(n√n) in total.
 
 </aside>
 
@@ -105,7 +105,7 @@ Check each index for primality using trial division, then calculate the sums.
 
 ## Approach 2: Optimized with Sieve of Eratosthenes
 
-Precompute prime indices using the Sieve algorithm for O(1) prime checks during iteration.
+Use a sieve to mark all prime indexes. Add the numbers at those indexes to one sum and all others to a second sum, then take the absolute difference.
 
 ### Algorithm Steps
 
@@ -280,7 +280,7 @@ The problem asks for the absolute difference \|sumA - sumB\| to ensure a non-neg
 
 <aside class="note">
 
-**Final Insight:** This problem demonstrates the importance of choosing the right prime identification algorithm based on input size. Understanding the Sieve of Eratosthenes is crucial for efficient solutions in number theory problems.
+Read carefully: the index must be prime, not the number stored there.
 
 </aside>
 

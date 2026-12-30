@@ -10,7 +10,7 @@ contest: "Weekly Contest 532, Question 2"
 leetcode: "https://leetcode.com/problems/count-pairs-with-equal-digit-sum-and-index-gap/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4140.png"
 quick: {"ask": "Count the pairs of positions `i < j` that are at least `d` apart and whose numbers have the same digit sum.", "answer": "Go through the array as the right end `j`. Add the digit sum of index `j - d` to a counter just before you use it. The counter then holds exactly the left ends that are far enough away.", "insight": "Without the distance rule, you would count how many earlier numbers have the same digit sum."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n × 10)", "space": "O(n)"}, {"heading": "Brute Force: Check Every Pair", "name": "Brute Force: Check Every Pair", "time": "O(n²)", "space": "O(1)"}]

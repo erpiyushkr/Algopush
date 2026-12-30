@@ -10,7 +10,7 @@ contest: "Weekly Contest 528, Question 1"
 leetcode: "https://leetcode.com/problems/count-consistent-subarrays-i/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4111.png"
 quick: {"ask": "Call a subarray consistent when the bitwise AND of all its values equals its smallest value. Count the consistent subarrays of `nums`.", "answer": "Fix the left end and move the right end. Both the bitwise AND and the minimum can be updated in constant time, so no subarray has to be scanned again.", "insight": "The bitwise AND of a group can never be larger than its minimum, because AND only removes bits."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n²)", "space": "O(1)"}, {"heading": "Alternative: Check the Bits of the Minimum", "name": "Check the Bits of the Minimum", "note": "Alternative", "time": "O(n³)", "space": "O(n)"}]

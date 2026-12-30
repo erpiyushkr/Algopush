@@ -11,16 +11,16 @@ acceptance: "54.5%"
 leetcode: "https://leetcode.com/problems/minimum-deletion-cost-to-make-all-characters-equal/"
 published: "2025-12-25"
 updated: "2026-12-26"
-image: "/Leetcode/Images/3784.png"
-imageAlt: "Minimum Deletion Cost visualization"
-quick: {"ask": "You are given a string `s` of length `n` and an integer array `cost` of the same length, where `cost[i]` is the cost to delete the i<sup>th</sup> character of `s`. Return an integer denoting the minimum total deletion cost required.", "answer": "Calculate the total cost of deleting all characters, then for each character (a-z), calculate the total cost of keeping that character. The minimum deletion cost is total cost minus the maximum keep cost.", "insight": "The resulting string must consist of **only one character type** (all 'a's, all 'b's, etc.)"}
+image: "/img/problems/3784.png"
+quick: {"ask": "You are given a string `s` of length `n` and an integer array `cost` of the same length, where `cost[i]` is the cost to delete the i<sup>th</sup> character of `s`. Return an integer denoting the minimum total deletion cost required.", "answer": "Add up the deletion costs for each letter. Keep the letter with the highest total and delete everything else.", "insight": "The final string may contain only one distinct letter."}
 recommended: 1
+player: "table"
 approaches: [{"heading": "Approach 1: Frequency Array (Optimal)", "name": "Frequency Array", "note": "Optimal", "time": "O(n)", "space": "O(1)"}, {"heading": "Approach 2: Try Every Letter", "name": "Try Every Letter", "time": "O(26 × n)", "space": "O(1)"}, {"heading": "Approach 3: Dynamic Programming (Alternative)", "name": "Dynamic Programming", "note": "Alternative", "time": "O(n × 26)", "space": "O(26)"}]
 ---
 
 <aside class="tip">
 
-**Pro Tip:** This problem can be solved optimally with O(n) time and O(1) space using a frequency array approach. The key insight is that to minimize deletion cost, we should keep the character with the highest total deletion cost and delete all others. Keeping the most expensive character of each consecutive group does not work, because the final string may contain only one distinct letter.
+**Tip:** Turn the question around: which letter is the most expensive to delete? Keep that one everywhere. Keeping the most expensive character of each group does not work, because only one distinct letter may remain.
 
 </aside>
 
@@ -86,7 +86,7 @@ All characters in s are equal, so the deletion cost is 0.
 
 ## Key Insight
 
-The solution requires understanding these crucial observations:
+What to notice first:
 
 1. The resulting string must consist of **only one character type** (all 'a's, all 'b's, etc.)
 2. We can delete any characters, but must keep at least one character (non-empty result)
@@ -104,7 +104,7 @@ Alternative approach: try each of the 26 letters as the one to keep, and add up 
 
 ## Approach 1: Frequency Array (Optimal)
 
-Calculate the total cost of deleting all characters, then for each character (a-z), calculate the total cost of keeping that character. The minimum deletion cost is total cost minus the maximum keep cost.
+Add up the deletion costs for each letter. Keep the letter with the highest total and delete everything else.
 
 ### Algorithm Steps
 
@@ -125,7 +125,7 @@ For each character from 'a' to 'z', `freq[ch]` represents the cost of keeping al
 | --- | --- |
 | O(n) | O(1) |
 
-Where n is the length of the string. Single pass through the string with constant extra space for the frequency array.
+Where n is the length of the string. It uses more memory than Approach 1.
 
 <!-- code: 1-frequency-array-approach -->
 
@@ -437,8 +437,6 @@ Yes, use a hash map to store total cost for each character. For lowercase letter
 </details>
 
 <aside class="note">
-
-**About Algopush:** Algopush provides comprehensive algorithm solutions and explanations for coding interview preparation. Visit [algopush.com](/) for more problem solutions and coding resources.
 
 </aside>
 

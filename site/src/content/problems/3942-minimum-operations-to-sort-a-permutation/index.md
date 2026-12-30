@@ -10,7 +10,7 @@ contest: "Weekly Contest 503, Question 3"
 leetcode: "https://leetcode.com/problems/minimum-operations-to-sort-a-permutation/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/3942.png"
 quick: {"ask": "An array contains each number from 0 to `n - 1` once. Return the smallest number of operations that sorts it in increasing order, or -1 if this is impossible.", "answer": "Rotations and reversals never change who is next to whom on the circle. So the array must run 0, 1, 2, ... around the circle, either forwards or backwards. With `p` as the index of 0, only a few plans have to be compared.", "insight": "Imagine the array as a circle."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n)", "space": "O(1)"}, {"heading": "Brute Force: Breadth-First Search", "name": "Brute Force: Breadth-First Search", "time": "O(n²)", "space": "O(n²)"}]

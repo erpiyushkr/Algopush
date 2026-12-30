@@ -10,16 +10,16 @@ companies: ["Google", "Amazon", "Microsoft"]
 leetcode: "https://leetcode.com/problems/maximum-erasure-value/"
 published: "2025-07-22"
 updated: "2025-07-22"
-image: "/Leetcode/Images/1695.png"
-imageAlt: "Maximum erasure value visualization"
-quick: {"ask": "You are given an array of positive integers `nums`. You need to find the maximum sum of any contiguous subarray containing only unique elements.", "answer": "Use an array to track character frequency for O(1) lookups, optimized for given constraints.", "insight": "The problem requires finding a contiguous subarray with all unique elements that has the maximum possible sum."}
+image: "/img/problems/1695.png"
+quick: {"ask": "You are given an array of positive integers `nums`. You need to find the maximum sum of any contiguous subarray containing only unique elements.", "answer": "Slide a window over the array and keep its sum. When a number is already inside, remove numbers from the left until it is gone. An array of flags shows at once whether a number is in the window."}
 recommended: 3
+player: "table"
 approaches: [{"heading": "Approach 1: Sliding Window with Set", "name": "Sliding Window with Set", "time": "O(n)", "space": "O(n)"}, {"heading": "Approach 2: Prefix Sum with HashMap", "name": "Prefix Sum with HashMap", "time": "O(n)", "space": "O(n)"}, {"heading": "Approach 3: Optimized Sliding Window with Frequency Array", "name": "Optimized Sliding Window with Frequency Array", "time": "O(n)", "space": "O(max\\_value)"}]
 ---
 
 <aside class="tip">
 
-**Pro Tip:** For subarray problems with unique elements, the sliding window technique is often the most efficient solution. Maintain a window with unique elements and adjust it dynamically when duplicates appear.
+**Tip:** "All elements unique" in a subarray problem almost always means a sliding window. Shrink it from the left when a duplicate arrives.
 
 </aside>
 
@@ -63,7 +63,7 @@ You are given an array of positive integers `nums`. You need to find the maximum
 
 ## Key Insight
 
-The problem requires finding a contiguous subarray with all unique elements that has the maximum possible sum. The optimal solutions leverage:
+We want the contiguous part with no repeated value and the largest sum. The solutions use:
 
 1. **Sliding Window Technique**: Maintain a window of unique elements by expanding with new elements and contracting when duplicates appear
 2. **Efficient Tracking**: Use a set or map to track elements in the current window
@@ -108,7 +108,7 @@ Each element is processed at most twice (once by each pointer). The set uses O(n
 
 <aside class="note">
 
-**Implementation Note:** This approach efficiently maintains a window of unique elements. The Python version uses a different loop structure to avoid redundant checks.
+**Note:** The Python version uses a different loop from the other two. The idea is the same.
 
 </aside>
 
@@ -140,13 +140,13 @@ Requires one pass through the array and O(n) space for prefix sums and map.
 
 <aside class="note">
 
-**Implementation Note:** This approach efficiently calculates subarray sums using prefix sums and handles duplicates by updating the start index based on last seen positions.
+**Note:** With prefix sums, the sum of any window is one subtraction. When a number repeats, the window starts just after its last position.
 
 </aside>
 
 ## Approach 3: Optimized Sliding Window with Frequency Array
 
-Use an array to track character frequency for O(1) lookups, optimized for given constraints.
+Slide a window over the array and keep its sum. When a number is already inside, remove numbers from the left until it is gone. An array of flags shows at once whether a number is in the window.
 
 ### Algorithm Steps
 
@@ -302,7 +302,7 @@ Instead of tracking sum, track window length: maxLen = max(maxLen, right-left+1)
 
 <aside class="note">
 
-**Final Insight:** This problem demonstrates how different implementations of the sliding window technique can optimize for various constraints. The frequency array approach is particularly efficient for bounded value ranges common in programming problems.
+The frequency array is faster than a set here because the values never go above 10<sup>4</sup>. With larger values, use the set.
 
 </aside>
 

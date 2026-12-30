@@ -10,7 +10,7 @@ contest: "Biweekly Contest 197, Question 2"
 leetcode: "https://leetcode.com/problems/decrypt-the-message/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4131.png"
 quick: {"ask": "A message contains tokens separated by single spaces. Return the decoded words separated by single spaces, without the keys.", "answer": "Read a word, then the key after `#`. Reduce the key modulo 26 and move each letter back by that amount, adding 26 before the last modulo so the result is never negative.", "insight": "Moving 26 places returns every letter to itself, so only `key % 26` matters."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n)", "space": "O(n)"}, {"heading": "Alternative: Build a Rotated Alphabet", "name": "Build a Rotated Alphabet", "note": "Alternative", "time": "O(n)", "space": "O(n)"}]

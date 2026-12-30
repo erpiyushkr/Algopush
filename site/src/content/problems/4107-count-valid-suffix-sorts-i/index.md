@@ -10,7 +10,7 @@ contest: "Weekly Contest 527, Question 2"
 leetcode: "https://leetcode.com/problems/count-valid-suffix-sorts-i/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4107.png"
 quick: {"ask": "For a start index `i`, imagine sorting everything in `nums` from `i` to the end from largest to smallest, leaving the earlier part alone. Count how many start indices turn `nums` into `target`.", "answer": "A start index `i` works when the first `i` values already match `target` and the rest of `target` is in non-increasing order. Both conditions describe a range, so the answer is the size of their overlap.", "insight": "Sorting the suffix from `i` never touches positions before `i`."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n)", "space": "O(n)"}, {"heading": "Brute Force: Sort Every Suffix", "name": "Brute Force: Sort Every Suffix", "time": "O(n² log n)", "space": "O(n)"}]

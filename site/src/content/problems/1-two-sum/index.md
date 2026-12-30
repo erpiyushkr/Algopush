@@ -9,10 +9,10 @@ sourceTopics: ["Array", "Hash Table"]
 companies: ["Google", "Amazon", "Microsoft", "Apple", "Meta"]
 leetcode: "https://leetcode.com/problems/two-sum/"
 published: "2025-06-21"
-image: "/Leetcode/Images/1.png"
-imageAlt: "Two Sum Visualization"
-quick: {"ask": "Given an array of integers `nums` and an integer `target`, return indices of the two numbers such that they add up to `target`.", "answer": "The most efficient solution that completes the task in a single pass through the array."}
+image: "/img/problems/1.png"
+quick: {"ask": "Given an array of integers `nums` and an integer `target`, return indices of the two numbers such that they add up to `target`.", "answer": "Read the array once. For each number, look in a hash table for the number that completes the target. If it is there, return both indexes. If not, store the current number and go on."}
 recommended: 3
+player: "table"
 approaches: [{"heading": "Approach 1: Brute Force", "name": "Brute Force", "time": "O(n²)", "space": "O(1)"}, {"heading": "Approach 2: Two-pass Hash Table", "name": "Two-pass Hash Table", "time": "O(n)", "space": "O(n)"}, {"heading": "Approach 3: One-pass Hash Table (Optimal)", "name": "One-pass Hash Table", "note": "Optimal", "time": "O(n)", "space": "O(n)"}]
 infolinks: true
 updated: "2025-06-20"
@@ -95,7 +95,7 @@ This approach reduces the time complexity by using a hash table to store element
 
 ## Approach 3: One-pass Hash Table (Optimal)
 
-The most efficient solution that completes the task in a single pass through the array.
+Read the array once. For each number, look in a hash table for the number that completes the target. If it is there, return both indexes. If not, store the current number and go on.
 
 ### Algorithm Steps
 
@@ -255,7 +255,7 @@ If memory is critical, the brute force approach uses O(1) space but sacrifices t
 
 <aside class="note">
 
-**Final Recommendation:** The one-pass hash table solution is optimal for both time and space complexity in real-world scenarios.
+Use the one-pass hash table. It reads the array once and stops as soon as it finds the pair.
 
 </aside>
 

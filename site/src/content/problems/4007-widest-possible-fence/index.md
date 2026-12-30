@@ -10,7 +10,7 @@ contest: "Biweekly Contest 188, Question 2"
 leetcode: "https://leetcode.com/problems/widest-possible-fence/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4007.png"
 quick: {"ask": "Build a fence from planks of one height. Use a plank as it is, or join two planks into one. Return the largest number of planks of equal height.", "answer": "Count how often each height occurs. For two different heights `a` and `b`, `min(count[a], count[b])` pairs reach the height `a + b`. For equal heights it is `count[a] / 2`. Add the planks that already have the height.", "insight": "Fix the target height `h`."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(d²)", "space": "O(d²)"}, {"heading": "Alternative: Two Pointers per Height", "name": "Two Pointers per Height", "note": "Alternative", "time": "O(n³)", "space": "O(n²)"}]

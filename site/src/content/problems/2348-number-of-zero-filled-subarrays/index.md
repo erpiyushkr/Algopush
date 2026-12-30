@@ -10,16 +10,16 @@ companies: ["Google", "Amazon", "Microsoft"]
 leetcode: "https://leetcode.com/problems/number-of-zero-filled-subarrays/"
 published: "2025-08-19"
 updated: "2026-12-26"
-image: "/Leetcode/Images/2348.png"
-imageAlt: "Number of Zero-Filled Subarrays visualization"
-quick: {"ask": "Given an integer array `nums`, return the number of **subarrays** filled with `0`.", "answer": "Traverse the array while maintaining a count of consecutive zeros. For each zero encountered, increment the count and add it to the result.", "insight": "For a consecutive sequence of k zeros, the number of zero-filled subarrays is k\\*(k+1)/2"}
+image: "/img/problems/2348.png"
+quick: {"ask": "Given an integer array `nums`, return the number of **subarrays** filled with `0`.", "answer": "Count the zeros in a row. At each zero, add the current count to the answer. Any other number sets the count back to 0.", "insight": "At the k-th zero in a row, exactly k new subarrays end."}
 recommended: 1
+player: "table"
 approaches: [{"heading": "Approach 1: Consecutive Zero Counting (Optimal)", "name": "Consecutive Zero Counting", "note": "Optimal", "time": "O(n)", "space": "O(1)"}, {"heading": "Approach 2: Mathematical Formula", "name": "Mathematical Formula", "time": "O(n)", "space": "O(1)"}, {"heading": "Approach 3: Two Pointers", "name": "Two Pointers", "time": "O(n)", "space": "O(1)"}]
 ---
 
 <aside class="tip">
 
-**Pro Tip:** The key insight is that for a consecutive sequence of k zeros, the number of zero-filled subarrays ending at the current position is equal to the length of the current consecutive zeros.
+**Tip:** When you reach the k-th zero in a row, exactly k new zero-filled subarrays end there.
 
 </aside>
 
@@ -75,7 +75,7 @@ Given an integer array `nums`, return the number of **subarrays** filled with `0
 
 ## Key Insight
 
-The solution relies on these crucial observations:
+What to notice first:
 
 1. For a consecutive sequence of k zeros, the number of zero-filled subarrays is k\*(k+1)/2
 2. We can count subarrays ending at each position by maintaining a running count of consecutive zeros
@@ -90,7 +90,7 @@ The solution relies on these crucial observations:
 
 ## Approach 1: Consecutive Zero Counting (Optimal)
 
-Traverse the array while maintaining a count of consecutive zeros. For each zero encountered, increment the count and add it to the result.
+Count the zeros in a row. At each zero, add the current count to the answer. Any other number sets the count back to 0.
 
 ### Algorithm Steps
 
@@ -249,7 +249,7 @@ For example, consider the array \[0, 0, 0\]:
 - At index 1: count=2, result=1+2=3 (subarrays: \[0\], \[0,0\] ending at index 1)
 - At index 2: count=3, result=3+3=6 (subarrays: \[0\], \[0,0\], \[0,0,0\] ending at index 2)
 
-This approach efficiently accumulates the result in a single pass with constant space, making it optimal for the problem constraints.
+One pass is enough, and the only extra memory is two numbers.
 
 <aside class="tip">
 

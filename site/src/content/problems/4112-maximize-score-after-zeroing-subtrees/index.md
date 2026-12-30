@@ -10,7 +10,7 @@ contest: "Weekly Contest 528, Question 2"
 leetcode: "https://leetcode.com/problems/maximize-score-after-zeroing-subtrees/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4112.png"
 quick: {"ask": "You have a rooted tree where every node carries a score. If `op[i]` is 1 the node must do this for exactly one child.", "answer": "Work from the leaves up. At each node, add the best results of all children, then drop the smallest one. If `op` is 0, drop it only when it is negative.", "insight": "Let `best[i]` be the largest total inside the subtree of `i`, assuming nobody above clears it."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n)", "space": "O(n)"}, {"heading": "Brute Force: Try Every Choice", "name": "Brute Force: Try Every Choice", "time": "", "space": ""}]

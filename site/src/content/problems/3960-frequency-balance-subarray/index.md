@@ -10,7 +10,7 @@ contest: "Weekly Contest 506, Question 2"
 leetcode: "https://leetcode.com/problems/frequency-balance-subarray/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/3960.png"
 quick: {"ask": "A subarray is balanced if it has only one distinct value. Return the length of the longest balanced subarray.", "answer": "For a fixed left end, keep the count of each value and the number of values with each count. If the largest count is `M`, the subarray is balanced when every value has the count `M` or `M / 2` and both occur, or when there is only one value.", "insight": "There are about 500,000 subarrays, so each test must be very fast."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n²)", "space": "O(n)"}, {"heading": "Brute Force: Check the Definition", "name": "Brute Force: Check the Definition", "time": "O(n³)", "space": "O(n)"}]

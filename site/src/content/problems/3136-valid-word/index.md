@@ -9,10 +9,10 @@ sourceTopics: ["String Validation", "Character Classification"]
 companies: ["Google", "Amazon", "Microsoft"]
 leetcode: "https://leetcode.com/problems/valid-word/"
 published: "2025-06-16"
-image: "/Leetcode/Images/3136.png"
-imageAlt: "Valid Word Visualization"
-quick: {"ask": "Given a string `word`, return `true` if word is valid, otherwise return `false`.", "answer": "This approach checks all conditions in a single pass through the string.", "insight": "**Length check**: The word must have at least 3 characters"}
+image: "/img/problems/3136.png"
+quick: {"ask": "Given a string `word`, return `true` if word is valid, otherwise return `false`.", "answer": "Check the length first. Then read each character: stop if it is not a letter or a digit, and remember whether you have seen a vowel and a consonant."}
 recommended: 1
+player: "table"
 approaches: [{"heading": "Approach 1: Iterative Check (Optimal)", "name": "Iterative Check", "note": "Optimal", "time": "O(n)", "space": "O(1)"}, {"heading": "Approach 2: Set-Based Validation", "name": "Set-Based Validation", "time": "O(n)", "space": "O(1)"}, {"heading": "Approach 3: Regular Expressions (Python)", "name": "Regular Expressions", "note": "Python", "time": "O(n)", "space": "O(1)"}]
 updated: "2025-07-15"
 ---
@@ -87,7 +87,7 @@ To solve this problem, we need to verify four conditions:
 
 ## Approach 1: Iterative Check (Optimal)
 
-This approach checks all conditions in a single pass through the string.
+Check the length first. Then read each character: stop if it is not a letter or a digit, and remember whether you have seen a vowel and a consonant.
 
 ### Algorithm Steps
 

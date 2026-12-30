@@ -3,5 +3,6 @@ export interface TableCell { v: string; show: number; mark: number; focus: numbe
 export interface TableData { label: string; rows: { label: string; cells: TableCell[] }[]; steps: string[] }
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 export function draw(p: TableData, step: number): string {
-  return `<div class="tb" role="img" aria-label="${esc(p.label).replace(/"/g, '&quot;')}">${p.rows.map((r) => `<div class="tr"><span class="tl">${esc(r.label)}</span><div class="tc">${r.cells.map((c) => `<span class="cell ${c.v.length > 6 ? 'long' : ''} ${step < c.show ? 'wait' : ''} ${step >= c.mark ? c.tone ?? 'mark' : ''} ${c.focus.includes(step) ? 'cur' : ''}"><b>${esc(c.v)}</b></span>`).join('')}</div></div>`).join('')}</div>`;
+  const w = Math.max(...p.rows.flatMap((r) => r.cells.map((c) => c.v.length)));
+  return `<div class="tb"${w > 2 && w < 7 ? ` style="--w:${w}"` : ''} role="img" aria-label="${esc(p.label).replace(/"/g, '&quot;')}">${p.rows.map((r) => `<div class="tr"><span class="tl">${esc(r.label)}</span><div class="tc">${r.cells.map((c) => `<span class="cell ${c.v.length > 6 ? 'long' : ''} ${step < c.show ? 'wait' : ''} ${step >= c.mark ? c.tone ?? 'mark' : ''} ${c.focus.includes(step) ? 'cur' : ''}"><b>${esc(c.v)}</b></span>`).join('')}</div></div>`).join('')}</div>`;
 }

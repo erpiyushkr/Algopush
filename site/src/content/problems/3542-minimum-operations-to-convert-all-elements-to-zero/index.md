@@ -10,10 +10,10 @@ companies: ["Google", "Meta", "Amazon"]
 leetcode: "https://leetcode.com/problems/minimum-operations-to-convert-all-elements-to-zero/"
 published: "2025-05-11"
 updated: "2026-12-27"
-image: "/Leetcode/Images/3542.png"
-imageAlt: "Array operations visualization"
-quick: {"ask": "Given an array of non-negative integers, determine the minimum number of operations needed to make all elements zero.", "answer": "Keep a stack of values that are still \"open\", in strictly increasing order. Each time we push a non-zero value, it needs one new operation."}
+image: "/img/problems/3542.png"
+quick: {"ask": "Given an array of non-negative integers, determine the minimum number of operations needed to make all elements zero.", "answer": "Keep a stack of growing values. Remove values larger than the current number. If the current number is not zero and not already on top, push it and count one operation.", "insight": "Two equal values can share one operation if nothing smaller lies between them."}
 recommended: 1
+player: "table"
 approaches: [{"heading": "Approach 1: Monotonic Stack (Optimal)", "name": "Monotonic Stack", "note": "Optimal", "time": "O(n)", "space": "O(n)"}]
 ---
 
@@ -51,7 +51,7 @@ Explanation: Requires three targeted operations
 
 ## Approach 1: Monotonic Stack (Optimal)
 
-Keep a stack of values that are still "open", in strictly increasing order. Each time we push a non-zero value, it needs one new operation.
+Keep a stack of growing values. Remove values larger than the current number. If the current number is not zero and not already on top, push it and count one operation.
 
 ### Algorithm Steps
 
@@ -204,7 +204,7 @@ Zeros need no operation, but they still separate the values on either side. Popp
 </details>
 
 <details>
-<summary>10. Real-world applications?</summary>
+<summary>10. Where is this used outside of practice problems?</summary>
 
 Resource deallocation, memory management, and optimization problems in distributed systems.
 

@@ -10,10 +10,10 @@ companies: ["Amazon", "Microsoft", "Bloomberg"]
 leetcode: "https://leetcode.com/problems/smallest-index-with-digit-sum-equal-to-index/"
 published: "2025-05-19"
 updated: "2026-12-27"
-image: "/Leetcode/Images/3550.png"
-imageAlt: "Smallest Index With Digit Sum Equal to Index"
-quick: {"ask": "Given an integer array nums, return the smallest index i where the sum of digits of nums\\[i\\] equals i.", "answer": "Iterate through each element, calculate digit sum using modulo operations."}
+image: "/img/problems/3550.png"
+quick: {"ask": "Given an integer array nums, return the smallest index i where the sum of digits of nums\\[i\\] equals i.", "answer": "Go through the array from the left. Return the first index that equals the digit sum of its number, or -1 if there is none."}
 recommended: 1
+player: "table"
 approaches: [{"heading": "Approach 1: Brute Force (Modulo Division)", "name": "Brute Force", "note": "Modulo Division", "time": "O(n\\*d)", "space": "O(1)"}, {"heading": "Approach 2: String Conversion Method", "name": "String Conversion Method", "time": "O(n\\*d)", "space": "O(d)"}, {"heading": "Approach 3: Precomputed Digit Sums", "name": "Precomputed Digit Sums", "time": "O(n + C)", "space": "O(C)"}]
 ---
 
@@ -45,7 +45,7 @@ Explanation: nums[1] = 10 → sum 1 (1+0)
 
 ## Approach 1: Brute Force (Modulo Division)
 
-Iterate through each element, calculate digit sum using modulo operations.
+Go through the array from the left. Return the first index that equals the digit sum of its number, or -1 if there is none.
 
 ### Algorithm Steps
 
@@ -223,7 +223,7 @@ Test cases with i=0 matches, large numbers, and all invalid elements.
 
 <aside class="note">
 
-**Final Analysis:** The modulo-based brute force method provides the optimal balance of efficiency and readability for this problem, suitable for both small and maximum-sized inputs.
+Brute force is the right choice here. The array has at most 100 numbers, and each has at most four digits.
 
 </aside>
 

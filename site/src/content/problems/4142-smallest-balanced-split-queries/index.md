@@ -10,7 +10,7 @@ contest: "Weekly Contest 532, Question 4"
 leetcode: "https://leetcode.com/problems/smallest-balanced-split-queries/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4142.png"
 quick: {"ask": "A query such as `\"bd\"` keeps only the letters from `b` to `d`. For each query, return the smallest `i` where the two numbers are equal, or -1 if there is none.", "answer": "Only the first and last position of each letter matter. For `m` letters in the query range, sort their `2m` positions. The answer is the `m`-th one, provided the next one is different.", "insight": "A letter counts on the left once the split reaches its first position."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n + q × 52 log 52)", "space": "O(1)"}, {"heading": "Brute Force: Test Every Split", "name": "Brute Force: Test Every Split", "time": "O(q × n²)", "space": "O(n)"}]

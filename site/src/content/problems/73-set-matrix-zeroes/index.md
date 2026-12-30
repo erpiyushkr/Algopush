@@ -10,8 +10,7 @@ companies: ["Amazon", "Microsoft", "Facebook"]
 leetcode: "https://leetcode.com/problems/set-matrix-zeroes/"
 published: "2025-05-22"
 updated: "2026-12-27"
-image: "/Leetcode/Images/73.png"
-imageAlt: "Set Matrix Zeroes Visualization"
+image: "/img/problems/73.png"
 quick: {"ask": "If a cell of the matrix is 0, set its whole row and its whole column to 0. Change the matrix itself, without returning a new one.", "answer": "Use the first row and the first column as markers. When you find a zero, write 0 at the top of its column and at the start of its row. Then clear every inner cell that has a marker, and clear the first column and first row last.", "insight": "A marked row or column must become zero anyway, so a marker never destroys a value you still need."}
 recommended: 3
 player: "grid"
@@ -189,9 +188,9 @@ if firstRow: clear the first row
 
 | Approach | Time | Space | Readability | Optimal |
 | --- | --- | --- | --- | --- |
-| Brute Force | O(mn(m + n)) | O(mn) | Simple | ❌ |
-| Linear Space | O(mn) | O(m + n) | Good | ❌ |
-| Constant Space | O(mn) | O(1) | Complex | ✅ |
+| Brute Force | O(mn(m + n)) | O(mn) | Simple | No |
+| Linear Space | O(mn) | O(m + n) | Good | No |
+| Constant Space | O(mn) | O(1) | Complex | Yes |
 
 <aside class="warning">
 

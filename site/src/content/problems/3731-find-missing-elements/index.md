@@ -10,16 +10,16 @@ companies: ["Google", "Amazon", "Microsoft"]
 leetcode: "https://leetcode.com/problems/find-missing-elements/"
 published: "2025-08-09"
 updated: "2025-08-09"
-image: "/Leetcode/Images/3731.png"
-imageAlt: "Find Missing Elements visualization"
-quick: {"ask": "Given an integer array `nums` of unique integers, find all missing integers in the range between the smallest and largest elements.", "answer": "Use a hash set to store all numbers for O(1) lookups, then iterate through the range to find missing numbers.", "insight": "The smallest and largest elements are always present in the array"}
+image: "/img/problems/3731.png"
+quick: {"ask": "Given an integer array `nums` of unique integers, find all missing integers in the range between the smallest and largest elements.", "answer": "Put all numbers in a hash set. Then go from the smallest to the largest number and collect the ones that are not in the set."}
 recommended: 1
+player: "table"
 approaches: [{"heading": "Approach 1: Hash Set (Optimal)", "name": "Hash Set", "note": "Optimal", "time": "O(n)", "space": "O(n)"}, {"heading": "Approach 2: Sorting and Linear Scan", "name": "Sorting and Linear Scan", "time": "O(n log n)", "space": "O(1)"}, {"heading": "Approach 3: Boolean Array", "name": "Boolean Array", "time": "O(n)", "space": "O(range)"}]
 ---
 
 <aside class="tip">
 
-**Pro Tip:** The key insight is that we only need to check numbers between the minimum and maximum values in the array, since the smallest and largest elements are guaranteed to be present.
+**Tip:** The smallest and the largest number are in the array, so only the numbers between them can be missing.
 
 </aside>
 
@@ -75,7 +75,7 @@ Given an integer array `nums` of unique integers, find all missing integers in t
 
 ## Key Insight
 
-The solution relies on these crucial observations:
+What to notice first:
 
 1. The smallest and largest elements are always present in the array
 2. We only need to check numbers between min and max (inclusive)
@@ -90,7 +90,7 @@ The solution relies on these crucial observations:
 
 ## Approach 1: Hash Set (Optimal)
 
-Use a hash set to store all numbers for O(1) lookups, then iterate through the range to find missing numbers.
+Put all numbers in a hash set. Then go from the smallest to the largest number and collect the ones that are not in the set.
 
 ### Algorithm Steps
 

@@ -10,7 +10,7 @@ contest: "Biweekly Contest 193, Question 3"
 leetcode: "https://leetcode.com/problems/longest-resilient-subarray-ii/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4076.png"
 quick: {"ask": "A subarray is resilient if you can delete any one of its elements and the sum of the rest is always divisible by `k`. Find the longest resilient subarray and return its length.", "answer": "In a resilient subarray all elements have the same remainder `r` modulo `k`, and `(length - 1) × r` is divisible by `k`. So in each run of equal remainders, `length - 1` must be a multiple of `k / gcd(r, k)`.", "insight": "Let the subarray have sum `S`."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n + g log k)", "space": "O(1)"}, {"heading": "Brute Force: Delete Each Element", "name": "Brute Force: Delete Each Element", "time": "O(n³)", "space": "O(n)"}]

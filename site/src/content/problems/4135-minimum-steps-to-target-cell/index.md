@@ -10,7 +10,7 @@ contest: "Weekly Contest 531, Question 2"
 leetcode: "https://leetcode.com/problems/minimum-steps-to-target-cell/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4135.png"
 quick: {"ask": "Each grid cell holds a number from 0 to 15 whose bits say which sides are open: 1 is up, 2 is right, 4 is down and 8 is left. Return the fewest steps to the target cell, or -1 if it cannot be reached.", "answer": "Put every border cell with an opening to the outside into the queue with distance 1. One breadth-first search from all of them gives the shortest route to every cell.", "insight": "Every step costs the same, so breadth-first search finds shortest routes."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(m × n)", "space": "O(m × n)"}, {"heading": "Alternative: Update Until Nothing Changes", "name": "Update Until Nothing Changes", "note": "Alternative", "time": "O((m × n)²)", "space": "O(m × n)"}]

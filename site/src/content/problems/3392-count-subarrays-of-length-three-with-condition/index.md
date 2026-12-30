@@ -10,16 +10,16 @@ companies: ["Common in coding interviews"]
 leetcode: "https://leetcode.com/problems/count-subarrays-of-length-three-with-a-condition/"
 published: "2025-05-03"
 updated: "2026-12-26"
-image: "/components/MainImage1.png"
-imageAlt: "Count Subarrays of Length Three With a Condition"
-quick: {"ask": "Count the subarrays of length 3 where the sum of the first and third numbers is exactly half of the second.", "answer": "The brute force approach is the most straightforward solution, where we check every possible subarray of length 3 in the given array and count how many of them satisfy our condition."}
+image: "/img/problems/3392.png"
+quick: {"ask": "Count the subarrays of length 3 where the sum of the first and third numbers is exactly half of the second.", "answer": "Look at every three neighbours. Count the group if 2 × (first + third) equals the middle number."}
 recommended: 1
+player: "table"
 approaches: [{"heading": "Approach 1: Brute Force Solution", "name": "Brute Force Solution", "time": "O(n)", "space": "O(1)"}, {"heading": "Approach 2: Sliding Window Technique", "name": "Sliding Window Technique", "time": "O(n)", "space": "O(1)"}]
 ---
 
 <aside class="tip">
 
-**Pro Tip:** This problem is excellent for practicing the Sliding Window pattern, which is fundamental for many array manipulation problems in coding interviews.
+**Tip:** Compare 2 × (first + third) with the middle number. That avoids fractions.
 
 </aside>
 
@@ -74,7 +74,7 @@ The only subarray [1,1,1] doesn't satisfy the condition because:
 
 ## Approach 1: Brute Force Solution
 
-The brute force approach is the most straightforward solution, where we check every possible subarray of length 3 in the given array and count how many of them satisfy our condition.
+Look at every three neighbours. Count the group if 2 × (first + third) equals the middle number.
 
 ### Algorithm Steps
 
@@ -134,7 +134,7 @@ While the brute force approach is already optimal for this specific problem, we 
 
 ## Edge Cases and Special Considerations
 
-When implementing solutions for this problem, it's crucial to consider various edge cases that might affect the correctness of your code:
+These inputs are worth testing by hand:
 
 ### 1. Minimum Length Array
 
@@ -187,7 +187,7 @@ The constraints limit every value to between -100 and 100, so the sum always fit
 
 <aside class="tip">
 
-**Interview Tip:** Even though both approaches have the same complexity for this problem, interviewers often prefer candidates who can recognize and articulate the sliding window pattern, as it demonstrates knowledge of common algorithm design techniques.
+**In an interview:** both versions take the same time, since the window always has length 3. Say so. It shows that you understand the cost.
 
 </aside>
 
@@ -250,9 +250,9 @@ For this specific problem, no further optimization is possible because we must e
 </details>
 
 <details>
-<summary>9. How does this problem relate to real-world applications?</summary>
+<summary>9. Where is this used outside of practice problems?</summary>
 
-Patterns like this appear in signal processing (finding specific waveforms), financial analysis (identifying price patterns), and bioinformatics (locating DNA sequences). The sliding window technique is fundamental to many time-series analysis tasks.
+The same three-point check finds peaks in a signal or in a price chart.
 
 </details>
 
@@ -265,7 +265,7 @@ Yes, the O(n) time complexity ensures the solution scales linearly with input si
 
 <aside class="note">
 
-**Final Thoughts:** This problem serves as an excellent introduction to array manipulation and the sliding window pattern. While simple, it demonstrates important concepts that form the foundation for more complex problems in coding interviews and real-world applications.
+The window never changes its size, so this is one of the simplest sliding window problems to start with.
 
 </aside>
 

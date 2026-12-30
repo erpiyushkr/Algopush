@@ -10,10 +10,10 @@ companies: ["Google", "Amazon", "Adobe"]
 leetcode: "https://leetcode.com/problems/maximum-difference-between-even-and-odd-frequency-i/"
 published: "2025-06-11"
 updated: "2026-12-27"
-image: "/Leetcode/Images/3442.png"
-imageAlt: "Frequency Difference Visualization"
-quick: {"ask": "Find the largest difference between the counts of two letters, where the first letter appears an odd number of times and the second an even number.", "answer": "This approach tracks max odd and min even frequencies in a single pass through frequency counts."}
+image: "/img/problems/3442.png"
+quick: {"ask": "Find the largest difference between the counts of two letters, where the first letter appears an odd number of times and the second an even number.", "answer": "Count each letter. Take the largest odd count and subtract the smallest even count."}
 recommended: 2
+player: "table"
 approaches: [{"heading": "Approach 1: Frequency Counting with Lists", "name": "Frequency Counting with Lists", "time": "O(n)", "space": "O(1)"}, {"heading": "Approach 2: Optimized Single Pass", "name": "Optimized Single Pass", "time": "O(n)", "space": "O(1)"}, {"heading": "Approach 3: Functional Programming (Python)", "name": "Functional Programming", "note": "Python", "time": "O(n)", "space": "O(1)"}]
 ---
 
@@ -76,7 +76,7 @@ This approach counts character frequencies, separates odd and even frequencies i
 
 ## Approach 2: Optimized Single Pass
 
-This approach tracks max odd and min even frequencies in a single pass through frequency counts.
+Count each letter. Take the largest odd count and subtract the smallest even count.
 
 <!-- code: 2-optimized-single-pass -->
 

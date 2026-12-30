@@ -10,7 +10,7 @@ contest: "Biweekly Contest 188, Question 3"
 leetcode: "https://leetcode.com/problems/minimum-initial-strength-to-defeat-all-monsters/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4008.png"
 quick: {"ask": "You fight monsters from left to right. Return the smallest starting strength that beats all monsters.", "answer": "Add up the boosts with a difference array. Then go backwards: before monster `i` you need at least `monsters[i] - bonus`, and also enough to have the required strength left after the fight.", "insight": "Going forwards, we do not know how much strength to save."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n + m)", "space": "O(n)"}, {"heading": "Alternative: Binary Search on the Answer", "name": "Binary Search on the Answer", "note": "Alternative", "time": "O(n × m + n log S)", "space": "O(n)"}]

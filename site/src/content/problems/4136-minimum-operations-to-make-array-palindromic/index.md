@@ -10,7 +10,7 @@ contest: "Weekly Contest 531, Question 3"
 leetcode: "https://leetcode.com/problems/minimum-operations-to-make-array-palindromic/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4136.png"
 quick: {"ask": "In one operation you choose two numbers `x` and `y` and change every `x` in the array to `y`. Find the fewest operations that make the array read the same in both directions.", "answer": "Values at mirrored positions must end up equal, so link them. Each time you join two groups that were separate, you need one operation. The answer is the number of such merges.", "insight": "For each mirrored pair, the two values must be equal at the end."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n α(n))", "space": "O(n)"}, {"heading": "Alternative: Count Groups With a Graph Search", "name": "Count Groups With a Graph Search", "note": "Alternative", "time": "O(n)", "space": "O(n)"}]

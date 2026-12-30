@@ -10,7 +10,7 @@ contest: "Biweekly Contest 176, Question 3"
 leetcode: "https://leetcode.com/problems/house-robber-v/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/3840.png"
 quick: {"ask": "Each house has an amount of money and a colour. Return the largest total amount.", "answer": "Keep two values per house: the best total if it is robbed, and the best total if it is not. After a neighbour with the same colour you must come from \"skip\". With a different colour you may come from either one.", "insight": "The rule only connects neighbours."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n)", "space": "O(1)"}, {"heading": "Brute Force: Try Every Set of Houses", "name": "Brute Force: Try Every Set of Houses", "time": "O(2ⁿ × n)", "space": "O(n)"}]

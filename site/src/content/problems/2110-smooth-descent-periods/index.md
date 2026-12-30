@@ -11,16 +11,16 @@ acceptance: "65.1%"
 leetcode: "https://leetcode.com/problems/number-of-smooth-descent-periods-of-a-stock/"
 published: "2025-12-15"
 updated: "2026-12-26"
-image: "/Leetcode/Images/2110.png"
-imageAlt: "Smooth Descent Periods visualization"
-quick: {"ask": "You are given an integer array `prices` representing the daily price history of a stock, where `prices[i]` is the stock price on the ith day. Return the number of smooth descent periods.", "answer": "This is the most efficient approach with O(n) time and O(1) space. We maintain a counter that tracks the length of the current smooth descent segment.", "insight": "Every single day is a valid smooth descent period by definition (length 1 periods)"}
+image: "/img/problems/2110.png"
+quick: {"ask": "You are given an integer array `prices` representing the daily price history of a stock, where `prices[i]` is the stock price on the ith day. Return the number of smooth descent periods.", "answer": "Count how many smooth periods end on each day. If the price fell by exactly 1, that is one more than the day before. Otherwise it is 1. Add up all the counts.", "insight": "Every single day is a smooth period on its own."}
 recommended: 1
+player: "table"
 approaches: [{"heading": "Approach 1: Sliding Window / Counter (Optimal)", "name": "Sliding Window / Counter", "note": "Optimal", "time": "O(n)", "space": "O(1)"}, {"heading": "Approach 2: Mathematical Formula for Contiguous Segments", "name": "Mathematical Formula for Contiguous Segments", "time": "O(n)", "space": "O(1)"}, {"heading": "Approach 3: Dynamic Programming (Full DP Array)", "name": "Dynamic Programming", "note": "Full DP Array", "time": "O(n)", "space": "O(n)"}]
 ---
 
 <aside class="tip">
 
-**Pro Tip:** This problem is essentially about finding maximal runs of consecutive -1 differences and summing the number of subarrays contributed by each run. While dynamic programming is possible, the most intuitive and optimal solution uses a sliding window or two pointers approach.
+**Tip:** A run of k falling days contains k(k+1)/2 periods. Counting the periods that end on each day gives the same total without the formula.
 
 </aside>
 
@@ -80,7 +80,7 @@ Return the number of smooth descent periods.
 
 ## Key Insight
 
-The solution relies on these crucial observations:
+What to notice first:
 
 1. Every single day is a valid smooth descent period by definition (length 1 periods)
 2. For contiguous days where each day's price is exactly one less than the previous day, all subarrays of that contiguous segment are valid smooth descent periods
@@ -96,7 +96,7 @@ The solution relies on these crucial observations:
 
 ## Approach 1: Sliding Window / Counter (Optimal)
 
-This is the most efficient approach with O(n) time and O(1) space. We maintain a counter that tracks the length of the current smooth descent segment.
+Count how many smooth periods end on each day. If the price fell by exactly 1, that is one more than the day before. Otherwise it is 1. Add up all the counts.
 
 ### Algorithm Steps
 
@@ -123,7 +123,7 @@ Where n is the number of days (length of prices array). Single pass through the 
 
 <aside class="note">
 
-**Why This Works:** At each day `i`, `dp` counts how many smooth descent periods end at day `i`. When we have a smooth descent, all periods ending at day `i-1` can be extended to include day `i`, plus the single-day period at `i`. This elegant approach avoids storing the entire DP array.
+**Why This Works:** At each day `i`, `dp` counts how many smooth descent periods end at day `i`. When we have a smooth descent, all periods ending at day `i-1` can be extended to include day `i`, plus the single-day period at `i`. Only the last value is needed, so there is no DP array to store.
 
 </aside>
 
@@ -208,9 +208,9 @@ Let's trace through the sliding window approach with prices = \[3,2,1,4\]:
 | Day (i) | Price | Condition | dp (periods ending at i) | ans (total so far) | New Periods Added |
 | --- | --- | --- | --- | --- | --- |
 | 0 | 3 | Initialize | 1 | 1 | \[3\] |
-| 1 | 2 | 3-2=1 ✓ | 2 | 3 | \[2\], \[3,2\] |
-| 2 | 1 | 2-1=1 ✓ | 3 | 6 | \[1\], \[2,1\], \[3,2,1\] |
-| 3 | 4 | 1-4≠1 ✗ | 1 | 7 | \[4\] |
+| 1 | 2 | 3-2=1 yes | 2 | 3 | \[2\], \[3,2\] |
+| 2 | 1 | 2-1=1 yes | 3 | 6 | \[1\], \[2,1\], \[3,2,1\] |
+| 3 | 4 | 1-4≠1 no | 1 | 7 | \[4\] |
 
 <aside class="tip">
 
@@ -354,8 +354,6 @@ With n ≤ 10^5, if all prices form one smooth descent, the answer would be n(n+
 </details>
 
 <aside class="note">
-
-**About Algopush:** Algopush provides comprehensive algorithm solutions and explanations for coding interview preparation. Visit [algopush.com](/) for more problem solutions and coding resources.
 
 </aside>
 

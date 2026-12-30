@@ -10,7 +10,7 @@ contest: "Weekly Contest 530, Question 1"
 leetcode: "https://leetcode.com/problems/find-the-mirror-exception/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4125.png"
 quick: {"ask": "A number in `nums` is a mirror exception if you reverse its digits and the result is not in `nums`. Return it, or -1 if every number has its mirror.", "answer": "Put all numbers in a set. Then reverse the digits of each number and check whether the result is in the set. The first miss is the answer.", "insight": "The question for each number is a membership test: is its mirror somewhere in the array?"}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n × d)", "space": "O(n)"}, {"heading": "Alternative: Reverse as Text", "name": "Reverse as Text", "note": "Alternative", "time": "O(n²)", "space": "O(1)"}]

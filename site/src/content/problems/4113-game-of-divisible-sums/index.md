@@ -10,7 +10,7 @@ contest: "Weekly Contest 528, Question 3"
 leetcode: "https://leetcode.com/problems/game-of-divisible-sums/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4113.png"
 quick: {"ask": "Two players take values from the front of `nums`. Return Alice’s score minus Bob’s.", "answer": "Let `best[i]` be the score lead the current player can get from index `i` onwards. After taking a sum, add the next lead if the player keeps the turn, or subtract it if the turn passes.", "insight": "What matters at any point is the index of the first remaining value."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n)", "space": "O(1)"}, {"heading": "Brute Force: Play Both Scores", "name": "Brute Force: Play Both Scores", "time": "O(2ⁿ)", "space": "O(n)"}]

@@ -10,16 +10,16 @@ companies: ["Google", "Amazon", "Bloomberg"]
 leetcode: "https://leetcode.com/problems/trionic-array-i/"
 published: "2025-08-03"
 updated: "2025-08-03"
-image: "/Leetcode/Images/3637.png"
-imageAlt: "Trionic Array visualization"
-quick: {"ask": "Determine if an array strictly increases, then strictly decreases, then strictly increases again.", "answer": "This approach traverses the array once to find valid p and q indices:", "insight": "The array starts by strictly increasing to a peak (at index p)"}
+image: "/img/problems/3637.png"
+quick: {"ask": "Determine if an array strictly increases, then strictly decreases, then strictly increases again.", "answer": "Walk up while the numbers grow, then down while they fall, then up again. The array is trionic if every part has at least one step and you end at the last number.", "insight": "Two equal neighbours always make the answer false."}
 recommended: 2
+player: "table"
 approaches: [{"heading": "Brute Force Approach (Check All Possible p and q)", "name": "Brute Force Approach", "note": "Check All Possible p and q", "time": "O(n³)", "space": "O(1)"}, {"heading": "Optimized Approach: Single Pass Through Array", "name": "Single Pass Through Array", "note": "Optimized", "time": "O(n)", "space": "O(1)"}]
 ---
 
 <aside class="tip">
 
-**Pro Tip:** When solving array pattern problems, visualize the array segments and their relationships. Drawing diagrams can help clarify the problem requirements.
+**Tip:** Draw the numbers as a line on paper. You are looking for the shape of the letter N.
 
 </aside>
 
@@ -137,7 +137,7 @@ This solution becomes inefficient for larger arrays (n ≈ 100) as it performs u
 
 ## Optimized Approach: Single Pass Through Array
 
-This approach traverses the array once to find valid p and q indices:
+Walk up while the numbers grow, then down while they fall, then up again. The array is trionic if every part has at least one step and you end at the last number. In code:
 
 ### Algorithm Steps
 
@@ -236,7 +236,7 @@ The optimal solution works by traversing the array once and verifying the requir
 6. **Third Segment (Increasing):** Continue moving forward as long as each element is greater than the previous
 7. **Final Validation:** We must reach the last element of the array
 
-This approach efficiently verifies the trionic pattern in O(n) time with O(1) space by leveraging the sequential nature of the required pattern. The key insight is that the trionic array has a single peak followed by a single valley, after which it increases again.
+Walk up as far as possible, then down, then up again. If each part has at least one step and the walk ends at the last number, the array is trionic. It takes O(n) time and O(1) space.
 
 <aside class="tip">
 
@@ -248,7 +248,7 @@ This approach efficiently verifies the trionic pattern in O(n) time with O(1) sp
 
 ### Array Traversal
 
-Array traversal is fundamental to solving this problem:
+What the array looks like in this problem:
 
 - We examine elements sequentially from start to end
 - At each step, we compare the current element with the next
@@ -259,20 +259,20 @@ Array traversal is fundamental to solving this problem:
 This problem is essentially about recognizing a specific pattern in data:
 
 - The trionic pattern has three distinct phases: up, down, up
-- Real-world applications include analyzing stock prices, signal processing, and topographic data
+- The same check finds a rise, a fall and a second rise in stock prices or height data
 - Pattern recognition problems often have efficient solutions when the pattern is well-defined
 
 ### Algorithm Optimization
 
-Moving from O(n³) to O(n) demonstrates important optimization principles:
+Why O(n) instead of O(n³):
 
 - Recognize that brute force checking is inefficient
 - Look for patterns that can be verified sequentially
-- Leverage constraints to eliminate unnecessary checks
+- There is only one possible first peak, so there is nothing to try out
 
 <aside class="note">
 
-**Final Insight:** The trionic array problem is an excellent example of how understanding the problem's inherent pattern can lead to an optimal solution. While the brute force approach is straightforward, the single-pass solution is both elegant and efficient.
+Equal neighbours are the usual trap. They are neither up nor down, so they make the answer false.
 
 </aside>
 

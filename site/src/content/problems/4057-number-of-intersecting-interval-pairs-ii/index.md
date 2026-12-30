@@ -10,7 +10,7 @@ contest: "Weekly Contest 520, Question 2"
 leetcode: "https://leetcode.com/problems/number-of-intersecting-interval-pairs-ii/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4057.png"
 quick: {"ask": "You get closed intervals. Return the number of pairs that intersect.", "answer": "Two intervals miss each other only if one ends before the other starts. Sort all starts and all ends, count these pairs with two pointers, and subtract them from `n(n - 1) / 2`.", "insight": "Intersection can look complicated: partial overlap, one inside the other, or touching ends."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n log n)", "space": "O(n)"}, {"heading": "Brute Force: Compare All Pairs", "name": "Brute Force: Compare All Pairs", "time": "O(n²)", "space": "O(1)"}]

@@ -10,7 +10,7 @@ contest: "Biweekly Contest 186, Question 2"
 leetcode: "https://leetcode.com/problems/maximum-valid-pair-sum/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/3979.png"
 quick: {"ask": "Choose two indices `i < j` that are at least `k` apart. Return the largest possible value of `nums[i] + nums[j]`.", "answer": "For each right index `j`, the best partner is the largest value among the indices up to `j - k`. Keep that maximum while scanning and update the best sum.", "insight": "Fix the right element."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n)", "space": "O(1)"}, {"heading": "Brute Force: Test All Pairs", "name": "Brute Force: Test All Pairs", "time": "O(n²)", "space": "O(1)"}]

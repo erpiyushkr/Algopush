@@ -10,7 +10,7 @@ contest: "Weekly Contest 517, Question 2"
 leetcode: "https://leetcode.com/problems/sum-of-decoded-numbers/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4039.png"
 quick: {"ask": "Each number hides two integers. Add up `x` to the power of `y` for all numbers and return the sum modulo 10<sup>9</sup> + 7.", "answer": "The last digit says how many digits belong to `x`. Remove it, split the remaining digits into `x` and `y`, and compute `x^y` modulo 10<sup>9</sup> + 7 with fast exponentiation.", "insight": "The task has two independent parts: cutting a number at the right place, and computing a large power."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n log Y)", "space": "O(1)"}, {"heading": "Alternative: Split With Arithmetic", "name": "Split With Arithmetic", "note": "Alternative", "time": "O(n × Y)", "space": "O(1)"}]

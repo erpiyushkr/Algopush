@@ -10,7 +10,7 @@ contest: "Weekly Contest 530, Question 2"
 leetcode: "https://leetcode.com/problems/count-valid-k-distance-strings/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4126.png"
 quick: {"ask": "Count the lowercase strings of length `n` in which no letter equals the letter exactly `k` positions after it.", "answer": "The first `k` letters can be anything, so each has 26 choices. Every later letter must differ from the one `k` places before it, so it has 25. The answer is `26^k × 25^(n - k)`, modulo 10<sup>9</sup> + 7.", "insight": "Fill the string from left to right."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(log n)", "space": "O(1)"}, {"heading": "Alternative: Multiply Position by Position", "name": "Multiply Position by Position", "note": "Alternative", "time": "O(n)", "space": "O(1)"}]

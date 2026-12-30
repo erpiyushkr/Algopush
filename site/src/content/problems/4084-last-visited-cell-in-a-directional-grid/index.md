@@ -10,7 +10,7 @@ contest: "Weekly Contest 524, Question 2"
 leetcode: "https://leetcode.com/problems/last-visited-cell-in-a-directional-grid/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4084.png"
 quick: {"ask": "Each cell of a grid tells you where to go next: left, right, up or down. Return the row and column where you stand.", "answer": "Start at the top left and follow the letter in each cell. Mark cells as visited. Stop when the next cell is outside the grid or already marked, and return the current cell.", "insight": "There is never a choice, because each cell has exactly one outgoing move."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(m × n)", "space": "O(m × n)"}, {"heading": "Alternative: Store the Route", "name": "Store the Route", "note": "Alternative", "time": "O((m × n)²)", "space": "O(m × n)"}]

@@ -10,7 +10,7 @@ contest: "Weekly Contest 513, Question 3"
 leetcode: "https://leetcode.com/problems/count-of-unfinished-tasks-after-each-shift/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4012.png"
 quick: {"ask": "Tasks are done in order, and shifts give working time. A task can continue in the next shift.", "answer": "Store prefix sums of the task times. Keep the time worked in the current round. After each shift, the number of prefix sums that are not larger than this time is the number of finished tasks.", "insight": "Within one round, the split into shifts does not matter."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O((n + m) log n)", "space": "O(n)"}, {"heading": "Alternative: Simulate Every Task", "name": "Simulate Every Task", "note": "Alternative", "time": "O(n × m)", "space": "O(n)"}]

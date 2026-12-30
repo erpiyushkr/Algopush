@@ -10,16 +10,16 @@ companies: ["Google", "Amazon", "Microsoft"]
 leetcode: "https://leetcode.com/problems/find-numbers-with-even-number-of-digits/"
 published: "2025-04-29"
 updated: "2025-04-29"
-image: "/Leetcode/Images/1295.png"
-imageAlt: "Find Numbers with Even Number of Digits"
-quick: {"ask": "Given an array `nums` of integers, return how many of them contain an even number of digits.", "answer": "This approach uses mathematical properties to count digits in constant time using logarithms. The number of digits in a number n is floor(log10(n)) + 1."}
+image: "/img/problems/1295.png"
+quick: {"ask": "Given an array `nums` of integers, return how many of them contain an even number of digits.", "answer": "A number n has floor(log10(n)) + 1 digits. Work that out for each number and count the even results."}
 recommended: 3
+player: "table"
 approaches: [{"heading": "Approach 1: Mathematical Digit Counting", "name": "Mathematical Digit Counting", "time": "O(n\\*d)", "space": "O(1)"}, {"heading": "Approach 2: String Conversion Method", "name": "String Conversion Method", "time": "O(n\\*d)", "space": "O(d)"}, {"heading": "Approach 3: Logarithmic Approach (Optimal)", "name": "Logarithmic Approach", "note": "Optimal", "time": "O(n)", "space": "O(1)"}, {"heading": "Approach 4: Range-Based Digit Counting", "name": "Range-Based Digit Counting", "time": "O(n)", "space": "O(1)"}]
 ---
 
 <aside class="tip">
 
-**Pro Tip:** This problem is excellent for practicing different approaches to digit counting in numbers. The optimal solution runs in O(n) time with O(1) space.
+**Tip:** Write the string version first. Then try it with division, which needs no extra memory.
 
 </aside>
 
@@ -132,7 +132,7 @@ Where n is the number of elements and d is the average number of digits
 
 ## Approach 3: Logarithmic Approach (Optimal)
 
-This approach uses mathematical properties to count digits in constant time using logarithms. The number of digits in a number n is floor(log10(n)) + 1.
+A number n has floor(log10(n)) + 1 digits. Work that out for each number and count the even results.
 
 ### Algorithm Steps
 
@@ -161,7 +161,7 @@ This approach uses mathematical properties to count digits in constant time usin
 
 ## Approach 4: Range-Based Digit Counting
 
-This approach leverages the constraint that numbers are between 1 and 10<sup>5</sup> to determine digit count by checking number ranges.
+The numbers are between 1 and 10<sup>5</sup>, so only a few ranges have an even digit count: 10 to 99, 1000 to 9999, and 100000.
 
 ### Algorithm Steps
 
@@ -202,7 +202,7 @@ This approach leverages the constraint that numbers are between 1 and 10<sup>5</
 
 <aside class="tip">
 
-**Interview Tip:** The mathematical approach is generally preferred in interviews as it demonstrates understanding of number manipulation without relying on string conversion.
+**In an interview:** offer the division version. It shows that you can work with digits without converting to text.
 
 </aside>
 
@@ -272,7 +272,7 @@ The string conversion method has O(d) space complexity where d is the number of 
 </details>
 
 <details>
-<summary>10. How does this problem relate to real-world applications?</summary>
+<summary>10. Where is this used outside of practice problems?</summary>
 
 Digit counting is fundamental in data validation, formatting numbers for display, and in algorithms that need to process numbers digit-by-digit (like checksum calculations).
 
@@ -280,7 +280,7 @@ Digit counting is fundamental in data validation, formatting numbers for display
 
 <aside class="note">
 
-**Final Thoughts:** This problem demonstrates multiple approaches to digit counting, each with different trade-offs. While the string conversion method is most readable, the mathematical and logarithmic approaches are more efficient. The range-based solution shows how constraints can be leveraged for optimal performance.
+All four versions are correct. The string version is the easiest to read, and the range check is the shortest once you have read the constraints.
 
 </aside>
 

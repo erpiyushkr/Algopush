@@ -10,7 +10,7 @@ contest: "Weekly Contest 529, Question 2"
 leetcode: "https://leetcode.com/problems/minimum-cost-to-make-all-array-elements-equal/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4121.png"
 quick: {"ask": "You may pick an index `i` that is not the first or last one and copy `nums[i]` over everything to its left, or over everything to its right. Return the smallest total cost that makes the whole array equal.", "answer": "Pick a run of equal values `v` from index `l` to `r`. Spreading it over the whole array costs `v * (l + n - 1 - r)`. Try every run and keep the cheapest.", "insight": "Suppose the final value is `v`."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n)", "space": "O(1)"}, {"heading": "Brute Force: Cheapest Path Between Arrays", "name": "Brute Force: Cheapest Path Between Arrays", "time": "", "space": ""}]

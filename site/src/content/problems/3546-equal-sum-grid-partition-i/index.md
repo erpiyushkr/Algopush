@@ -10,10 +10,10 @@ companies: ["Microsoft", "Amazon", "Oracle"]
 leetcode: "https://leetcode.com/problems/equal-sum-grid-partition-i/"
 published: "2025-05-15"
 updated: "2026-12-27"
-image: "/Leetcode/Images/3546.png"
-imageAlt: "Grid partition visualization"
-quick: {"ask": "Given an m x n matrix of positive integers, determine if a single horizontal or vertical cut can split the grid into two non-empty parts with equal sums.", "answer": "Calculate total sum, row sums, and column sums in a single pass, then check prefix sums efficiently."}
+image: "/img/problems/3546.png"
+quick: {"ask": "Given an m x n matrix of positive integers, determine if a single horizontal or vertical cut can split the grid into two non-empty parts with equal sums.", "answer": "Add up the grid, each row and each column. Then add the row sums from the top, and the column sums from the left. If one running sum is exactly half of the total, a cut works."}
 recommended: 3
+player: "table"
 approaches: [{"heading": "Approach 1: Brute Force Checking", "name": "Brute Force Checking", "time": "O(m²n + n²m)", "space": "O(1)"}, {"heading": "Approach 2: Original Prefix Sum", "name": "Original Prefix Sum", "time": "O(3m\\*n)", "space": "O(max(m,n))"}, {"heading": "Approach 3: Optimized Prefix Sum with Precomputation", "name": "Optimized Prefix Sum with Precomputation", "time": "O(m\\*n)", "space": "O(m + n)"}]
 ---
 
@@ -101,7 +101,7 @@ Initial implementation with separate sum calculations for rows and columns.
 
 ## Approach 3: Optimized Prefix Sum with Precomputation
 
-Calculate total sum, row sums, and column sums in a single pass, then check prefix sums efficiently.
+Add up the grid, each row and each column. Then add the row sums from the top, and the column sums from the left. If one running sum is exactly half of the total, a cut works.
 
 ### Algorithm Steps
 
@@ -249,7 +249,7 @@ Problem constraints ensure rectangular grids (all rows same length).
 </details>
 
 <details>
-<summary>10. Real-world applications?</summary>
+<summary>10. Where is this used outside of practice problems?</summary>
 
 Data partitioning, load balancing, and resource allocation systems.
 
@@ -257,7 +257,7 @@ Data partitioning, load balancing, and resource allocation systems.
 
 <aside class="note">
 
-**Final Analysis:** This problem demonstrates efficient matrix traversal techniques and mathematical optimization for partition problems. The solution leverages prefix sums and early termination checks to achieve optimal performance.
+Compute the total first. If it is odd, no cut can work and you can stop.
 
 </aside>
 

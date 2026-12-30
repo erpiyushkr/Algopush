@@ -10,7 +10,7 @@ contest: "Biweekly Contest 191, Question 2"
 leetcode: "https://leetcode.com/problems/count-values-with-equally-spaced-occurrences-ii/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4049.png"
 quick: {"ask": "A value is special if it appears at least three times and the distance between neighbouring occurrences is always the same. Return the number of different special values.", "answer": "For every value store its last index, its gap and how often it occurred. If a new gap differs from the stored one, the value is out. Count values with at least three occurrences and a constant gap.", "insight": "We could collect all positions of each value and check them afterwards."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n)", "space": "O(n)"}, {"heading": "Alternative: Collect All Positions", "name": "Collect All Positions", "note": "Alternative", "time": "O(n)", "space": "O(n)"}]

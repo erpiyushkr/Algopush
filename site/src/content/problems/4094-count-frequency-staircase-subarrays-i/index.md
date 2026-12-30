@@ -10,7 +10,7 @@ contest: "Weekly Contest 525, Question 3"
 leetcode: "https://leetcode.com/problems/count-frequency-staircase-subarrays-i/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4094.png"
 quick: {"ask": "Walk through a subarray and write down each value when you see it for the first time. The first one must occur once, the second twice, the third three times, and so on.", "answer": "Fix the left end and extend to the right. Give each new value a rank by order of appearance. The subarray counts when every value occurs exactly as often as its rank.", "insight": "With 1500 elements there are about 1.1 million subarrays, so we can visit all of them if each one is checked in constant time."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n²)", "space": "O(n)"}, {"heading": "Brute Force: Count Every Subarray", "name": "Brute Force: Count Every Subarray", "time": "O(n³)", "space": "O(n)"}]

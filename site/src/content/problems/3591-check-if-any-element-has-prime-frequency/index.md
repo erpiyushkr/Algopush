@@ -10,10 +10,10 @@ companies: ["Google", "Amazon", "Adobe"]
 leetcode: "https://leetcode.com/problems/check-if-any-element-has-prime-frequency/"
 published: "2025-06-22"
 updated: "2026-12-27"
-image: "/Leetcode/Images/3591.png"
-imageAlt: "Prime Frequency Visualization"
-quick: {"ask": "Given an integer array `nums`, return `true` if the frequency of any element in the array is a prime number, otherwise return `false`.", "answer": "This approach counts element frequencies using a hash map, then checks if any frequency is prime."}
+image: "/img/problems/3591.png"
+quick: {"ask": "Given an integer array `nums`, return `true` if the frequency of any element in the array is a prime number, otherwise return `false`.", "answer": "Count how often each value appears. Return true as soon as one count is a prime number."}
 recommended: 1
+player: "table"
 approaches: [{"heading": "Approach 1: Frequency Map with Prime Check", "name": "Frequency Map with Prime Check", "time": "O(n + f√m)", "space": "O(u)"}, {"heading": "Approach 2: Frequency Array with Prime Precomputation", "name": "Frequency Array with Prime Precomputation", "time": "O(n + log log 100)", "space": "O(100)"}, {"heading": "Approach 3: Set of Prime Frequencies", "name": "Set of Prime Frequencies", "time": "O(n)", "space": "O(25)"}]
 ---
 
@@ -57,7 +57,7 @@ Explanation: 2 appears three times (prime), 4 appears twice (prime).
 
 ## Approach 1: Frequency Map with Prime Check
 
-This approach counts element frequencies using a hash map, then checks if any frequency is prime.
+Count how often each value appears. Return true as soon as one count is a prime number.
 
 ### Algorithm Steps
 

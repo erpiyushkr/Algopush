@@ -10,7 +10,7 @@ contest: "Weekly Contest 500, Question 3"
 leetcode: "https://leetcode.com/problems/minimum-cost-to-move-between-indices/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/3919.png"
 quick: {"ask": "The array is strictly increasing. For each query `[l, r]`, return the smallest cost to get from `l` to `r`.", "answer": "It is never worse to move from neighbour to neighbour. A step costs 1 if it goes to the closest index, otherwise the difference of the values. Build one prefix sum for moving right and one for moving left.", "insight": "A long jump costs the difference of the values."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n + q)", "space": "O(n)"}, {"heading": "Brute Force: Shortest Paths", "name": "Brute Force: Shortest Paths", "time": "O(n³ + q)", "space": "O(n²)"}]

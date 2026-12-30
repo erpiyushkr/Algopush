@@ -10,7 +10,7 @@ contest: "Weekly Contest 515, Question 3"
 leetcode: "https://leetcode.com/problems/maximum-gap-between-stations/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4026.png"
 quick: {"ask": "Worker `i` must go to a station with the same letter, and later workers must go to stations further right.", "answer": "Compute the earliest possible station `first[i]` with a greedy pass from the left and the latest possible one `last[i]` from the right. The answer is the maximum of `last[i] - first[i - 1]`.", "insight": "The gap of an assignment is decided by one pair of neighbours."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n + m)", "space": "O(n)"}, {"heading": "Brute Force: Test All Assignments", "name": "Brute Force: Test All Assignments", "time": "O(C(m, n) × n)", "space": "O(n)"}]

@@ -10,7 +10,7 @@ contest: "Weekly Contest 514, Question 2"
 leetcode: "https://leetcode.com/problems/weighted-sum-of-a-tree/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4015.png"
 quick: {"ask": "You get a rooted tree as a parent array and a value for every node. Return the sum of all products.", "answer": "A node at depth `d` counts `h - d + 1` times, once for each level from its own down to the deepest. So go level by level, keep a running sum, and add it to the answer after every level.", "insight": "The formula seems to need the height first and the depths afterwards."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n)", "space": "O(n)"}, {"heading": "Alternative: Compute Depths Directly", "name": "Compute Depths Directly", "note": "Alternative", "time": "O(n × h)", "space": "O(n)"}]

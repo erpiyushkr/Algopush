@@ -10,10 +10,10 @@ companies: ["Google", "Amazon", "Bloomberg"]
 leetcode: "https://leetcode.com/problems/minimum-equal-sum-of-two-arrays-after-replacing-zeros/"
 published: "2025-05-11"
 updated: "2026-12-27"
-image: "/Leetcode/Images/2918.png"
-imageAlt: "Array sum balancing visualization"
-quick: {"ask": "Given two arrays containing positive integers and zeros, replace all zeros with positive integers such that both arrays have equal sums. Return the minimum possible equal sum or -1 if impossible.", "answer": "Calculate base sums and zero counts to determine minimal possible sum."}
+image: "/img/problems/2918.png"
+quick: {"ask": "Given two arrays containing positive integers and zeros, replace all zeros with positive integers such that both arrays have equal sums. Return the minimum possible equal sum or -1 if impossible.", "answer": "Turn every zero into 1 and compare the two sums. The larger sum is the answer, unless the array with the smaller sum has no zero. Then it cannot grow, and the answer is -1."}
 recommended: 1
+player: "table"
 approaches: [{"heading": "Approach 1: Mathematical Analysis", "name": "Mathematical Analysis", "time": "O(n + m)", "space": "O(1)"}]
 ---
 
@@ -51,7 +51,7 @@ Explanation: Impossible to balance sums
 
 ## Approach 1: Mathematical Analysis
 
-Calculate base sums and zero counts to determine minimal possible sum.
+Turn every zero into 1 and compare the two sums. The larger sum is the answer, unless the array with the smaller sum has no zero. Then it cannot grow, and the answer is -1.
 
 ### Algorithm Steps
 
@@ -72,7 +72,7 @@ Calculate base sums and zero counts to determine minimal possible sum.
 
 <aside class="note">
 
-**Implementation Insight:** The solution leverages mathematical constraints to determine the minimal possible sum without explicit simulation of replacements.
+We never decide what each zero becomes. The two smallest possible sums are enough.
 
 </aside>
 
@@ -147,7 +147,7 @@ Each zero must be replaced by at least 1, contributing minimally to the sum.
 <details>
 <summary>2. How does the solution handle large numbers?</summary>
 
-Uses long integers to prevent overflow, crucial for arrays with 1e5 elements.
+The sums need 64 bits: 10<sup>5</sup> numbers of up to 10<sup>6</sup> each do not fit into 32.
 
 </details>
 
@@ -196,7 +196,7 @@ When constraints make balancing impossible (e.g., fixed sum already too high).
 <details>
 <summary>9. How to handle multiple zero replacements?</summary>
 
-All zeros must be ≥1, but optimal solution uses exactly 1 for minimal contribution.
+All zeros must be ≥1, but we use exactly 1 for minimal contribution.
 
 </details>
 
@@ -209,7 +209,7 @@ Resource allocation, data balancing, and constraint satisfaction problems.
 
 <aside class="note">
 
-**Final Analysis:** This problem teaches essential skills in constraint analysis and mathematical optimization for array manipulation. The solution demonstrates how careful mathematical reasoning can lead to O(n) time algorithms even for seemingly complex problems.
+The only impossible case is an array without zeros whose sum is too small. It has no way to grow.
 
 </aside>
 

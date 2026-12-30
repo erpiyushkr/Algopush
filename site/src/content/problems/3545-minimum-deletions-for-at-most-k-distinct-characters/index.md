@@ -10,16 +10,16 @@ companies: ["Google", "Meta", "Amazon"]
 leetcode: "https://leetcode.com/problems/minimum-deletions-for-at-most-k-distinct-characters/"
 published: "2025-05-15"
 updated: "2026-12-27"
-image: "/Leetcode/Images/3545.png"
-imageAlt: "Character deletion visualization"
-quick: {"ask": "Given a string and maximum allowed distinct characters (k), determine the minimum deletions needed to achieve at most k unique characters.", "answer": "Prioritize keeping characters with highest frequencies to minimize deletions."}
+image: "/img/problems/3545.png"
+quick: {"ask": "Given a string and maximum allowed distinct characters (k), determine the minimum deletions needed to achieve at most k unique characters.", "answer": "Count each letter and sort the counts. Delete the rarest letters until only `k` different ones are left."}
 recommended: 1
+player: "table"
 approaches: [{"heading": "Approach 1: Frequency-Based Greedy Algorithm", "name": "Frequency-Based Greedy Algorithm", "time": "O(n + m log m)", "space": "O(m)"}, {"heading": "Approach 2: Combinatorial Subset Selection", "name": "Combinatorial Subset Selection", "time": "O(2<sup>m</sup> \\* m)", "space": "O(m)"}]
 ---
 
 <aside class="tip">
 
-**Key Insight:** Optimal solution requires keeping the most frequent characters and removing others. Frequency prioritization is crucial for minimal deletions.
+**Key Insight:** Keep the k most frequent letters and delete all others. Deleting a rare letter always costs less than deleting a common one.
 
 </aside>
 
@@ -51,7 +51,7 @@ Explanation: Already has 2 distinct characters
 
 ## Approach 1: Frequency-Based Greedy Algorithm
 
-Prioritize keeping characters with highest frequencies to minimize deletions.
+Count each letter and sort the counts. Delete the rarest letters until only `k` different ones are left.
 
 ### Algorithm Steps
 
@@ -231,7 +231,7 @@ Yes, by storing frequencies in-place without sorting, but time efficiency would 
 
 <aside class="note">
 
-**Final Analysis:** This problem demonstrates the power of frequency analysis in string manipulation problems. The greedy approach provides an optimal O(n) space solution while the combinatorial method offers insight into brute-force possibilities for constrained inputs.
+The greedy version is all you need. The combination version is useful for checking it on small inputs.
 
 </aside>
 

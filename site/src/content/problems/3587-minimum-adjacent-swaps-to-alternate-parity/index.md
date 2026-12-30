@@ -9,10 +9,10 @@ sourceTopics: ["Array", "Greedy Algorithm", "Sorting"]
 companies: ["Google", "Amazon", "Microsoft"]
 leetcode: "https://leetcode.com/problems/minimum-adjacent-swaps-to-alternate-parity/"
 published: "2025-06-22"
-image: "/Leetcode/Images/3587.png"
-imageAlt: "Alternating Parity Visualization"
-quick: {"ask": "You are given an array `nums` of distinct integers. Return the minimum number of adjacent swaps required to transform `nums` into any valid arrangement.", "answer": "This efficient approach counts inversions to determine swap costs without brute-force permutation checks.", "insight": "Count even and odd numbers - their counts must differ by at most 1"}
+image: "/img/problems/3587.png"
+quick: {"ask": "You are given an array `nums` of distinct integers. Return the minimum number of adjacent swaps required to transform `nums` into any valid arrangement.", "answer": "The evens and odds must alternate, so you know which index each number has to reach. The number of swaps is the number of pairs that stand in the wrong order. If both patterns are possible, take the smaller result.", "insight": "The counts of even and odd numbers may differ by at most 1. Otherwise the answer is -1."}
 recommended: 2
+player: "table"
 approaches: [{"heading": "Approach 1: Brute Force (For Small Inputs Only)", "name": "Brute Force", "note": "For Small Inputs Only", "time": "O(n! \\* n²)", "space": "O(n)"}, {"heading": "Approach 2: Optimized Inversion Count", "name": "Optimized Inversion Count", "time": "O(n log n)", "space": "O(n)"}]
 updated: "2025-06-22"
 ---
@@ -110,7 +110,7 @@ This approach generates all permutations of the array, checks for valid arrangem
 
 ## Approach 2: Optimized Inversion Count
 
-This efficient approach counts inversions to determine swap costs without brute-force permutation checks.
+The evens and odds must alternate, so you know which index each number has to reach. The number of swaps is the number of pairs that stand in the wrong order. If both patterns are possible, take the smaller result.
 
 ### Algorithm Steps
 
@@ -141,7 +141,7 @@ This efficient approach counts inversions to determine swap costs without brute-
 
 <aside class="tip">
 
-**Recommendation:** Always use the inversion count approach for real-world problems
+**Recommendation:** Use the index version. It counts the moves without making them.
 
 </aside>
 

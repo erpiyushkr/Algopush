@@ -10,7 +10,7 @@ contest: "Biweekly Contest 197, Question 3"
 leetcode: "https://leetcode.com/problems/valid-prefix-sum-rearrangement/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4132.png"
 quick: {"ask": "Rearrange `nums` so that no prefix sum equals `k`. Return any arrangement that works, or an empty array if there is none.", "answer": "All numbers are positive, so prefix sums keep growing and at most one can equal `k`. Find it and fix it with a single swap of two different values.", "insight": "Because every number is at least 1, prefix sums strictly increase."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n)", "space": "O(1)"}, {"heading": "Brute Force: Try Every Order", "name": "Brute Force: Try Every Order", "time": "O(n! × n)", "space": "O(n)"}]

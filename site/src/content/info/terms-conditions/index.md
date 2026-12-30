@@ -1,115 +1,74 @@
 ---
-heading: "Terms & Conditions"
+heading: "Terms and conditions"
 title: "Terms & Conditions - Algopush"
-description: "Read Algopush's Terms & Conditions. We explain the rules for using our DSA problem explanation blog and its content."
-image: "/components/MainImage1.png"
+description: "The rules for using Algopush: what you may do with the explanations and code, what we do not promise, and how to reach us."
+image: "/img/share.png"
 robots: "index, follow"
-updated: "2026-12-26"
+updated: "2026-12-31"
 ---
 
-Last Updated: June 22, 2025
+These terms apply when you use [algopush.com](/). By using the website you agree to them. If you do not agree, please do not use it.
 
-Table of Contents
+## 1. What Algopush is {#introduction}
 
-[1. Introduction](#introduction) [2. Intellectual Property](#intellectual-property) [3. Content Usage](#content-usage) [4. User Responsibilities](#user-responsibilities) [5. Third-Party Links](#third-party) [6. Disclaimer](#disclaimer) [7. Limitation of Liability](#limitation) [8. Advertising](#ads) [9. Changes to Terms](#changes) [10. Contact Us](#contact)
+Algopush publishes explanations of algorithms, data structures and programming problems. The website is free and is meant for learning.
 
-## 1. Introduction {#introduction}
+## 2. Who owns the content {#intellectual-property}
 
-Welcome to Algopush! These Terms &amp; Conditions ("Terms") govern your access to and use of the Algopush website ([algopush.com](/)), including any content, functionality, and services offered on or through the website.
+The text, graphics, logos, code samples and explanations on Algopush belong to Algopush or to the people who made them, and are protected by law. LeetCode is a trademark of its owner. Algopush is independent and not connected to LeetCode.
 
-<aside class="note">
+## 3. What you may do {#content-usage}
 
-By accessing or using the website, you agree to be bound by these Terms. If you do not agree to these Terms, you may not access or use our website.
+You may read, save, print and download our content for your own, non-commercial learning. Without our written permission you may not:
 
-</aside>
+- republish, sell or sublicense it
+- copy it for commercial purposes
+- change it and publish the result
+- pass it on in bulk
 
-## 2. Intellectual Property Rights {#intellectual-property}
+Linking to our pages is always welcome.
 
-All content on Algopush, including but not limited to text, graphics, logos, code samples, algorithm explanations, and problem solutions, is the property of Algopush or its content creators and protected by intellectual property laws.
+### Content you send us {#user-contributions}
 
-### Our Content
+If you send us a correction, a solution or another contribution, you allow us to use, copy and show it on this website, free of charge. It stays yours, and you may use it elsewhere.
 
-You may access and use our content for personal, non-commercial purposes only. You may not:
+## 4. What we ask of you {#user-responsibilities}
 
-- Republish, sell, or sublicense our content
-- Reproduce, duplicate, or copy our content for commercial purposes
-- Modify or create derivative works from our content
-- Redistribute our content without express written permission
+- Use the website only for lawful purposes.
+- Do not damage it, overload it or try to get into parts that are not public.
+- Do not collect its content with bots or scrapers. Search engines are welcome.
 
-### User Contributions
+## 5. Links to other websites {#third-party}
 
-By submitting comments, solutions, or other content to Algopush, you grant us a non-exclusive, royalty-free license to use, reproduce, and display such content in connection with our website.
+Some links lead to websites that we do not run. We are not responsible for their content or their privacy rules, or for damage that comes from using them.
 
-## 3. Content Usage {#content-usage}
+## 6. No guarantee {#disclaimer}
 
-Algopush provides educational content related to data structures, algorithms, and problem-solving techniques. This content is provided for informational purposes only.
+The website is provided "as is" and "as available", without warranties of any kind. We work carefully, but we do not promise that:
 
-<aside class="note">
+- the content is complete, correct or right for your purpose
+- the website is always available, fast, secure or free of errors
+- using it leads to a particular result, such as passing an interview
 
-While we strive for accuracy, we make no guarantees about the completeness, reliability, or accuracy of our content. Any reliance you place on such information is strictly at your own risk.
+You use the content at your own risk. The [disclaimer](/components/disclaimer.html) says more about this.
 
-</aside>
+## 7. Limits of our liability {#limitation}
 
-## 4. User Responsibilities {#user-responsibilities}
+As far as the law allows, Algopush and the people who work on it are not liable for indirect, incidental, special, consequential or punitive damages, including lost profits, data, use or goodwill, that result from:
 
-When using Algopush, you agree to:
-
-- Use the website only for lawful purposes
-- Not engage in any activity that could damage, disable, or impair the website
-- Not attempt to gain unauthorized access to any part of the website
-- Not use any automated systems (bots, scrapers, etc.) to access content
-
-## 5. Third-Party Links {#third-party}
-
-Our website may contain links to third-party websites or services that are not owned or controlled by Algopush.
-
-We have no control over, and assume no responsibility for, the content, privacy policies, or practices of any third-party websites or services. You acknowledge and agree that Algopush shall not be responsible or liable for any damage or loss caused by or in connection with use of any such content, goods, or services.
-
-## 6. Disclaimer {#disclaimer}
-
-Your use of the website is at your sole risk. The website is provided "AS IS" and "AS AVAILABLE" without warranties of any kind, either express or implied.
-
-We do not warrant that:
-
-- The website will meet your requirements
-- The website will be uninterrupted, timely, secure, or error-free
-- The results obtained from using the website will be accurate or reliable
-- The quality of any content obtained through the website will meet your expectations
-
-## 7. Limitation of Liability {#limitation}
-
-In no event shall Algopush, nor its creators, contributors, or affiliates, be liable for any indirect, incidental, special, consequential or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from:
-
-- Your access to or use of or inability to access or use the website
-- Any conduct or content of any third party on the website
-- Any content obtained from the website
-- Unauthorized access, use or alteration of your transmissions or content
+- using the website or not being able to use it
+- the content or conduct of others on the website
+- content you obtained from the website
+- unauthorised access to your messages or data, or changes to them
 
 ## 8. Advertising {#ads}
 
-Algopush uses third-party advertising companies, including Google AdSense, to serve ads when you visit our website. These companies may use information about your visits to this and other websites to provide relevant advertisements.
+The website may show ads from other companies, including Google AdSense. They may use cookies and data about your visits to this and other websites to choose ads. You can turn off personalised ads in [Google's Ads Settings](https://adssettings.google.com). The [privacy policy](/components/privacy-policy.html) explains more.
 
-### Google AdSense
+## 9. Changes {#changes}
 
-Google, as a third-party vendor, uses cookies to serve ads on our site. Google's use of advertising cookies enables it and its partners to serve ads based on users' visits to our sites and/or other sites on the Internet.
+We may change these terms. The current version is always on this page, with its date below. If you keep using the website after a change, the new version applies.
 
-Users may opt out of personalized advertising by visiting [Google's Ads Settings](https://adssettings.google.com).
+## 10. Contact {#contact}
 
-## 9. Changes to Terms {#changes}
-
-We reserve the right, at our sole discretion, to modify or replace these Terms at any time.
-
-By continuing to access or use our website after those revisions become effective, you agree to be bound by the revised terms. If you do not agree to the new terms, please stop using the website.
-
-## 10. Contact Us {#contact}
-
-If you have any questions about these Terms, please contact us:
-
-- By email: contact@algopush.com
-- Through our website: [Contact Form](/components/contacts.html)
-
-<aside class="note">
-
-We aim to respond to all inquiries within 7-10 business days. For legal notices, please include "LEGAL NOTICE" in your subject line.
-
-</aside>
+Write to contact@algopush.com or use the [contact form](/components/contacts.html). We reply within 7 working days. For legal notices, please put "LEGAL NOTICE" in the subject line.

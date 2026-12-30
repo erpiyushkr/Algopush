@@ -1,11 +1,10 @@
 ---
 import { getCollection } from 'astro:content'; import Base from '../../layouts/Base.astro'; import Crumbs from '../../components/Crumbs.astro'; import { fmtDate } from '../../lib/site';
-import posts from '../../../../Blog/json/posts.json';
 const crumbs: [string, string][] = [['Home', '/'], ['Guides', '/Blog/blog.html']]; const all = await getCollection('guides');
-const list = posts.map((p) => ({ ...p, url: new URL(p.url).pathname })).sort((a, b) => b.date.localeCompare(a.date)); for (const g of all) if (!list.some((p) => p.url === `/Blog/${g.id}.html`)) throw new Error('Guide missing from the list: ' + g.id);
+const list = all.slice().sort((a, b) => b.data.published!.localeCompare(a.data.published!));
 ---
-<Base title="Algopush Blog | Engineering Insights" description="Explore technical deep dives, product updates, and engineering stories from the Algopush team. Learn about algorithms, system design, and scalable architectures." path="/Blog/blog.html" crumbs={crumbs} current="Guides">
-<div class="wrap"><Crumbs items={crumbs} /><h1 style="margin:10px 0 26px">Guides</h1>
-<ul class="gl">{list.map((p) => <li><h2><a href={p.url}>{p.title}</a></h2><p>{p.description}</p><p class="m">{p.category} · <time datetime={p.date}>{fmtDate(p.date)}</time></p></li>)}</ul></div>
+<Base title="Guides for Beginners | Algopush" description="Three longer guides from Algopush: a LeetCode study plan, the sliding window technique, and an introduction to deep learning." path="/Blog/blog.html" crumbs={crumbs} current="Guides">
+<div class="wrap"><Crumbs items={crumbs} /><h1 style="margin:10px 0 14px">Guides</h1><p class="in">Longer reads for when a single problem is not enough.</p>
+<ul class="gl">{list.map((g) => <li><h2><a href={`/Blog/${g.id}.html`}>{g.data.heading}</a></h2><div><p>{g.data.description}</p><p class="m">Updated <time datetime={g.data.updated}>{fmtDate(g.data.updated!)}</time></p></div></li>)}</ul></div>
 </Base>
-<style>.gl{list-style:none;max-width:52rem}.gl li{padding:24px 0;border-top:1px solid var(--line)}h2{font-size:25px;margin-bottom:8px}h2 a{color:inherit;text-decoration:none}h2 a:hover{color:var(--blue);text-decoration:underline}.m{margin-top:6px;color:var(--ink2);font-size:15px}</style>
+<style>.in{color:var(--ink2);font-size:19px;margin-bottom:34px}.gl{list-style:none}.gl li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px clamp(30px,6vw,96px);padding:30px 0;border-top:1px solid var(--line)}h2{font-size:clamp(23px,2vw,29px)}h2 a{color:inherit;text-decoration:none}h2 a:hover{color:var(--blue);text-decoration:underline}.m{margin-top:8px;color:var(--ink2);font-size:15px}@media(max-width:760px){.gl li{grid-template-columns:minmax(0,1fr)}}</style>

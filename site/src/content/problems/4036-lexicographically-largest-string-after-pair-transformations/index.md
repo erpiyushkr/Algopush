@@ -10,7 +10,7 @@ contest: "Biweekly Contest 190, Question 3"
 leetcode: "https://leetcode.com/problems/lexicographically-largest-string-after-pair-transformations/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4036.png"
 quick: {"ask": "For a number `x`, start with `x` letters a. For each number, return the largest string in dictionary order that can be reached.", "answer": "A letter is worth twice the letter before it: a = 1, b = 2, c = 4, up to z = 2^25. Build the string from large letters to small ones. Only z may be used more than once.", "insight": "Give the letter a the value 1 and double it with each letter."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(26n)", "space": "O(26n)"}, {"heading": "Brute Force: Explore All Strings", "name": "Brute Force: Explore All Strings", "time": "", "space": ""}]

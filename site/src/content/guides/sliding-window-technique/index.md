@@ -1,14 +1,15 @@
 ---
-heading: "Complete Master Guide to Sliding Window Technique"
+heading: "The sliding window technique"
 title: "Sliding Window Technique | Algopush"
 description: "Learn the sliding window technique: how fixed and variable windows work, when to use them, and which LeetCode problems to practise."
 published: "2025-05-20"
-updated: "2026-12-27"
+updated: "2026-12-31"
+image: "/img/share-sliding-window.png"
 ---
 
-## What is the Sliding Window Technique? 🪟
+## The idea
 
-Imagine you're analyzing a landscape through a camera lens that smoothly pans across the scene. The sliding window technique works similarly in programming - it's a method to examine contiguous data segments through a dynamic "window" that glides across your dataset, maintaining focus on relevant elements while efficiently updating its view.
+Many problems ask about neighbouring elements: the best three days in a row, or the longest part of a word without a repeated letter. The slow way looks at every part from its beginning. A sliding window keeps the part it has and changes only its two ends.
 
 <div class="array-container">
 <div class="array-element">5</div>
@@ -22,7 +23,7 @@ Imagine you're analyzing a landscape through a camera lens that smoothly pans ac
 <div class="window-frame"></div>
 </div>
 
-### Detailed Walkthrough
+### A first example
 
 Consider this array of numbers: \[5, 2, 8, 3, 6, 9, 4, 7\]. Let's find the sum of every consecutive 3 elements:
 
@@ -60,9 +61,9 @@ Consider this array of numbers: \[5, 2, 8, 3, 6, 9, 4, 7\]. Let's find the sum o
 
 </div>
 
-This demonstrates the sliding window's efficiency - instead of recalculating the entire sum each time, we adjust the window by subtracting the exiting element and adding the new element.
+Only the first sum needs three numbers. Each later sum needs one subtraction and one addition, however long the window is.
 
-## Two Fundamental Variations
+## Two kinds of window
 
 <div class="cards">
 
@@ -70,11 +71,10 @@ This demonstrates the sliding window's efficiency - instead of recalculating the
 
 ### Fixed-Size Window
 
-Like a camera with fixed zoom:
+The length is given in the problem. The window only moves.
 
-- Constant window size
-- Predictable movement
-- Ideal for known ranges
+- "every k days"
+- "subarrays of length 3"
 
 [LeetCode #643](https://leetcode.com/problems/maximum-average-subarray-i/)
 
@@ -84,11 +84,10 @@ Like a camera with fixed zoom:
 
 ### Variable-Size Window
 
-Like adaptive binoculars:
+You look for the length. The window grows and shrinks.
 
-- Dynamic resizing
-- Condition-based adjustments
-- Complex but powerful
+- "longest part without a repeat"
+- "shortest part with a sum of at least 7"
 
 [LeetCode #3](https://leetcode.com/problems/longest-substring-without-repeating-characters/)
 
@@ -100,7 +99,7 @@ Like adaptive binoculars:
 
 Use a fixed window when the problem gives you the length, for example "every subarray of length k". The window moves one place at a time. One element enters on the right and one leaves on the left, so each move takes constant time.
 
-```text
+```py
 def max_sum(nums: list[int], k: int) -> int:
     window = sum(nums[:k])                   # first window
     best = window
@@ -118,7 +117,7 @@ Use a variable window when you look for the longest or shortest part that follow
 
 This function finds the longest substring without a repeated letter:
 
-```text
+```py
 def longest_unique(s: str) -> int:
     inside = set()                           # letters in the window
     left = best = 0
@@ -148,7 +147,7 @@ The inner loop looks like O(n²), but it is not. Each letter enters the window o
 
 Many problems ask how many subarrays are valid, not which one is longest. If every shorter part of a valid window is valid too, all subarrays that end at `right` and start at `left` or later are valid. There are `right - left + 1` of them, so you can add this number at each step.
 
-```text
+```py
 def count_small_sums(nums: list[int], limit: int) -> int:
     left = total = answer = 0                # all numbers are positive
     for right, x in enumerate(nums):
@@ -225,27 +224,20 @@ Check substring permutations
 <details>
 <summary>When should I use sliding window technique?</summary>
 
-Use sliding window when dealing with:
-
-- Contiguous subarray/substring problems
-- Problems requiring O(n) optimization
-- Fixed window size calculations
-- Maximum/Minimum value tracking in ranges
-
-Example scenarios: Stock price analysis, network packet monitoring, DNA sequence matching
+When the answer is a contiguous part of an array or string, and you can update your result in constant time when one element enters or leaves. Typical words in the problem are "longest", "shortest", "at most k" and "of length k".
 
 </details>
 
 <details>
-<summary>Advanced matrix applications?</summary>
+<summary>What is the difference between two pointers and a sliding window?</summary>
 
-For 2D matrix problems:
+A sliding window is a form of two pointers. Both ends move in the same direction, and you care about everything between them. In other two-pointer problems, the pointers start at opposite ends and only the two values matter.
 
-1. Use nested sliding windows
-2. Combine with prefix sum techniques
-3. Example: Finding maximum sum submatrix
-4. Time complexity: O(n^2 \* m)
+</details>
 
-Real-world application: Image processing filters
+<details>
+<summary>Does it work on a matrix?</summary>
+
+Yes, for a window of a fixed size, for example the largest sum of a 3 × 3 block. Combine it with prefix sums: add up the columns first, then slide over them. For blocks of any size, fix two rows and treat the rows between them as one array.
 
 </details>

@@ -10,7 +10,7 @@ contest: "Weekly Contest 519, Question 2"
 leetcode: "https://leetcode.com/problems/minimum-operations-to-make-every-element-palindromic/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4053.png"
 quick: {"ask": "One operation adds 2 to an element or subtracts 2 from it. Every element must become a positive palindrome, and different elements may become different palindromes.", "answer": "A step of 2 never changes whether a number is even or odd. Build sorted lists of even and odd palindromes, find the nearest one with the same parity by binary search, and add half the distance.", "insight": "Each element can be handled on its own."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O((n + P) log P)", "space": "O(P)"}, {"heading": "Brute Force: Walk Outwards", "name": "Brute Force: Walk Outwards", "time": "O(n × distance)", "space": "O(1)"}]

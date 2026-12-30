@@ -10,7 +10,7 @@ contest: "Weekly Contest 516, Question 2"
 leetcode: "https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array-ii/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4031.png"
 quick: {"ask": "Look at all integers from `lower` to `upper`. Return the missing ones as ranges `[start, end]` in increasing order.", "answer": "Mark every value that appears. Then scan from `lower` to `upper`. When a missing number starts a block, move to the end of the block and store the start and the end.", "insight": "The values are at most 100,000."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n + R)", "space": "O(M)"}, {"heading": "Alternative: List the Missing Numbers", "name": "List the Missing Numbers", "note": "Alternative", "time": "O(n + R)", "space": "O(n)"}]

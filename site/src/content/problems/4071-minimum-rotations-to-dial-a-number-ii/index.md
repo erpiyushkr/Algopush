@@ -10,7 +10,7 @@ contest: "Weekly Contest 522, Question 2"
 leetcode: "https://leetcode.com/problems/minimum-rotations-to-dial-a-number-ii/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4071.png"
 quick: {"ask": "A round dial shows the digits 0 to 9 and starts at 0. Return the smallest total number of rotations.", "answer": "Add up all dial steps. Reversing the suffix that starts at `k` replaces only one step: from the digit before it to `s[k]`. The new step goes to the last digit instead. Take the best change.", "insight": "The distance between two digits is the same in both directions."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n)", "space": "O(1)"}, {"heading": "Brute Force: Dial Every Version", "name": "Brute Force: Dial Every Version", "time": "O(n²)", "space": "O(n)"}]

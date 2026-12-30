@@ -10,7 +10,7 @@ contest: "Weekly Contest 508, Question 3"
 leetcode: "https://leetcode.com/problems/maximum-subarray-sum-after-multiplier/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/3976.png"
 quick: {"ask": "You must choose one subarray and either multiply all its elements by `k` or divide them all by `k`.", "answer": "If the array has a positive number, find the largest subarray sum with Kadane and multiply it by `k`. If not, no sum can be better than a single element, so divide the largest element by `k`.", "insight": "The task looks like a DP with several states, but the best operation is easy to predict."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n)", "space": "O(1)"}, {"heading": "Brute Force: Try Every Operation", "name": "Brute Force: Try Every Operation", "time": "O(n⁵)", "space": "O(n)"}]

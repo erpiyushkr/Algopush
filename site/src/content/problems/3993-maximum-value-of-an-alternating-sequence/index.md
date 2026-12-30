@@ -10,7 +10,7 @@ contest: "Biweekly Contest 187, Question 2"
 leetcode: "https://leetcode.com/problems/maximum-value-of-an-alternating-sequence/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/3993.png"
 quick: {"ask": "A sequence of `n` integers starts with `s`. It must alternate between going up and going down, and neighbouring values may differ by at most `m`.", "answer": "Start with a climb and alternate: up by `m`, down by 1. With `n` elements there are `n / 2` climbs, so the maximum is `s + (n / 2) × (m - 1) + 1`. For `n = 1` the answer is `s`.", "insight": "Each step up can gain at most `m`."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(1)", "space": "O(1)"}, {"heading": "Brute Force: Try All Sequences", "name": "Brute Force: Try All Sequences", "time": "O(mⁿ)", "space": "O(n)"}]

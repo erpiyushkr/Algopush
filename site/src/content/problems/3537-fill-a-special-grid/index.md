@@ -10,16 +10,16 @@ companies: ["Microsoft", "Meta", "NVIDIA"]
 leetcode: "https://leetcode.com/problems/fill-a-special-grid/"
 published: "2025-05-05"
 updated: "2026-12-27"
-image: "/Leetcode/Images/3537.png"
-imageAlt: "Special Grid visualization"
-quick: {"ask": "Construct a 2<sup>N</sup> x 2<sup>N</sup> grid where each quadrant follows strict ordering rules recursively. Numbers must range from 0 to 2<sup>2N</sup> - 1.", "answer": "Divide grid into quadrants and fill recursively following the ordering rules."}
+image: "/img/problems/3537.png"
+quick: {"ask": "Construct a 2<sup>N</sup> x 2<sup>N</sup> grid where each quadrant follows strict ordering rules recursively. Numbers must range from 0 to 2<sup>2N</sup> - 1.", "answer": "Fill the grid by quarters: top right, bottom right, bottom left, top left. Inside each quarter, do the same again until only one cell is left."}
 recommended: 1
+player: "table"
 approaches: [{"heading": "Approach 1: Recursive Quadrant Filling", "name": "Recursive Quadrant Filling", "time": "O(4<sup>N</sup>)", "space": "O(4<sup>N</sup>)"}, {"heading": "Approach 2: Mathematical Pattern Construction", "name": "Mathematical Pattern Construction", "time": "O(4<sup>N</sup>)", "space": "O(4<sup>N</sup>)"}]
 ---
 
 <aside class="tip">
 
-**Pro Tip:** This problem requires understanding of recursive quadrant filling and mathematical patterns. Optimal solutions run in O(4^N) time complexity.
+**Tip:** Fill the four quarters in this order: top right, bottom right, bottom left, top left. Then do the same inside each quarter.
 
 </aside>
 
@@ -51,7 +51,7 @@ Explanation: Each quadrant maintains required ordering recursively
 
 ## Approach 1: Recursive Quadrant Filling
 
-Divide grid into quadrants and fill recursively following the ordering rules.
+Fill the grid by quarters: top right, bottom right, bottom left, top left. Inside each quarter, do the same again until only one cell is left.
 
 ### Algorithm Steps
 
@@ -183,7 +183,7 @@ Filling TR first ensures smaller values are placed first, followed by larger val
 
 <aside class="note">
 
-**Final Thoughts:** This problem demonstrates beautiful recursive patterns and mathematical relationships in grid construction. The recursive approach is more intuitive, while the mathematical solution offers deeper insights into bit manipulation patterns.
+The recursive version follows the definition word for word, so it is the easier one to get right.
 
 </aside>
 

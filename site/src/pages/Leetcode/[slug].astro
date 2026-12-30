@@ -8,7 +8,7 @@ export async function getStaticPaths() { const all = await allProblems(); return
 const { p, prev, next } = Astro.props, d = p.data, b = build(p), path = pathOf(p), best = b.panels[d.recommended - 1];
 const crumbs: [string, string][] = [['Home', '/'], ['Problems', LIST], [`${d.number}. ${d.name}`, path]];
 const files = Object.fromEntries(b.langs.map(([l]) => [l, `/pdf/${p.id}-${PDF_NAME[l]}.pdf`])), first = files.cpp ?? Object.values(files)[0];
-const pic = (pictures as Record<string, number[]>)[d.number];
+const pic = (pictures as Record<string, [number, number, string]>)[d.number];
 const facts = [['Topics', d.sourceTopics.join(', ')], ['Companies', d.companies?.join(', ')], ['Contest', d.contest], ['Acceptance rate', d.acceptance]].filter((x) => x[1]);
 ---
 <Base title={d.title} description={d.description} path={path} image={d.image} type="article" published={d.published} updated={d.updated} crumbs={crumbs} current="Problems">
@@ -19,7 +19,7 @@ const facts = [['Topics', d.sourceTopics.join(', ')], ['Companies', d.companies?
 <div class="qa"><div><h3>What it asks</h3><p set:html={inline(d.quick.ask)} /></div><div><h3>{best.name === 'Recommended solution' ? 'Best approach' : `Best approach: ${best.name}`}</h3><p set:html={inline(d.quick.answer)} />{d.quick.insight && <p class="key"><b>Key idea:</b> <Fragment set:html={inline(d.quick.insight)} /></p>}</div>
 <dl class="cost"><div><dt>Time</dt><dd set:html={inline(best.time)} /></div><div><dt>Space</dt><dd set:html={inline(best.space)} /></div></dl></div>
 <p class="jump"><a href="#problem">Read the full problem</a><a href="#lesson">See the approaches</a>{b.faq && <a href="#faq">Common questions</a>}</p></section>
-{pic && <figure class="pic"><img src={`/img/problems/${d.number}.webp`} alt={d.imageAlt || d.name} width={pic[0]} height={pic[1]} decoding="async" /></figure>}
+{pic && <figure class="pic"><img src={`/img/problems/${d.number}.webp`} alt={`Worked example for ${d.name}. ${pic[2]}`} width={pic[0]} height={pic[1]} decoding="async" /></figure>}
 <section id="problem" class="prose full"><h2>The full problem</h2>{b.intro && <Rich html={b.intro} b={b} />}<Rich html={b.statement} b={b} /><dl class="about">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl></section></div>
 <section id="lesson" class="lesson" aria-label="Solutions">
 {b.panels.length > 1 && <div class="tabwrap"><div class="wrap"><nav class="tabs" aria-label="Approaches">{b.panels.map((x) => <a href={`#${x.id}`}><b>{x.name}</b><span>{x.time ? <Fragment set:html={`${inline(x.time)} time`} /> : x.note ?? ''}{x.best && <em>Best</em>}</span></a>)}</nav></div></div>}
@@ -35,7 +35,7 @@ const facts = [['Topics', d.sourceTopics.join(', ')], ['Companies', d.companies?
 {b.faq && <section id="faq" class="prose faq"><h2>Common questions</h2><Rich html={b.faq} b={b} /></section>}
 <section id="related" class="prose related"><h2>Try one of these next</h2><Rich html={b.related} b={b} /></section>
 <nav class="pn" aria-label="Previous and next problem">{prev && <a rel="prev" href={pathOf(prev)}><span>Previous</span><b>{prev.data.number}. {prev.data.name}</b></a>}{next && <a rel="next" href={pathOf(next)}><span>Next</span><b>{next.data.number}. {next.data.name}</b></a>}</nav>
-<p class="dates">Published <time datetime={d.published}>{fmtDate(d.published)}</time>. Updated <time datetime={d.updated}>{fmtDate(d.updated)}</time>. Found a mistake? <a href="/components/contacts.html">Tell us</a>.</p>
+<p class="dates">Published <time datetime={d.published}>{fmtDate(d.published)}</time>. Updated <time datetime={d.updated}>{fmtDate(d.updated)}</time>. Found a mistake? <a href={`/components/contacts.html?problem=${d.number}`}>Tell us</a>.</p>
 </div>
 </article>
 <div class="toast" role="status"></div>

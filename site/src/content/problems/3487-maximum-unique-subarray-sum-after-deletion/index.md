@@ -10,16 +10,16 @@ companies: ["Amazon", "Google", "Microsoft"]
 leetcode: "https://leetcode.com/problems/maximum-unique-subarray-sum-after-deletion/"
 published: "2025-07-26"
 updated: "2026-12-26"
-image: "/Leetcode/Images/3487.png"
-imageAlt: "Array deletion visualization"
-quick: {"ask": "You are given an integer array. Delete any elements, but not all. Then return the largest sum of a subarray in which all elements are unique.", "answer": "The most efficient approach leverages the insight that the maximum sum comes from all distinct positive numbers:", "insight": "The problem requires maximizing the sum of a contiguous subarray with unique elements after deletion."}
+image: "/img/problems/3487.png"
+quick: {"ask": "You are given an integer array. Delete any elements, but not all. Then return the largest sum of a subarray in which all elements are unique.", "answer": "Add each positive value once. If there is none, the answer is the largest number.", "insight": "You may delete everything in between, so the order of the numbers does not matter."}
 recommended: 1
+player: "table"
 approaches: [{"heading": "Approach 1: Distinct Positives (Optimal)", "name": "Distinct Positives", "note": "Optimal", "time": "O(n)", "space": "O(n)"}, {"heading": "Approach 2: Sort and Skip Duplicates", "name": "Sort and Skip Duplicates", "time": "O(n log n)", "space": "O(1)"}]
 ---
 
 <aside class="tip">
 
-**Pro Tip:** When dealing with array deletion problems, always consider what elements are beneficial to keep. Positive numbers increase your sum, while duplicates and negatives typically reduce it.
+**Tip:** You may delete whatever is in the way. So the order of the numbers does not matter.
 
 </aside>
 
@@ -109,7 +109,7 @@ After deleting negatives and duplicates, we can form a contiguous subarray \[10,
 
 ## Approach 1: Distinct Positives (Optimal)
 
-The most efficient approach leverages the insight that the maximum sum comes from all distinct positive numbers:
+Keep each positive value once and delete the rest:
 
 ### Algorithm Steps
 
@@ -136,7 +136,7 @@ Where `n` is the length of the array. We traverse the array once and store disti
 
 <aside class="note">
 
-**Implementation Note:** This approach efficiently solves the problem in O(n) time and O(n) space. It handles all edge cases including all-negative arrays and arrays with zeros.
+**Note:** It takes O(n) time and O(n) space, and it also works when every number is negative or zero.
 
 </aside>
 
@@ -293,7 +293,7 @@ Yes, because including any negative would reduce the sum, and duplicates can't b
 
 <aside class="note">
 
-**Final Insight:** This problem demonstrates the power of logical deduction in algorithm design. By analyzing what elements benefit the sum and leveraging the flexibility of deletion, we arrive at an elegant O(n) solution with very little code.
+Watch one case: if no number is positive, you must still keep one, so the answer is the largest number.
 
 </aside>
 

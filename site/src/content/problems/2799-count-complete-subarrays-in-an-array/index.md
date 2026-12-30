@@ -2,7 +2,7 @@
 number: 2799
 name: "Count Complete Subarrays in an Array"
 title: "LeetCode 2799: Count Complete Subarrays | Algopush"
-description: "Learn step-by-step solutions to LeetCode 2799 using brute force and sliding window in C++, Java, and Python. Master counting complete subarrays easily."
+description: "Learn step-by-step solutions to LeetCode 2799 using brute force and sliding window in C++, Java, and Python. See why each complete window can be counted in one step."
 level: "easy"
 topics: ["Arrays", "Sliding Window", "Hashing"]
 sourceTopics: ["Arrays", "Sliding Window", "Hash Map"]
@@ -10,16 +10,16 @@ companies: ["Google", "Amazon", "Microsoft"]
 leetcode: "https://leetcode.com/problems/count-complete-subarrays-in-an-array/"
 published: "2025-05-03"
 updated: "2025-05-03"
-image: "/Leetcode/Images/2799.png"
-imageAlt: "Count Complete Subarrays in an Array"
-quick: {"ask": "Given an array of positive integers `nums`, return the number of complete subarrays.", "answer": "The sliding window approach efficiently counts complete subarrays by maintaining a window that contains all distinct elements and calculating valid subarrays from that window."}
+image: "/img/problems/2799.png"
+quick: {"ask": "Given an array of positive integers `nums`, return the number of complete subarrays.", "answer": "Slide a window until it contains every distinct value. Then every longer window with the same start is complete too, so count them all at once. Move the start and repeat."}
 recommended: 2
+player: "table"
 approaches: [{"heading": "Approach 1: Brute Force (Check All Subarrays)", "name": "Brute Force", "note": "Check All Subarrays", "time": "O(n²)", "space": "O(n)"}, {"heading": "Approach 2: Sliding Window (Optimized)", "name": "Sliding Window", "note": "Optimized", "time": "O(n)", "space": "O(n)"}]
 ---
 
 <aside class="tip">
 
-**Pro Tip:** This problem is an excellent example of how to optimize from a brute force solution to an efficient sliding window approach. The optimal solution runs in O(n) time with O(n) space.
+**Tip:** Once a window has every distinct value, all longer windows with the same start have them too. Count them together.
 
 </aside>
 
@@ -88,7 +88,7 @@ The brute force approach checks every possible subarray to see if it contains al
 
 ## Approach 2: Sliding Window (Optimized)
 
-The sliding window approach efficiently counts complete subarrays by maintaining a window that contains all distinct elements and calculating valid subarrays from that window.
+Slide a window until it contains every distinct value. Then every longer window with the same start is complete too, so count them all at once. Move the start and repeat.
 
 ### Algorithm Steps
 
@@ -134,7 +134,7 @@ Imagine you're collecting Pokémon cards. Your goal is to find all sets of conti
 
 <aside class="note">
 
-**Interview Tip:** Always mention the brute force solution first, then optimize it. The sliding window technique is a powerful pattern for subarray problems involving distinct elements.
+**In an interview:** describe the brute force first, then say what it repeats. That leads straight to the window.
 
 </aside>
 
@@ -212,7 +212,7 @@ Recommended problems: 3 (Longest Substring Without Repeating Characters), 76 (Mi
 
 <aside class="note">
 
-**Final Thoughts:** This problem demonstrates the power of the sliding window technique for subarray problems. While the brute force solution is straightforward, the sliding window approach provides significant efficiency gains. Understanding both approaches will strengthen your problem-solving skills for coding interviews.
+Brute force checks each window from the beginning. The sliding window keeps its counts and only updates two numbers per step.
 
 </aside>
 

@@ -10,10 +10,10 @@ companies: ["Google", "Microsoft", "Adobe"]
 leetcode: "https://leetcode.com/problems/finding-3-digit-even-numbers/"
 published: "2025-05-15"
 updated: "2026-12-27"
-image: "/Leetcode/Images/2094.png"
-imageAlt: "3-digit number formation visualization"
-quick: {"ask": "Given an array of digits (0-9), return all unique 3-digit even numbers that can be formed using these digits without leading zeros.", "answer": "Iterate through all possible 3-digit even numbers and verify digit availability."}
+image: "/img/problems/2094.png"
+quick: {"ask": "Given an array of digits (0-9), return all unique 3-digit even numbers that can be formed using these digits without leading zeros.", "answer": "Go through the 450 even numbers from 100 to 998. Keep a number if the given digits contain each of its digits often enough."}
 recommended: 1
+player: "table"
 approaches: [{"heading": "Approach 1: Brute-force Check (Optimal)", "name": "Brute-force Check", "note": "Optimal", "time": "O(n + 450)", "space": "O(n)"}, {"heading": "Approach 2: Permutation Generation", "name": "Permutation Generation", "time": "O(n³)", "space": "O(n³)"}]
 ---
 
@@ -49,7 +49,7 @@ Output: [222,228,282,288,822,828,882]
 
 ## Approach 1: Brute-force Check (Optimal)
 
-Iterate through all possible 3-digit even numbers and verify digit availability.
+Go through the 450 even numbers from 100 to 998. Keep a number if the given digits contain each of its digits often enough.
 
 ### Algorithm Steps
 
@@ -222,7 +222,7 @@ Problem constraints specify digits are 0-9, so no negative values to handle.
 </details>
 
 <details>
-<summary>10. Real-world applications of this problem?</summary>
+<summary>10. Where is this used outside of practice problems?</summary>
 
 Combination locks, password generation, and inventory code validation systems.
 
@@ -230,7 +230,7 @@ Combination locks, password generation, and inventory code validation systems.
 
 <aside class="note">
 
-**Final Observation:** This problem demonstrates the importance of choosing the right approach based on input constraints. While combinatorial solutions seem natural, mathematical insights often provide more efficient answers.
+It feels natural to combine digits in every order. But there are only 450 even three-digit numbers, so checking them all is simpler and never slower.
 
 </aside>
 

@@ -10,7 +10,7 @@ contest: "Weekly Contest 523, Question 2"
 leetcode: "https://leetcode.com/problems/prime-subset-selection-i/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4079.png"
 quick: {"ask": "Choose different primes, none larger than `n`, so that their sum is at most `s`. Return the chosen primes in increasing order.", "answer": "Generate all primes up to `n`. Take them from the smallest upwards as long as the sum stays at or below `s`. No other choice can contain more primes.", "insight": "We want many primes, not a large sum."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n log log n)", "space": "O(n)"}, {"heading": "Brute Force: Try Every Group", "name": "Brute Force: Try Every Group", "time": "", "space": ""}]

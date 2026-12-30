@@ -11,16 +11,16 @@ acceptance: "65.6%"
 leetcode: "https://leetcode.com/problems/reverse-words-with-same-vowel-count/"
 published: "2025-12-15"
 updated: "2026-12-26"
-image: "/Leetcode/Images/3775.png"
-imageAlt: "Reverse Words With Same Vowel Count visualization"
-quick: {"ask": "Count the vowels in the first word. Then reverse every later word that has the same number of vowels.", "answer": "Split the string into words, count vowels in first word, then process each subsequent word, reversing when vowel counts match.", "insight": "The **first word is never reversed** - it only serves as the reference for vowel count"}
+image: "/img/problems/3775.png"
+quick: {"ask": "Count the vowels in the first word. Then reverse every later word that has the same number of vowels.", "answer": "Split the string into words and count the vowels of the first one. Reverse every later word with the same count, then join the words again.", "insight": "The first word itself never changes."}
 recommended: 1
+player: "table"
 approaches: [{"heading": "Approach 1: String Splitting (Most Intuitive)", "name": "String Splitting", "note": "Most Intuitive", "time": "O(n)", "space": "O(n)"}, {"heading": "Approach 2: Two-Pointer In-Place Processing", "name": "Two-Pointer In-Place Processing", "time": "O(n)", "space": "O(1) or O(n) for language-specific needs"}, {"heading": "Approach 3: Stream Processing with StringBuilder", "name": "Stream Processing with StringBuilder", "time": "O(n)", "space": "O(n) for output, O(1) extra"}]
 ---
 
 <aside class="tip">
 
-**Pro Tip:** This problem tests your ability to work with strings, count specific characters (vowels), and manipulate substrings. The key is to split the problem into three parts: 1) Count vowels in first word, 2) Process each subsequent word, 3) Reverse words when vowel counts match.
+**Tip:** Work in three steps: count the vowels of the first word, count the vowels of each other word, and reverse the ones that match.
 
 </aside>
 
@@ -132,7 +132,7 @@ Important edge cases:
 
 ## Approach 1: String Splitting (Most Intuitive)
 
-Split the string into words, count vowels in first word, then process each subsequent word, reversing when vowel counts match.
+Split the string into words and count the vowels of the first one. Reverse every later word with the same count, then join the words again.
 
 ### Algorithm Steps
 
@@ -244,7 +244,7 @@ Single pass through the string. Space is O(n) for the output string, with minima
 
 <aside class="tip">
 
-**Recommendation:** For interviews, the String Splitting approach is usually best because it's clear and demonstrates understanding of string manipulation. For production code with memory constraints, consider the Two-Pointer approach. All approaches have O(n) time complexity which is optimal.
+**Recommendation:** Start with splitting the string. It is the easiest to read. The two-pointer version saves memory. All of them take O(n) time.
 
 </aside>
 
@@ -444,8 +444,6 @@ For this problem with only lowercase letters, a simple if statement checking c =
 </details>
 
 <aside class="note">
-
-**About Algopush:** Algopush provides comprehensive algorithm solutions and explanations for coding interview preparation. Visit [algopush.com](/) for more problem solutions and coding resources.
 
 </aside>
 

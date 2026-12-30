@@ -10,15 +10,16 @@ companies: ["Google", "Amazon", "Adobe"]
 leetcode: "https://leetcode.com/problems/maximum-product-of-two-digits/"
 published: "2025-05-04"
 updated: "2026-12-27"
-image: "/components/logo.png"
-quick: {"ask": "Given a positive integer `n`, return the maximum product of any two digits in `n`.", "answer": "Extract digits, sort them, and calculate product of largest two digits."}
+image: "/img/problems/3536.png"
+quick: {"ask": "Given a positive integer `n`, return the maximum product of any two digits in `n`.", "answer": "Take out the digits, sort them and multiply the two largest."}
 recommended: 1
+player: "table"
 approaches: [{"heading": "Approach 1: Digit Extraction & Sorting (Optimal)", "name": "Digit Extraction & Sorting", "note": "Optimal", "time": "O(d log d)", "space": "O(d)"}]
 ---
 
 <aside class="tip">
 
-**Pro Tip:** This problem can be solved optimally in O(d log d) time where d is the number of digits. Focus on efficient digit extraction and sorting.
+**Tip:** You only need the two largest digits. Sorting finds them, and so does one pass with two variables.
 
 </aside>
 
@@ -58,7 +59,7 @@ Explanation: Possible product is 2 × 4 = 8
 
 ## Approach 1: Digit Extraction &amp; Sorting (Optimal)
 
-Extract digits, sort them, and calculate product of largest two digits.
+Take out the digits, sort them and multiply the two largest.
 
 ### Algorithm Steps
 
@@ -181,7 +182,7 @@ The problem constraints guarantee valid positive integers. Code includes a check
 
 <aside class="note">
 
-**Final Thoughts:** This problem demonstrates how basic digit manipulation combined with sorting can create an elegant O(d log d) solution. Always consider edge cases with zeros and single-digit inputs during implementation.
+Both digits may be equal. For 22 the answer is 4, because the two 2s are different digits of the number.
 
 </aside>
 

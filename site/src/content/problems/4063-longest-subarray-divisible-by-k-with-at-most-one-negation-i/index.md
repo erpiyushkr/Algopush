@@ -10,7 +10,7 @@ contest: "Biweekly Contest 192, Question 3"
 leetcode: "https://leetcode.com/problems/longest-subarray-divisible-by-k-with-at-most-one-negation-i/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4063.png"
 quick: {"ask": "A subarray is valid if its sum is divisible by `k`, or if you can flip the sign of one element to make it so. Return the length of the longest valid subarray, or 0 if there is none.", "answer": "Negating `x` changes the sum `S` to `S - 2x`. So a subarray is valid if `S % k` is 0 or equals `2x % k` for some element `x` in it. Extend every subarray and store the doubled remainders.", "insight": "Trying each element for each subarray would take cubic time."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n²)", "space": "O(k)"}, {"heading": "Brute Force: Flip Each Element", "name": "Brute Force: Flip Each Element", "time": "O(n³)", "space": "O(n)"}]

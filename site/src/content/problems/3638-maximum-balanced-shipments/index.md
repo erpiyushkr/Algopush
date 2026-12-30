@@ -10,16 +10,16 @@ companies: ["Amazon", "Google", "Microsoft"]
 leetcode: "https://leetcode.com/problems/maximum-balanced-shipments/"
 published: "2025-08-03"
 updated: "2026-12-26"
-image: "/Leetcode/Images/3638.png"
-imageAlt: "Maximum Balanced Shipments visualization"
-quick: {"ask": "A shipment is a run of neighbouring parcels. It is balanced if its last parcel is lighter than its heaviest one. Return the largest number of balanced shipments that do not overlap.", "answer": "Close a shipment the moment it becomes balanced. That leaves as many parcels as possible for later shipments:", "insight": "Short shipments are better - a shipment of size 2 is easiest to balance"}
+image: "/img/problems/3638.png"
+quick: {"ask": "A shipment is a run of neighbouring parcels. It is balanced if its last parcel is lighter than its heaviest one. Return the largest number of balanced shipments that do not overlap.", "answer": "Close a shipment as soon as a parcel is lighter than the heaviest one in it. Then start a new shipment.", "insight": "Closing early leaves as many parcels as possible for the next shipments."}
 recommended: 2
+player: "table"
 approaches: [{"heading": "Memoized Search (Slow for Large Inputs)", "name": "Memoized Search", "note": "Slow for Large Inputs", "time": "O(n<sup>2</sup>)", "space": "O(n)"}, {"heading": "Greedy Approach (Optimal O(n) Solution)", "name": "Greedy Approach", "note": "Optimal O(n) Solution", "time": "O(n)", "space": "O(1)"}, {"heading": "Dynamic Programming with Monotonic Stack", "name": "Dynamic Programming with Monotonic Stack", "time": "O(n)", "space": "O(n)"}]
 ---
 
 <aside class="tip">
 
-**Pro Tip:** For contiguous subarray problems, consider greedy approaches first - they often provide efficient solutions with O(n) complexity.
+**Tip:** Close a shipment as early as you can. That leaves the most parcels for the next ones.
 
 </aside>
 
@@ -81,7 +81,7 @@ Return the **maximum number** of balanced shipments that can be formed.
 
 ## Key Insight
 
-The optimal solution leverages these observations:
+Why closing early is right:
 
 1. Short shipments are better - a shipment of size 2 is easiest to balance
 2. We can always form a balanced shipment with two parcels if the second is smaller than the first
@@ -121,7 +121,7 @@ Try every possible shipment from every start, and cache the best count for each 
 
 ## Greedy Approach (Optimal O(n) Solution)
 
-Close a shipment the moment it becomes balanced. That leaves as many parcels as possible for later shipments:
+Close a shipment as soon as a parcel is lighter than the heaviest one in it. Then start a new shipment. In code:
 
 ### Algorithm Steps
 
@@ -365,7 +365,7 @@ This would become a knapsack-style problem. We'd need DP where dp\[i\] stores ma
 </details>
 
 <details>
-<summary>12. What real-world applications does this problem have?</summary>
+<summary>12. Where is this used outside of practice problems?</summary>
 
 This models logistics optimization where shipments must meet weight distribution constraints. Similar algorithms are used in inventory management and cargo loading systems.
 

@@ -10,16 +10,16 @@ companies: ["Amazon", "Microsoft", "Bloomberg"]
 leetcode: "https://leetcode.com/problems/find-most-frequent-vowel-and-consonant/"
 published: "2025-05-11"
 updated: "2026-12-27"
-image: "/Leetcode/Images/3541.png"
-imageAlt: "Frequency analysis visualization"
-quick: {"ask": "Given a string, return the sum of maximum vowel frequency and maximum consonant frequency.", "answer": "Use fixed-size array to store character frequencies for O(1) lookups."}
+image: "/img/problems/3541.png"
+quick: {"ask": "Given a string, return the sum of maximum vowel frequency and maximum consonant frequency.", "answer": "Count every letter. Take the highest count among the vowels and the highest among the consonants, and add them."}
 recommended: 1
+player: "table"
 approaches: [{"heading": "Approach 1: Frequency Array (Optimal)", "name": "Frequency Array", "note": "Optimal", "time": "O(n)", "space": "O(1)"}, {"heading": "Approach 2: Hash Map (Alternative)", "name": "Hash Map", "note": "Alternative", "time": "O(n)", "space": "O(26)"}]
 ---
 
 <aside class="tip">
 
-**Pro Tip:** The optimal solution requires efficient frequency counting and proper classification of vowels vs consonants.
+**Tip:** Count all 26 letters first. Decide between vowels and consonants afterwards.
 
 </aside>
 
@@ -51,7 +51,7 @@ Explanation: Max vowel (a) = 3, No consonants
 
 ## Approach 1: Frequency Array (Optimal)
 
-Use fixed-size array to store character frequencies for O(1) lookups.
+Count every letter. Take the highest count among the vowels and the highest among the consonants, and add them.
 
 ### Algorithm Steps
 
@@ -224,7 +224,7 @@ Not practical for this problem - frequency counting is more straightforward.
 </details>
 
 <details>
-<summary>10. Real-world applications?</summary>
+<summary>10. Where is this used outside of practice problems?</summary>
 
 Text analysis, cryptography, and natural language processing tasks.
 
@@ -232,7 +232,7 @@ Text analysis, cryptography, and natural language processing tasks.
 
 <aside class="note">
 
-**Final Insight:** This problem demonstrates fundamental frequency counting techniques crucial for string manipulation problems. While simple, it teaches important concepts in efficient data organization.
+If the word has no vowels or no consonants, that part counts as 0.
 
 </aside>
 

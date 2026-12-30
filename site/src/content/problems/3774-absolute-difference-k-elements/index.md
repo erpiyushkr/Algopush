@@ -11,16 +11,16 @@ acceptance: "74.8%"
 leetcode: "https://leetcode.com/problems/absolute-difference-between-maximum-and-minimum-k-elements/"
 published: "2025-12-15"
 updated: "2026-12-26"
-image: "/Leetcode/Images/3774.png"
-imageAlt: "Absolute Difference K Elements visualization"
-quick: {"ask": "Find the absolute difference between the sum of the `k` largest and the sum of the `k` smallest numbers.", "answer": "Sort the array and directly sum the first k elements (smallest) and last k elements (largest), then compute their absolute difference.", "insight": "**Sum of k smallest elements:** The k elements with minimum values"}
+image: "/img/problems/3774.png"
+quick: {"ask": "Find the absolute difference between the sum of the `k` largest and the sum of the `k` smallest numbers.", "answer": "Sort the array. Add the first `k` numbers and the last `k` numbers, and subtract the two sums."}
 recommended: 1
+player: "table"
 approaches: [{"heading": "Approach 1: Sorting and Direct Summation (Optimal for Given Constraints)", "name": "Sorting and Direct Summation", "note": "Optimal for Given Constraints", "time": "O(n log n)", "space": "O(1) or O(log n) for sorting algorithm"}, {"heading": "Approach 2: Heap-Based Selection (O(n log k) Time)", "name": "Heap-Based Selection", "note": "O(n log k) Time", "time": "O(n log k)", "space": "O(k)"}, {"heading": "Approach 3: Quickselect Algorithm (O(n) Average Time)", "name": "Quickselect Algorithm", "note": "O(n) Average Time", "time": "O(n) average, O(n²) worst-case", "space": "O(1) or O(log n) for recursion"}]
 ---
 
 <aside class="tip">
 
-**Pro Tip:** For this problem with n ≤ 100, simple sorting (O(n log n)) is perfectly adequate and the most readable solution. However, understanding heap-based (O(n log k)) and selection-based (O(n)) approaches is valuable for interview preparation where constraints might be larger.
+**Tip:** With n ≤ 100, just sort. The heap (O(n log k)) and selection (O(n)) versions are worth knowing for larger inputs.
 
 </aside>
 
@@ -120,7 +120,7 @@ Important observations:
 
 ## Approach 1: Sorting and Direct Summation (Optimal for Given Constraints)
 
-Sort the array and directly sum the first k elements (smallest) and last k elements (largest), then compute their absolute difference.
+Sort the array. Add the first `k` numbers and the last `k` numbers, and subtract the two sums.
 
 ### Algorithm Steps
 
@@ -358,8 +358,6 @@ For extremely large n that doesn't fit in memory, use:<br>1. Streaming algorithm
 </details>
 
 <aside class="note">
-
-**About Algopush:** Algopush provides comprehensive algorithm solutions and explanations for coding interview preparation. Visit [algopush.com](/) for more problem solutions and coding resources.
 
 </aside>
 

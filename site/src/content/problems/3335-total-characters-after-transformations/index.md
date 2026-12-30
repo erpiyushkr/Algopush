@@ -10,10 +10,10 @@ companies: ["Google", "Amazon", "Bloomberg"]
 leetcode: "https://leetcode.com/problems/total-characters-in-string-after-transformations-i/"
 published: "2025-05-15"
 updated: "2026-12-27"
-image: "/Leetcode/Images/3335.png"
-imageAlt: "Total Characters in String After Transformations I"
-quick: {"ask": "In one transformation, `z` becomes `ab` and every other letter becomes the next letter. Find the length of the string after `t` transformations.", "answer": "Track character frequencies using array for O(1) access and updates."}
+image: "/img/problems/3335.png"
+quick: {"ask": "In one transformation, `z` becomes `ab` and every other letter becomes the next letter. Find the length of the string after `t` transformations.", "answer": "Do not build the string. Keep a count for each of the 26 letters and move the counts one letter on in every step. The count of z goes to both a and b."}
 recommended: 1
+player: "table"
 approaches: [{"heading": "Approach 1: Frequency Array (Optimal)", "name": "Frequency Array", "note": "Optimal", "time": "O(t\\*26)", "space": "O(26)"}]
 ---
 
@@ -48,7 +48,7 @@ Explanation: After 1 transform: "babcl"
 
 ## Approach 1: Frequency Array (Optimal)
 
-Track character frequencies using array for O(1) access and updates.
+Do not build the string. Keep a count for each of the 26 letters and move the counts one letter on in every step. The count of z goes to both a and b.
 
 ### Algorithm Steps
 
@@ -157,13 +157,13 @@ Yes, using mathematical modeling to track 'z' generations and their multiplicati
 <details>
 <summary>Why prefer array over hash map?</summary>
 
-Arrays provide O(1) access and better cache performance, crucial for handling maximum constraints.
+An array of 26 numbers replaces a string that could become far too long to store.
 
 </details>
 
 <aside class="note">
 
-**Final Analysis:** The frequency array approach provides optimal performance for this problem, efficiently handling the maximum constraints through careful state management and modulo operations.
+Work with counts, take the remainder in every step, and add everything up only at the end.
 
 </aside>
 

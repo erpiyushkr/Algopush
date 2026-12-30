@@ -10,7 +10,7 @@ contest: "Weekly Contest 510, Question 2"
 leetcode: "https://leetcode.com/problems/minimum-total-cost-to-process-all-elements/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/3987.png"
 quick: {"ask": "You start with `k` units and process the elements in order. Return the smallest total cost modulo 10<sup>9</sup> + 7.", "answer": "Refills never get lost, so only the sum of `nums` matters. You need `c = ceil(sum / k) - 1` refills, and they cost `1 + 2 + ... + c = c(c + 1) / 2`.", "insight": "Units that are left over stay available for the next element."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n)", "space": "O(1)"}, {"heading": "Alternative: Simulate the Process", "name": "Simulate the Process", "note": "Alternative", "time": "O(n + c)", "space": "O(1)"}]

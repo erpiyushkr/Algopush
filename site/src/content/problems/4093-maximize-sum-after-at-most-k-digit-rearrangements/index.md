@@ -10,7 +10,7 @@ contest: "Weekly Contest 525, Question 2"
 leetcode: "https://leetcode.com/problems/maximize-sum-after-at-most-k-digit-rearrangements/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4093.png"
 quick: {"ask": "You may pick up to `k` numbers and rearrange the digits of each one in any way. Return the largest possible sum of the array.", "answer": "The best form of a number has its digits in descending order. The gain is that form minus the number. Sum the array and add the `k` largest gains.", "insight": "Each number can be improved on its own."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n log n)", "space": "O(n)"}, {"heading": "Brute Force: Try Every Choice", "name": "Brute Force: Try Every Choice", "time": "O(C(n, k) × n)", "space": "O(n)"}]

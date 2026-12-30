@@ -10,16 +10,16 @@ companies: ["Google", "Amazon", "Microsoft"]
 leetcode: "https://leetcode.com/problems/bitwise-ors-of-subarrays/"
 published: "2025-07-31"
 updated: "2026-12-26"
-image: "/Leetcode/Images/898.png"
-imageAlt: "Bitwise OR visualization"
-quick: {"ask": "Given an integer array `arr`, return the number of distinct bitwise ORs of all non-empty subarrays.", "answer": "This approach leverages the insight that the number of distinct OR values for subarrays ending at index i is bounded by O(log(max\\_value)).", "insight": "The number of distinct OR values for subarrays ending at index i is bounded by O(log(max\\_value))"}
+image: "/img/problems/898.png"
+quick: {"ask": "Given an integer array `arr`, return the number of distinct bitwise ORs of all non-empty subarrays.", "answer": "For each index, keep the set of OR values of all subarrays that end there. Combine each value with the next number to get the next set. Count all different values you ever see.", "insight": "An OR can only gain bits, so each set holds at most O(log(max\\_value)) values."}
 recommended: 2
+player: "table"
 approaches: [{"heading": "Brute Force Approach (TLE)", "name": "Brute Force Approach", "note": "TLE", "time": "O(n²)", "space": "O(n²)"}, {"heading": "Optimal Approach: Dynamic Programming with Sets", "name": "Dynamic Programming with Sets", "note": "Optimal", "time": "O(n log max)", "space": "O(n log max)"}, {"heading": "Optimized Approach: Early Termination", "name": "Early Termination", "note": "Optimized", "time": "O(n log max)", "space": "O(n log max)"}]
 ---
 
 <aside class="tip">
 
-**Pro Tip:** For bitwise OR problems, remember that each element can add at most one new bit. The number of distinct OR values grows logarithmically with the maximum element value.
+**Tip:** An OR can only gain bits, never lose them. So the values ending at one index can change at most about 30 times.
 
 </aside>
 
@@ -77,7 +77,7 @@ A subarray is a contiguous non-empty sequence of elements within the array. The 
 
 ## Key Insight
 
-The solution relies on two crucial observations:
+Two facts keep the work small:
 
 1. The number of distinct OR values for subarrays ending at index i is bounded by O(log(max\_value))
 2. We can efficiently compute these values using dynamic programming and set operations
@@ -122,7 +122,7 @@ For an array of size n, there are O(n²) subarrays. When n = 50,000, this result
 
 ## Optimal Approach: Dynamic Programming with Sets
 
-This approach leverages the insight that the number of distinct OR values for subarrays ending at index i is bounded by O(log(max\_value)).
+For each index we keep only the different OR values of subarrays that end there. There are at most O(log(max\_value)) of them, because every new value must add at least one bit.
 
 ### Algorithm Steps
 
@@ -151,7 +151,7 @@ Where max is the maximum element in the array (log max is about 30-32 for intege
 
 <aside class="note">
 
-**Implementation Note:** This solution efficiently handles large inputs by leveraging the logarithmic bound on distinct OR values.
+The set stays small even for long arrays, which is why this passes the time limit.
 
 </aside>
 
@@ -231,18 +231,18 @@ Brute force would take hours
 
 ### Array
 
-An array is a fundamental data structure consisting of a collection of elements identified by indices. In this problem:
+What the array looks like in this problem:
 
 - We work with contiguous subarrays (sequences of adjacent elements)
 - Key operations: iteration, indexing, subarray extraction
-- Efficient traversal is crucial for optimal solutions
+- We read it once, from left to right
 
 ### Dynamic Programming
 
 Dynamic programming solves complex problems by breaking them into simpler subproblems and storing their solutions:
 
 - We build solutions incrementally (subarray by subarray)
-- Optimal solution uses DP by storing ORs from previous index
+- Store the OR values from the previous index and build the next ones from them
 - Avoids recomputation through state preservation
 
 ### Bit Manipulation
@@ -255,7 +255,7 @@ Bit manipulation involves direct bit-level operations:
 
 <aside class="note">
 
-**Final Insight:** This problem beautifully combines array traversal, dynamic programming state management, and bit manipulation properties to achieve an efficient solution where brute force fails.
+Brute force fails here because it treats every subarray as different. Most of them share the same OR value.
 
 </aside>
 

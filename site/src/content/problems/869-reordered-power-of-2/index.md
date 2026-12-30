@@ -10,16 +10,16 @@ companies: ["Google", "Amazon", "Microsoft"]
 leetcode: "https://leetcode.com/problems/reordered-power-of-2/"
 published: "2025-08-09"
 updated: "2025-08-09"
-image: "/Leetcode/Images/869.png"
-imageAlt: "Reordered Power of 2 visualization"
-quick: {"ask": "Given an integer `n`, return `true` if and only if you can rearrange its digits to form a power of two (without leading zeros).", "answer": "Precompute all powers of 2 and store their sorted digit strings for comparison.", "insight": "There are only 30 powers of 2 within the integer range (0 to 10⁹)"}
+image: "/img/problems/869.png"
+quick: {"ask": "Given an integer `n`, return `true` if and only if you can rearrange its digits to form a power of two (without leading zeros).", "answer": "Sort the digits of `n`. Do the same for every power of 2. If one of them gives the same sorted digits, the answer is true.", "insight": "There are only 30 powers of 2 in the integer range (up to 10⁹)."}
 recommended: 1
+player: "table"
 approaches: [{"heading": "Approach 1: Precomputation with Sorted Strings", "name": "Precomputation with Sorted Strings", "time": "O(1)", "space": "O(1)"}, {"heading": "Approach 2: Digit Frequency Counting", "name": "Digit Frequency Counting", "time": "O(1)", "space": "O(1)"}, {"heading": "Approach 3: Digit Frequency Hashing", "name": "Digit Frequency Hashing", "time": "O(1)", "space": "O(1)"}]
 ---
 
 <aside class="tip">
 
-**Pro Tip:** The key insight is that there are only 30 possible powers of 2 within the integer range. Compare digit frequencies instead of generating all permutations.
+**Tip:** There are only 30 powers of 2 in the integer range. Compare digit counts with those 30 and you never have to generate a permutation.
 
 </aside>
 
@@ -75,7 +75,7 @@ Given an integer `n`, return `true` if and only if you can rearrange its digits 
 
 ## Key Insight
 
-The solution relies on these crucial observations:
+Three facts make this easy:
 
 1. There are only 30 powers of 2 within the integer range (0 to 10⁹)
 2. Two numbers with the same digit frequencies can be rearranged to form each other
@@ -90,7 +90,7 @@ The solution relies on these crucial observations:
 
 ## Approach 1: Precomputation with Sorted Strings
 
-Precompute all powers of 2 and store their sorted digit strings for comparison.
+Sort the digits of `n`. Do the same for every power of 2. If one of them gives the same sorted digits, the answer is true.
 
 ### Algorithm Steps
 
@@ -233,7 +233,7 @@ The solution approaches work as follows:
 2. **Comparison:** For the input number, compute its sorted string or digit frequency
 3. **Matching:** Check if any power of 2 has the same digit representation
 
-This approach efficiently solves the problem in constant time and space since the number of powers of 2 is fixed (30) and the digit count is limited (max 10 digits).
+There are always 30 powers of 2 to check, each with at most 10 digits, so time and space are constant.
 
 <aside class="tip">
 

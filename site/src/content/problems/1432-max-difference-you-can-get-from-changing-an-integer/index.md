@@ -9,10 +9,10 @@ sourceTopics: ["String Manipulation", "Greedy Algorithm"]
 companies: ["Google", "Amazon", "Adobe"]
 leetcode: "https://leetcode.com/problems/max-difference-you-can-get-from-changing-an-integer/"
 published: "2025-06-16"
-image: "/Leetcode/Images/1432.png"
-imageAlt: "Digit Replacement Visualization"
-quick: {"ask": "You are given an integer `num`. Twice, separately, replace every copy of one digit with another digit. Return the largest possible difference between the two results.", "answer": "This approach efficiently computes the maximum possible number and minimum possible number through digit replacement operations."}
+image: "/img/problems/1432.png"
+quick: {"ask": "You are given an integer `num`. Twice, separately, replace every copy of one digit with another digit. Return the largest possible difference between the two results.", "answer": "Make the largest and the smallest number separately. For the largest, turn the first digit that is not 9 into 9 everywhere. For the smallest, turn a leading digit other than 1 into 1. If the number starts with 1, turn the first later digit above 1 into 0."}
 recommended: 1
+player: "table"
 approaches: [{"heading": "Approach 1: Greedy Algorithm", "name": "Greedy Algorithm", "time": "O(n)", "space": "O(n)"}, {"heading": "Approach 2: Optimized Greedy", "name": "Optimized Greedy", "time": "O(n)", "space": "O(n)"}, {"heading": "Approach 3: Brute Force", "name": "Brute Force", "time": "O(100n)", "space": "O(n)"}]
 updated: "2026-12-26"
 ---
@@ -59,7 +59,7 @@ Difference: 9 - 1 = 8
 
 ## Approach 1: Greedy Algorithm
 
-This approach efficiently computes the maximum possible number and minimum possible number through digit replacement operations.
+Make the largest and the smallest number separately. For the largest, turn the first digit that is not 9 into 9 everywhere. For the smallest, turn a leading digit other than 1 into 1. If the number starts with 1, turn the first later digit above 1 into 0.
 
 ### Algorithm Steps
 

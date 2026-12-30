@@ -10,7 +10,7 @@ contest: "Weekly Contest 512, Question 3"
 leetcode: "https://leetcode.com/problems/count-valid-sequences/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4002.png"
 quick: {"ask": "Count the sequences of `k` positive integers with the sum `n` whose product is even.", "answer": "The product is even unless every number is odd. There are `C(n - 1, k - 1)` sequences in total. Subtract the all-odd ones: `C((n - k) / 2 + k - 1, k - 1)` if `n - k` is even, otherwise none.", "insight": "\"At least one even number\" is hard to count directly, because there can be one, two or many."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n)", "space": "O(n)"}, {"heading": "Brute Force: Generate the Sequences", "name": "Brute Force: Generate the Sequences", "time": "O(C(n - 1, k - 1) × k)", "space": "O(k)"}]

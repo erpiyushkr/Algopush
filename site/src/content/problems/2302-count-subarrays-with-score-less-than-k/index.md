@@ -10,16 +10,16 @@ companies: ["Google", "Amazon", "Meta"]
 leetcode: "https://leetcode.com/problems/count-subarrays-with-score-less-than-k/"
 published: "2025-04-28"
 updated: "2026-12-26"
-image: "/Leetcode/Images/2302.png"
-imageAlt: "Count Subarrays With Score Less Than K"
-quick: {"ask": "The **score** of an array is defined as the **product of its sum and its length**. Given a positive integer array `nums` and an integer `k`, return the number of non-empty subarrays of `nums` whose score is strictly less than `k`.", "answer": "The optimal solution uses a sliding window technique to maintain a window where the score is less than `k`. This approach works because with positive numbers, expanding the window increases the score, and shrinking it decreases the score."}
+image: "/img/problems/2302.png"
+quick: {"ask": "The **score** of an array is defined as the **product of its sum and its length**. Given a positive integer array `nums` and an integer `k`, return the number of non-empty subarrays of `nums` whose score is strictly less than `k`.", "answer": "Slide a window over the array. Add the next number, then remove numbers from the left while sum × length is at least `k`. Every start inside the window is valid, so add the window length to the answer.", "insight": "All numbers are positive, so a longer window always has a higher score."}
 recommended: 2
+player: "table"
 approaches: [{"heading": "Approach 1: Brute Force (TLE)", "name": "Brute Force", "note": "TLE", "time": "O(n²)", "space": "O(1)"}, {"heading": "Approach 2: Sliding Window (Optimal)", "name": "Sliding Window", "note": "Optimal", "time": "O(n)", "space": "O(1)"}]
 ---
 
 <aside class="tip">
 
-**Pro Tip:** This problem is an excellent example of when to use the sliding window technique for optimizing subarray calculations. Mastering this pattern will help you solve many array manipulation problems efficiently.
+**Tip:** All numbers are positive, so a longer window always has a higher score. That is what makes the sliding window safe.
 
 </aside>
 
@@ -117,7 +117,7 @@ The brute force approach checks every possible subarray and calculates its score
 
 ## Approach 2: Sliding Window (Optimal)
 
-The optimal solution uses a sliding window technique to maintain a window where the score is less than `k`. This approach works because with positive numbers, expanding the window increases the score, and shrinking it decreases the score.
+Slide a window over the array. Add the next number, then remove numbers from the left while sum × length is at least `k`. Every start inside the window is valid, so add the window length to the answer.
 
 ### Key Insights
 
@@ -262,14 +262,14 @@ No general formula exists because the solution depends on the specific values in
 </details>
 
 <details>
-<summary>9. How does this problem relate to real-world applications?</summary>
+<summary>9. Where is this used outside of practice problems?</summary>
 
 Similar algorithms are used in data streaming applications where we need to monitor subsets of data that meet certain statistical criteria (like average × duration below a threshold). It's also useful in financial analysis for finding periods with certain performance metrics.
 
 </details>
 
 <details>
-<summary>10. What similar problems should I practice to master this pattern?</summary>
+<summary>10. What similar problems should I practice next?</summary>
 
 Recommended problems: 209 (Minimum Size Subarray Sum), 713 (Subarray Product Less Than K), 904 (Fruit Into Baskets), 1004 (Max Consecutive Ones III), and 1658 (Minimum Operations to Reduce X to Zero). These all use variations of the sliding window technique.
 
@@ -277,7 +277,7 @@ Recommended problems: 209 (Minimum Size Subarray Sum), 713 (Subarray Product Les
 
 <aside class="note">
 
-**Final Thoughts:** This problem beautifully demonstrates the power of the sliding window technique for optimizing subarray calculations. The key insight is recognizing that with positive numbers, window expansion and contraction have predictable effects on the score. Mastering this pattern will help you solve many array manipulation problems efficiently.
+If negative numbers were allowed, this method would break: adding a number could lower the score, and shrinking the window would no longer be the right move.
 
 </aside>
 

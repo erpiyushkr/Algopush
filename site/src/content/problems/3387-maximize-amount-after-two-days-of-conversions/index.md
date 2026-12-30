@@ -10,16 +10,16 @@ companies: ["Google", "Bloomberg", "Stripe"]
 leetcode: "https://leetcode.com/problems/maximize-amount-after-two-days-of-conversions/"
 published: "2025-05-03"
 updated: "2026-12-26"
-image: "/Leetcode/Images/3387.png"
-imageAlt: "Maximize Amount After Two Days of Conversions"
-quick: {"ask": "You are given an initial currency and exchange rates for two consecutive days. The task is to maximize the amount of initial currency after performing any number of conversions on both days, using the respective day's exchange rates.", "answer": "Use Floyd-Warshall to compute all-pairs maximum exchange rates for both days."}
+image: "/img/problems/3387.png"
+quick: {"ask": "You are given an initial currency and exchange rates for two consecutive days. The task is to maximize the amount of initial currency after performing any number of conversions on both days, using the respective day's exchange rates.", "answer": "Use Floyd-Warshall to find the best rate between all currencies, once for each day. Then try every currency you could hold overnight and multiply the two rates."}
 recommended: 2
+player: "table"
 approaches: [{"heading": "Approach 1: Brute Force", "name": "Brute Force", "time": "O(n^k)", "space": "O(n)"}, {"heading": "Approach 2: Floyd-Warshall Algorithm (Optimal)", "name": "Floyd-Warshall Algorithm", "note": "Optimal", "time": "O(V^3)", "space": "O(V^2)"}]
 ---
 
 <aside class="tip">
 
-**Pro Tip:** This problem requires understanding of graph algorithms and dynamic programming. The optimal solution using Floyd-Warshall runs in O(V^3) time where V is the number of currencies.
+**Tip:** Treat each day on its own. First find the best rate to every currency on day 1, then the best rate back on day 2.
 
 </aside>
 
@@ -78,7 +78,7 @@ Calculate all possible conversion paths for both days and find the maximum amoun
 
 ## Approach 2: Floyd-Warshall Algorithm (Optimal)
 
-Use Floyd-Warshall to compute all-pairs maximum exchange rates for both days.
+Use Floyd-Warshall to find the best rate between all currencies, once for each day. Then try every currency you could hold overnight and multiply the two rates.
 
 ### Algorithm Steps
 
@@ -180,7 +180,7 @@ The graph construction includes both directions with reciprocal rates (e.g., if 
 <details>
 <summary>3. What's the significance of initializing diagonal elements to 1.0?</summary>
 
-The diagonal (currency to itself) is set to 1.0 because converting a currency to itself should yield the same amount (no change). This is crucial for the dynamic programming approach to work correctly.
+The diagonal is 1.0: a currency is worth exactly itself. Without that start value, every product would stay 0.
 
 </details>
 
@@ -235,7 +235,7 @@ Yes, by looking for cycles where the product of exchange rates is \>1 (profit). 
 
 <aside class="note">
 
-**Final Thoughts:** This problem demonstrates how graph algorithms can model real-world financial scenarios. The Floyd-Warshall solution provides an elegant way to maximize currency conversions while avoiding exponential complexity.
+Floyd-Warshall is easy to write and fast enough here, because there are only a few currencies.
 
 </aside>
 

@@ -10,16 +10,16 @@ companies: ["Amazon", "Microsoft", "Adobe"]
 leetcode: "https://leetcode.com/problems/check-divisibility-by-digit-sum-and-product/"
 published: "2025-07-20"
 updated: "2025-07-20"
-image: "/Leetcode/Images/3622.png"
-imageAlt: "Digit extraction visualization"
-quick: {"ask": "Given a positive integer `n`, determine if `n` is divisible by the sum of its digit sum and digit product.", "answer": "Extract digits using modulus and division operations.", "insight": "Extracting each digit from the number"}
+image: "/img/problems/3622.png"
+quick: {"ask": "Given a positive integer `n`, determine if `n` is divisible by the sum of its digit sum and digit product.", "answer": "Take the digits with % 10 and add and multiply them as you go. Then check whether n divided by (sum + product) leaves no remainder."}
 recommended: 1
+player: "table"
 approaches: [{"heading": "Approach 1: Modulus Digit Extraction", "name": "Modulus Digit Extraction", "time": "O(d)", "space": "O(1)"}, {"heading": "Approach 2: String Conversion Method", "name": "String Conversion Method", "time": "O(d)", "space": "O(d)"}, {"heading": "Approach 3: Functional Programming Style (Python)", "name": "Functional Programming Style", "note": "Python", "time": "O(d)", "space": "O(d)"}]
 ---
 
 <aside class="tip">
 
-**Pro Tip:** For digit manipulation problems, always consider modulus operations for efficient digit extraction. Handle zero digits carefully as they make the product zero.
+**Tip:** One digit 0 makes the whole product 0. The sum still counts, so the divisor is never 0.
 
 </aside>
 
@@ -80,7 +80,7 @@ The problem requires:
 
 ## Approach 1: Modulus Digit Extraction
 
-Extract digits using modulus and division operations.
+Take the digits with % 10 and add and multiply them as you go. Then check whether n divided by (sum + product) leaves no remainder.
 
 ### Algorithm Steps
 
@@ -106,7 +106,7 @@ Where `d` is number of digits in n. Since n ≤ 10^6, d ≤ 7.
 
 <aside class="note">
 
-**Implementation Note:** This is the most efficient method with O(1) space and O(d) time complexity. Works for numbers up to 10^9.
+In Python, `reduce` multiplies all digits in one line.
 
 </aside>
 
@@ -284,7 +284,7 @@ Common mistakes: initializing product to 0, not preserving original n value, and
 
 <aside class="note">
 
-**Final Insight:** This problem demonstrates how mathematical digit manipulation can be efficiently solved with basic operations. The modulus approach is optimal, while string conversion offers readability. Always handle zero digits carefully in product calculations.
+Division and remainder are enough. Converting the number to text works too and is just as correct.
 
 </aside>
 

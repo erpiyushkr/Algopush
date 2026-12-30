@@ -10,7 +10,7 @@ contest: "Weekly Contest 515, Question 2"
 leetcode: "https://leetcode.com/problems/minimize-the-maximum-waiting-time-at-synchronized-traffic-lights/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4025.png"
 quick: {"ask": "All traffic lights start a new cycle at the same time, every `period` seconds. Return that time.", "answer": "All cycles start together, so a car waits at a red light until the next cycle, whichever light it is. The light with the longest green phase is therefore best for everyone. Compute the largest waiting time at that light.", "insight": "Only the moment inside the cycle matters: `r = arrival % period`."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n + m)", "space": "O(1)"}, {"heading": "Brute Force: Try Every Light", "name": "Brute Force: Try Every Light", "time": "O(n × m × period)", "space": "O(1)"}]

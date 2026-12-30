@@ -9,10 +9,10 @@ sourceTopics: ["String", "Simulation"]
 companies: ["Google", "Amazon", "Microsoft"]
 leetcode: "https://leetcode.com/problems/divide-a-string-into-groups-of-size-k/"
 published: "2025-06-21"
-image: "/Leetcode/Images/2138.png"
-imageAlt: "String Partition Visualization"
-quick: {"ask": "Split a string into groups of size `k`. If the last group is too short, complete it with the `fill` character.", "answer": "This approach processes the string by taking substrings of length `k` and pads the last group if needed."}
+image: "/img/problems/2138.png"
+quick: {"ask": "Split a string into groups of size `k`. If the last group is too short, complete it with the `fill` character.", "answer": "Cut the string every `k` letters. If the last group is too short, add `fill` until it has `k` letters."}
 recommended: 1
+player: "table"
 approaches: [{"heading": "Approach 1: Substring with Padding (Brute Force)", "name": "Substring with Padding", "note": "Brute Force", "time": "O(n)", "space": "O(n)"}, {"heading": "Approach 2: Two-Pointer Technique", "name": "Two-Pointer Technique", "time": "O(n)", "space": "O(n)"}, {"heading": "Approach 3: Iterative Character Collection", "name": "Iterative Character Collection", "time": "O(n)", "space": "O(k)"}, {"heading": "Approach 4: Mathematical Grouping", "name": "Mathematical Grouping", "time": "O(n)", "space": "O(n)"}]
 updated: "2026-12-26"
 ---
@@ -50,7 +50,7 @@ Output: ["abc","def","ghi","jxx"]
 
 ## Approach 1: Substring with Padding (Brute Force)
 
-This approach processes the string by taking substrings of length `k` and pads the last group if needed.
+Cut the string every `k` letters. If the last group is too short, add `fill` until it has `k` letters.
 
 ### Algorithm Steps
 

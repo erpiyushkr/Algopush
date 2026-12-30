@@ -10,7 +10,7 @@ contest: "Weekly Contest 499, Question 3"
 leetcode: "https://leetcode.com/problems/minimum-operations-to-make-array-non-decreasing/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/3914.png"
 quick: {"ask": "One operation raises all elements of a chosen subarray by a positive integer `x`. Return the smallest possible sum of all `x` used.", "answer": "Add up all drops: for every `i` with `nums[i - 1] > nums[i]`, add the difference. Each drop is repaired by raising everything from `i` to the end, which creates no new drop.", "insight": "Look at the differences between neighbours instead of the values."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n)", "space": "O(1)"}, {"heading": "Brute Force: Dijkstra on Arrays", "name": "Brute Force: Dijkstra on Arrays", "time": "", "space": ""}]

@@ -10,16 +10,16 @@ companies: ["Google", "Amazon", "Microsoft"]
 leetcode: "https://leetcode.com/problems/complete-prime-number/"
 published: "2025-08-09"
 updated: "2026-12-26"
-image: "/Leetcode/Images/3765.png"
-imageAlt: "Complete Prime Number visualization"
-quick: {"ask": "Given an integer `num`, return `true` if it is a **complete prime**, otherwise return `false`.", "answer": "Combine prefix and suffix checking with early exit and use a set to track checked numbers.", "insight": "A number is a complete prime if ALL its prefixes and suffixes are prime numbers"}
+image: "/img/problems/3765.png"
+quick: {"ask": "Given an integer `num`, return `true` if it is a **complete prime**, otherwise return `false`.", "answer": "Test each prefix and each suffix for being prime. Stop at the first one that is not, and remember the numbers you have already tested."}
 recommended: 3
+player: "table"
 approaches: [{"heading": "Approach 1: Naive Prefix-Suffix Check", "name": "Naive Prefix-Suffix Check", "time": "O(n²√M)", "space": "O(1)"}, {"heading": "Approach 2: Memoized Prime Checks", "name": "Memoized Prime Checks", "time": "O(k√M)", "space": "O(k)"}, {"heading": "Approach 3: Optimized Early Exit with Set", "name": "Optimized Early Exit with Set", "time": "O(n√M)", "space": "O(n)"}]
 ---
 
 <aside class="tip">
 
-**Pro Tip:** A number is a complete prime if and only if all its prefixes and suffixes are prime numbers. The key optimization is to avoid redundant prime checks by memoization.
+**Tip:** Remember which numbers you have already tested. The same prefix or suffix can appear again.
 
 </aside>
 
@@ -75,7 +75,7 @@ Given an integer `num`, return `true` if it is a **complete prime**, otherwise r
 
 ## Key Insight
 
-The solution relies on these crucial observations:
+What to notice first:
 
 1. A number is a complete prime if ALL its prefixes and suffixes are prime numbers
 2. Single-digit numbers must be prime (2, 3, 5, 7)
@@ -152,7 +152,7 @@ Where k is number of unique prefixes/suffixes (≤ 2n) and M is maximum number v
 
 ## Approach 3: Optimized Early Exit with Set
 
-Combine prefix and suffix checking with early exit and use a set to track checked numbers.
+Test each prefix and each suffix for being prime. Stop at the first one that is not, and remember the numbers you have already tested.
 
 ### Algorithm Steps
 
@@ -344,8 +344,6 @@ Prefix: Substring starting from the first digit (e.g., for 2357: 2, 23, 235, 235
 </details>
 
 <aside class="note">
-
-**About Algopush:**Algopush provides comprehensive algorithm solutions and explanations for coding interview preparation. Visit [algopush.com](/) for more problem solutions and coding resources.
 
 </aside>
 

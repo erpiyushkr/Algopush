@@ -10,7 +10,7 @@ contest: "Weekly Contest 530, Question 3"
 leetcode: "https://leetcode.com/problems/maximum-billboard-revenue/"
 published: "2026-12-27"
 updated: "2026-12-27"
-image: "/components/logo.png"
+image: "/img/problems/4127.png"
 quick: {"ask": "Cities lie on a line at increasing positions. Return the largest total revenue.", "answer": "Compute the best normal revenue for every prefix and every suffix of cities. Then try each city as the digital one and join the two plans that keep `2 * gap` away from it.", "insight": "Without the digital option this is a classic choice DP: for each city, skip it, or take it and add the best plan among cities far enough to the left."}
 recommended: 1
 approaches: [{"heading": "Solution", "name": "Recommended solution", "time": "O(n log n)", "space": "O(n)"}, {"heading": "Brute Force: Try Every Set of Cities", "name": "Brute Force: Try Every Set of Cities", "time": "O(2ⁿ × n³)", "space": "O(n)"}]
