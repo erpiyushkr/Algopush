@@ -18,7 +18,7 @@ export function startCity(cv, list, tags, on = {}) {
   for (const [t, k, f] of L) t.addEventListener(k, f);
   let drawn = 0;
   function frame(dt) { drawn++;
-    s.calm = mq.matches; s.dt = dt; const run = !s.calm && !paused; if (run) { G.t += dt; if (s.sel < 0 && !down) yaw += dt * 0.05; }
+    s.calm = mq.matches; s.dt = dt; const run = !s.calm && !paused; if (run) { G.t += dt; if (s.sel < 0 && s.hov < 0 && !down) yaw += dt * 0.05; }
     s.turn = run && s.sel < 0 && G.t % 7 > 3.4 ? Math.floor(G.t / 7) * 4 % st.length : -1;
     if (!down) { yaw += vy; vy *= 0.94; if (Math.abs(vy) < 1e-4) vy = 0; }
     s.night = s.ease(s.night, want, dt, 2.4); for (const k in DAY) o[k] = DAY[k].map((v, i) => v + (NIGHT[k][i] - v) * s.night);

@@ -49,7 +49,7 @@ const faq = [['Is Algopush free?', 'Yes. Every solution, guide and PDF is free, 
 <ul id="all">{all.slice().reverse().map((p) => <li data-n={p.data.number} data-l={p.data.level} data-t={p.data.topics.join('|')}><a href={pathOf(p)}><span>{p.data.number}</span>{p.data.name}</a></li>)}</ul><button type="button" class="h-show" aria-expanded="false" aria-controls="all">Show all {all.length} problems</button></section>
 <section aria-labelledby="to"><h2 id="to">Browse all {topics.length} topics</h2><ul class="tags">{topics.map(([t, n]) => <li><a href={topicUrl(t)}>{t}&nbsp;<small>{n}</small></a></li>)}</ul></section>
 <section aria-labelledby="gu"><h2 id="gu">Guides for beginners</h2><ul class="guides">{guides.map((g) => <li><a href={`/Blog/${g.id}.html`}>{g.data.heading}</a><p>{g.data.description}</p></li>)}</ul></section>
-<section class="h-why" aria-labelledby="wh"><div><h2 id="wh">What You'll Find Here</h2><dl>{why.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div><div class="prose"><h2>Common questions</h2>{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+<section class="h-why" aria-labelledby="wh"><div><h2 id="wh">What You'll Find Here</h2><p class="h-sub">LeetCode solutions, algorithm patterns, tech trends, and in-depth explanations.</p><dl>{why.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div><div class="prose"><h2>Common questions</h2>{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div></section>
 </div>
 </Base>
 <script>import '../scripts/home';</script>
