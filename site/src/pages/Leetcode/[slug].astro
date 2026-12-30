@@ -18,7 +18,9 @@ const facts = [['Topics', d.sourceTopics.join(', ')], ['Companies', d.companies?
 <section class="quick" id="quick" aria-labelledby="q"><h2 id="q">Quick answer</h2>
 <div class="qa"><div><h3>What it asks</h3><p set:html={inline(d.quick.ask)} /></div><div><h3>{best.name === 'Recommended solution' ? 'Best approach' : `Best approach: ${best.name}`}</h3><p set:html={inline(d.quick.answer)} />{d.quick.insight && <p class="key"><b>Key idea:</b> <Fragment set:html={inline(d.quick.insight)} /></p>}</div>
 <dl class="cost"><div><dt>Time</dt><dd set:html={inline(best.time)} /></div><div><dt>Space</dt><dd set:html={inline(best.space)} /></div></dl></div>
-<p class="jump"><a href="#lesson">Learn it step by step</a><a href="#problem">Read the full problem</a>{b.faq && <a href="#faq">Common questions</a>}</p></section></div>
+<p class="jump"><a href="#problem">Read the full problem</a><a href="#lesson">See the approaches</a>{b.faq && <a href="#faq">Common questions</a>}</p></section>
+{pic && <figure class="pic"><img src={`/img/problems/${d.number}.webp`} alt={d.imageAlt || d.name} width={pic[0]} height={pic[1]} decoding="async" /></figure>}
+<section id="problem" class="prose full"><h2>The full problem</h2>{b.intro && <Rich html={b.intro} b={b} />}<Rich html={b.statement} b={b} /><dl class="about">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl></section></div>
 <section id="lesson" class="lesson" aria-label="Solutions">
 {b.panels.length > 1 && <div class="tabwrap"><div class="wrap"><nav class="tabs" aria-label="Approaches">{b.panels.map((x) => <a href={`#${x.id}`}><b>{x.name}</b><span>{x.time ? <Fragment set:html={`${inline(x.time)} time`} /> : x.note ?? ''}{x.best && <em>Best</em>}</span></a>)}</nav></div></div>}
 {b.panels.map((x) => <section class:list={['approach', x.best && 'open', x.player && 'has']} id={x.id} aria-labelledby={`${x.id}-h`}>
@@ -29,9 +31,7 @@ const facts = [['Topics', d.sourceTopics.join(', ')], ['Companies', d.companies?
 </section>
 <div class="wrap">
 <div class="tools" role="group" aria-label="Keep this problem"><a class="act pdf" href={first} data-files={JSON.stringify(files)} download><Icon n="pdf" /><span>Download PDF</span> <small>C++</small></a><button type="button" class="act save" aria-pressed="false" data-id={p.id} data-title={`${d.number}. ${d.name}`} data-url={path} data-level={d.level}><Icon n="save" /><span>Save</span></button><button type="button" class="act copytext"><Icon n="text" /><span>Copy explanation</span></button><button type="button" class="act print"><Icon n="print" /><span>Print</span></button></div>
-<section id="problem" class="prose full"><h2>The full problem</h2>{b.intro && <Rich html={b.intro} b={b} />}<Rich html={b.statement} b={b} /><dl class="about">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl></section>
 {b.rest.map((r) => <section class="prose" aria-labelledby={r.id}><h2 id={r.id} set:html={inline(r.h)} /><Rich html={r.html} b={b} /></section>)}
-{pic && <section class="prose pic"><h2>Picture summary</h2><img src={`/img/problems/${d.number}.webp`} alt={d.imageAlt || d.name} width={pic[0]} height={pic[1]} loading="lazy" decoding="async" /></section>}
 {b.faq && <section id="faq" class="prose faq"><h2>Common questions</h2><Rich html={b.faq} b={b} /></section>}
 <section id="related" class="prose related"><h2>Try one of these next</h2><Rich html={b.related} b={b} /></section>
 <nav class="pn" aria-label="Previous and next problem">{prev && <a rel="prev" href={pathOf(prev)}><span>Previous</span><b>{prev.data.number}. {prev.data.name}</b></a>}{next && <a rel="next" href={pathOf(next)}><span>Next</span><b>{next.data.number}. {next.data.name}</b></a>}</nav>

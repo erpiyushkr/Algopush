@@ -1,20 +1,55 @@
 ---
-// Plain first version. The animated Algo City and the global search arrive in the homepage phase.
-import Base from '../layouts/Base.astro'; import Level from '../components/Level.astro'; import { allProblems, pathOf } from '../lib/problems'; import { LIST } from '../lib/site';
-const all = await allProblems(), count: Record<string, number> = {}; all.forEach((p) => p.data.topics.forEach((t) => (count[t] = (count[t] ?? 0) + 1)));
-const topics = Object.entries(count).filter((x) => x[1] >= 5).sort((a, b) => b[1] - a[1]);
-const pop = ['73-set-matrix-zeroes', '3392-count-subarrays-of-length-three-with-condition', '2962-count-subarrays-where-max-element-appears-at-least-k-times', '2302-count-subarrays-with-score-less-than-k'].map((id) => all.find((p) => p.id === id)!);
+import '../styles/problem.css'; import '../styles/home.css';
+import Base from '../layouts/Base.astro'; import Level from '../components/Level.astro'; import Player from '../components/Player.astro';
+import { getCollection } from 'astro:content'; import { allProblems, build, pathOf } from '../lib/problems'; import { LIST } from '../lib/site'; import { buildings } from '../lib/city'; import { inline } from '../lib/markdown';
+const all = await allProblems(), city = await buildings(), guides = await getCollection('guides'), by = (n: number) => all.find((p) => p.data.number === n)!;
+const count: Record<string, number> = {}; all.forEach((p) => p.data.topics.forEach((t) => (count[t] = (count[t] ?? 0) + 1)));
+const topics = Object.entries(count).sort((a, b) => b[1] - a[1]), topicUrl = (t: string) => `${LIST}?topic=${encodeURIComponent(t)}`, level = (l: string) => all.filter((p) => p.data.level === l);
+const demo = by(73), demoPage = build(demo), demoPlayer = demoPage.panels[demo.data.recommended - 1].player, animated = all.filter((p) => p.data.player).length;
+const paths: [string, string, string, string[]][] = [
+  ['DSA for beginners', '#17608c', 'New to algorithms? Take these five stops first.', ['Arrays', 'Strings', 'Hashing', 'Two Pointers', 'Sorting']],
+  ['Interview preparation', '#a8304f', 'Five topics to know well before a coding interview.', ['Arrays', 'Hashing', 'Sliding Window', 'Trees', 'Dynamic Programming']],
+  ['Dynamic programming', '#6a4a9c', 'From small choices to full tables.', ['Recursion', 'Greedy', 'Dynamic Programming']],
+  ['Graph algorithms', '#1f7a50', 'Trees first, then networks.', ['Queue', 'Trees', 'Graphs', 'Disjoint Set Union']],
+  ['Binary search', '#b4501b', 'Learn why sorted order saves so much time.', ['Arrays', 'Sorting', 'Binary Search']],
+  ['Competitive programming', '#4d5b12', 'Number tricks and fast totals for contests.', ['Mathematics', 'Greedy', 'Prefix Sum', 'Bit Manipulation', 'Dynamic Programming']],
+];
+const start: [string, string, typeof all][] = [
+  ['First steps', 'Short, easy problems with one clear idea.', [1920, 1, 3136, 3024, 1295].map(by)],
+  ['Newest from contests', 'The latest LeetCode contest questions on Algopush.', all.slice(-5).reverse()],
+  ['Ready for hard ones', 'Every hard problem here, explained step by step.', level('hard').slice(0, 5)],
+];
+const popular = ['73-set-matrix-zeroes', '3392-count-subarrays-of-length-three-with-condition', '2962-count-subarrays-where-max-element-appears-at-least-k-times', '2302-count-subarrays-with-score-less-than-k'].map((id) => all.find((p) => p.id === id)!);
+const steps = [['Quick answer', 'What the problem asks, the best approach and its cost, before anything else.'], ['Watch it happen', 'Play, pause or go step by step. On this problem, the matching line of code lights up too.'], ['Compare approaches', 'Start with the simple idea, then see why the better one is faster or smaller.'], ['Take it with you', 'Copy the code, save the problem, print it or download it as a PDF.']];
 const why = [['Detailed Explanations', 'Clear breakdowns of algorithms and data structures with multiple approaches and complexity analysis.'], ['Pattern Recognition', 'Identify common coding patterns to solve problems more efficiently.'], ['Tech Trends', 'Analysis of current trends in software development and computer science.'], ['Practical Tips', 'Actionable advice for coding interviews and real-world programming challenges.']];
+const faq = [['Is Algopush free?', 'Yes. Every solution, guide and PDF is free, and you do not need an account.'], ['Which programming languages can I read?', 'Most solutions come in C++, Java and Python. Set Matrix Zeroes also has C and JavaScript. Each page shows only the languages it really has.'], ['Where should I start?', 'If algorithms are new to you, take the path “DSA for beginners” above. If you have an interview soon, take “Interview preparation”.'], ['Where are my saved problems?', 'In this browser, on this device. Open “Saved” at the top of any page to see them.']];
 ---
 <Base title="Algopush | Free Programming Resources & LeetCode Solutions" description="Explore free programming resources: LeetCode solutions, coding patterns, tech trends, and in-depth algorithm explanations. Learn data structures and algorithms." path="/" image="/components/MainImage1.png">
-<div class="hero"><div class="wrap"><h1>Free Programming Resources at Algopush</h1><p>LeetCode solutions, algorithm patterns, tech trends, and in-depth explanations</p>
-<form action={LIST} role="search"><label for="q">Search {all.length} problems</label><div><input id="q" name="q" type="search" autocomplete="off" placeholder="73, two sum, graphs" /><button>Search</button></div></form></div></div>
-<div class="wrap"><section><h2>Popular LeetCode Solutions</h2><ul class="pop">{pop.map((p) => <li><a href={pathOf(p)}><b>{p.data.number}. {p.data.name}</b><Level level={p.data.level} /></a></li>)}</ul></section>
-<section><h2>Browse by topic</h2><ul class="tags">{topics.map(([t, n]) => <li><a href={`${LIST}?topic=${encodeURIComponent(t)}`}>{t}&nbsp;<small>{n}</small></a></li>)}</ul></section>
-<section><h2>What You'll Find Here</h2><dl>{why.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></section></div>
+<section class="hero" aria-labelledby="t"><div class="wrap">
+<div class="h-copy"><h1 id="t">Every tower is an idea.</h1><p class="h-lead">Free programming resources at Algopush: {all.length} LeetCode solutions, explained step by step. Welcome to Algo City, where each floor of a tower is one solution.</p></div>
+<div class="h-act"><form class="h-find" action={LIST} role="search"><label for="q">Search {all.length} problems</label><div class="h-box"><input id="q" name="q" type="search" autocomplete="off" placeholder="Try 73, two sum or graphs" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list" /><button>Search</button><ul id="hits" role="listbox" aria-label="Suggestions" hidden></ul></div><p class="sr" role="status" id="hn"></p></form>
+<p class="h-links"><button type="button" class="h-tour">Visit a tower</button><a href="#paths">Follow a learning path</a></p></div>
+<div class="h-card" id="card" hidden aria-live="polite"><button type="button" class="h-x" aria-label="Back to the whole city">×</button><h2></h2><p class="h-n"></p><p class="h-about"></p><ul></ul><div class="h-more"></div></div>
+</div>
+<div class="h-stage"><picture><source media="(max-width:1100px)" srcset="/img/city-phone.webp" /><img class="h-poster" src="/img/city.webp" alt="Algo City: a small 3D city where each building is a topic" width="1500" height="1000" fetchpriority="high" /></picture><canvas aria-hidden="true"></canvas>
+<div class="h-pins">{city.map((b, i) => <button type="button" class="pin" data-i={i} aria-pressed="false"><i style={`background:${b.color}`}></i>{b.topics.length ? b.topics.join(' and ').replace('Bit Manipulation and Mathematics', 'Bits and maths').replace('Dynamic Programming', 'Dynamic programming') : b.name} <span>{b.count}</span></button>)}</div>
+<div class="h-ctl"><button type="button" class="h-night" aria-pressed="false">Night</button><button type="button" class="h-pause" aria-pressed="false">Pause</button></div></div>
+<script is:inline type="application/json" id="citydata" set:html={JSON.stringify(city).replace(/</g, '\\u003c')} />
+</section>
+<div class="wrap">
+<section class="h-dir" aria-labelledby="dir"><h2 id="dir">What is inside each building</h2><p class="h-sub">Eleven buildings, each with one job. New solutions add new floors, so the city grows with the site.</p>
+<ul>{city.map((b, i) => <li style={`--c:${b.color}`}><i style={`--n:${Math.min(b.count, 30)}`} aria-hidden="true"></i><div><h3>{b.name}</h3><p>{b.about}</p><p class="h-l">{b.links.map(([t, u]) => <a href={u}>{t}</a>)}<button type="button" data-visit={i}>Show in the city<span class="sr">: {b.name}</span></button></p></div><b>{b.count}<small>{b.unit}</small></b></li>)}</ul></section>
+</div>
+<section class="h-try" aria-labelledby="try"><div class="wrap"><div><h2 id="try">See how a page teaches</h2><p class="h-sub">This is the real player from <a href={pathOf(demo)}>73. Set Matrix Zeroes</a>. Press Play. {animated} problems have an animation like this one.</p><ol>{steps.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ol><a class="h-go" href={pathOf(demo)}>Open the full lesson</a></div><Player data={demoPlayer} /></div></section>
+<div class="wrap">
+<section id="paths" aria-labelledby="pa"><h2 id="pa">Learning paths</h2><p class="h-sub">Follow a line from stop to stop. Each stop opens the problems of that topic.</p><div class="lines">{paths.map(([name, c, about, stops]) => <div style={`--c:${c}`}><h3>{name}</h3><p>{about}</p><ol>{stops.map((s) => <li><a href={topicUrl(s)}>{s}<small>{count[s]}</small></a></li>)}</ol></div>)}</div></section>
+<section aria-labelledby="st"><h2 id="st">Good places to start</h2><div class="starts">{start.map(([h, a, l]) => <div><h3>{h}</h3><p>{a}</p><ul>{l.map((p) => <li><a href={pathOf(p)}><b>{p.data.number}. {p.data.name}</b><Level level={p.data.level} /></a></li>)}</ul></div>)}</div></section>
+<section aria-labelledby="pp"><h2 id="pp">Popular LeetCode Solutions</h2><ul class="pops">{popular.map((p) => <li><a href={pathOf(p)}><b>{p.data.number}. {p.data.name}</b></a><p set:html={inline(p.data.quick.ask)} /><Level level={p.data.level} /></li>)}</ul></section>
+<section class="h-all" aria-labelledby="al"><h2 id="al">All {all.length} problems</h2><p class="h-sub">{level('easy').length} easy, {level('medium').length} medium and {level('hard').length} hard. <a href={LIST}>Filter them by difficulty and topic</a></p>
+<ul id="all">{all.slice().reverse().map((p) => <li data-n={p.data.number} data-l={p.data.level} data-t={p.data.topics.join('|')}><a href={pathOf(p)}><span>{p.data.number}</span>{p.data.name}</a></li>)}</ul><button type="button" class="h-show" aria-expanded="false" aria-controls="all">Show all {all.length} problems</button></section>
+<section aria-labelledby="to"><h2 id="to">Browse all {topics.length} topics</h2><ul class="tags">{topics.map(([t, n]) => <li><a href={topicUrl(t)}>{t}&nbsp;<small>{n}</small></a></li>)}</ul></section>
+<section aria-labelledby="gu"><h2 id="gu">Guides for beginners</h2><ul class="guides">{guides.map((g) => <li><a href={`/Blog/${g.id}.html`}>{g.data.heading}</a><p>{g.data.description}</p></li>)}</ul></section>
+<section class="h-why" aria-labelledby="wh"><div><h2 id="wh">What You'll Find Here</h2><dl>{why.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div><div class="prose"><h2>Common questions</h2>{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+</div>
 </Base>
-<style>
-.hero{padding:clamp(44px,7vw,96px) 0;background:var(--sky)}.hero h1{max-width:15ch}.hero p{margin-top:16px;font-size:20px;max-width:34em}form{margin-top:30px;max-width:640px}label{display:block;margin-bottom:8px;font-weight:650}form div{display:flex;gap:10px}input{flex:1;min-width:0;min-height:58px;padding:10px 18px;border:1.5px solid #6f8a9a;border-radius:14px;background:#fff;font-size:18px}form button{min-height:58px;padding:0 26px;border:0;border-radius:14px;background:var(--blue);color:#fff;font-weight:700}
-section{margin-top:var(--gap)}h2{margin-bottom:18px}.pop{list-style:none}.pop a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding:16px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none;font-size:18px}.pop a:hover b{color:var(--blue);text-decoration:underline}
-dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:26px 40px}dt{font-weight:700;font-size:19px;margin-bottom:6px}dd{color:var(--ink2)}
-</style>
+<script>import '../scripts/home';</script>

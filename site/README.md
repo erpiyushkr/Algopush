@@ -26,3 +26,10 @@ Static site made with Astro. The old site in the folder above stays untouched an
 `tools/import_legacy.py` made the first copy of the content. Do not run it again: it would overwrite later edits.
 
 Analytics, ads and search indexing are on only when `PUBLIC_SITE_ENV=production`.
+
+## The city on the home page
+
+- `src/lib/city.ts` lists the 11 buildings. Counts come from the problems, so new problems add floors.
+- `src/scripts/city/` draws and moves the city. `src/scripts/home.ts` handles search, the building card and the buttons.
+- `public/img/city*.webp` is the first picture, shown until the city starts. After changing the city, build, run `node tools/city/poster.mjs`, then build again.
+- `node tools/city/look.mjs <folder>` saves screenshots of the main states.

@@ -11,7 +11,7 @@ async function start(box: HTMLElement) {
   const data = JSON.parse(box.querySelector('script')!.textContent!), $ = <T extends HTMLElement>(s: string) => box.querySelector<T>(s)!;
   const draw: (i: number) => string = data.engine === 'grid' ? await import('./engines/grid').then((m) => (i: number) => m.draw(data.frames[i])) : await import('./engines/table').then((m) => (i: number) => m.draw(data, i + 1));
   const total = data.engine === 'grid' ? data.frames.length : data.steps.length, say = (i: number) => (data.engine === 'grid' ? data.frames[i].say : data.says[i]);
-  const board = $('.board'), cap = $('.cap'), back = $<HTMLButtonElement>('.back'), next = $<HTMLButtonElement>('.next'), play = $('.play'), reset = $<HTMLButtonElement>('.reset'), bar = $<HTMLInputElement>('.bar'), count = $('.count'), now = box.querySelector<HTMLElement>('.now'), fig = box.closest('.approach')!.querySelector<HTMLElement>('.code');
+  const board = $('.board'), cap = $('.cap'), back = $<HTMLButtonElement>('.back'), next = $<HTMLButtonElement>('.next'), play = $('.play'), reset = $<HTMLButtonElement>('.reset'), bar = $<HTMLInputElement>('.bar'), count = $('.count'), now = box.querySelector<HTMLElement>('.now'), fig = (box.closest('.approach') ?? box.closest('section')!).querySelector<HTMLElement>('.code');
   let at = 0, timer = 0;
   function show() {
     const t = document.createElement('template'); t.innerHTML = `<div class="board">${draw(at)}</div>`; morph(board, t.content.firstElementChild!);
