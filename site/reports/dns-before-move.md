@@ -1,5 +1,7 @@
 # DNS and email before the move to Cloudflare Workers
 
+The switch was made on 31 December 2026, 11:48 IST. The five records marked "replaced" were deleted then.
+
 Read on 31 December 2026 from the Cloudflare dashboard (14 records) and compared with `dig @ashton.ns.cloudflare.com`. Both agree.
 All records are "DNS only". There is no AAAA, CAA or DMARC record.
 
