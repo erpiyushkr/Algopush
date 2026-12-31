@@ -1,13 +1,19 @@
 {
-  // Only the two forms run on Cloudflare: https://forms.algopush.com/contact and /internship. The site is on GitHub Pages.
-  // Free up to 100,000 requests a day; mail to a verified address is free on every plan (Cloudflare docs, December 2026).
-  // The receiving address is the secret MAIL_TO:  npx wrangler secret put MAIL_TO
-  "name": "algopush-forms",
+  // Pages are plain files: those requests are free and unlimited. Only the two forms under /api/ run the small script
+  // (free up to 100,000 requests a day). Mail to a verified address is free on every plan (Cloudflare docs, December 2026).
+  "name": "algopush",
   "main": "./worker/index.js",
   "compatibility_date": "2026-12-01",
+  "send_email": [{ "name": "MAIL", "allowed_sender_addresses": ["forms@algopush.com"] }],
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "4207", "simple": { "limit": 4, "period": 60 } }],
   "workers_dev": false,
   "preview_urls": false,
-  "send_email": [{ "name": "MAIL", "allowed_sender_addresses": ["forms@algopush.com"] }],
-  "ratelimits": [{ "name": "LIMIT", "namespace_id": "4208", "simple": { "limit": 4, "period": 60 } }],
-  "routes": [{ "pattern": "forms.algopush.com", "custom_domain": true }]
+  "assets": {
+    "directory": "./dist",
+    "run_worker_first": ["/api/*"],
+    "html_handling": "none", // keeps /Leetcode/73-set-matrix-zeroes.html at exactly that address
+    "not_found_handling": "404-page"
+  },
+  // The www address is sent to algopush.com by a redirect rule in the Cloudflare dashboard. Way back: reports/dns-before-move.md
+  "routes": [{ "pattern": "algopush.com", "custom_domain": true }, { "pattern": "www.algopush.com", "custom_domain": true }]
 }
