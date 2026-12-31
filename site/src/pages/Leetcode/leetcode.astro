@@ -8,8 +8,8 @@ const topics = Object.entries(count).sort((a, b) => b[1] - a[1]), crumbs: [strin
 <div class="wrap"><Crumbs items={crumbs} /><h1>LeetCode solutions</h1>
 <form class="find" role="search"><div class="s"><label for="q">Search by number, title or topic</label><input id="q" type="search" autocomplete="off" placeholder="73, two sum, graphs" /></div>
 <div><label for="lv">Difficulty</label><select id="lv"><option value="">All</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></div>
-<div><label for="tp">Topic</label><select id="tp"><option value="">All topics</option>{topics.map(([t, n]) => <option value={t}>{t} ({n})</option>)}</select></div></form>
-<p class="n" role="status">{all.length} problems</p>
+<div><label for="tp">Topic</label><select id="tp"><option value="">All topics</option>{topics.map(([t]) => <option value={t}>{t}</option>)}</select></div></form>
+<p class="n" role="status">All problems</p>
 <ul class="list">{all.map((p) => <li data-k={`${p.data.number} ${p.data.name} ${p.data.topics.join(' ')}`.toLowerCase()} data-l={p.data.level} data-t={p.data.topics.join('|')}><a href={pathOf(p)}><span class="no">{p.data.number}</span><span class="ti"><b>{p.data.name}</b><span>{(about as Record<string, string>)[p.id]}</span></span><Level level={p.data.level} /></a></li>)}</ul>
 <p class="none" hidden>No problem matches. Try a number, a shorter word or another topic. <button type="button" class="act">Show all problems</button></p></div>
 </Base>
@@ -19,7 +19,7 @@ const u = new URLSearchParams(location.search); q.value = u.get('q') ?? ''; lv.v
 function run() {
   const w = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean), only = w.length === 1 && /^\d+$/.test(w[0]); let n = 0;
   for (const i of items) { const k = i.dataset.k!, ok = (only ? k.startsWith(w[0]) : w.every((x) => k.includes(x))) && (!lv.value || i.dataset.l === lv.value) && (!tp.value || i.dataset.t!.split('|').includes(tp.value)); i.hidden = !ok; if (ok) n++; }
-  $('.n').textContent = n === 1 ? '1 problem' : n + ' problems'; $('.none').hidden = n > 0;
+  $('.n').textContent = !w.length && !lv.value && !tp.value ? 'All problems' : n > 10 ? 'More than 10 problems match' : n === 1 ? '1 problem matches' : n + ' problems match'; $('.none').hidden = n > 0;
   const s = new URLSearchParams(); if (q.value) s.set('q', q.value); if (lv.value) s.set('level', lv.value); if (tp.value) s.set('topic', tp.value); history.replaceState(null, '', s.size ? '?' + s : location.pathname);
 }
 [q, lv, tp].forEach((e) => e.addEventListener('input', run)); $('.find').addEventListener('submit', (e) => e.preventDefault()); $('.none button').onclick = () => { q.value = lv.value = tp.value = ''; run(); q.focus(); };

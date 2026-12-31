@@ -1,6 +1,6 @@
 // Writes player.json for the older problems: node tools/traces/write.mjs
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs'; import a from './older-a.mjs'; import b from './older-b.mjs';
-const root = new URL('../../src/content/problems/', import.meta.url).pathname, all = { ...a, ...b }; let n = 0, bad = 0;
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs'; import a from './older-a.mjs'; import b from './older-b.mjs'; import c from './contest-dec.mjs';
+const root = new URL('../../src/content/problems/', import.meta.url).pathname, all = { ...a, ...b, ...c }; let n = 0, bad = 0;
 for (const d of readdirSync(root)) { const id = d.split('-')[0]; if (!all[id]) continue;
   try { const p = all[id](), f = root + d + '/index.md', t = readFileSync(f, 'utf8'), name = /^name: "?(.*?)"?$/m.exec(t)[1];
     for (const s of p.steps) if (/undefined|NaN|null/.test(s)) throw new Error(s);

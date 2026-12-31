@@ -2,7 +2,7 @@
 import { allProblems } from './problems';
 import { LIST } from './site';
 import { getCollection } from 'astro:content';
-export interface Building { id: string; name: string; topics: string[]; about: string; color: string; count: number; unit: string; url: string; links: [string, string][] }
+export interface Building { id: string; name: string; topics: string[]; about: string; color: string; count: number; url: string; links: [string, string][] }
 const B: [string, string, string[], string, string][] = [
   ['greedy', 'Greedy Point', ['Greedy'], 'Take the best choice now and never go back. You learn when that is safe.', '#ab95f5'],
   ['hash', 'Hash Exchange', ['Hashing'], 'Find, count and compare values at once instead of searching again and again.', '#ffab66'],
@@ -17,10 +17,10 @@ const B: [string, string, string[], string, string][] = [
   ['academy', 'Learning Academy', [], 'Longer guides for beginners. Start here if algorithms are new to you.', '#ff9d5c'],
 ];
 export async function buildings(): Promise<Building[]> {
-  const all = await allProblems(), guides = await getCollection('guides'), q = (t: string) => `${LIST}?topic=${encodeURIComponent(t)}`, n = (t: string) => all.filter((p) => p.data.topics.includes(t)).length;
+  const all = await allProblems(), guides = await getCollection('guides'), q = (t: string) => `${LIST}?topic=${encodeURIComponent(t)}`;
   return B.map(([id, name, topics, about, color]) => {
-    if (id === 'library') return { id, name, topics, about, color, count: all.length, unit: 'solutions', url: LIST, links: [['All problems', LIST]] };
-    if (id === 'academy') return { id, name, topics, about, color, count: guides.length, unit: 'guides', url: '/Blog/blog.html', links: [['All guides', '/Blog/blog.html']] };
-    return { id, name, topics, about, color, count: all.filter((p) => topics.some((t) => p.data.topics.includes(t))).length, unit: 'solutions', url: q(topics[0]), links: topics.map((t) => [topics.length > 1 ? `${t} (${n(t)})` : `All ${n(t)} solutions`, q(t)]) };
+    if (id === 'library') return { id, name, topics, about, color, count: all.length, url: LIST, links: [['All problems', LIST]] };
+    if (id === 'academy') return { id, name, topics, about, color, count: guides.length, url: '/Blog/blog.html', links: [['All guides', '/Blog/blog.html']] };
+    return { id, name, topics, about, color, count: all.filter((p) => topics.some((t) => p.data.topics.includes(t))).length, url: q(topics[0]), links: topics.map((t) => [topics.length > 1 ? t : `All ${t} solutions`, q(t)]) };
   });
 }

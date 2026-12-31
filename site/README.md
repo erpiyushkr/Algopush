@@ -12,6 +12,7 @@ Static site made with Astro. The old site in the folder above stays untouched an
 | `npm run preview` | Serves the built site at http://localhost:4321 |
 | `npm test` | Import check, links and metadata, Chrome at five widths |
 | `node tools/check-seo.mjs` | Titles, descriptions, dates and structured data on the live site |
+| `node tools/indexnow.mjs` | Sends all live addresses to Bing and Yandex after a deploy |
 | `npm run test:browsers` | Firefox and WebKit (the engine of Safari) |
 | `python3 tools/codetest/73.py` | Runs every solution of problem 73 |
 | `npm run traces` | Rebuilds the step players from their algorithms |
@@ -30,7 +31,7 @@ Analytics, ads and search indexing are on only when `PUBLIC_SITE_ENV=production`
 
 ## The city on the home page
 
-- `src/lib/city.ts` lists the 11 buildings. Counts come from the problems, so new problems add floors.
+- `src/lib/city.ts` lists the 11 buildings. The heights come from the problems, so new problems add floors. The site never shows how many problems it has (owner decision, 31 December 2026).
 - `src/scripts/city/` draws and moves the city. `src/scripts/home.ts` handles search, the building card and the buttons.
 - `public/img/city*.webp` is the first picture, shown until the city starts. After changing the city, build, run `node tools/city/poster.mjs`, then build again.
 - `node tools/city/look.mjs <folder>` saves screenshots of the main states.
