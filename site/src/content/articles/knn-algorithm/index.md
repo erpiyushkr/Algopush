@@ -17,7 +17,7 @@ faq:
   - {q: "Can KNN predict numbers as well?", a: "Yes. Take the average of the k nearest values instead of a vote. This is called KNN regression."}
   - {q: "Why is KNN bad with many columns?", a: "In many dimensions, nearly all points are about equally far away from each other. The nearest neighbour is then hardly more similar than any other point. This is known as the curse of dimensionality."}
 related: ["k-means-clustering", "overfitting-and-underfitting", "naive-bayes-algorithm"]
-practice: [4007]
+practice: [4007, 4024]
 sources: [["scikit-learn user guide: Nearest neighbors", "https://scikit-learn.org/stable/modules/neighbors.html"]]
 published: "2026-12-31"
 updated: "2026-12-31"

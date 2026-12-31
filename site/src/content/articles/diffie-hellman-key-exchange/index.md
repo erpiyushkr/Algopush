@@ -17,7 +17,7 @@ faq:
   - {q: "How large must the numbers be?", a: "For the classic version, the prime p should have at least 2,048 bits, which is more than 600 decimal digits. The version with elliptic curves needs only about 256 bits."}
   - {q: "Can a quantum computer break it?", a: "A large, reliable quantum computer could, with Shor's algorithm. Such a machine does not exist today, but new methods that resist it are already being introduced."}
 related: ["shors-algorithm", "grovers-algorithm", "sql-injection"]
-practice: [4126, 3765]
+practice: [4126, 3765, 4010]
 sources: [["RFC 7919: Negotiated Finite Field Diffie-Hellman Ephemeral Parameters for TLS", "https://www.rfc-editor.org/rfc/rfc7919"]]
 published: "2026-12-31"
 updated: "2026-12-31"

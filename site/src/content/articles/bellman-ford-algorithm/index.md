@@ -17,7 +17,7 @@ faq:
   - {q: "When should I use Dijkstra instead?", a: "Whenever no weight is negative. Dijkstra is much faster on large graphs."}
   - {q: "Can I stop early?", a: "Yes. If a round changes nothing, no later round will change anything. The code on this page does this."}
 related: ["distance-vector-routing-algorithm", "link-state-routing-algorithm", "ford-fulkerson-algorithm"]
-practice: [3970, 4122]
+practice: [3970, 4122, 4046]
 sources: [["Sedgewick and Wayne, Algorithms, 4th edition: Shortest paths", "https://algs4.cs.princeton.edu/44sp/"]]
 published: "2026-12-31"
 updated: "2026-12-31"
