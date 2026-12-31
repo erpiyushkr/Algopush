@@ -17,7 +17,7 @@ Algopush has no paid service, so we never ask for payment details.
 
 ## What is collected automatically
 
-Our host, Cloudflare, handles every request to this site. For that it processes your IP address, the page you ask for and basic browser details. This keeps the site running and protects it from attacks.
+Our host, Cloudflare, handles every request to this site. For that it processes your IP address, the page you ask for and basic browser details. This keeps the site running and protects it from attacks. Cloudflare also adds a small script that counts visits and measures how fast pages load. It does not use cookies.
 
 We use Google Analytics to see which pages are read. It uses cookies and collects data such as the pages you visit, how long you stay, the website you came from, your browser and your approximate location. We only look at the summaries.
 
