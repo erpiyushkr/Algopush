@@ -1,8 +1,8 @@
 ---
 import '../styles/problem.css'; import '../styles/home.css';
 import Base from '../layouts/Base.astro'; import Level from '../components/Level.astro'; import Player from '../components/Player.astro';
-import { getCollection } from 'astro:content'; import { allProblems, build, pathOf } from '../lib/problems'; import { LIST } from '../lib/site'; import { buildings } from '../lib/city'; import { inline } from '../lib/markdown';
-const all = await allProblems(), city = await buildings(), guides = await getCollection('guides'), by = (n: number) => all.find((p) => p.data.number === n)!;
+import { getCollection } from 'astro:content'; import { allProblems, build, pathOf } from '../lib/problems'; import { LIST } from '../lib/site'; import { allArticles, urlOf } from '../lib/articles'; import { buildings } from '../lib/city'; import { inline } from '../lib/markdown';
+const all = await allProblems(), city = await buildings(), guides = await getCollection('guides'), by = (n: number) => all.find((p) => p.data.number === n)!, arts = await allArticles(), topical = ['coding-interview-patterns', 'python-program-prime-numbers-1-to-100', 'rag-in-ai', 'gradient-descent', 'kruskal-algorithm', 'bankers-algorithm'].map((id) => arts.find((a) => a.id === id)!);
 const count: Record<string, number> = {}; all.forEach((p) => p.data.topics.forEach((t) => (count[t] = (count[t] ?? 0) + 1)));
 const topics = Object.entries(count).sort((a, b) => b[1] - a[1]), topicUrl = (t: string) => `${LIST}?topic=${encodeURIComponent(t)}`, hard = all.filter((p) => p.data.level === 'hard');
 const demo = by(73), demoPage = build(demo), demoPlayer = demoPage.panels[demo.data.recommended - 1].player, animated = all.filter((p) => p.data.player).length;
@@ -48,7 +48,7 @@ const faq = [['Is Algopush free?', 'Yes. Every solution, guide and PDF is free, 
 <section class="h-all" aria-labelledby="al"><h2 id="al">All problems</h2><p class="h-sub">The newest LeetCode numbers come first. <a href={LIST}>Filter them by difficulty and topic</a></p>
 <ul id="all">{all.slice().reverse().map((p) => <li data-n={p.data.number} data-l={p.data.level} data-t={p.data.topics.join('|')}><a href={pathOf(p)}><span>{p.data.number}</span>{p.data.name}</a></li>)}</ul><button type="button" class="h-show" aria-expanded="false" aria-controls="all">Show all problems</button></section>
 <section aria-labelledby="to"><h2 id="to">Browse by topic</h2><ul class="tags">{topics.map(([t]) => <li><a href={topicUrl(t)}>{t}</a></li>)}</ul></section>
-<section aria-labelledby="gu"><h2 id="gu">Guides for beginners</h2><ul class="guides">{guides.map((g) => <li><a href={`/Blog/${g.id}.html`}>{g.data.heading}</a><p>{g.data.description}</p></li>)}</ul></section>
+<section aria-labelledby="gu"><h2 id="gu">Guides for beginners</h2><ul class="guides">{guides.map((g) => <li><a href={`/Blog/${g.id}.html`}>{g.data.heading}</a><p>{g.data.description}</p></li>)}{topical.map((a) => <li><a href={urlOf(a)}>{a.data.heading}</a><p>{a.data.quick.idea}</p></li>)}</ul><p class="h-sub h-more"><a href="/Blog/blog.html">See all guides by subject</a></p></section>
 <section class="h-why" aria-labelledby="wh"><div><h2 id="wh">What You'll Find Here</h2><p class="h-sub">LeetCode solutions, algorithm patterns, tech trends, and in-depth explanations.</p><dl>{why.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div><div class="prose"><h2>Common questions</h2>{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div></section>
 </div>
 </Base>

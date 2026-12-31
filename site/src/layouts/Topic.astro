@@ -1,0 +1,35 @@
+---
+// The one template for explained topics.
+import '../styles/problem.css';
+import Base from './Base.astro'; import Crumbs from '../components/Crumbs.astro'; import Player from '../components/Player.astro'; import Code from '../components/Code.astro';
+import { allArticles, buildArticle, urlOf } from '../lib/articles'; import { allProblems, pathOf } from '../lib/problems'; import { inline, plain } from '../lib/markdown'; import { fmtDate } from '../lib/site'; import blurbs from '../content/list.json'; import pictures from '../content/article-pictures.json';
+const { entry } = Astro.props, d = entry.data, b = buildArticle(entry), path = urlOf(entry), all = await allArticles(), probs = await allProblems();
+const near = d.related.map((id: string) => all.find((a) => a.id === id) ?? (() => { throw new Error(`${entry.id}: no article ${id}`); })());
+const todo = (d.practice ?? []).map((n: number) => probs.find((p) => p.data.number === n) ?? (() => { throw new Error(`${entry.id}: no problem ${n}`); })());
+const crumbs: [string, string][] = [['Home', '/'], ['Guides', '/Blog/blog.html'], [d.heading, path]], alt = `${d.heading}, worked example. ${(pictures as Record<string, string>)[entry.id] ?? ''}`.trim(), img = `/img/articles/${entry.id}`;
+const faq = { '@type': 'FAQPage', mainEntity: d.faq.map((f: any) => ({ '@type': 'Question', name: plain(f.q), acceptedAnswer: { '@type': 'Answer', text: plain(f.a) } })) };
+---
+<Base title={d.title} description={d.description} path={path} image={`${img}.png`} imageAlt={alt} type="article" section={d.group} keywords={d.keywords} published={d.published} updated={d.updated} crumbs={crumbs} current="Guides" ld={[faq]} article={{ about: { '@type': 'Thing', name: d.about }, proficiencyLevel: 'Beginner', wordCount: b.words, citation: d.sources.map((s: string[]) => s[1]) }}>
+<article class="topic">
+<div class="wrap"><Crumbs items={crumbs} />
+<header class="hd"><h1>{d.heading}</h1><p class="am">{d.group}. Updated <time datetime={d.updated}>{fmtDate(d.updated)}</time></p></header>
+<section class="quick" id="quick" aria-labelledby="q"><h2 id="q">Quick answer</h2>
+<div class="qa"><div><h3>What it is</h3><p set:html={inline(d.quick.what)} /></div><div><h3>How it works</h3><p set:html={inline(d.quick.how)} /><p class="key"><b>Key idea:</b> <Fragment set:html={inline(d.quick.idea)} /></p></div>
+<dl class="cost">{d.facts.map(([k, v]: string[]) => <div><dt>{k}</dt><dd set:html={inline(v)} /></div>)}</dl></div>
+<p class="jump"><a href="#explained">Read the explanation</a><a href="#lesson">Watch it step by step</a><a href="#faq">Common questions</a></p></section>
+<figure class="pic"><img src={`${img}.webp`} alt={alt} width="1200" height="675" decoding="async" /></figure>
+<section id="explained" class="prose full" set:html={b.top} /></div>
+<section id="lesson" class="lesson approach open has" aria-labelledby="lh"><div class="stage"><div class="wrap"><h2 id="lh">{d.lesson}</h2><div class="sg"><Player data={b.player} /><Code block={b.block} langs={b.langs} /></div></div></div></section>
+<div class="wrap">
+<section class="prose after" set:html={b.rest} />
+<section id="faq" class="prose faq"><h2>Common questions</h2>{d.faq.map((f: any) => <details><summary set:html={inline(f.q)} /><p set:html={inline(f.a)} /></details>)}</section>
+{todo.length > 0 && <section class="prose related"><h2>Related problems on Algopush</h2><ul>{todo.map((p) => <li><a href={pathOf(p)}>{p.data.number}. {p.data.name}</a>: {(blurbs as Record<string, string>)[p.id] ?? p.data.description}</li>)}</ul></section>}
+<section id="related" class="prose related"><h2>Read next</h2><ul>{near.map((a) => <li><a href={urlOf(a)}>{a.data.heading}</a>: <Fragment set:html={inline(a.data.quick.idea)} /></li>)}</ul></section>
+<section id="sources" class="prose"><h2>Sources</h2><ul>{d.sources.map(([n, u]: string[]) => <li><a href={u} rel="noopener">{n}</a></li>)}</ul></section>
+<p class="dates">Published <time datetime={d.published}>{fmtDate(d.published)}</time>. The code on this page was run and tested before publishing. Found a mistake? <a href="/components/contacts.html">Tell us</a>.</p>
+</div>
+</article>
+<div class="toast" role="status"></div>
+</Base>
+<script>import '../scripts/article';</script>
+<style is:global>.hd .am{color:var(--ink2)}.after{padding-top:clamp(34px,4vw,52px)}.lesson.approach{display:block}.after>:first-child{margin-top:0}@media(max-width:700px){.topic .tc{flex-wrap:nowrap}.topic .tb .cell,.topic .tb .cell.long{flex:none;min-width:0;width:calc((100vw - 2*var(--gut))/var(--c) - 6px);max-width:84px;padding:0 2px;font-size:14px}}.n1{--c:1}.n2{--c:2}.n3{--c:3}.n4{--c:4}.n5{--c:5}.n6{--c:6}.n7{--c:7}.n8{--c:8}</style>

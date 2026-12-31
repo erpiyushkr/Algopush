@@ -1,0 +1,1 @@
+int main(){ vector<vector<int>> c(5,vector<int>(5,INF)); int E[7][3]={{0,1,2},{0,2,3},{1,2,4},{1,3,6},{1,4,9},{2,3,2},{3,4,1}}; for(auto&e:E)c[e[0]][e[1]]=c[e[1]][e[0]]=e[2]; auto d=distanceVectors(c); for(int r:{0,4})for(int v:d[r])cout<<v<<" "; }

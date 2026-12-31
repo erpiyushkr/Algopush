@@ -1,0 +1,7 @@
+// RSS: the newest articles and problems, for feed readers and search engines.
+import { getCollection } from 'astro:content'; import { allArticles, urlOf } from '../lib/articles'; import { allProblems, pathOf } from '../lib/problems'; import { SITE } from '../lib/site';
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+export async function GET() {
+  const items = [...(await allArticles()).map((a) => ({ t: a.data.heading, d: a.data.description, u: urlOf(a), p: a.data.published })), ...(await getCollection('guides')).map((g) => ({ t: g.data.heading, d: g.data.description, u: `/Blog/${g.id}.html`, p: g.data.published! })), ...(await allProblems()).slice().reverse().map((p) => ({ t: `${p.data.number}. ${p.data.name}`, d: p.data.description, u: pathOf(p), p: p.data.published }))].sort((a, b) => b.p.localeCompare(a.p)).slice(0, 50);
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Algopush</title><link>${SITE}/</link><description>Algorithms and LeetCode problems, explained step by step.</description><language>en</language><atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>\n${items.map((i) => `<item><title>${esc(i.t)}</title><link>${SITE}${i.u}</link><guid>${SITE}${i.u}</guid><description>${esc(i.d)}</description><pubDate>${new Date(i.p + 'T00:00:00Z').toUTCString()}</pubDate></item>`).join('\n')}\n</channel></rss>\n`, { headers: { 'Content-Type': 'application/xml' } });
+}

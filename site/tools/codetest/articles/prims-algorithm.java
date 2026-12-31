@@ -1,0 +1,1 @@
+List<List<int[]>> g=new ArrayList<>(); for(int i=0;i<6;i++)g.add(new ArrayList<>()); for(int[] e:new int[][]{{4,0,1},{2,0,2},{1,1,2},{5,1,3},{8,2,3},{2,3,4},{3,4,5}}){g.get(e[1]).add(new int[]{e[0],e[2]});g.get(e[2]).add(new int[]{e[0],e[1]});} System.out.println(Prim.minimumTree(g));

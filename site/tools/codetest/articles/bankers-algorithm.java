@@ -1,0 +1,1 @@
+int[][] H={{1,0},{2,1},{3,1},{1,1}},N={{6,4},{2,1},{5,1},{2,3}}; int[] A={2,2}; for(int v:Banker.safeOrder(A,H,N))System.out.print(v+" "); System.out.println(); System.out.println((Banker.canGrant(0,new int[]{1,0},A,H,N)?1:0)+" "+(Banker.canGrant(1,new int[]{1,1},A,H,N)?1:0));

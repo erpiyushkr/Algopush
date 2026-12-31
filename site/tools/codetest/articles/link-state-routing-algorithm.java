@@ -1,0 +1,1 @@
+List<List<int[]>> g=new ArrayList<>(); for(int i=0;i<5;i++)g.add(new ArrayList<>()); for(int[] e:new int[][]{{0,1,2},{0,2,3},{1,2,4},{1,3,6},{1,4,9},{2,3,2},{3,4,1}}){g.get(e[0]).add(new int[]{e[1],e[2]});g.get(e[1]).add(new int[]{e[0],e[2]});} int[][] t=LinkState.forwardingTable(g,0); for(int i=1;i<5;i++)System.out.print(t[i][0]+":"+t[i][1]+" ");

@@ -1,0 +1,2 @@
+assert [round(similarity(question,n),2) for n in notes]==[.71,.14,0,.34] and abs(similarity(question,notes[0])-5/7)<1e-9 and abs(similarity(question,notes[3])-2/35**.5)<1e-9
+assert build_prompt(question,notes).split("\n")==["Answer with the help of these notes only.","- books can be borrowed for 14 days","- students can borrow 4 books","Question: how many days can books be borrowed"] and abs(similarity("a b","b a")-1)<1e-12 and similarity("a","")==0

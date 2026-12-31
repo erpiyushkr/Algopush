@@ -3,15 +3,16 @@ import '../../styles/problem.css';
 import pictures from '../../content/pictures.json';
 import Base from '../../layouts/Base.astro'; import Crumbs from '../../components/Crumbs.astro'; import Level from '../../components/Level.astro'; import Topics from '../../components/Topics.astro';
 import Icon from '../../components/Icon.astro'; import Code from '../../components/Code.astro'; import Player from '../../components/Player.astro'; import Rich from '../../components/Rich.astro';
-import { allProblems, build, pathOf, PDF_NAME } from '../../lib/problems'; import { inline } from '../../lib/markdown'; import { LIST, LIVE, fmtDate } from '../../lib/site';
+import { allProblems, build, pathOf, PDF_NAME } from '../../lib/problems'; import { inline } from '../../lib/markdown'; import { allArticles, urlOf } from '../../lib/articles'; import { LIST, LIVE, fmtDate } from '../../lib/site';
 export async function getStaticPaths() { const all = await allProblems(); return all.map((p, i) => ({ params: { slug: p.id }, props: { p, prev: all[i - 1], next: all[i + 1] } })); }
 const { p, prev, next } = Astro.props, d = p.data, b = build(p), path = pathOf(p), best = b.panels[d.recommended - 1];
 const crumbs: [string, string][] = [['Home', '/'], ['Problems', LIST], [`${d.number}. ${d.name}`, path]];
 const files = Object.fromEntries(b.langs.map(([l]) => [l, `/pdf/${p.id}-${PDF_NAME[l]}.pdf`])), first = files.cpp ?? Object.values(files)[0];
+const ideas = (await allArticles()).filter((a) => a.data.practice?.includes(d.number));
 const pic = (pictures as Record<string, [number, number, string]>)[d.number];
 const facts = [['Topics', d.sourceTopics.join(', ')], ['Companies', d.companies?.join(', ')], ['Contest', d.contest], ['Acceptance rate', d.acceptance]].filter((x) => x[1]);
 ---
-<Base title={d.title} description={d.description} path={path} image={d.image} type="article" published={d.published} updated={d.updated} crumbs={crumbs} current="Problems">
+<Base title={d.title} description={d.description} path={path} image={d.image} type="article" section="LeetCode solutions" keywords={[`LeetCode ${d.number}`, d.name, ...d.topics]} imageAlt={pic && `Worked example for ${d.name}. ${pic[2]}`} published={d.published} updated={d.updated} crumbs={crumbs} current="Problems">
 <article>
 <div class="wrap"><Crumbs items={crumbs} />
 <header class="hd"><h1>{d.number}. {d.name}</h1><div class="facts"><Level level={d.level} /><Topics topics={d.topics} /></div></header>
@@ -34,6 +35,7 @@ const facts = [['Topics', d.sourceTopics.join(', ')], ['Companies', d.companies?
 {b.rest.map((r) => <section class="prose" aria-labelledby={r.id}><h2 id={r.id} set:html={inline(r.h)} /><Rich html={r.html} b={b} /></section>)}
 {b.faq && <section id="faq" class="prose faq"><h2>Common questions</h2><Rich html={b.faq} b={b} /></section>}
 <section id="related" class="prose related"><h2>Try one of these next</h2><Rich html={b.related} b={b} /></section>
+{ideas.length > 0 && <section class="prose related"><h2>Read about the idea</h2><ul>{ideas.map((a) => <li><a href={urlOf(a)}>{a.data.heading}</a>: <Fragment set:html={inline(a.data.quick.idea)} /></li>)}</ul></section>}
 <nav class="pn" aria-label="Previous and next problem">{prev && <a rel="prev" href={pathOf(prev)}><span>Previous</span><b>{prev.data.number}. {prev.data.name}</b></a>}{next && <a rel="next" href={pathOf(next)}><span>Next</span><b>{next.data.number}. {next.data.name}</b></a>}</nav>
 <p class="dates">Published <time datetime={d.published}>{fmtDate(d.published)}</time>. Updated <time datetime={d.updated}>{fmtDate(d.updated)}</time>. Found a mistake? <a href={`/components/contacts.html?problem=${d.number}`}>Tell us</a>.</p>
 </div>

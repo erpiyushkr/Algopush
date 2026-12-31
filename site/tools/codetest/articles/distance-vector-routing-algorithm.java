@@ -1,0 +1,1 @@
+int[][] c=new int[5][5]; for(int[] r:c)Arrays.fill(r,DistanceVector.INF); for(int[] e:new int[][]{{0,1,2},{0,2,3},{1,2,4},{1,3,6},{1,4,9},{2,3,2},{3,4,1}})c[e[0]][e[1]]=c[e[1]][e[0]]=e[2]; int[][] d=DistanceVector.distances(c); for(int r:new int[]{0,4})for(int v:d[r])System.out.print(v+" ");

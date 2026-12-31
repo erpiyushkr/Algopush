@@ -1,0 +1,1 @@
+int main(){ Table H={{1,0},{2,1},{3,1},{1,1}},N={{6,4},{2,1},{5,1},{2,3}}; for(int x:safeOrder({2,2},H,N))cout<<x<<" "; cout<<"\n"<<canGrant(0,{1,0},{2,2},H,N)<<" "<<canGrant(1,{1,1},{2,2},H,N)<<"\n"; }

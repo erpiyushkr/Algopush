@@ -1,0 +1,1 @@
+int main(){ map<string,Symbols> W={{"the",{"Det"}},{"a",{"Det"}},{"dog",{"N"}},{"cat",{"N"}},{"sees",{"V"}}}; map<pair<string,string>,Symbols> P={{{"NP","VP"},{"S"}},{{"V","NP"},{"VP"}},{{"Det","N"},{"NP"}}}; cout<<(cyk({"the","dog","sees","a","cat"},W,P,"S")?"True":"False")<<"\n"<<(cyk({"the","dog","a","cat","sees"},W,P,"S")?"True":"False"); }

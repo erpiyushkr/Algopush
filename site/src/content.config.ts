@@ -19,6 +19,13 @@ export const collections = {
       player: z.enum(['table', 'grid']).optional(), infolinks: z.boolean().optional(),
     }).refine((d) => d.approaches[d.recommended - 1]?.time && d.approaches[d.recommended - 1]?.space, { message: 'The recommended approach needs a time and a space complexity' }),
   }),
+  // Explained topics. Order on the page: quick answer, picture, explanation, animation with code, the rest, questions.
+  articles: defineCollection({ loader: glob({ pattern: '*/index.md', base: './src/content/articles', generateId }), schema: z.object({
+    heading: text, title: text.max(75), description: text.min(70).max(165), group: z.enum(['Graphs and networks', 'Operating systems', 'Machine learning', 'AI and language', 'Security', 'Databases', 'Coding basics']),
+    keywords: z.array(text).min(3).max(8), about: text, published: z.iso.date(), updated: z.iso.date(),
+    quick: z.object({ what: text, how: text, idea: text }), facts: z.array(z.tuple([text, text])).min(1).max(3), lesson: text,
+    faq: z.array(z.object({ q: text, a: text })).min(3), related: z.array(text).min(2), practice: z.array(z.number()).optional(), sources: z.array(z.tuple([text, z.url()])).min(1),
+  }) }),
   guides: defineCollection({ loader: glob({ pattern: '*/index.md', base: './src/content/guides', generateId }), schema: page }),
   info: defineCollection({ loader: glob({ pattern: '*/index.md', base: './src/content/info', generateId }), schema: page }),
 };

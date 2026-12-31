@@ -1,0 +1,1 @@
+int main(){ vector<vector<pair<int,int>>> g(5); int E[7][3]={{0,1,2},{0,2,3},{1,2,4},{1,3,6},{1,4,9},{2,3,2},{3,4,1}}; for(auto&e:E){g[e[0]].push_back({e[1],e[2]});g[e[1]].push_back({e[0],e[2]});} auto t=forwardingTable(g,0); for(int i=1;i<5;i++)cout<<t[i].first<<":"<<t[i].second<<" "; }

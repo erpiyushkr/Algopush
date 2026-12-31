@@ -1,0 +1,1 @@
+Map<String,Set<String>> W=Map.of("the",Set.of("Det"),"a",Set.of("Det"),"dog",Set.of("N"),"cat",Set.of("N"),"sees",Set.of("V")),P=Map.of("NP VP",Set.of("S"),"V NP",Set.of("VP"),"Det N",Set.of("NP")); for(String s:new String[]{"the dog sees a cat","the dog a cat sees"})System.out.println(Cyk.fits(s.split(" "),W,P,"S")?"True":"False");

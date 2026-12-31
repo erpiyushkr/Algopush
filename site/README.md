@@ -21,6 +21,8 @@ Static site made with Astro. The old site in the folder above stays untouched an
 
 - `src/content/problems/<slug>/index.md`: text and facts of one problem. `code/` holds its solutions, `player.json` its animation. The build stops when a required field is missing.
 - `src/pages/Leetcode/[slug].astro`: the one template for all problems.
+- `src/content/articles/<slug>/`: one explained topic, with the same parts. `src/layouts/Topic.astro` is its template. Animations: `node tools/traces/articles.mjs`. Pictures: `node tools/images.mjs articles`. Tests of the code: `tools/codetest/articles/`.
+- `src/pages/feed.xml.ts`: RSS feed of the newest pages.
 - `src/scripts/engines/`: drawing engines of the step player (`grid`, `table`).
 - `src/styles/`: shared design (`global.css`) and problem pages (`problem.css`).
 - `reports/import.md`: old page against new page, for every problem.

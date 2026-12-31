@@ -10,10 +10,14 @@ export function lesson(rows) {
       for (const [r, m] of Object.entries(write)) for (const [i, v] of Object.entries(m)) { const c = at(r).cells[i]; if (v !== true) { if (c.show) throw new Error(`${r}[${i}] is already written`); c.v = String(v); c.show = n; } c.mark = n; if (tone) c.tone = tone; c.focus.push(n); }
       return api;
     },
-    done(got, want) {
+    /** Changes the colour of cells written in the last step (or marks older ones from now on). */
+    tone(r, ix, tone) { for (const i of [ix].flat()) { const c = at(r).cells[i]; if (c.mark === 999) c.mark = steps.length; c.tone = tone; } return api; },
+    put(r, m) { for (const [i, v] of Object.entries(m)) { const c = at(r).cells[i]; c.v = String(v); c.show = steps.length; } return api; },
+    /** tell = false: the answer is a check only and is not added to the last step. */
+    done(got, want, tell = true) {
       if (JSON.stringify(got) !== JSON.stringify(want)) throw new Error(`answer ${JSON.stringify(got)}, expected ${JSON.stringify(want)}`);
       const say = got === true ? 'true' : Array.isArray(got) ? (Array.isArray(got[0]) ? '' : `[${got.join(', ')}]`) : String(got), last = steps.length - 1;
-      if (say && !new RegExp(`(^|[^\\w])${say.replace(/[^\w]/g, '\\$&')}($|[^\\w])`).test(steps[last].split(/(?<=[.?!]) /).at(-1))) steps[last] += ` The answer is ${say}.`;
+      if (tell && say && !new RegExp(`(^|[^\\w])${say.replace(/[^\w]/g, '\\$&')}($|[^\\w])`).test(steps[last].split(/(?<=[.?!]) /).at(-1))) steps[last] += ` The answer is ${say}.`;
       for (const r of R) for (const c of r.cells) { if (!c.show) { c.show = steps.length + 1; c.v = '–'; } c.focus = [...new Set(c.focus)]; }
       return { rows: R, steps };
     },

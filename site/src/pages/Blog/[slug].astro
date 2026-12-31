@@ -1,6 +1,6 @@
 ---
-import { getCollection } from 'astro:content'; import Article from '../../layouts/Article.astro';
-export async function getStaticPaths() { return (await getCollection('guides')).map((entry) => ({ params: { slug: entry.id }, props: { entry } })); }
-const { entry } = Astro.props, path = `/Blog/${entry.id}.html`;
+import { getCollection } from 'astro:content'; import Article from '../../layouts/Article.astro'; import Topic from '../../layouts/Topic.astro'; import { allArticles } from '../../lib/articles';
+export async function getStaticPaths() { return [...(await getCollection('guides')).map((entry) => ({ params: { slug: entry.id }, props: { entry, topic: false } })), ...(await allArticles()).map((entry) => ({ params: { slug: entry.id }, props: { entry, topic: true } }))]; }
+const { entry, topic } = Astro.props as any, path = `/Blog/${entry.id}.html`;
 ---
-<Article entry={entry} path={path} current="Guides" article crumbs={[['Home', '/'], ['Guides', '/Blog/blog.html'], [entry.data.heading, path]]} />
+{topic ? <Topic entry={entry} /> : <Article entry={entry} path={path} current="Guides" article crumbs={[['Home', '/'], ['Guides', '/Blog/blog.html'], [entry.data.heading, path]]} />}
