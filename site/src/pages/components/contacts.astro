@@ -5,7 +5,7 @@ const crumbs: [string, string][] = [['Home', '/'], ['Contact', '/components/cont
 <Base title="Contact Algopush | Report a Mistake or Ask a Question" description="Write to Algopush: report a mistake in a solution, ask a question or suggest a problem. Use the form or email contact@algopush.com." path="/components/contacts.html" image="/img/share.png" updated="2026-12-31" crumbs={crumbs}>
 <div class="wrap"><Crumbs items={crumbs} /><header class="i-top"><h1>Write to us</h1><p class="lead">A wrong answer, a step that makes no sense, a problem you would like to see here: all of it is useful. We reply within 7 working days.</p></header></div>
 <div class="i-band"><div class="wrap i-two">
-<form class="i-form" id="contactForm" action="/api/contact" method="POST">
+<form class="i-form" id="contactForm" action="https://forms.algopush.com/contact" method="POST">
 <div><label for="topic">What is it about?</label><select id="topic" name="topic"><option>A mistake in a solution</option><option>A question</option><option>A problem to add</option><option>Something else</option></select></div>
 <div><label for="page">Problem number or page <small>(optional)</small></label><input id="page" name="page" type="text" maxlength="300" placeholder="For example, 73" /></div>
 <div><label for="message">Your message</label><textarea id="message" name="message" required maxlength="5000"></textarea></div>

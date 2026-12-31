@@ -14,7 +14,7 @@ const roles: [string, string, string, string[], string[]][] = [
 {roles.map(([id, name, about, does, needs]) => <section class="role" id={id} aria-labelledby={`${id}-h`}><div><h2 id={`${id}-h`}>{name}</h2><p>{about}</p><a class="act pick" href="#apply" data-role={name}>Apply for this role</a></div><div class="cols"><div><h3>What you will do</h3><ul>{does.map((x) => <li>{x}</li>)}</ul></div><div><h3>What we look for</h3><ul>{needs.map((x) => <li>{x}</li>)}</ul></div></div></section>)}
 </div>
 <div class="i-band" id="apply"><div class="wrap i-two">
-<form class="i-form" id="applyForm" action="/api/internship" method="POST"><h2>Apply</h2>
+<form class="i-form" id="applyForm" action="https://forms.algopush.com/internship" method="POST"><h2>Apply</h2>
 <div><label for="role">Position</label><select id="role" name="role" required><option value="">Choose a position</option>{roles.map((r) => <option>{r[1]}</option>)}</select></div>
 <div class="f2"><div><label for="name">Full name</label><input id="name" name="name" type="text" required maxlength="100" autocomplete="name" /></div><div><label for="email">Email address</label><input id="email" name="email" type="email" required maxlength="200" autocomplete="email" /></div></div>
 <div><label for="education">Degree and graduation year <small>(optional)</small></label><input id="education" name="education" type="text" maxlength="200" placeholder="For example, B.Tech CSE, 2027" /></div>

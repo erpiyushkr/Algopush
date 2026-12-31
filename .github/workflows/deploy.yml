@@ -1,0 +1,52 @@
+# Builds the site, tests it and publishes it on GitHub Pages. On other branches it only builds and tests.
+name: Build and publish the site
+on:
+  push:
+    branches: [main, algopush-2.0]
+    paths: ['site/**', 'Blog/**', 'Leetcode/**', 'components/**', '.github/workflows/deploy.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: site
+    env:
+      PUBLIC_SITE_ENV: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - uses: actions/cache@v4
+        with:
+          path: site/.cache
+          key: pdf-${{ hashFiles('site/src/**', 'site/tools/pdf.mjs') }}
+          restore-keys: pdf-
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.go.outputs.page_url }}
+    steps:
+      - id: go
+        uses: actions/deploy-pages@v4

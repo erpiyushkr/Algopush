@@ -1,13 +1,15 @@
 # Algopush 2.0
 
-Static site made with Astro. The old site in the folder above stays untouched and live until launch.
+Static site made with Astro. The files of the old site in the folder above are still needed: the build copies the old pictures and scripts from there.
+
+Pushing to `main` builds, tests and publishes the site on GitHub Pages (`.github/workflows/deploy.yml`). The two forms run on Cloudflare at forms.algopush.com (`worker/`, `npx wrangler deploy`).
 
 ## Commands
 
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Local site with live reload |
-| `npm run build` | Full build: pages, PDFs, old files, host rules |
+| `npm run build` | Full build: pages, PDFs, old files, robots.txt |
 | `npm run build:fast` | The same without PDFs |
 | `npm run preview` | Serves the built site at http://localhost:4321 |
 | `npm test` | Import check, links and metadata, Chrome at five widths |

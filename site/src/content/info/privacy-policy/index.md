@@ -17,7 +17,7 @@ Algopush has no paid service, so we never ask for payment details.
 
 ## What is collected automatically
 
-Our host, Cloudflare, handles every request to this site. For that it processes your IP address, the page you ask for and basic browser details. This keeps the site running and protects it from attacks.
+This site is hosted on GitHub Pages. GitHub handles every request, and for that it processes your IP address, the page you ask for and basic browser details. It keeps this data for security. When you send a form, Cloudflare processes the same kind of data to deliver your message and to block spam.
 
 We use Google Analytics to see which pages are read. It uses cookies and collects data such as the pages you visit, how long you stay, the website you came from, your browser and your approximate location. We only look at the summaries.
 
@@ -37,7 +37,8 @@ You can block or delete cookies in your browser settings. All lessons still work
 
 ## Who receives data
 
-- **Cloudflare** hosts the site and delivers messages from our forms.
+- **GitHub** hosts the site.
+- **Cloudflare** delivers messages from our forms and forwards our email.
 - **Google** provides Analytics, the mailbox we read your messages in, and may provide ads.
 - **Infolinks** may provide ads on some pages.
 
