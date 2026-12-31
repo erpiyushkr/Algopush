@@ -2,14 +2,14 @@
 number: 3550
 name: "Smallest Index With Digit Sum Equal to Index"
 title: "3550 | Smallest Index With Digit Sum Equal to Index"
-description: "LeetCode 3550 solution: Multiple approaches to find smallest index where digit sum equals index, including brute force and optimized methods."
+description: "LeetCode 3550, Digit Sum Equal to Index: return the first index that matches the digit sum of its number. Animated steps, C++, Java and Python code."
 level: "easy"
 topics: ["Arrays", "Mathematics", "Simulation"]
 sourceTopics: ["Array Traversal", "Digit Manipulation", "Precomputation"]
 companies: ["Amazon", "Microsoft", "Bloomberg"]
 leetcode: "https://leetcode.com/problems/smallest-index-with-digit-sum-equal-to-index/"
 published: "2025-05-19"
-updated: "2026-12-27"
+updated: "2026-12-31"
 image: "/img/problems/3550.png"
 quick: {"ask": "Given an integer array nums, return the smallest index i where the sum of digits of nums\\[i\\] equals i.", "answer": "Go through the array from the left. Return the first index that equals the digit sum of its number, or -1 if there is none."}
 recommended: 1

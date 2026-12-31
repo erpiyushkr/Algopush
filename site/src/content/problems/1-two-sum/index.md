@@ -2,7 +2,7 @@
 number: 1
 name: "Two Sum"
 title: "Two Sum | LeetCode Solution"
-description: "Complete solution for LeetCode Two Sum problem with efficient algorithms, multiple approaches, and code implementations in C++, Java, and Python."
+description: "LeetCode 1, Two Sum: look up the missing number in a hash table while you read the array once. Animated steps, C++, Java and Python code."
 level: "easy"
 topics: ["Arrays", "Hashing"]
 sourceTopics: ["Array", "Hash Table"]
@@ -15,7 +15,7 @@ recommended: 3
 player: "table"
 approaches: [{"heading": "Approach 1: Brute Force", "name": "Brute Force", "time": "O(n²)", "space": "O(1)"}, {"heading": "Approach 2: Two-pass Hash Table", "name": "Two-pass Hash Table", "time": "O(n)", "space": "O(n)"}, {"heading": "Approach 3: One-pass Hash Table (Optimal)", "name": "One-pass Hash Table", "note": "Optimal", "time": "O(n)", "space": "O(n)"}]
 infolinks: true
-updated: "2025-06-20"
+updated: "2026-12-31"
 ---
 
 ## Problem Statement

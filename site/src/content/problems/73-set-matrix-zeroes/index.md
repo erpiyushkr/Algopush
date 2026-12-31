@@ -2,14 +2,14 @@
 number: 73
 name: "Set Matrix Zeroes"
 title: "LeetCode 73 | Set Matrix Zeroes"
-description: "LeetCode 73 solution: Efficient approaches to set matrix zeroes in-place including O(1) space optimization and various implementation methods."
+description: "LeetCode 73, Set Matrix Zeroes in O(1) extra space: use the first row and column as markers. Watch each step. Animated steps, C++, Java and Python code."
 level: "medium"
 topics: ["Arrays", "Matrix"]
 sourceTopics: ["Arrays", "Matrix", "In-place Operations"]
 companies: ["Amazon", "Microsoft", "Facebook"]
 leetcode: "https://leetcode.com/problems/set-matrix-zeroes/"
 published: "2025-05-22"
-updated: "2026-12-27"
+updated: "2026-12-31"
 image: "/img/problems/73.png"
 quick: {"ask": "If a cell of the matrix is 0, set its whole row and its whole column to 0. Change the matrix itself, without returning a new one.", "answer": "Use the first row and the first column as markers. When you find a zero, write 0 at the top of its column and at the start of its row. Then clear every inner cell that has a marker, and clear the first column and first row last.", "insight": "A marked row or column must become zero anyway, so a marker never destroys a value you still need."}
 recommended: 3

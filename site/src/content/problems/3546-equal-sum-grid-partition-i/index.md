@@ -2,14 +2,14 @@
 number: 3546
 name: "Equal Sum Grid Partition I"
 title: "LeetCode 3546 | Equal Sum Grid Partition I"
-description: "LeetCode 3546: Learn efficient methods to partition grids into equal sums. Detailed analysis with matrix traversal techniques and Python/Java/C++ code."
+description: "LeetCode 3546, Equal Sum Grid Partition I: find a cut where the row or column sums reach half of the total. Animated steps, C++, Java and Python code."
 level: "medium"
 topics: ["Matrix", "Prefix Sum", "Arrays"]
 sourceTopics: ["Matrix", "Prefix Sum", "Array Manipulation"]
 companies: ["Microsoft", "Amazon", "Oracle"]
 leetcode: "https://leetcode.com/problems/equal-sum-grid-partition-i/"
 published: "2025-05-15"
-updated: "2026-12-27"
+updated: "2026-12-31"
 image: "/img/problems/3546.png"
 quick: {"ask": "Given an m x n matrix of positive integers, determine if a single horizontal or vertical cut can split the grid into two non-empty parts with equal sums.", "answer": "Add up the grid, each row and each column. Then add the row sums from the top, and the column sums from the left. If one running sum is exactly half of the total, a cut works."}
 recommended: 3

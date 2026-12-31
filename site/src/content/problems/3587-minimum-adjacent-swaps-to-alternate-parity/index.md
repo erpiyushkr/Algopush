@@ -2,7 +2,7 @@
 number: 3587
 name: "Minimum Adjacent Swaps to Alternate Parity"
 title: "3587. Minimum Adjacent Swaps to Alternate Parity | LeetCode"
-description: "Complete solution for LeetCode 3587 with efficient algorithms, multiple approaches, and code implementations in C++, Java, and Python."
+description: "LeetCode 3587, Alternate Parity: work out where each even and odd number must go and count the swaps. Animated steps, C++, Java and Python code."
 level: "medium"
 topics: ["Arrays", "Greedy", "Sorting"]
 sourceTopics: ["Array", "Greedy Algorithm", "Sorting"]
@@ -14,7 +14,7 @@ quick: {"ask": "You are given an array `nums` of distinct integers. Return the m
 recommended: 2
 player: "table"
 approaches: [{"heading": "Approach 1: Brute Force (For Small Inputs Only)", "name": "Brute Force", "note": "For Small Inputs Only", "time": "O(n! \\* n²)", "space": "O(n)"}, {"heading": "Approach 2: Optimized Inversion Count", "name": "Optimized Inversion Count", "time": "O(n log n)", "space": "O(n)"}]
-updated: "2025-06-22"
+updated: "2026-12-31"
 ---
 
 ## Problem Statement

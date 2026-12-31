@@ -2,14 +2,14 @@
 number: 3223
 name: "Minimum Length of String After Operations"
 title: "LeetCode 3223 | Minimum Length of String After Operations"
-description: "Solve the string operation problem using frequency analysis. Complete solutions in C++, Java, and Python."
+description: "LeetCode 3223, Minimum Length After Operations: an odd letter count ends at 1, an even one at 2. Animated steps, C++, Java and Python code."
 level: "medium"
 topics: ["Strings", "Hashing"]
 sourceTopics: ["String Manipulation", "Frequency Counting"]
 companies: ["Amazon", "Microsoft", "Oracle"]
 leetcode: "https://leetcode.com/problems/minimum-length-of-string-after-operations/"
 published: "2025-05-03"
-updated: "2026-12-27"
+updated: "2026-12-31"
 image: "/img/problems/3223.png"
 quick: {"ask": "You are given a string s. Return the minimum possible length of s after performing these operations.", "answer": "Count each letter. A letter with an odd count ends with 1 copy, and one with an even count ends with 2. Add these up."}
 recommended: 1

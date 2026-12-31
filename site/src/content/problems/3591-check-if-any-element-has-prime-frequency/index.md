@@ -2,14 +2,14 @@
 number: 3591
 name: "Check if Any Element Has Prime Frequency"
 title: "3591. Check if Any Element Has Prime Frequency | LeetCode"
-description: "Complete solution for LeetCode 3591: Multiple approaches to check if any array element has prime frequency with C++, Java, and Python implementations."
+description: "LeetCode 3591, Prime Frequency: count each value and stop as soon as one count is a prime number. Animated steps, C++, Java and Python code."
 level: "easy"
 topics: ["Arrays", "Hashing", "Mathematics"]
 sourceTopics: ["Array", "Hashing", "Prime Numbers"]
 companies: ["Google", "Amazon", "Adobe"]
 leetcode: "https://leetcode.com/problems/check-if-any-element-has-prime-frequency/"
 published: "2025-06-22"
-updated: "2026-12-27"
+updated: "2026-12-31"
 image: "/img/problems/3591.png"
 quick: {"ask": "Given an integer array `nums`, return `true` if the frequency of any element in the array is a prime number, otherwise return `false`.", "answer": "Count how often each value appears. Return true as soon as one count is a prime number."}
 recommended: 1

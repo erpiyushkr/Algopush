@@ -2,14 +2,14 @@
 number: 898
 name: "Bitwise ORs of Subarrays"
 title: "LeetCode 898 | Bitwise ORs of Subarrays"
-description: "Efficient O(n log max) solution using dynamic programming with sets. Learn multiple methods to solve the distinct bitwise ORs problem with detailed implementations."
+description: "LeetCode 898, Bitwise ORs of Subarrays: keep the OR values of all subarrays that end at each index. Each set stays small. Animated steps, C++, Java and Python code."
 level: "medium"
 topics: ["Arrays", "Dynamic Programming", "Bit Manipulation"]
 sourceTopics: ["Array", "Dynamic Programming", "Bit Manipulation"]
 companies: ["Google", "Amazon", "Microsoft"]
 leetcode: "https://leetcode.com/problems/bitwise-ors-of-subarrays/"
 published: "2025-07-31"
-updated: "2026-12-26"
+updated: "2026-12-31"
 image: "/img/problems/898.png"
 quick: {"ask": "Given an integer array `arr`, return the number of distinct bitwise ORs of all non-empty subarrays.", "answer": "For each index, keep the set of OR values of all subarrays that end there. Combine each value with the next number to get the next set. Count all different values you ever see.", "insight": "An OR can only gain bits, so each set holds at most O(log(max\\_value)) values."}
 recommended: 2

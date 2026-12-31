@@ -2,14 +2,14 @@
 number: 3732
 name: "Maximum Product of Three Elements After One Replacement"
 title: "LeetCode 3732 Maximum Product of Three Elements After One Replacement"
-description: "Solve Maximum Product of Three Elements After One Replacement problem with multiple approaches, detailed explanations, and code solutions in C++, Java, Python."
+description: "LeetCode 3732, Three Elements After One Replacement: why the two largest and two smallest numbers are enough. Animated steps, C++, Java and Python code."
 level: "medium"
 topics: ["Arrays", "Mathematics", "Greedy", "Sorting"]
 sourceTopics: ["Array", "Math", "Greedy", "Sorting"]
 companies: ["Google", "Amazon", "Microsoft", "Meta"]
 leetcode: "https://leetcode.com/problems/maximum-product-of-three-elements-after-one-replacement/"
 published: "2025-11-01"
-updated: "2026-12-26"
+updated: "2026-12-31"
 image: "/img/problems/3732.png"
 quick: {"ask": "Given an integer array `nums`, you must replace exactly one element with any integer in the range \\[-10^5, 10^5\\]. After this replacement, find the maximum possible product of any three elements at distinct indices from the modified array.", "answer": "Find the two largest and the two smallest numbers in one pass. Multiply each useful pair by 10<sup>5</sup> or by −10<sup>5</sup>, whichever makes the product positive, and keep the best result.", "insight": "You choose the sign of the new number, so the product can always be made positive."}
 recommended: 2

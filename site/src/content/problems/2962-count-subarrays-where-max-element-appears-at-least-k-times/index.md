@@ -2,14 +2,14 @@
 number: 2962
 name: "Count Subarrays Where Max Element Appears at Least K Times"
 title: "2962 Count Subarrays Where Max Element Appears at Least K Times"
-description: "Solve LeetCode 2962 with C++, Java, and Python using sliding window technique. Count subarrays where max element appears at least k times."
+description: "LeetCode 2962, Max Element at Least K Times: slide a window and count all longer subarrays at once. Animated steps, C++, Java and Python code."
 level: "medium"
 topics: ["Arrays", "Sliding Window", "Hashing"]
 sourceTopics: ["Arrays", "Sliding Window", "Hash Map"]
 companies: ["Google", "Amazon", "Meta"]
 leetcode: "https://leetcode.com/problems/count-subarrays-where-max-element-appears-at-least-k-times/"
 published: "2025-05-03"
-updated: "2026-12-26"
+updated: "2026-12-31"
 image: "/img/problems/2962.png"
 quick: {"ask": "Given an integer array `nums` and a positive integer `k`, return the number of subarrays where the maximum element of `nums` appears at least `k` times in that subarray.", "answer": "Slide a window and count how often the maximum appears in it. As soon as it holds `k` copies, every longer subarray with the same start works too, so count them all at once. Then move the start.", "insight": "Only the maximum of the whole array matters. All other numbers are the same to us."}
 recommended: 2

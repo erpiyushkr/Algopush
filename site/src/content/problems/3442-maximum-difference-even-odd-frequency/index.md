@@ -2,14 +2,14 @@
 number: 3442
 name: "Maximum Difference Between Even and Odd Frequency I"
 title: "3442 | Maximum Difference Between Even and Odd Frequency I"
-description: "LeetCode 3442 solution: Efficient approaches to find maximum difference between even and odd character frequencies in strings, including optimized single-pass methods."
+description: "LeetCode 3442, Even and Odd Frequency I: subtract the smallest even letter count from the largest odd one. Animated steps, C++, Java and Python code."
 level: "easy"
 topics: ["Strings", "Hashing"]
 sourceTopics: ["Strings", "Frequency Counting", "Hash Table"]
 companies: ["Google", "Amazon", "Adobe"]
 leetcode: "https://leetcode.com/problems/maximum-difference-between-even-and-odd-frequency-i/"
 published: "2025-06-11"
-updated: "2026-12-27"
+updated: "2026-12-31"
 image: "/img/problems/3442.png"
 quick: {"ask": "Find the largest difference between the counts of two letters, where the first letter appears an odd number of times and the second an even number.", "answer": "Count each letter. Take the largest odd count and subtract the smallest even count."}
 recommended: 2

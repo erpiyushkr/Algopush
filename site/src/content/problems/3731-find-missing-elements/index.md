@@ -2,14 +2,14 @@
 number: 3731
 name: "Find Missing Elements"
 title: "LeetCode 3731: Find Missing Elements | Algopush"
-description: "Learn how to solve Find Missing Elements problem with multiple approaches. Code in C++, Java, Python with detailed explanations and complexity analysis."
+description: "LeetCode 3731, Find Missing Elements: put the numbers in a set and walk from the smallest to the largest. Animated steps, C++, Java and Python code."
 level: "easy"
 topics: ["Arrays", "Hashing", "Sorting"]
 sourceTopics: ["Array", "Hash Table", "Sorting"]
 companies: ["Google", "Amazon", "Microsoft"]
 leetcode: "https://leetcode.com/problems/find-missing-elements/"
 published: "2025-08-09"
-updated: "2025-08-09"
+updated: "2026-12-31"
 image: "/img/problems/3731.png"
 quick: {"ask": "Given an integer array `nums` of unique integers, find all missing integers in the range between the smallest and largest elements.", "answer": "Put all numbers in a hash set. Then go from the smallest to the largest number and collect the ones that are not in the set."}
 recommended: 1

@@ -2,14 +2,14 @@
 number: 838
 name: "Push Dominoes"
 title: "LeetCode 838 | Push Dominoes | Algopush"
-description: "LeetCode 838 Push Dominoes explained two ways: comparing the forces from both sides, and BFS simulation. Code in C++, Java and Python."
+description: "LeetCode 838, Push Dominoes: compare the push from the nearest R on the left with the nearest L on the right. Animated steps, C++, Java and Python code."
 level: "medium"
 topics: ["Two Pointers", "Simulation", "Graphs"]
 sourceTopics: ["Two Pointers", "Simulation", "BFS"]
 companies: ["Google", "Amazon", "Microsoft"]
 leetcode: "https://leetcode.com/problems/push-dominoes/"
 published: "2025-05-02"
-updated: "2025-05-02"
+updated: "2026-12-31"
 image: "/img/problems/838.png"
 quick: {"ask": "There are n dominoes in a line, and we place each domino vertically upright. Return the final state after all forces propagate.", "answer": "Measure two forces for each domino: the push from the nearest R on its left and the push from the nearest L on its right. Each push loses strength with distance. The stronger one wins, and equal forces leave the domino standing."}
 recommended: 1

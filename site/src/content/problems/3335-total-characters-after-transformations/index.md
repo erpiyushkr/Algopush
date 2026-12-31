@@ -2,14 +2,14 @@
 number: 3335
 name: "Total Characters in String After Transformations I"
 title: "3335 | Total Characters in String After Transformations I"
-description: "LeetCode 3335 solution: Efficient approaches to calculate string length after transformations using frequency mapping and mathematical optimization."
+description: "LeetCode 3335, String After Transformations I: count the 26 letters instead of building the string. Animated steps, C++, Java and Python code."
 level: "medium"
 topics: ["Strings", "Hashing", "Mathematics"]
 sourceTopics: ["String Manipulation", "Frequency Counting", "Mathematical Modeling"]
 companies: ["Google", "Amazon", "Bloomberg"]
 leetcode: "https://leetcode.com/problems/total-characters-in-string-after-transformations-i/"
 published: "2025-05-15"
-updated: "2026-12-27"
+updated: "2026-12-31"
 image: "/img/problems/3335.png"
 quick: {"ask": "In one transformation, `z` becomes `ab` and every other letter becomes the next letter. Find the length of the string after `t` transformations.", "answer": "Do not build the string. Keep a count for each of the 26 letters and move the counts one letter on in every step. The count of z goes to both a and b."}
 recommended: 1

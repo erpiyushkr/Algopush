@@ -2,14 +2,14 @@
 number: 869
 name: "Reordered Power of 2"
 title: "LeetCode 869: Reordered Power of 2 | Digit Permutation | Algopush"
-description: "Learn multiple approaches to solve Reordered Power of 2 problem. Detailed explanations of digit permutation, frequency counting, and power of two verification."
+description: "LeetCode 869, Reordered Power of 2: sort the digits of n and compare them with the sorted digits of 30 powers of 2. Animated steps, C++, Java and Python code."
 level: "medium"
 topics: ["Hashing", "Mathematics", "Sorting", "Simulation"]
 sourceTopics: ["Hash Table", "Math", "Sorting", "Counting", "Enumeration"]
 companies: ["Google", "Amazon", "Microsoft"]
 leetcode: "https://leetcode.com/problems/reordered-power-of-2/"
 published: "2025-08-09"
-updated: "2025-08-09"
+updated: "2026-12-31"
 image: "/img/problems/869.png"
 quick: {"ask": "Given an integer `n`, return `true` if and only if you can rearrange its digits to form a power of two (without leading zeros).", "answer": "Sort the digits of `n`. Do the same for every power of 2. If one of them gives the same sorted digits, the answer is true.", "insight": "There are only 30 powers of 2 in the integer range (up to 10⁹)."}
 recommended: 1

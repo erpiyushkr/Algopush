@@ -2,14 +2,14 @@
 number: 2419
 name: "Longest Subarray With Maximum Bitwise AND"
 title: "LeetCode 2419 | Longest Subarray With Maximum Bitwise AND"
-description: "Optimal O(n) solution with frequency counting. Learn multiple methods to solve the maximum bitwise AND subarray problem with detailed implementations."
+description: "LeetCode 2419, Longest Subarray With Maximum Bitwise AND: it is the longest run of the largest number. Animated steps, C++, Java and Python code."
 level: "medium"
 topics: ["Bit Manipulation", "Arrays"]
 sourceTopics: ["Bitwise Operations", "Array Manipulation"]
 companies: ["Google", "Amazon", "Microsoft"]
 leetcode: "https://leetcode.com/problems/longest-subarray-with-maximum-bitwise-and/"
 published: "2025-07-31"
-updated: "2026-12-26"
+updated: "2026-12-31"
 image: "/img/problems/2419.png"
 quick: {"ask": "Given an integer array `nums`, find the length of the longest contiguous subarray where the bitwise AND of the subarray equals the maximum possible bitwise AND of any subarray.", "answer": "Find the maximum. The answer is the length of the longest run of that value.", "insight": "An AND is never larger than its smallest number, so only the maximum itself can keep the best value."}
 recommended: 1

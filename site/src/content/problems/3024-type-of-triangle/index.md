@@ -2,14 +2,14 @@
 number: 3024
 name: "Type of Triangle"
 title: "Leetcode 3024 | Type of Triangle"
-description: "LeetCode 3024 solution: Determine triangle type using multiple approaches including direct comparison, sorting optimization, and set-based type detection."
+description: "LeetCode 3024, Type of Triangle: check the three sides, then count how many different lengths there are. Animated steps, C++, Java and Python code."
 level: "easy"
 topics: ["Mathematics", "Sorting"]
 sourceTopics: ["Math", "Geometry", "Sorting"]
 companies: ["Google", "Amazon", "Microsoft"]
 leetcode: "https://leetcode.com/problems/type-of-triangle/"
 published: "2025-05-20"
-updated: "2026-12-27"
+updated: "2026-12-31"
 image: "/img/problems/3024.png"
 quick: {"ask": "Given three positive integers representing triangle sides, classify the triangle type (equilateral, isosceles, scalene) or return \"none\" if invalid.", "answer": "Check that any two sides together are longer than the third. If not, return \"none\". Otherwise count how many different lengths there are: 1, 2 or 3."}
 recommended: 1

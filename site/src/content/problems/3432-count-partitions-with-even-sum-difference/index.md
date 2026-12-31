@@ -2,14 +2,14 @@
 number: 3432
 name: "Count Partitions with Even Sum Difference"
 title: "LeetCode 3432 | Count Partitions with Even Sum Difference"
-description: "Learn how to solve LeetCode problem 3432 - Count Partitions with Even Sum Difference with efficient approaches in C++, Java, and Python."
+description: "LeetCode 3432, Even Sum Difference: test every cut with a running sum, and see why the total decides it. Animated steps, C++, Java and Python code."
 level: "easy"
 topics: ["Arrays", "Prefix Sum", "Mathematics"]
 sourceTopics: ["Arrays", "Prefix Sum", "Math"]
 companies: ["Google", "Amazon", "Microsoft"]
 leetcode: "https://leetcode.com/problems/count-partitions-with-even-sum-difference/"
 published: "2025-05-03"
-updated: "2025-05-03"
+updated: "2026-12-31"
 image: "/img/problems/3432.png"
 quick: {"ask": "Given an integer array `nums` of length `n`, count the number of partitions where the difference between the sum of the left and right subarrays is even.", "answer": "Go through every cut and keep the sum of the left part. The right part is the total minus that. Count the cut if the difference between the two parts is even.", "insight": "Left minus right is the total minus twice the right part, so it is even exactly when the total is even."}
 recommended: 3

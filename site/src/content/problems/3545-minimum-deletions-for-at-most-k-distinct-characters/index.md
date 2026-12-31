@@ -2,14 +2,14 @@
 number: 3545
 name: "Minimum Deletions for At Most K Distinct Characters"
 title: "3545 | Minimum Deletions for At Most K Distinct Characters"
-description: "Complete solution for LeetCode 3545: Learn optimal strategies to minimize deletions while maintaining character diversity. Frequency optimization approaches."
+description: "LeetCode 3545, At Most K Distinct Characters: count the letters and delete the rarest ones first. Animated steps, C++, Java and Python code."
 level: "easy"
 topics: ["Strings", "Greedy", "Hashing"]
 sourceTopics: ["Strings", "Greedy Algorithms", "Frequency Counting"]
 companies: ["Google", "Meta", "Amazon"]
 leetcode: "https://leetcode.com/problems/minimum-deletions-for-at-most-k-distinct-characters/"
 published: "2025-05-15"
-updated: "2026-12-27"
+updated: "2026-12-31"
 image: "/img/problems/3545.png"
 quick: {"ask": "Given a string and maximum allowed distinct characters (k), determine the minimum deletions needed to achieve at most k unique characters.", "answer": "Count each letter and sort the counts. Delete the rarest letters until only `k` different ones are left."}
 recommended: 1

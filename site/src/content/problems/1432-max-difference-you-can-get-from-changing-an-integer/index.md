@@ -2,7 +2,7 @@
 number: 1432
 name: "Max Difference You Can Get From Changing an Integer"
 title: "1432 | Max Difference You Can Get From Changing an Integer"
-description: "LeetCode 1432 solution: Efficient approaches to find maximum difference from digit replacement operations, including greedy algorithms and optimized methods."
+description: "LeetCode 1432, Max Difference From Changing an Integer: which digit to turn into 9, and which into 1 or 0. Animated steps, C++, Java and Python code."
 level: "medium"
 topics: ["Strings", "Greedy"]
 sourceTopics: ["String Manipulation", "Greedy Algorithm"]
@@ -14,7 +14,7 @@ quick: {"ask": "You are given an integer `num`. Twice, separately, replace every
 recommended: 1
 player: "table"
 approaches: [{"heading": "Approach 1: Greedy Algorithm", "name": "Greedy Algorithm", "time": "O(n)", "space": "O(n)"}, {"heading": "Approach 2: Optimized Greedy", "name": "Optimized Greedy", "time": "O(n)", "space": "O(n)"}, {"heading": "Approach 3: Brute Force", "name": "Brute Force", "time": "O(100n)", "space": "O(n)"}]
-updated: "2026-12-26"
+updated: "2026-12-31"
 ---
 
 ## Problem Statement

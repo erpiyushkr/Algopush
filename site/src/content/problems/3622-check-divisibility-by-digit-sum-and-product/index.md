@@ -2,14 +2,14 @@
 number: 3622
 name: "Check Divisibility by Digit Sum and Product"
 title: "LeetCode 3622 | Check Divisibility by Digit Sum and Product"
-description: "Complete solutions LeetCode 3622: Learn efficient digit extraction techniques & multiple approaches to solve divisibility problems with detailed implementations."
+description: "LeetCode 3622, Divisibility by Digit Sum and Product: take the digits with % 10, then test the remainder. Animated steps, C++, Java and Python code."
 level: "easy"
 topics: ["Mathematics"]
 sourceTopics: ["Digit Manipulation", "Number Theory"]
 companies: ["Amazon", "Microsoft", "Adobe"]
 leetcode: "https://leetcode.com/problems/check-divisibility-by-digit-sum-and-product/"
 published: "2025-07-20"
-updated: "2025-07-20"
+updated: "2026-12-31"
 image: "/img/problems/3622.png"
 quick: {"ask": "Given a positive integer `n`, determine if `n` is divisible by the sum of its digit sum and digit product.", "answer": "Take the digits with % 10 and add and multiply them as you go. Then check whether n divided by (sum + product) leaves no remainder."}
 recommended: 1

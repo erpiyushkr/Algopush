@@ -2,14 +2,14 @@
 number: 2348
 name: "Number of Zero-Filled Subarrays"
 title: "2348: Number of Zero-Filled Subarrays | Array Counting"
-description: "Learn efficient approaches to count zero-filled subarrays with detailed explanations, complexity analysis, and multiple code solutions."
+description: "LeetCode 2348, Zero-Filled Subarrays: at the k-th zero in a row, k new subarrays end. Add them up. Animated steps, C++, Java and Python code."
 level: "medium"
 topics: ["Arrays", "Mathematics", "Hashing"]
 sourceTopics: ["Array", "Math", "Counting"]
 companies: ["Google", "Amazon", "Microsoft"]
 leetcode: "https://leetcode.com/problems/number-of-zero-filled-subarrays/"
 published: "2025-08-19"
-updated: "2026-12-26"
+updated: "2026-12-31"
 image: "/img/problems/2348.png"
 quick: {"ask": "Given an integer array `nums`, return the number of **subarrays** filled with `0`.", "answer": "Count the zeros in a row. At each zero, add the current count to the answer. Any other number sets the count back to 0.", "insight": "At the k-th zero in a row, exactly k new subarrays end."}
 recommended: 1

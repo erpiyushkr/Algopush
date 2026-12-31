@@ -2,14 +2,14 @@
 number: 3487
 name: "Maximum Unique Subarray Sum After Deletion"
 title: "LeetCode 3487 | Maximum Unique Subarray Sum After Deletion"
-description: "Optimal O(n) solution with distinct positives approach. Learn multiple methods to solve the maximum unique subarray sum problem after deletion."
+description: "LeetCode 3487, Unique Subarray Sum After Deletion: add each positive value once. Mind the all-negative case. Animated steps, C++, Java and Python code."
 level: "easy"
 topics: ["Arrays", "Hashing", "Sliding Window"]
 sourceTopics: ["Array", "Hash Set", "Sliding Window"]
 companies: ["Amazon", "Google", "Microsoft"]
 leetcode: "https://leetcode.com/problems/maximum-unique-subarray-sum-after-deletion/"
 published: "2025-07-26"
-updated: "2026-12-26"
+updated: "2026-12-31"
 image: "/img/problems/3487.png"
 quick: {"ask": "You are given an integer array. Delete any elements, but not all. Then return the largest sum of a subarray in which all elements are unique.", "answer": "Add each positive value once. If there is none, the answer is the largest number.", "insight": "You may delete everything in between, so the order of the numbers does not matter."}
 recommended: 1

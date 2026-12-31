@@ -2,14 +2,14 @@
 number: 1295
 name: "Find Numbers with Even Number of Digits"
 title: "LeetCode 1295 | Find Numbers with Even Number of Digits"
-description: "Learn LeetCode 1295 solutions with C++, Java, and Python. Count numbers with even digits using math and string methods. Explained step by step."
+description: "LeetCode 1295, Even Number of Digits: count the digits of each number with a logarithm, division or text. Animated steps, C++, Java and Python code."
 level: "easy"
 topics: ["Arrays", "Mathematics"]
 sourceTopics: ["Arrays", "Digit Counting", "Math"]
 companies: ["Google", "Amazon", "Microsoft"]
 leetcode: "https://leetcode.com/problems/find-numbers-with-even-number-of-digits/"
 published: "2025-04-29"
-updated: "2025-04-29"
+updated: "2026-12-31"
 image: "/img/problems/1295.png"
 quick: {"ask": "Given an array `nums` of integers, return how many of them contain an even number of digits.", "answer": "A number n has floor(log10(n)) + 1 digits. Work that out for each number and count the even results."}
 recommended: 3

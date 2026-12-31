@@ -2,14 +2,14 @@
 number: 3551
 name: "Minimum Swaps to Sort by Digit Sum"
 title: "Leetcode 3551 | Minimum Swaps to Sort by Digit Sum"
-description: "LeetCode 3551 solution: Efficient approaches to calculate minimum swaps for digit-sum sorting using cycle detection and custom comparators."
+description: "LeetCode 3551, Minimum Swaps to Sort by Digit Sum: sort, then follow the cycles. A cycle of length L needs L - 1 swaps. Animated steps, C++, Java and Python code."
 level: "medium"
 topics: ["Sorting", "Graphs"]
 sourceTopics: ["Sorting", "Cycle Detection", "Graph Theory"]
 companies: ["Google", "Amazon", "Goldman Sachs"]
 leetcode: "https://leetcode.com/problems/minimum-swaps-to-sort-by-digit-sum/"
 published: "2025-05-19"
-updated: "2026-12-27"
+updated: "2026-12-31"
 image: "/img/problems/3551.png"
 quick: {"ask": "Given an array of distinct positive integers, sort them based on digit sums (ascending). Return minimum swaps needed.", "answer": "Sort the numbers by digit sum, and by value when the sums are equal. Then follow where each number has to go. A cycle of length L needs L − 1 swaps."}
 recommended: 1

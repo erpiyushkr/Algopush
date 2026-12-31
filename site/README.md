@@ -11,6 +11,7 @@ Static site made with Astro. The old site in the folder above stays untouched an
 | `npm run build:fast` | The same without PDFs |
 | `npm run preview` | Serves the built site at http://localhost:4321 |
 | `npm test` | Import check, links and metadata, Chrome at five widths |
+| `node tools/check-seo.mjs` | Titles, descriptions, dates and structured data on the live site |
 | `npm run test:browsers` | Firefox and WebKit (the engine of Safari) |
 | `python3 tools/codetest/73.py` | Runs every solution of problem 73 |
 | `npm run traces` | Rebuilds the step players from their algorithms |

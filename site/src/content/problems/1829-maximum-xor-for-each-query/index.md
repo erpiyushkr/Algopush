@@ -2,14 +2,14 @@
 number: 1829
 name: "Maximum XOR for Each Query - Optimized Solution"
 title: "LeetCode 1829 | Maximum XOR for Each Query | Algopush"
-description: "Solve LeetCode 1829 with C++, Java, and Python. Learn cumulative XOR and bit manipulation to maximize XOR for each query. Step-by-step guide."
+description: "LeetCode 1829, Maximum XOR for Each Query: the best k flips the lowest bits of the running XOR. Animated steps, C++, Java and Python code."
 level: "medium"
 topics: ["Bit Manipulation", "Arrays", "Prefix Sum"]
 sourceTopics: ["Bit Manipulation", "XOR", "Arrays", "Prefix Sum"]
 companies: ["Google", "Amazon", "Microsoft"]
 leetcode: "https://leetcode.com/problems/maximum-xor-for-each-query/"
 published: "2025-04-29"
-updated: "2026-12-26"
+updated: "2026-12-31"
 image: "/img/problems/1829.png"
 quick: {"ask": "You are given a sorted array and a number `maximumBit`. For each query, find the `k` below 2<sup>maximumBit</sup> that makes the XOR of all remaining numbers and `k` as large as possible, then remove the last number.", "answer": "Keep the XOR of all remaining numbers. The best k is that XOR with its lowest `maximumBit` bits flipped, which is (2<sup>maximumBit</sup> − 1) XOR the running value. Then remove the last number with one more XOR."}
 recommended: 2

@@ -2,14 +2,14 @@
 number: 3637
 name: "Trionic Array I"
 title: "LeetCode 3637 | Trionic Array I"
-description: "Learn how to solve the Trionic Array problem with multiple approaches. Detailed explanations of brute force and optimal O(n) solutions."
+description: "LeetCode 3637, Trionic Array I: walk up, down and up again, and check that each part has at least one step. Animated steps, C++, Java and Python code."
 level: "easy"
 topics: ["Arrays", "Simulation"]
 sourceTopics: ["Array", "Pattern Recognition"]
 companies: ["Google", "Amazon", "Bloomberg"]
 leetcode: "https://leetcode.com/problems/trionic-array-i/"
 published: "2025-08-03"
-updated: "2025-08-03"
+updated: "2026-12-31"
 image: "/img/problems/3637.png"
 quick: {"ask": "Determine if an array strictly increases, then strictly decreases, then strictly increases again.", "answer": "Walk up while the numbers grow, then down while they fall, then up again. The array is trionic if every part has at least one step and you end at the last number.", "insight": "Two equal neighbours always make the answer false."}
 recommended: 2

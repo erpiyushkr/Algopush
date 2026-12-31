@@ -2,7 +2,7 @@
 number: 3775
 name: "Reverse Words With Same Vowel Count"
 title: "3775: Reverse Words With Same Vowel Count"
-description: "LeetCode 3775 - Reverse Words With Same Vowel Count. Learn multiple approaches: string splitting, in-place processing, and two-pointer techniques."
+description: "LeetCode 3775, Reverse Words With Same Vowel Count: count the vowels of the first word and compare the rest. Animated steps, C++, Java and Python code."
 level: "medium"
 topics: ["Strings", "Two Pointers", "Simulation"]
 sourceTopics: ["String", "Two Pointers", "Simulation"]
@@ -10,7 +10,7 @@ companies: ["Google", "Amazon", "Meta"]
 acceptance: "65.6%"
 leetcode: "https://leetcode.com/problems/reverse-words-with-same-vowel-count/"
 published: "2025-12-15"
-updated: "2026-12-26"
+updated: "2026-12-31"
 image: "/img/problems/3775.png"
 quick: {"ask": "Count the vowels in the first word. Then reverse every later word that has the same number of vowels.", "answer": "Split the string into words and count the vowels of the first one. Reverse every later word with the same count, then join the words again.", "insight": "The first word itself never changes."}
 recommended: 1

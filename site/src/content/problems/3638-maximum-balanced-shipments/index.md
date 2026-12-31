@@ -2,14 +2,14 @@
 number: 3638
 name: "Maximum Balanced Shipments"
 title: "LeetCode 3638: Maximum Balanced Shipments | O(n) Solutions | Algopush"
-description: "Solve LeetCode 3638 with greedy, DP & monotonic stack approaches. Detailed explanations, code implementations, and 12 FAQs for maximum balanced shipments."
+description: "LeetCode 3638, Maximum Balanced Shipments: close a shipment as soon as a lighter parcel follows the heaviest. Animated steps, C++, Java and Python code."
 level: "medium"
 topics: ["Arrays", "Greedy", "Dynamic Programming", "Monotonic Stack"]
 sourceTopics: ["Arrays", "Greedy", "Dynamic Programming", "Monotonic Stack"]
 companies: ["Amazon", "Google", "Microsoft"]
 leetcode: "https://leetcode.com/problems/maximum-balanced-shipments/"
 published: "2025-08-03"
-updated: "2026-12-26"
+updated: "2026-12-31"
 image: "/img/problems/3638.png"
 quick: {"ask": "A shipment is a run of neighbouring parcels. It is balanced if its last parcel is lighter than its heaviest one. Return the largest number of balanced shipments that do not overlap.", "answer": "Close a shipment as soon as a parcel is lighter than the heaviest one in it. Then start a new shipment.", "insight": "Closing early leaves as many parcels as possible for the next shipments."}
 recommended: 2

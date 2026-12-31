@@ -2,7 +2,7 @@
 number: 3784
 name: "Minimum Deletion Cost to Make All Characters Equal"
 title: "3784: Minimum Deletion Cost to Make All Characters Equal"
-description: "LeetCode 3784 - Minimum Deletion Cost to Make All Characters Equal. Learn multiple approaches: frequency array, trying every letter, dynamic programming. Code in C++, Java, Python."
+description: "LeetCode 3784, Minimum Deletion Cost for Equal Characters: keep the letter with the highest total cost. Animated steps, C++, Java and Python code."
 level: "medium"
 topics: ["Strings", "Greedy", "Arrays"]
 sourceTopics: ["String", "Greedy", "Array"]
@@ -10,7 +10,7 @@ companies: ["Google", "Amazon", "Meta"]
 acceptance: "54.5%"
 leetcode: "https://leetcode.com/problems/minimum-deletion-cost-to-make-all-characters-equal/"
 published: "2025-12-25"
-updated: "2026-12-26"
+updated: "2026-12-31"
 image: "/img/problems/3784.png"
 quick: {"ask": "You are given a string `s` of length `n` and an integer array `cost` of the same length, where `cost[i]` is the cost to delete the i<sup>th</sup> character of `s`. Return an integer denoting the minimum total deletion cost required.", "answer": "Add up the deletion costs for each letter. Keep the letter with the highest total and delete everything else.", "insight": "The final string may contain only one distinct letter."}
 recommended: 1

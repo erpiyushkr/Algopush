@@ -2,14 +2,14 @@
 number: 2799
 name: "Count Complete Subarrays in an Array"
 title: "LeetCode 2799: Count Complete Subarrays | Algopush"
-description: "Learn step-by-step solutions to LeetCode 2799 using brute force and sliding window in C++, Java, and Python. See why each complete window can be counted in one step."
+description: "LeetCode 2799, Complete Subarrays: once a window has every distinct value, all longer ones count too. Animated steps, C++, Java and Python code."
 level: "easy"
 topics: ["Arrays", "Sliding Window", "Hashing"]
 sourceTopics: ["Arrays", "Sliding Window", "Hash Map"]
 companies: ["Google", "Amazon", "Microsoft"]
 leetcode: "https://leetcode.com/problems/count-complete-subarrays-in-an-array/"
 published: "2025-05-03"
-updated: "2025-05-03"
+updated: "2026-12-31"
 image: "/img/problems/2799.png"
 quick: {"ask": "Given an array of positive integers `nums`, return the number of complete subarrays.", "answer": "Slide a window until it contains every distinct value. Then every longer window with the same start is complete too, so count them all at once. Move the start and repeat."}
 recommended: 2

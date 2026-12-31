@@ -2,14 +2,14 @@
 number: 1957
 name: "Delete Characters to Make Fancy String"
 title: "LeetCode 1957 | Delete Characters to Make Fancy String"
-description: "Learn the optimal solution for LeetCode 1957: Delete minimum characters to prevent three consecutive identical characters. Code Implementations included."
+description: "LeetCode 1957, Make a Fancy String: skip a letter when the last two you kept are the same. Animated steps, C++, Java and Python code."
 level: "easy"
 topics: ["Strings", "Two Pointers"]
 sourceTopics: ["Strings", "Two Pointers"]
 companies: ["Google", "Amazon", "Microsoft"]
 leetcode: "https://leetcode.com/problems/delete-characters-to-make-fancy-string/"
 published: "2025-07-20"
-updated: "2025-07-20"
+updated: "2026-12-31"
 image: "/img/problems/1957.png"
 quick: {"ask": "A fancy string is defined as a string where no three consecutive characters are identical. Given a string `s`, your task is to delete the minimum number of characters to make it fancy.", "answer": "Build a new string letter by letter. Skip a letter when the last two you kept are the same as it."}
 recommended: 1

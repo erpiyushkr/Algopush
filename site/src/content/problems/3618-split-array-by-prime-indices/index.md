@@ -2,14 +2,14 @@
 number: 3618
 name: "Split Array by Prime Indices"
 title: "LeetCode 3618 | Split Array by Prime Indices"
-description: "Complete solutions for LeetCode 3618: Learn efficient prime identification techniques and multiple approaches to solve the array splitting problem."
+description: "LeetCode 3618, Split Array by Prime Indices: mark the prime indexes with a sieve and compare the two sums. Animated steps, C++, Java and Python code."
 level: "medium"
 topics: ["Arrays", "Mathematics"]
 sourceTopics: ["Arrays", "Prime Numbers", "Sieve of Eratosthenes"]
 companies: ["Amazon", "Google", "Microsoft"]
 leetcode: "https://leetcode.com/problems/split-array-by-prime-indices/"
 published: "2025-07-20"
-updated: "2025-07-20"
+updated: "2026-12-31"
 image: "/img/problems/3618.png"
 quick: {"ask": "Put the numbers at prime indices into array A and all others into array B. Return the absolute difference between the two sums.", "answer": "Use a sieve to mark all prime indexes. Add the numbers at those indexes to one sum and all others to a second sum, then take the absolute difference."}
 recommended: 2

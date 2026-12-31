@@ -2,14 +2,14 @@
 number: 1920
 name: "Build Array from Permutation"
 title: "LeetCode 1920 | Build Array from Permutation"
-description: "Complete solutions for LeetCode 1920: optimal O(n) approaches with space optimization techniques. C++, Java, and Python implementations."
+description: "LeetCode 1920, Build Array from Permutation: store the old and the new value in one cell to use O(1) extra space. Animated steps, C++, Java and Python code."
 level: "easy"
 topics: ["Arrays"]
 sourceTopics: ["Arrays", "In-place Algorithms"]
 companies: ["Amazon", "Google", "Microsoft"]
 leetcode: "https://leetcode.com/problems/build-array-from-permutation/"
 published: "2025-05-06"
-updated: "2026-12-27"
+updated: "2026-12-31"
 image: "/img/problems/1920.png"
 quick: {"ask": "Given a zero-based permutation array `nums`, return an array `ans` where `ans[i] = nums[nums[i]]` for each index `i`.", "answer": "Store the old and the new value in the same cell: old + n × new. When all cells are done, divide each one by n to keep only the new value.", "insight": "All values are smaller than n, so the two parts never mix."}
 recommended: 2

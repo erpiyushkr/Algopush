@@ -2,7 +2,7 @@
 number: 2110
 name: "Number of Smooth Descent Periods of a Stock"
 title: "2110: Number of Smooth Descent Periods of a Stock"
-description: "LeetCode 2110 - Number of Smooth Descent Periods of a Stock. Code in C++, Java, Python."
+description: "LeetCode 2110, Smooth Descent Periods: count the periods that end on each day, then add the counts. Animated steps, C++, Java and Python code."
 level: "medium"
 topics: ["Arrays", "Mathematics", "Dynamic Programming"]
 sourceTopics: ["Array", "Math", "Dynamic Programming"]
@@ -10,7 +10,7 @@ companies: ["Amazon", "Google", "Bloomberg"]
 acceptance: "65.1%"
 leetcode: "https://leetcode.com/problems/number-of-smooth-descent-periods-of-a-stock/"
 published: "2025-12-15"
-updated: "2026-12-26"
+updated: "2026-12-31"
 image: "/img/problems/2110.png"
 quick: {"ask": "You are given an integer array `prices` representing the daily price history of a stock, where `prices[i]` is the stock price on the ith day. Return the number of smooth descent periods.", "answer": "Count how many smooth periods end on each day. If the price fell by exactly 1, that is one more than the day before. Otherwise it is 1. Add up all the counts.", "insight": "Every single day is a smooth period on its own."}
 recommended: 1

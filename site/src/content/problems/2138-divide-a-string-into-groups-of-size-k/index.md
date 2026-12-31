@@ -2,7 +2,7 @@
 number: 2138
 name: "Divide a String Into Groups of Size k"
 title: "2138. Divide a String Into Groups of Size k | LeetCode"
-description: "Complete solution for LeetCode 2138: Multiple approaches to divide a string into groups of size k with C++, Java, and Python implementations."
+description: "LeetCode 2138, Divide a String Into Groups of Size k: cut every k letters and fill up the last group. Animated steps, C++, Java and Python code."
 level: "easy"
 topics: ["Strings", "Simulation"]
 sourceTopics: ["String", "Simulation"]
@@ -14,7 +14,7 @@ quick: {"ask": "Split a string into groups of size `k`. If the last group is too
 recommended: 1
 player: "table"
 approaches: [{"heading": "Approach 1: Substring with Padding (Brute Force)", "name": "Substring with Padding", "note": "Brute Force", "time": "O(n)", "space": "O(n)"}, {"heading": "Approach 2: Two-Pointer Technique", "name": "Two-Pointer Technique", "time": "O(n)", "space": "O(n)"}, {"heading": "Approach 3: Iterative Character Collection", "name": "Iterative Character Collection", "time": "O(n)", "space": "O(k)"}, {"heading": "Approach 4: Mathematical Grouping", "name": "Mathematical Grouping", "time": "O(n)", "space": "O(n)"}]
-updated: "2026-12-26"
+updated: "2026-12-31"
 ---
 
 ## Problem Statement

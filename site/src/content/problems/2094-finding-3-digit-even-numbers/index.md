@@ -2,14 +2,14 @@
 number: 2094
 name: "Finding 3-Digit Even Numbers"
 title: "LeetCode 2094 | Finding 3-Digit Even Numbers"
-description: "Complete solutions for LeetCode 2094: Efficient approaches to find all unique 3-digit even numbers from digits. Detailed analysis with time/space complexity."
+description: "LeetCode 2094, 3-Digit Even Numbers: test the 450 even numbers from 100 to 998 against the digits you have. Animated steps, C++, Java and Python code."
 level: "easy"
 topics: ["Arrays", "Mathematics", "Sorting"]
 sourceTopics: ["Arrays", "Combinatorics", "Sorting"]
 companies: ["Google", "Microsoft", "Adobe"]
 leetcode: "https://leetcode.com/problems/finding-3-digit-even-numbers/"
 published: "2025-05-15"
-updated: "2026-12-27"
+updated: "2026-12-31"
 image: "/img/problems/2094.png"
 quick: {"ask": "Given an array of digits (0-9), return all unique 3-digit even numbers that can be formed using these digits without leading zeros.", "answer": "Go through the 450 even numbers from 100 to 998. Keep a number if the given digits contain each of its digits often enough."}
 recommended: 1

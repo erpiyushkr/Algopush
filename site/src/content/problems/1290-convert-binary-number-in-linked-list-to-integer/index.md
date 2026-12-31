@@ -2,7 +2,7 @@
 number: 1290
 name: "Convert Binary Number in a Linked List to Integer"
 title: "1290. Convert Binary Number in a Linked List to Integer"
-description: "Complete solution for LeetCode 1290 with efficient algorithms, multiple approaches, and code implementations for converting binary linked list to decimal."
+description: "LeetCode 1290, Binary linked list to integer: double the result at each node and add the bit. One pass. Animated steps, C++, Java and Python code."
 level: "easy"
 topics: ["Linked List", "Bit Manipulation", "Mathematics"]
 sourceTopics: ["Linked List", "Bit Manipulation", "Math"]
@@ -14,7 +14,7 @@ quick: {"ask": "Given `head` which is a reference node to a singly-linked list. 
 recommended: 1
 player: "table"
 approaches: [{"heading": "Approach 1: Linear Traversal with Bit Shifting", "name": "Linear Traversal with Bit Shifting", "time": "O(n)", "space": "O(1)"}, {"heading": "Approach 2: String Conversion", "name": "String Conversion", "time": "O(n)", "space": "O(n)"}]
-updated: "2025-07-15"
+updated: "2026-12-31"
 ---
 
 ## Problem Statement

@@ -2,14 +2,14 @@
 number: 2918
 name: "Minimum Equal Sum of Two Arrays After Replacing Zeros"
 title: "2918 | Minimum Equal Sum of Two Arrays After Replacing Zeros"
-description: "Complete solution for LeetCode 2918: Learn optimal strategies to balance array sums by replacing zeros. Detailed analysis with mathematical proofs."
+description: "LeetCode 2918, Minimum Equal Sum After Replacing Zeros: turn zeros into 1, compare the sums, and know when it is -1. Animated steps, C++, Java and Python code."
 level: "medium"
 topics: ["Arrays", "Greedy", "Mathematics"]
 sourceTopics: ["Arrays", "Greedy Algorithms", "Mathematics"]
 companies: ["Google", "Amazon", "Bloomberg"]
 leetcode: "https://leetcode.com/problems/minimum-equal-sum-of-two-arrays-after-replacing-zeros/"
 published: "2025-05-11"
-updated: "2026-12-27"
+updated: "2026-12-31"
 image: "/img/problems/2918.png"
 quick: {"ask": "Given two arrays containing positive integers and zeros, replace all zeros with positive integers such that both arrays have equal sums. Return the minimum possible equal sum or -1 if impossible.", "answer": "Turn every zero into 1 and compare the two sums. The larger sum is the answer, unless the array with the smaller sum has no zero. Then it cannot grow, and the answer is -1."}
 recommended: 1

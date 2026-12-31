@@ -2,14 +2,14 @@
 number: 2302
 name: "Count Subarrays With Score Less Than K"
 title: "LeetCode 2302 | Count Subarrays With Score Less Than K"
-description: "Learn to solve LeetCode 2302 with C++, Java, and Python using the sliding window technique. Count subarrays where score is less than k, step by step."
+description: "LeetCode 2302, Subarrays With Score Less Than K: slide a window and add its length for each right end. Animated steps, C++, Java and Python code."
 level: "hard"
 topics: ["Arrays", "Sliding Window"]
 sourceTopics: ["Arrays", "Sliding Window"]
 companies: ["Google", "Amazon", "Meta"]
 leetcode: "https://leetcode.com/problems/count-subarrays-with-score-less-than-k/"
 published: "2025-04-28"
-updated: "2026-12-26"
+updated: "2026-12-31"
 image: "/img/problems/2302.png"
 quick: {"ask": "The **score** of an array is defined as the **product of its sum and its length**. Given a positive integer array `nums` and an integer `k`, return the number of non-empty subarrays of `nums` whose score is strictly less than `k`.", "answer": "Slide a window over the array. Add the next number, then remove numbers from the left while sum × length is at least `k`. Every start inside the window is valid, so add the window length to the answer.", "insight": "All numbers are positive, so a longer window always has a higher score."}
 recommended: 2

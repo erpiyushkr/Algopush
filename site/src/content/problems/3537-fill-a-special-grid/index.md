@@ -2,14 +2,14 @@
 number: 3537
 name: "Fill a Special Grid"
 title: "LeetCode 3537 | Fill a Special Grid"
-description: "Solve the Special Grid problem using recursive quadrant filling and mathematical patterns. Complete solutions in C++, Java, and Python."
+description: "LeetCode 3537, Fill a Special Grid: fill four quarters in the right order, and repeat inside each one. Animated steps, C++, Java and Python code."
 level: "medium"
 topics: ["Recursion", "Matrix"]
 sourceTopics: ["Recursion", "Matrix Manipulation"]
 companies: ["Microsoft", "Meta", "NVIDIA"]
 leetcode: "https://leetcode.com/problems/fill-a-special-grid/"
 published: "2025-05-05"
-updated: "2026-12-27"
+updated: "2026-12-31"
 image: "/img/problems/3537.png"
 quick: {"ask": "Construct a 2<sup>N</sup> x 2<sup>N</sup> grid where each quadrant follows strict ordering rules recursively. Numbers must range from 0 to 2<sup>2N</sup> - 1.", "answer": "Fill the grid by quarters: top right, bottom right, bottom left, top left. Inside each quarter, do the same again until only one cell is left."}
 recommended: 1

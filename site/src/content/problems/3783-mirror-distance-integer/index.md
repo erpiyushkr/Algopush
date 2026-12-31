@@ -2,7 +2,7 @@
 number: 3783
 name: "Mirror Distance of an Integer"
 title: "3783: Mirror Distance of an Integer"
-description: "LeetCode 3783 - Mirror Distance of an Integer. Learn multiple approaches: mathematical reversal, string reversal, and edge case handling."
+description: "LeetCode 3783, Mirror Distance of an Integer: reverse the number digit by digit and take the difference. Animated steps, C++, Java and Python code."
 level: "easy"
 topics: ["Mathematics"]
 sourceTopics: ["Math", "Number Manipulation"]
@@ -10,7 +10,7 @@ companies: ["Google", "Meta", "Amazon"]
 acceptance: "86.7%"
 leetcode: "https://leetcode.com/problems/mirror-distance-of-an-integer/"
 published: "2025-12-25"
-updated: "2026-12-26"
+updated: "2026-12-31"
 image: "/img/problems/3783.png"
 quick: {"ask": "You are given an integer `n`. Return an integer denoting the mirror distance of `n`.", "answer": "Take the last digit with % 10 and add it to 10 times the reversed number. Repeat until nothing is left. The answer is the absolute difference to `n`."}
 recommended: 1

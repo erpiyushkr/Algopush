@@ -2,14 +2,14 @@
 number: 1695
 name: "Maximum Erasure Value"
 title: "LeetCode 1695 | Maximum Erasure Value"
-description: "Discover optimal solutions for LeetCode 1695: Maximum Erasure Value using sliding window and prefix sum techniques. Detailed explanations and implementations."
+description: "LeetCode 1695, Maximum Erasure Value: slide a window without repeated numbers and keep its sum. Animated steps, C++, Java and Python code."
 level: "medium"
 topics: ["Arrays", "Sliding Window", "Hashing"]
 sourceTopics: ["Arrays", "Sliding Window", "Hash Table"]
 companies: ["Google", "Amazon", "Microsoft"]
 leetcode: "https://leetcode.com/problems/maximum-erasure-value/"
 published: "2025-07-22"
-updated: "2025-07-22"
+updated: "2026-12-31"
 image: "/img/problems/1695.png"
 quick: {"ask": "You are given an array of positive integers `nums`. You need to find the maximum sum of any contiguous subarray containing only unique elements.", "answer": "Slide a window over the array and keep its sum. When a number is already inside, remove numbers from the left until it is gone. An array of flags shows at once whether a number is in the window."}
 recommended: 3

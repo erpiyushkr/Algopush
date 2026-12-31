@@ -2,7 +2,7 @@
 number: 3774
 name: "Absolute Difference Between Maximum and Minimum K Elements"
 title: "3774: Absolute Difference Between Maximum & Minimum K Elements"
-description: "Solve LeetCode 3774 - Absolute Difference Between Maximum and Minimum K Elements. Learn multiple approaches: sorting, heap-based selection, quickselect algorithm."
+description: "LeetCode 3774, Maximum and Minimum K Elements: sort once, then subtract the k smallest from the k largest. Animated steps, C++, Java and Python code."
 level: "easy"
 topics: ["Arrays", "Sorting", "Heap"]
 sourceTopics: ["Array", "Sorting", "Heap", "Quickselect"]
@@ -10,7 +10,7 @@ companies: ["Amazon", "Google", "Microsoft"]
 acceptance: "74.8%"
 leetcode: "https://leetcode.com/problems/absolute-difference-between-maximum-and-minimum-k-elements/"
 published: "2025-12-15"
-updated: "2026-12-26"
+updated: "2026-12-31"
 image: "/img/problems/3774.png"
 quick: {"ask": "Find the absolute difference between the sum of the `k` largest and the sum of the `k` smallest numbers.", "answer": "Sort the array. Add the first `k` numbers and the last `k` numbers, and subtract the two sums."}
 recommended: 1

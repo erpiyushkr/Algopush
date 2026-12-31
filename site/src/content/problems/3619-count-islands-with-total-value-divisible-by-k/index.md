@@ -2,14 +2,14 @@
 number: 3619
 name: "Count Islands With Total Value Divisible by K"
 title: "LeetCode 3619 | Count Islands With Total Value Divisible by K"
-description: "Complete solutions for LeetCode 3619: Learn efficient island counting techniques using DFS, BFS, and iterative methods with detailed implementations."
+description: "LeetCode 3619, Islands With Total Value Divisible by K: add up each island with DFS or BFS and test the sum. Animated steps, C++, Java and Python code."
 level: "medium"
 topics: ["Matrix", "Graphs"]
 sourceTopics: ["Matrix", "DFS", "BFS", "Flood Fill"]
 companies: ["Amazon", "Google", "Microsoft"]
 leetcode: "https://leetcode.com/problems/count-islands-with-total-value-divisible-by-k/"
 published: "2025-07-20"
-updated: "2025-07-20"
+updated: "2026-12-31"
 image: "/img/problems/3619.png"
 quick: {"ask": "Given an m x n `grid` and a positive integer `k`, count the islands whose total value is divisible by `k`.", "answer": "Start a search at every land cell you have not visited. Add up the values of its island and mark the cells as visited. Count the island if `k` divides the sum."}
 recommended: 1

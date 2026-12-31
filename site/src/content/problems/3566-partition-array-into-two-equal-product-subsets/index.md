@@ -2,14 +2,14 @@
 number: 3566
 name: "Partition Array into Two Equal Product Subsets"
 title: "3566 | Partition Array into Two Equal Product Subsets"
-description: "LeetCode 3566 solution: Efficient approaches to partition an array into two subsets with equal product, including prime factorization and bitmasking techniques."
+description: "LeetCode 3566, Two Equal Product Subsets: try the splits with a bitmask and compare prime factors. Animated steps, C++, Java and Python code."
 level: "medium"
 topics: ["Arrays", "Dynamic Programming", "Bit Manipulation", "Mathematics"]
 sourceTopics: ["Arrays", "Dynamic Programming", "Bitmasking", "Prime Factorization"]
 companies: ["Google", "Amazon", "Microsoft"]
 leetcode: "https://leetcode.com/problems/partition-array-into-two-equal-product-subsets/"
 published: "2025-06-02"
-updated: "2026-12-27"
+updated: "2026-12-31"
 image: "/img/problems/3566.png"
 quick: {"ask": "Given an integer array nums containing distinct positive integers and an integer target, determine if you can partition nums into two non-empty disjoint subsets such that the product of the elements in each subset equals the target.", "answer": "Try every way to split the numbers into two groups with a bitmask. Compare the prime factors of each product with those of the target, so that no product gets too large."}
 recommended: 1

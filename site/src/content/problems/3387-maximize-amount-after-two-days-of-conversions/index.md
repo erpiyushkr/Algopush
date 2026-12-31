@@ -2,14 +2,14 @@
 number: 3387
 name: "Maximize Amount After Two Days of Conversions"
 title: "LeetCode 3387 | Maximize Amount After Two Days of Conversions"
-description: "Solve the currency conversion maximization problem using Floyd-Warshall algorithm. Complete solutions in C++, Java, and Python."
+description: "LeetCode 3387, Two Days of Conversions: find the best rates for each day, then try every currency overnight. Animated steps, C++, Java and Python code."
 level: "medium"
 topics: ["Graphs", "Dynamic Programming"]
 sourceTopics: ["Graph Theory", "Dynamic Programming", "Floyd-Warshall"]
 companies: ["Google", "Bloomberg", "Stripe"]
 leetcode: "https://leetcode.com/problems/maximize-amount-after-two-days-of-conversions/"
 published: "2025-05-03"
-updated: "2026-12-26"
+updated: "2026-12-31"
 image: "/img/problems/3387.png"
 quick: {"ask": "You are given an initial currency and exchange rates for two consecutive days. The task is to maximize the amount of initial currency after performing any number of conversions on both days, using the respective day's exchange rates.", "answer": "Use Floyd-Warshall to find the best rate between all currencies, once for each day. Then try every currency you could hold overnight and multiply the two rates."}
 recommended: 2

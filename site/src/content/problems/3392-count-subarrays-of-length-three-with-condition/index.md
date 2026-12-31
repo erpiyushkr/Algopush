@@ -2,14 +2,14 @@
 number: 3392
 name: "Count Subarrays of Length Three With a Condition"
 title: "LeetCode 3392 | Count Subarrays of Length Three With Condition"
-description: "Solve LeetCode 3392 with optimal approaches: Brute Force & Sliding Window. C++, Java, Python solutions with time/space complexity analysis."
+description: "LeetCode 3392, Length Three With Condition: check whether twice the outer sum equals the middle number. Animated steps, C++, Java and Python code."
 level: "easy"
 topics: ["Arrays", "Sliding Window"]
 sourceTopics: ["Arrays", "Sliding Window"]
 companies: ["Common in coding interviews"]
 leetcode: "https://leetcode.com/problems/count-subarrays-of-length-three-with-a-condition/"
 published: "2025-05-03"
-updated: "2026-12-26"
+updated: "2026-12-31"
 image: "/img/problems/3392.png"
 quick: {"ask": "Count the subarrays of length 3 where the sum of the first and third numbers is exactly half of the second.", "answer": "Look at every three neighbours. Count the group if 2 × (first + third) equals the middle number."}
 recommended: 1

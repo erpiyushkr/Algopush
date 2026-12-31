@@ -2,14 +2,14 @@
 number: 3541
 name: "Find Most Frequent Vowel and Consonant"
 title: "LeetCode 3541 | Find Most Frequent Vowel and Consonant"
-description: "LeetCode 3541: Discover optimal methods to find maximum vowel and consonant frequencies. Detailed analysis with time and space complexity comparisons."
+description: "LeetCode 3541, Most Frequent Vowel and Consonant: count each letter and add the two highest counts. Animated steps, C++, Java and Python code."
 level: "easy"
 topics: ["Strings", "Hashing"]
 sourceTopics: ["String Manipulation", "Frequency Counting"]
 companies: ["Amazon", "Microsoft", "Bloomberg"]
 leetcode: "https://leetcode.com/problems/find-most-frequent-vowel-and-consonant/"
 published: "2025-05-11"
-updated: "2026-12-27"
+updated: "2026-12-31"
 image: "/img/problems/3541.png"
 quick: {"ask": "Given a string, return the sum of maximum vowel frequency and maximum consonant frequency.", "answer": "Count every letter. Take the highest count among the vowels and the highest among the consonants, and add them."}
 recommended: 1

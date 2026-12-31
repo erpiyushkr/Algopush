@@ -2,7 +2,7 @@
 number: 3136
 name: "Valid Word"
 title: "3136. Valid Word | LeetCode Solution"
-description: "Complete solution for LeetCode 3136 Valid Word problem with multiple approaches, detailed explanations, and code implementations in C++, Java, and Python."
+description: "LeetCode 3136, Valid Word: check length, characters, one vowel and one consonant in a single pass. Animated steps, C++, Java and Python code."
 level: "easy"
 topics: ["Strings"]
 sourceTopics: ["String Validation", "Character Classification"]
@@ -14,7 +14,7 @@ quick: {"ask": "Given a string `word`, return `true` if word is valid, otherwise
 recommended: 1
 player: "table"
 approaches: [{"heading": "Approach 1: Iterative Check (Optimal)", "name": "Iterative Check", "note": "Optimal", "time": "O(n)", "space": "O(1)"}, {"heading": "Approach 2: Set-Based Validation", "name": "Set-Based Validation", "time": "O(n)", "space": "O(1)"}, {"heading": "Approach 3: Regular Expressions (Python)", "name": "Regular Expressions", "note": "Python", "time": "O(n)", "space": "O(1)"}]
-updated: "2025-07-15"
+updated: "2026-12-31"
 ---
 
 ## Problem Statement

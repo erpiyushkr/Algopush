@@ -22,7 +22,7 @@ const facts = [['Topics', d.sourceTopics.join(', ')], ['Companies', d.companies?
 {pic && <figure class="pic"><img src={`/img/problems/${d.number}.webp`} alt={`Worked example for ${d.name}. ${pic[2]}`} width={pic[0]} height={pic[1]} decoding="async" /></figure>}
 <section id="problem" class="prose full"><h2>The full problem</h2>{b.intro && <Rich html={b.intro} b={b} />}<Rich html={b.statement} b={b} /><dl class="about">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl></section></div>
 <section id="lesson" class="lesson" aria-label="Solutions">
-{b.panels.length > 1 && <div class="tabwrap"><div class="wrap"><nav class="tabs" aria-label="Approaches">{b.panels.map((x) => <a href={`#${x.id}`}><b>{x.name}</b><span>{x.time ? <Fragment set:html={`${inline(x.time)} time`} /> : x.note ?? ''}{x.best && <em>Best</em>}</span></a>)}</nav></div></div>}
+{b.panels.length > 1 && <div class="tabwrap"><div class="wrap"><nav class="tabs" aria-label="Approaches">{b.panels.map((x) => <a href={`#${x.id}`}><b>{x.name}</b><span>{x.time ? <Fragment set:html={`${inline(x.time)} time`} /> : x.note ?? ''}{x.best && <>{' '}<em>Best</em></>}</span></a>)}</nav></div></div>}
 {b.panels.map((x) => <section class:list={['approach', x.best && 'open', x.player && 'has']} id={x.id} aria-labelledby={`${x.id}-h`}>
 <div class="stage"><div class="wrap"><h2 id={`${x.id}-h`}>{x.name}{x.note && <small>{x.note}</small>}</h2><div class="sg">{x.player && <Player data={x.player} />}{x.code && <Code block={x.code} langs={b.langs} />}</div></div></div>
 <div class="wrap"><div class="text prose">{x.best && b.insight && <Fragment><h3>Key insight</h3><Rich html={b.insight} b={b} /></Fragment>}<Rich html={x.text} b={b} /></div>

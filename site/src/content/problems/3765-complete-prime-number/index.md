@@ -2,14 +2,14 @@
 number: 3765
 name: "Complete Prime Number"
 title: "LeetCode 3765: Complete Prime Number"
-description: "LeetCode 3765 : Complete Prime Number problem with multiple approaches. Code in C++, Java, Python with detailed explanations & complexity analysis."
+description: "LeetCode 3765, Complete Prime Number: test every prefix and suffix, and stop at the first one that is not prime. Animated steps, C++, Java and Python code."
 level: "medium"
 topics: ["Mathematics", "Strings"]
 sourceTopics: ["Math", "String", "Primality Test"]
 companies: ["Google", "Amazon", "Microsoft"]
 leetcode: "https://leetcode.com/problems/complete-prime-number/"
 published: "2025-08-09"
-updated: "2026-12-26"
+updated: "2026-12-31"
 image: "/img/problems/3765.png"
 quick: {"ask": "Given an integer `num`, return `true` if it is a **complete prime**, otherwise return `false`.", "answer": "Test each prefix and each suffix for being prime. Stop at the first one that is not, and remember the numbers you have already tested."}
 recommended: 3

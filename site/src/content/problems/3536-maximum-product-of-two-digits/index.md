@@ -2,14 +2,14 @@
 number: 3536
 name: "Maximum Product of Two Digits"
 title: "LeetCode 3536 | Maximum Product of Two Digits"
-description: "Solve the Maximum Product of Two Digits problem using digit extraction and sorting. Complete solutions in C++, Java, and Python."
+description: "LeetCode 3536, Maximum Product of Two Digits: take out the digits, sort them and multiply the two largest. Animated steps, C++, Java and Python code."
 level: "easy"
 topics: ["Mathematics", "Sorting"]
 sourceTopics: ["Digit Manipulation", "Sorting"]
 companies: ["Google", "Amazon", "Adobe"]
 leetcode: "https://leetcode.com/problems/maximum-product-of-two-digits/"
 published: "2025-05-04"
-updated: "2026-12-27"
+updated: "2026-12-31"
 image: "/img/problems/3536.png"
 quick: {"ask": "Given a positive integer `n`, return the maximum product of any two digits in `n`.", "answer": "Take out the digits, sort them and multiply the two largest."}
 recommended: 1

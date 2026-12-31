@@ -2,14 +2,14 @@
 number: 3542
 name: "Minimum Operations to Convert All Elements to Zero"
 title: "3542 | Minimum Operations to Convert All Elements to Zero"
-description: "LeetCode 3542: Minimum operations to zero arrays using a monotonic stack. Detailed analysis with complexity comparison and multiple implementations."
+description: "LeetCode 3542, Convert All Elements to Zero: a stack of growing values shows when a new operation is needed. Animated steps, C++, Java and Python code."
 level: "medium"
 topics: ["Arrays", "Monotonic Stack", "Greedy"]
 sourceTopics: ["Arrays", "Monotonic Stack", "Greedy"]
 companies: ["Google", "Meta", "Amazon"]
 leetcode: "https://leetcode.com/problems/minimum-operations-to-convert-all-elements-to-zero/"
 published: "2025-05-11"
-updated: "2026-12-27"
+updated: "2026-12-31"
 image: "/img/problems/3542.png"
 quick: {"ask": "Given an array of non-negative integers, determine the minimum number of operations needed to make all elements zero.", "answer": "Keep a stack of growing values. Remove values larger than the current number. If the current number is not zero and not already on top, push it and count one operation.", "insight": "Two equal values can share one operation if nothing smaller lies between them."}
 recommended: 1
